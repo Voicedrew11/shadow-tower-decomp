@@ -41,7 +41,7 @@ RODATA(0x800125d0, 0x17c)
  * request's and shortened along its heading, reaches the request at a
  * matching height; -1 when none. */
 ADDRESS(0x8004f53c, 0x1dc)
-int object_find_in_reach(CollisionState *req)
+int object_find_in_reach(CollisionRequest *req)
 {
     AreaObject *e = vis_table_b.entries;
     AreaObjectType *r;
@@ -1500,7 +1500,7 @@ void ground_items_load(GroundItemFileEntry *src)
 /* The nearest lying item in view of the viewer within the request's reach
  * (its record's radius plus req->radius); -1 when none. */
 ADDRESS(0x80053174, 0x1e8)
-int ground_item_find_in_reach(CollisionState *req, int unused)
+int ground_item_find_in_reach(CollisionRequest *req, int unused)
 {
     GroundItem *c;
     ItemType *rec;

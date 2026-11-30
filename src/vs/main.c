@@ -1425,7 +1425,7 @@ void match_load_resources(void)
     clut.y = 480;
     p = arena_model_0;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words((u32 *)vs_menu_messages[1].offsets, (u32 *)(p + 1), 0x1500);
+    copy_words((u32 *)vs_menu_messages[1].offsets, (p + 1), 0x1500);
     p = (u_long *)((u8 *)p + (p[0] + 4));
     tim_load_images_at(p + 1, (DVECTOR *)&pos, (DVECTOR *)&clut);
     DrawSync(0);

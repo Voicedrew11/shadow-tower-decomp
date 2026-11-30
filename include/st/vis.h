@@ -19,7 +19,9 @@
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
  * visible list. */
 /* The request fields CollisionState starts with, as a stack request (src/st/item.c,
- * ground_items_update in src/st/objects_ground_items.c). */
+ * ground_items_update in src/st/objects_ground_items.c); the reach finders
+ * (creature_find_in_reach, object_find_in_reach, ground_item_find_in_reach)
+ * read only these. */
 typedef struct {
     s32 tests;
     VECTOR position;
@@ -631,9 +633,9 @@ void collision_transform_vertices(VECTOR *pos);
 void collision_test_triangles(VECTOR *pos, int kind);
 void collision_test_quads(VECTOR *pos, int kind);
 int collision_test_map(CollisionState *req);
-int creature_find_in_reach(CollisionState *req, int arg1);
+int creature_find_in_reach(CollisionRequest *req, int arg1);
 int creature_find_touching(CollisionState *req);
-int object_find_in_reach(CollisionState *req);
+int object_find_in_reach(CollisionRequest *req);
 /* src/st/player.c */
 int player_distance_in_reach(CollisionState *t);
 
@@ -754,7 +756,7 @@ void player_warp_back(void);
 int item_is_uncollected(int id);
 void item_record_pickup(u16 *id);
 void ground_item_remove(GroundItem *c);
-int ground_item_find_in_reach(CollisionState *req, int unused);
+int ground_item_find_in_reach(CollisionRequest *req, int unused);
 
 /* 0x8005335c: no source yet. */
 void ground_item_pick_up(GroundItem *c, int arg1);

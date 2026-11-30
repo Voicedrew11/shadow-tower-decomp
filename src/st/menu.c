@@ -70,7 +70,7 @@ void menu_load_main_messages(void)
 
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (u32 *)(image + 1), 5376);
+    copy_words((u32 *)&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &MENU_SCRATCH->image_vram[0], &MENU_SCRATCH->image_vram[1], 1);
 }
@@ -122,7 +122,7 @@ void card_screen_open(int arg0, int arg1)
     cd_wait_idle();
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (u32 *)(image + 1), 5376);
+    copy_words((u32 *)&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     menu_store_screen();
@@ -161,7 +161,7 @@ void menu_main_run(void)
     cd_wait_idle();
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (u32 *)(image + 1), 5376);
+    copy_words((u32 *)&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     menu_store_screen();
@@ -422,7 +422,7 @@ void equip_apply_slot_change(int redraw)
     MenuScratch *sp = MENU_SCRATCH;
 
     if (redraw == 0)
-        *(EquipmentSlots *)sp->saved_equipment = *MENU_SLOTS;
+        sp->saved_equipment = *MENU_SLOTS;
     if (viewer.equipment[EQUIP_SLOT_ARMOR] != EQUIP_NONE
         && vis_table_c.types[viewer.equipment[EQUIP_SLOT_ARMOR]].category == 10) {
         if (sp->cursor == 2 || sp->cursor == 16 || sp->cursor == 9 || sp->cursor == 10
@@ -522,7 +522,7 @@ void equip_apply_slot_change(int redraw)
 ADDRESS(0x80059cec, 0xd4)
 void equip_restore_slots(void)
 {
-    *MENU_SLOTS = *(EquipmentSlots *)MENU_SCRATCH->saved_equipment;
+    *MENU_SLOTS = MENU_SCRATCH->saved_equipment;
 }
 
 /*
@@ -865,14 +865,14 @@ void menu_equip_info_run(void)
     sp->ring_magic_bits = mem_alloc(144);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (u32 *)(p + 1), 5376);
+    copy_words((u32 *)&menu_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = (u_long *)((u8 *)p + (*p + 4));
-    copy_words(sp->ring_magic_bits, (u32 *)(p + 1), 36);
+    copy_words(sp->ring_magic_bits, (p + 1), 36);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, p);
-    copy_words((u32 *)sp->item_messages, (u32 *)(p + 1), 5376);
+    copy_words((u32 *)sp->item_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);
@@ -1551,12 +1551,12 @@ void menu_creature_book_run(void)
         sp->scroll = 0;
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (u32 *)(p + 1), 5376);
+    copy_words((u32 *)&menu_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words((u32 *)sp->state.book.names, (u32 *)(p + 1), 5376);
+    copy_words((u32 *)sp->state.book.names, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);
@@ -1566,7 +1566,7 @@ void menu_creature_book_run(void)
     tim_load_images_at(CD_BUFFER, &image, &clut, 1);
     DrawSync(0);
     cd_read_member(ARCHIVE_CRT, 400, CD_BUFFER);
-    copy_words((u32 *)sp->state.book.entries, (u32 *)CD_BUFFER, 1661);
+    copy_words((u32 *)sp->state.book.entries, CD_BUFFER, 1661);
     cd_state.load_cursor = CD_BUFFER;
     n = 15;
     if (sp->state.book.count < 16)
@@ -1770,12 +1770,12 @@ void menu_arrange_icons_run(void)
     sp->state.grid.messages = mem_alloc(21504);
     p = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (u32 *)(p + 1), 5376);
+    copy_words((u32 *)&menu_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, p);
-    copy_words((u32 *)sp->state.grid.messages, (u32 *)(p + 1), 5376);
+    copy_words((u32 *)sp->state.grid.messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, cd_file_buffer);
@@ -4493,7 +4493,7 @@ void menu_save_prompt_run(void)
     cd_wait_idle();
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (u32 *)(image + 1), 5376);
+    copy_words((u32 *)&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     ClearImage(&clear, 0, 0, 0);

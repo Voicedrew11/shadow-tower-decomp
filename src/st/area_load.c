@@ -222,7 +222,7 @@ void game_load_common_data(void)
     p = (u32 *)((u8 *)p + (*p + 4));
     copy_words((u32 *)equipment_model_placements, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)cd_file_buffer, p + 1, *p >> 2);
+    copy_words(cd_file_buffer, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
     copy_words((u32 *)effects.defs, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
@@ -547,7 +547,7 @@ void area_load_update(void)
             area_load_overlay_done);
         viewer.block_record = NULL;
         viewer.block = -1;
-        copy_words((u32 *)vis_records, (u32 *)cd_file_buffer, 0x3e00);
+        copy_words((u32 *)vis_records, cd_file_buffer, 0x3e00);
         if ((s8)area_state.shift_x != 127) {
             area_state.shift_applied = 1;
             player_shift_position((s8)area_state.shift_x * 4096 + (s8)area_state.shift_x_fine * 128,
@@ -616,12 +616,12 @@ void area_load_update(void)
                 if (world_state.model_files[MODEL_SLOT_ITEMS + i])
                     heap_free(world_state.model_files[MODEL_SLOT_ITEMS + i]);
             }
-            copy_words((u32 *)vis_table_a.types, (u32 *)(p + 1), 2816);
+            copy_words((u32 *)vis_table_a.types, (p + 1), 2816);
             creature_types_link_scripts();
             p = (u_long *)((u8 *)p + (*p + 4));
             creatures_load((CreatureFileEntry *)(p + 1));
             p = (u_long *)((u8 *)p + (*p + 4));
-            copy_words((u32 *)&vis_table_b.types[300], (u32 *)(p + 1), 192);
+            copy_words((u32 *)&vis_table_b.types[300], (p + 1), 192);
             p = (u_long *)((u8 *)p + (*p + 4));
             objects_load((u8 *)(p + 1));
             p = (u_long *)((u8 *)p + (*p + 4));

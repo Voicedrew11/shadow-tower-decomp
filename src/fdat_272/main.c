@@ -575,7 +575,7 @@ void map_use_item_on_creature(short id)
     req.speed = 0;
     req.heading = 0;
     if (id == 0x12f) {
-        if (creature_find_in_reach((CollisionState *)&req, 1) == 0x30) {
+        if (creature_find_in_reach(&req, 1) == 0x30) {
             fdat_801ef93c = 1;
             game_progress.item_use_result = 1;
         } else {
