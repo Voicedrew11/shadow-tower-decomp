@@ -40,9 +40,9 @@ const FdatHeader fdat_header = {
     0x61,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* Marks table B entry 21 once flag 39 (word 1, bit 7) is set. */
 ADDRESS(0x801ed4a0, 0x2c)
@@ -54,5 +54,5 @@ void map_restore_progress(void)
         b->kind = OBJECT_KIND_NONE;
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_pick_move.c"
+#include "../maps/common/creature_step_script.c"

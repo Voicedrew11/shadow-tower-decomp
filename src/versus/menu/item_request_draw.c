@@ -11,9 +11,6 @@
 #include <vs/menu.h>
 #include <vs/funcs.h>
 
-/* The two unused initializers: 8 and 4 bytes, so .sdata under -G8. */
-SDATA(0x800632b8, 0xc)
-
 ADDRESS(0x800228d8, 0x128)
 void menu_item_request_draw(int page)
 {

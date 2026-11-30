@@ -14,10 +14,6 @@
 #include <vs/menu.h>
 #include <vs/funcs.h>
 
-/* The module's initializers (the light grey shared by menu_item_request_draw_list and
- * menu_draw_button_prompt): at most 8 bytes, so .sdata under -G8. */
-SDATA(0x80063290, 0x28)
-
 /*
  * The item list page: the cursor bar, the scroll arrows and thumb, the
  * header panel, then eleven rows from the list's first shown row: each

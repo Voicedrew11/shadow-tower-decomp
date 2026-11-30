@@ -42,9 +42,9 @@ const FdatHeader fdat_header = {
     0x46,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 DATA(0x801edaf4, 0x4, ".bss")
 static int fdat_801edaf4;
@@ -214,4 +214,4 @@ void map_pick_creature_move(void)
 void map_pick_creature_move(void);
 #define FDAT_PICK_MOVE map_pick_creature_move
 
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_step_script.c"

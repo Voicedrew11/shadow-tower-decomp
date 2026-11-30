@@ -14,9 +14,6 @@
 #include <vs/menu.h>
 #include <vs/funcs.h>
 
-/* The scroll arrows' initializers: 8 bytes each, so .sdata under -G8. */
-SDATA(0x80063270, 0x10)
-
 ADDRESS(0x80020aa4, 0x69c)
 void menu_creature_select_draw_grid(int player)
 {

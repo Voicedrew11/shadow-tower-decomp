@@ -42,9 +42,9 @@ const FdatHeader fdat_header = {
     0x3e,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /*
  * Arms the live table A entries 0..4 whose flags 2..5 are set.
@@ -119,5 +119,5 @@ void map_update_events(void)
         player_kill(0);
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_pick_move.c"
+#include "../maps/common/creature_step_script.c"

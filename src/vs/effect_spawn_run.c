@@ -623,7 +623,7 @@ void effect_step_back_half(void)
     e->position.vz -= e->velocity.vz / 2;
 }
 
-#include "../lib/vram.inc"
+#include "../game/gfx/vram.c"
 
 /*
  * The per-kind effect update: one frame of the

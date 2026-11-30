@@ -43,9 +43,9 @@ const FdatHeader fdat_header = {
     0x45,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* 0xff once record 2's stream counter reached 1 (or entry 48 was hit). */
 DATA(0x801eda30, 0x4, ".bss")
@@ -131,5 +131,5 @@ void map_update_events(void)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_pick_move.c"
+#include "../maps/common/creature_step_script.c"

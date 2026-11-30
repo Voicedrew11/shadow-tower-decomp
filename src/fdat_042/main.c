@@ -43,9 +43,9 @@ const FdatHeader fdat_header = {
     0x3c,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* The scene state: -1 armed, 0 idle. */
 DATA(0x801ed96c, 0x4, ".bss")

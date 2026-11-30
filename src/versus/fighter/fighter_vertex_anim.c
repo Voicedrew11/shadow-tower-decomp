@@ -16,9 +16,6 @@
 #include <vs/scratch.h>
 #include <vs/funcs.h>
 
-RODATA(0x800113dc, 0x50)
-SDATA(0x800632d8, 0x4)
-
 /* The renderers' default NCCS colour (128, 128, 128). */
 u_long fighter_vertex_anim_rgb = 0x808080;
 

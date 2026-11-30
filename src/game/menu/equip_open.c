@@ -18,8 +18,6 @@
 #include <st/funcs.h>
 #include <st/card.h>
 
-SDATA(0x800880e4, 0x28)
-
 /*
  * Shrinks the packet buffers and stores the two VRAM areas the screens
  * overwrite (the texture page at 896,256 and the area at 448,256) above

@@ -23,9 +23,6 @@
 #include <vs/menu.h>
 #include <vs/pad.h>
 
-/* The module's constants, then its switch tables. */
-RODATA(0x8001142c, 0x148)
-
 /*
  * A full-screen semi-transparent overlay.
  */
@@ -33,8 +30,6 @@ RODATA(0x8001142c, 0x148)
  * prototype: retail passes the int part number unconverted. */
 void mesh_draw_part_nccs();
 
-/* model_draw_part_at's default NCCS colour (128, 128, 128). */
-SDATA(0x800632dc, 0x4)
 u_long model_part_rgb = 0x808080;
 
 /* The overlay's texture quarter, stepped 0..5 by each frame that asks. */

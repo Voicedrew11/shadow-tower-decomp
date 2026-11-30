@@ -62,9 +62,9 @@ const FdatHeader fdat_header = {
     0x50,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 void map_wind_down_texanims(void);
 void map_move_texture_pages(void);
@@ -229,7 +229,7 @@ void map_use_item_advance_scene(short id)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
+#include "../maps/common/creature_pick_move.c"
 
 /*
  * The step of the overlay's entries, like creature_step_script: entry record 0

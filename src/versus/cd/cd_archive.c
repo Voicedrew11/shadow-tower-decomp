@@ -15,9 +15,6 @@
 #include <vs/data.h>
 #include <vs/funcs.h>
 
-/* cd_archive_open's path parts. */
-SDATA(0x800632e8, 0xb)
-
 ADDRESS(0x8002efcc, 0x48)
 void cd_stop_drive(void)
 {

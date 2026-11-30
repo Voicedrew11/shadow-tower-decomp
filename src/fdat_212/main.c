@@ -45,9 +45,9 @@ const FdatHeader fdat_header = {
     0x4d,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* Set once key item 0x114 unlocks table B entry 46 (0x2e), which carries
  * table C item 28. */
@@ -187,8 +187,8 @@ void map_use_key_on_object(int event)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_pick_move.c"
+#include "../maps/common/creature_step_script.c"
 
 /* Slides table C item 28 (`which` 0) or 29 0x200 along z (horizontal),
  * 24 a frame while its model is loaded. */

@@ -84,9 +84,6 @@ static u_long *strNext(DECENV *dec, u_long end_frame);
 static void strSync(DECENV *dec, int mode);
 static void strKickCD(CdlLOC *loc);
 
-RODATA(0x80011000, 0xd0)
-SDATA(0x8002fd18, 0x14)
-
 /* The left and right halves of a 320x240 staff roll page in VRAM at (320, 0). */
 DATA(0x8001d28c, 0x28, ".data")
 POLY_FT4 staff_poly_left = {

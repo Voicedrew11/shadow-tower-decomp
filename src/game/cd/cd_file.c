@@ -20,8 +20,6 @@
 /* Root counter 3 interval: 60000 vertical-sync ticks with target 1. */
 #define TICK_TARGET 60000
 
-SDATA(0x80087ecc, 0xb)
-
 ADDRESS(0x80015b78, 0x54)
 int cd_checksum_mismatch(u32 *data, int sectors)
 {

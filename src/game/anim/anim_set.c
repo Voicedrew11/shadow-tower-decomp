@@ -153,7 +153,7 @@ void anim_set_alloc(StAnimSet **out)
     *out = NULL;
 }
 
-#include "../lib/anim_compose.inc"
+#include "anim_compose.c"
 
 /*
  * Poses skeletal model `id` at `frame` (4096ths of the clip) of `clip`

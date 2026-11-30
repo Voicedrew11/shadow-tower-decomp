@@ -57,11 +57,11 @@ const FdatHeader fdat_header = {
     0x67,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
-#include "../lib/fdat_map_enter_shop.inc"
+#include "../maps/common/map_enter_shop.c"
 
 void SsSetSerialVol(short s_num, short voll, short volr);
 void player_enter_frozen_state(void);

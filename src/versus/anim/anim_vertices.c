@@ -32,9 +32,9 @@ void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count)
     }
 }
 
-#include "../lib/anim_vertices.inc"
+#include "../../game/anim/vertices.c"
 
-#include "../lib/anim_vertex_list.inc"
+#include "../../game/anim/vertex_list.c"
 
 /*
  * The entry `index` of a count-prefixed list of three-halfword entries,

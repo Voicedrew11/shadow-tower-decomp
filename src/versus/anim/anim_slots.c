@@ -23,7 +23,7 @@
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
 #define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
 
-#include "../lib/anim_find_key.inc"
+#include "../../game/anim/anim_find_key.c"
 
 ADDRESS(0x80027fec, 0x3c)
 void anim_register(u16 id, StAnimFile *file)

@@ -28,9 +28,6 @@
 #include <GTEMAC.H>
 #include <vs/buffer.h>
 
-/* The module's constants, then its switch tables. */
-RODATA(0x800112a8, 0x134)
-
 /* The file's mesh model, part headers and part vertex arrays. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
 #define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
@@ -276,9 +273,9 @@ void *mem_alloc_main_ram(u32 size)
     return p;
 }
 
-#include "../lib/anim_list_init.inc"
+#include "../../game/anim/anim_list_init.c"
 
-#include "../lib/anim_list.inc"
+#include "../../game/anim/anim_list.c"
 
 /* Finds a free slot, or NULL (ST.EXE's anim_set_alloc frees the state-1
  * slots and searches again; VS gives up). */
@@ -315,7 +312,7 @@ void debug_print_matrix(MATRIX *m)
  * (src/lib/anim_compose.inc, shared with src/st/anim_set.c).
  */
 
-#include "../lib/anim_compose.inc"
+#include "../../game/anim/anim_compose.c"
 
 /*
  * ST.EXE's anim_prepare_any and anim_set_pose in one: for a model without
@@ -415,8 +412,6 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
  * parts through the model list (VS's copy of ST.EXE's model_draw_list,
  * src/st/model_draw.c) and the fighter itself, lit and posed.
  */
-/* The renderers' default NCCS colour (128, 128, 128). */
-SDATA(0x800632d0, 0x4)
 u_long fighter_skeletal_rgb = 0x808080;
 
 /* The frame slot of the model list's every-nth parts. */
@@ -618,7 +613,7 @@ void fighter_draw_skeletal(void)
  * shared with src/st/anim.c), and a fighter's posed node vertex.
  */
 
-#include "../lib/anim_list_find_id.inc"
+#include "../../game/anim/anim_list_find_id.c"
 
 /*
  * The position of vertex `index` of part `node` of fighter `id`'s model,

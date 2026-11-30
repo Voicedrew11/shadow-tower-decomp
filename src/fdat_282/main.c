@@ -43,9 +43,9 @@ const FdatHeader fdat_header = {
     0x54,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 void map_open_object_drop_item(void);
 
@@ -81,4 +81,4 @@ void map_restore_progress(void)
     game_progress.talk_counts[r->talk_id] = 3;
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
+#include "../maps/common/creature_pick_move.c"

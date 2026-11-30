@@ -42,9 +42,9 @@ const FdatHeader fdat_header = {
     0x44,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* The scene state: 1 armed by flag 47, 2 played. */
 DATA(0x801ed938, 0x4, ".bss")
@@ -73,4 +73,4 @@ void map_update_events(void)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
+#include "../maps/common/creature_pick_move.c"

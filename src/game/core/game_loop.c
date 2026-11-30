@@ -34,8 +34,6 @@
 #define EXIT_TITLE 2
 #define EXIT_ENDING 3
 
-SDATA(0x80087ec4, 0x8)
-
 /*
  * Read by the game loop; other modules set it to end the game. A tentative
  * definition, so that ASPSX reaches it through $gp: the word lies inside

@@ -44,9 +44,9 @@ const FdatHeader fdat_header = {
     0x4a,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* 1 or 2: the gate the event 0x131 opened (map_use_item_request_warp); 0 none. */
 DATA(0x801edc50, 0x4, ".bss")
@@ -111,5 +111,5 @@ void map_use_item_request_warp(short id)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_pick_move.c"
+#include "../maps/common/creature_step_script.c"

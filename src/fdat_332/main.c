@@ -44,9 +44,9 @@ const FdatHeader fdat_header = {
     0x59,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* Once table A entry 33 dies (scene word 0): the lighting of six areas
  * changes, the entry comes back (flag 16) and entries 4 and 5, if active,
@@ -124,4 +124,4 @@ void map_restore_progress(void)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
+#include "../maps/common/creature_pick_move.c"

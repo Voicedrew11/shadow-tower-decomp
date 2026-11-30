@@ -40,8 +40,6 @@
 #define FN_SLOT_FIRST 970
 #define FN_SLOTS 21
 
-SDATA(0x80087ec0, 0x4)
-
 ADDRESS(0x8001435c, 0xb4)
 int main(void)
 {

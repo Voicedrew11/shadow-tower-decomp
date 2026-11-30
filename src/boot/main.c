@@ -19,8 +19,6 @@
 #define MAILBOX_BYTE_2 ((u8 *)0x800103f2)
 #define MAILBOX_BYTE_8 ((u8 *)0x800103f8)
 
-RODATA(0x80010000, 0x68)
-
 DATA(0x80010350, 0x18, ".data")
 static char *program_paths[] = {
     "cdrom:STR.EXE;1", "cdrom:TITLE.EXE;1", "cdrom:OPTXT.EXE;1",

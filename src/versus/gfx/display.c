@@ -13,9 +13,6 @@
 #include <vs/data.h>
 #include <LIBSN.H>
 
-/* The graphics reset's RECT initializer: 8 bytes, so .sdata under -G8. */
-SDATA(0x80063234, 0x8)
-
 /* Reads `size` bytes of host file `name` into `buf` (PC file server). */
 ADDRESS(0x80016c48, 0x60)
 void pc_read_file(char *name, void *buf, int size)

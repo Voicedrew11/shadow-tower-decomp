@@ -58,9 +58,9 @@ const FdatHeader fdat_header = {
     0x5e,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* Sets up the area: with flags 21..23 all set entries 0..2 and 32 stand
  * (scene word 1), else they wait; flag 24 and record 1's stream counter

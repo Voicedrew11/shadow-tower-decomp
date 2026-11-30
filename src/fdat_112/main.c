@@ -41,9 +41,9 @@ const FdatHeader fdat_header = {
     0x43,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* Sets up the area: table C item 7, and table A entry 48 by flags 14 and 7
  * and the count of item 303. */
@@ -64,4 +64,4 @@ void map_restore_progress(void)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
+#include "../maps/common/creature_pick_move.c"

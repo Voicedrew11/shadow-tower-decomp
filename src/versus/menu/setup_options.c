@@ -14,11 +14,6 @@
 #include <vs/main.h>
 #include <vs/funcs.h>
 
-/* menu_vs_setup_draw_options's bar and shade initializers. */
-RODATA(0x80011260, 0x30)
-
-/* The dimmed text colour for options that do not apply. */
-SDATA(0x800632c4, 0x4)
 CVECTOR DAT_800632c4 = {48, 48, 48, 73};
 
 void ui_draw_gouraud_quad(DVECTOR *xy, CVECTOR *rgb, int semi);
