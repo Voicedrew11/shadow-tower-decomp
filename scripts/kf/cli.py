@@ -321,7 +321,7 @@ def main(argv: list[str] | None = None) -> int:
             from scripts.kf.clangd import generate, selected_mode
 
             count, image = generate(image=args.image, mode=args.mode)
-            print(f"[clangd] compile_commands.json: {count} C sources; "
+            print(f"[clangd] compile_commands.json: {count} C sources and fragments; "
                   f"shared-source context: {image}; type mode: {selected_mode()}")
             return 0
         if args.command == "check-types":

@@ -1,0 +1,242 @@
+"""Implementation fragments: discovery and editor commands.
+
+The fixture is a wrapper layout: two unit sources (one per image) that include
+`.c` fragments, one private to the GAME.EXE object and one shared by both
+images (which itself includes a nested fragment). The private fragment uses a
+static and a macro its wrapper defines before including it.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+from unittest import mock
+
+from scripts.kf.clangd import commands, generate, prefix_path
+from scripts.kf.fragments import inclusions, is_header, reachable, resolve
+from scripts.kf.manifest import Manifest, Profile, Unit
+
+from kf2_images import kf2_images
+
+
+SOURCES = {
+    "include/game.h": """\
+#ifndef GAME_H
+#define GAME_H
+typedef struct State { int ready; int count; } State;
+extern State state;
+#endif
+""",
+    "src/units/game/body.c": """\
+/* GAME.EXE object game.body: fragments in link order. */
+#include <game.h>
+
+static int counter;
+#define STEP 2
+
+#include "../../game/first.c"
+#include "../../lib/shared.c"
+""",
+    "src/units/open/body.c": """\
+/* OPEN.EXE object open.body. */
+#include <game.h>
+
+#define STEP 3
+
+#include "../../lib/shared.c"
+""",
+    "src/game/first.c": """\
+/* Private fragment of game.body: uses the wrapper's static and macro. */
+#include <game.h>
+
+int first_step(void)
+{
+    counter += STEP;
+    return counter != 0;
+}
+""",
+    "src/lib/shared.c": """\
+/* Shared by game.body and open.body. */
+#include <game.h>
+
+State state;
+
+int shared_ready(int value)
+{
+    state.ready = value != 0;
+    return (int)(state.ready * STEP);
+}
+
+#include "shared_tail.c"
+""",
+    "src/lib/shared_tail.c": """\
+int shared_tail(void)
+{
+    return shared_ready(state.count) + STEP;
+}
+""",
+}
+
+
+def manifest() -> Manifest:
+    profile = Profile("c", "c", "gcc257-native", "O2", 0, "2.79", ())
+    return Manifest({"c": profile}, (
+        Unit("game.body", "GAME.EXE", "src/units/game/body.c", "c", ()),
+        Unit("open.body", "OPEN.EXE", "src/units/open/body.c", "c", (),
+             defines=("OPEN_VARIANT",)),
+    ))
+
+
+def checkout(directory: str, extra: dict[str, str] | None = None) -> Path:
+    repo = Path(directory).resolve()
+    for name, text in {**SOURCES, **(extra or {})}.items():
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    (repo / "sdk").mkdir()
+    return repo
+
+
+def reader(files: dict[str, str]):
+    return files.get
+
+
+class FragmentDiscoveryTests(unittest.TestCase):
+    def test_chains_follow_text_order_and_nesting(self) -> None:
+        found = inclusions("src/units/game/body.c", reader(SOURCES))
+        self.assertEqual([item.fragment for item in found],
+                         ["src/game/first.c", "src/lib/shared.c", "src/lib/shared_tail.c"])
+        self.assertEqual(found[0].chain, (("src/units/game/body.c", 7),))
+        self.assertEqual(found[2].chain, (("src/units/game/body.c", 8),
+                                          ("src/lib/shared.c", 12)))
+        self.assertEqual(reachable(["src/units/open/body.c"], reader(SOURCES)),
+                         {"src/lib/shared.c", "src/lib/shared_tail.c"})
+
+    def test_headers_missing_outside_and_cyclic_targets_are_not_fragments(self) -> None:
+        files = {
+            "src/a.c": '#include "local.h"\n#include "missing.c"\n'
+                       '#include "../../outside.c"\n#include "b.inc"\n',
+            "src/local.h": "",
+            "src/b.inc": '#include "a.c"\n#include "b.inc"\n',
+        }
+        self.assertEqual([item.fragment for item in inclusions("src/a.c", reader(files))],
+                         ["src/b.inc"])
+        self.assertEqual(resolve("src/units/st/x.c", "../../game/y.c"), "src/game/y.c")
+        self.assertTrue(is_header("include/st/gfx.h"))
+        self.assertTrue(is_header("vendor/include/psyq/libc.h"))
+        self.assertFalse(is_header("src/game/first.c"))
+
+
+class ClangdFragmentTests(unittest.TestCase):
+    def entries(self, repo: Path, image: str, prefixes=None) -> dict[str, dict]:
+        result = commands(manifest(), repo, "/tools/clang", repo / "sdk", image,
+                          prefixes=prefixes)
+        return {str(Path(entry["file"]).relative_to(repo)): entry for entry in result}
+
+    def test_every_fragment_gets_its_includers_arguments_and_prefix(self) -> None:
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory)
+            prefixes: dict[Path, str] = {}
+            entries = self.entries(repo, "game", prefixes)
+            self.assertEqual(sorted(entries), [
+                "src/game/first.c", "src/lib/shared.c", "src/lib/shared_tail.c",
+                "src/units/game/body.c", "src/units/open/body.c",
+            ])
+            arguments = entries["src/game/first.c"]["arguments"]
+            prefix = prefix_path(repo, "src/game/first.c")
+            self.assertEqual(prefix, repo / "build/clangd/prefix/src/game/first.c.h")
+            self.assertEqual(arguments[-4:], ["-include", str(prefix),
+                                              "-c", str(repo / "src/game/first.c")])
+            self.assertEqual(arguments[:-4], entries["src/units/game/body.c"]["arguments"][:-2])
+            text = prefixes[prefix]
+            self.assertTrue(text.startswith(f'#line 1 "{repo}/src/units/game/body.c"\n'))
+            self.assertIn("static int counter;\n#define STEP 2\n", text)
+            self.assertNotIn("first.c", text)
+
+    def test_prefix_includes_earlier_fragments_absolutely_and_nests(self) -> None:
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory)
+            prefixes: dict[Path, str] = {}
+            self.entries(repo, "game", prefixes)
+            shared = prefixes[prefix_path(repo, "src/lib/shared.c")]
+            self.assertIn(f'#include "{repo}/src/game/first.c"\n', shared)
+            self.assertFalse(shared.rstrip().endswith("shared.c\""))
+            tail = prefixes[prefix_path(repo, "src/lib/shared_tail.c")].splitlines()
+            marker = tail.index(f'#line 1 "{repo}/src/lib/shared.c"')
+            # The wrapper stops before including shared.c, shared.c before the tail.
+            self.assertEqual(tail[marker - 1], f'#include "{repo}/src/game/first.c"')
+            self.assertEqual(tail[-1], "")
+            self.assertIn("int shared_ready(int value)", tail)
+
+    def test_shared_fragment_follows_the_selected_image(self) -> None:
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory)
+            for image, wrapper, define in (("game", "game", False), ("open", "open", True),
+                                           ("other", "game", False)):
+                prefixes: dict[Path, str] = {}
+                entry = self.entries(repo, image, prefixes)["src/lib/shared.c"]
+                self.assertEqual("-DOPEN_VARIANT" in entry["arguments"], define, image)
+                text = prefixes[prefix_path(repo, "src/lib/shared.c")]
+                self.assertTrue(text.startswith(f'#line 1 "{repo}/src/units/{wrapper}/body.c"'))
+
+    def test_open_conditionals_are_closed_and_unit_sources_are_not_fragments(self) -> None:
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory, {
+                "src/units/game/body.c": SOURCES["src/units/game/body.c"].replace(
+                    '#include "../../game/first.c"',
+                    '#ifndef SKIP\n#include "../../game/first.c"\n#endif\n'
+                    '#include "../open/body.c"'),
+            })
+            prefixes: dict[Path, str] = {}
+            entries = self.entries(repo, "game", prefixes)
+            self.assertNotIn("-include", entries["src/units/open/body.c"]["arguments"])
+            text = prefixes[prefix_path(repo, "src/game/first.c")]
+            self.assertTrue(text.endswith("#ifndef SKIP\n#endif\n"))
+
+    @kf2_images
+    def test_generate_writes_and_prunes_prefix_headers(self) -> None:
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory)
+            stale = repo / "build/clangd/prefix/src/old/gone.c.h"
+            stale.parent.mkdir(parents=True)
+            stale.write_text("stale")
+            with (mock.patch.dict("os.environ", {"PSYQ_INCLUDE": str(repo / "sdk")}),
+                  mock.patch("scripts.kf.clangd.shutil.which", return_value="/tools/clang")):
+                count, _image = generate(manifest(), image="game", repo=repo)
+            self.assertEqual(count, 5)
+            self.assertFalse(stale.parent.exists())
+            for fragment in ("src/game/first.c", "src/lib/shared.c", "src/lib/shared_tail.c"):
+                self.assertTrue(prefix_path(repo, fragment).is_file())
+            database = json.loads((repo / "compile_commands.json").read_text())
+            self.assertEqual(len(database), 5)
+
+    @unittest.skipUnless(shutil.which("clang"), "needs clang (nix develop)")
+    def test_clang_parses_a_fragment_alone_only_with_its_prefix(self) -> None:
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory)
+            clang = shutil.which("clang")
+            for mode in ("modern", "retail"):
+                prefixes: dict[Path, str] = {}
+                result = commands(manifest(), repo, clang, repo / "sdk", "game", mode=mode,
+                                  prefixes=prefixes)
+                for path, text in prefixes.items():
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text(text)
+                for entry in result:
+                    arguments = list(entry["arguments"])
+                    arguments[arguments.index("-c")] = "-fsyntax-only"
+                    run = subprocess.run(arguments, capture_output=True, text=True)
+                    self.assertEqual(run.returncode, 0, (mode, entry["file"], run.stderr))
+                    if "-include" in arguments:
+                        at = arguments.index("-include")
+                        bare = arguments[:at] + arguments[at + 2:]
+                        run = subprocess.run(bare, capture_output=True, text=True)
+                        self.assertNotEqual(run.returncode, 0, (mode, entry["file"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
