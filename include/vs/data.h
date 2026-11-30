@@ -29,7 +29,7 @@
 #define VS_CD_REQUESTS 4
 /* VS.EXE's archive tables: cd_open_vs_archives opens numbers up to 11
  * (vs/archives.h) and the twelfth 80-byte record ends at the load cursor.
- * ST.EXE opens nine, ST_ARCHIVES. */
+ * ST.EXE has 12 too (ST_ARCHIVES) and opens nine. */
 #define VS_ARCHIVES 12
 
 /* An archive table: its start-sector table and file extent like ST.EXE's

@@ -749,11 +749,12 @@ same block, rewrites the later uses to `dest` so that `src` dies in the copy;
 it stops at a label, a jump, a loop note or a second set of `dest`. A copy
 that survives in a scratch register (`sll v0,v0,7; move a1,v0`) had a second
 use when combine ran: the same expression written twice, the first time in a
-block-local's initialiser (ST `0x800246e4`, `int inner = (e->unk48 << 7) -
-...; range = e->unk48 << 7;`). A loaded word kept in two registers, the first
-stored and the copy used, needs the store behind a label with two
-predecessors: two variables meeting at a join whose predecessors jump2 then
-merges (ST `0x80036484`, `entry = owner; goto mark;`).
+block-local's initialiser (ST `0x800246e4`,
+`int inner = (e->params.snd.unk48 << 7) - ...; range = e->params.snd.unk48 << 7;`).
+A loaded word kept in two registers, the first stored and the copy used, needs
+the store behind a label with two predecessors: two variables meeting at a
+join whose predecessors jump2 then merges
+(ST `0x80036484`, `entry = owner; goto mark;`).
 
 **Constants used once are moved to their use.** `update_equiv_regs` tries to
 substitute a pseudo set once to a constant and used exactly once, in another

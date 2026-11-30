@@ -84,7 +84,7 @@ void player_examine(long *pos, SVECTOR *rot)
     req.speed = 0;
     req.height = 1600;
     req.heading = 0;
-    i = ground_item_find_in_reach((CollisionState *)&req, 1);
+    i = ground_item_find_in_reach(&req, 1);
     first_result = i;
     if (i != -1) {
         c = &vis_table_c.entries[i];
@@ -92,8 +92,7 @@ void player_examine(long *pos, SVECTOR *rot)
         c->state = GROUND_ITEM_PICKED_UP;
         return;
     }
-    /* CollisionState starts with the request fields creature_find_in_reach reads. */
-    i = creature_find_in_reach((CollisionState *)&req, 1);
+    i = creature_find_in_reach(&req, 1);
     if (i != first_result) {
         a = &vis_table_a.entries[i];
         up = ratan2(a->position.vy - a->height - viewer.position.vy, a->player_dist_xz);
@@ -171,7 +170,7 @@ void player_examine(long *pos, SVECTOR *rot)
                     b->state = 1;
                     b->anim = 0;
                 }
-                if (b->state == 255 && b->unk49 != 252) {
+                if (b->state == 255 && b->params.door.unk49 != 252) {
                     b->state = 3;
                     b->anim = 1;
                 }
@@ -180,7 +179,7 @@ void player_examine(long *pos, SVECTOR *rot)
         case OBJECT_KIND_MESSAGE:
             d = (u16)(b->rotation.vy - b->player_heading) & 0xfff;
             if (d < 512 || d > 3584)
-                talk_show_message(b->unk48);
+                talk_show_message(b->params.b[0]);
             break;
         case OBJECT_KIND_HEALING:
             viewer.hp = viewer.max_hp;

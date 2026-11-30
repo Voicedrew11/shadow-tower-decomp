@@ -50,7 +50,7 @@ void collision_locate_hit_body(VECTOR *pos)
         v->hit_body_position = b->position;
         n = b->flags;
         if (n & 0x10)
-            v->hit_body_radius = r->radius * b->unk48 >> 7;
+            v->hit_body_radius = r->radius * b->params.b[0] >> 7;
         else
             v->hit_body_radius = r->radius;
         vis_lists.hit_body_height = r->height;
@@ -72,7 +72,7 @@ int collision_query(CollisionState *req)
         hits = collision_test_map(req);
     req->position.vy += req->height;
     if (req->tests & 0x10) {
-        if ((vis_lists.creature_in_reach = creature_find_in_reach(req, (req->tests & 0x400) ? 2 : 0)) != -1)
+        if ((vis_lists.creature_in_reach = creature_find_in_reach((CollisionRequest *)req, (req->tests & 0x400) ? 2 : 0)) != -1)
             hits |= 0x10;
     } else
         vis_lists.creature_in_reach = -1;
@@ -82,7 +82,7 @@ int collision_query(CollisionState *req)
     } else
         vis_lists.creature_touching = -1;
     if (req->tests & 0x20) {
-        if ((vis_lists.object_in_reach = object_find_in_reach(req)) != -1)
+        if ((vis_lists.object_in_reach = object_find_in_reach((CollisionRequest *)req)) != -1)
             hits |= 0x40;
     } else
         vis_lists.object_in_reach = -1;

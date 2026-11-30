@@ -1329,7 +1329,7 @@ void func_8003ec4c(volatile u8 *p)
  * TIM's own position unless `absolute`.
  */
 ADDRESS(0x8003ec5c, 0x1dc)
-void tim_load_images_at(void *data, DVECTOR *pix, DVECTOR *clut, int absolute)
+void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
 {
     typedef struct {
         u_long byte_count;
@@ -1973,7 +1973,7 @@ void player_update_hand_action(u8 hand)
                 req.position = p;
                 req.radius = 1024;
                 req.height = 1024;
-                r = creature_find_in_reach((CollisionState *)&req, 4);
+                r = creature_find_in_reach(&req, 4);
                 if (r != -1) {
                     d = viewer.rotation.vy - (short)vis_table_a.entries[r].player_heading;
                     if (d > 2048) {

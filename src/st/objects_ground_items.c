@@ -41,7 +41,7 @@ RODATA(0x800125d0, 0x17c)
  * request's and shortened along its heading, reaches the request at a
  * matching height; -1 when none. */
 ADDRESS(0x8004f53c, 0x1dc)
-int object_find_in_reach(CollisionState *req)
+int object_find_in_reach(CollisionRequest *req)
 {
     AreaObject *e = vis_table_b.entries;
     AreaObjectType *r;
@@ -148,7 +148,7 @@ AreaObject *object_alloc(int start, int n, int now)
         if (e->type == 0xffff)
             return e;
         if (now != -1) {
-            age = now - *(u16 *)&e->params.snd.fade_range;
+            age = now - e->params.h[2];
             if (age < 0)
                 age += 0x10000;
             if (oldest < age)
@@ -176,38 +176,38 @@ void objects_toggle_by_link_id(key)
         case 'T':
         case 0xa2:
         case 0xa3:
-            if (e->unk48 == key)
-                e->unk48 = 0xff;
+            if (e->params.b[0] == key)
+                e->params.b[0] = 0xff;
             break;
         case '_':
-            if (e->unk48 == key) {
+            if (e->params.b[0] == key) {
                 e->state = 1;
-                ((u8 *)&e->params.snd.period)[1] = ((u8 *)&e->params.snd.period)[1] == 0;
+                e->params.b[7] = e->params.b[7] == 0;
             }
             break;
         case 'X':
-            if (e->unk49 == key) {
+            if (e->params.b[1] == key) {
                 e->state = 1;
-                e->unk48 = e->unk48 == 0;
+                e->params.b[0] = e->params.b[0] == 0;
             }
             break;
         case 'Q':
-            if (e->params.snd.sound_flags == key)
-                e->unk48 = e->unk48 ? 0 : 0xff;
+            if (e->params.b[5] == key)
+                e->params.b[0] = e->params.b[0] ? 0 : 0xff;
             break;
         case 'R':
         case 'U':
         case 'Z':
-            if (((u8 *)&e->params.snd.period)[1] == key)
-                e->unk48 = e->unk48 ? 0 : 0xff;
+            if (e->params.b[7] == key)
+                e->params.b[0] = e->params.b[0] ? 0 : 0xff;
             break;
         case 'Y':
-            if (e->unk48 == key)
+            if (e->params.b[0] == key)
                 e->state = 1;
             break;
         case 'V':
-            if (e->params.snd.sound == key)
-                e->unk49 = e->unk49 ? 0 : 0xff;
+            if (e->params.b[2] == key)
+                e->params.b[1] = e->params.b[1] ? 0 : 0xff;
             break;
         }
         e++;
@@ -227,10 +227,10 @@ int object_try_key(AreaObject *e, int id)
     case OBJECT_KIND_GROUP_GATE:
         if (e->state != 0)
             return 0;
-        if (((u8 *)&e->params.snd.period)[1] >= 0xfe)
+        if (e->params.door.lock >= 0xfe)
             return 2;
-        if (((u8 *)&e->params.snd.period)[1] == id - DOOR_KEY_ITEM_BASE) {
-            ((u8 *)&e->params.snd.period)[1] = 0xff;
+        if (e->params.door.lock == id - DOOR_KEY_ITEM_BASE) {
+            e->params.door.lock = 0xff;
             return 1;
         }
         return 3;
@@ -312,9 +312,9 @@ int object_move_child(AreaObject *src, AreaObject *e, SVECTOR *from, SVECTOR *to
 
     switch (src->state) {
     case 0:
-        if (src->unk48 == 0xff)
+        if (src->params.b[0] == 0xff)
             return 0;
-        if (e->unk48 == 0)
+        if (e->params.b[0] == 0)
             src->kind_data.b[0] = 0;
         else
             src->kind_data.b[0] = steps - 1;
@@ -362,7 +362,7 @@ int object_move_child(AreaObject *src, AreaObject *e, SVECTOR *from, SVECTOR *to
         if (fade)
             e->anim_frame = 4095;
         if (area_state.loading == 0)
-            e->unk48 = 0xff;
+            e->params.b[0] = 0xff;
         src->state = 99;
         return 1;
     }
@@ -449,7 +449,7 @@ AreaObject *object_spawn_part(src, kind, state, arg3, size, angle, ox, oy, oz)
     int n;
 
     e->type = kind;
-    e->unk48 = 0;
+    e->params.b[0] = 0;
     e->block = src->block;
     e->kind = state;
     e->kind_data.part.h50 = arg3;
@@ -523,17 +523,6 @@ void object_spawn_side_parts_alt(e, arg)
 DATA(0x800881e0, 0x8, ".sbss")
 static SVECTOR object_sequence_push;
 
-/* The halfwords and bytes other kinds keep from 0x50 (AreaObject.kind_data). */
-#define H50(e) ((e)->kind_data.part.h50)
-#define H52(e) ((e)->kind_data.part.motion[0])
-#define B50(e) ((e)->kind_data.b[0])
-#define B51(e) ((e)->kind_data.sb[1])
-#define B52(e) ((e)->kind_data.sb[2])
-
-/* The three bytes from 0x48 and from 0x50, 0xffffff when unset. */
-#define W48(e) (*(u_long *)&(e)->unk48 & 0xffffff)
-#define W50(e) ((e)->kind_data.words[0] & 0xffffff)
-
 /* Starts the entry's sound n (its record's sounds start at 208). */
 #define SOUND(e, n) object_play_sound(e, (e)->type * 3 + (n))
 
@@ -589,7 +578,7 @@ void objects_update(void)
         switch (e->kind) {
         case OBJECT_KIND_DOOR:
         case OBJECT_KIND_MODEL_DOOR: {
-            int step = e->unk48;
+            int step = e->params.door.unk48;
             short speed = step;
 
             speed *= 4;
@@ -601,7 +590,7 @@ void objects_update(void)
                     else
                         e->visibility = 2;
                 }
-                if (e->unk49 >= 249 && e->unk49 <= 250 && e->player_dist_xz <= 8192)
+                if (e->params.door.unk49 >= 249 && e->params.door.unk49 <= 250 && e->player_dist_xz <= 8192)
                     e->state = 1;
                 break;
             case 1:
@@ -661,21 +650,21 @@ void objects_update(void)
                 }
                 break;
             case 2:
-                if (e->unk49 == 252 || e->unk49 == 250) {
+                if (e->params.door.unk49 == 252 || e->params.door.unk49 == 250) {
                     e->state = 255;
                     break;
                 }
                 if (e->player_dist_xz < 8192)
                     break;
-                if (!(e->unk49 & 0x80)) {
-                    e->anim = e->unk49 == 0;
+                if (!(e->params.door.unk49 & 0x80)) {
+                    e->anim = e->params.door.unk49 == 0;
                     e->anim_frame = 0;
                 }
                 e->state = 3;
                 SOUND(e, 208);
                 break;
             case 3:
-                if (e->unk49 & 0x80) {
+                if (e->params.door.unk49 & 0x80) {
                     if (step * 4 < e->anim_frame) {
                         e->anim_frame = (e->anim_frame - speed) & 0xfff;
                         break;
@@ -687,8 +676,8 @@ void objects_update(void)
                         break;
                     }
                     SWAP_RECORDS(e);
-                    if (!(e->unk49 & 0x80))
-                        e->anim = e->unk49;
+                    if (!(e->params.door.unk49 & 0x80))
+                        e->anim = e->params.door.unk49;
                 }
                 e->anim_frame = 0;
                 e->state = 0;
@@ -728,22 +717,22 @@ void objects_update(void)
         }
         case OBJECT_KIND_GATE:
         case OBJECT_KIND_ITEM_GATE: {
-            int step = e->unk48;
+            int step = e->params.door.unk48;
             short speed = step;
 
             speed *= 4;
             switch (e->state) {
             case 0:
                 if (e->kind == OBJECT_KIND_ITEM_GATE)
-                    ground_item_set_hidden(e->params.snd.fade_range, 0);
-                if (e->unk49 >= 249 && e->unk49 <= 250 && e->player_dist_xz <= 8192)
+                    ground_item_set_hidden(e->params.b[4], 0);
+                if (e->params.door.unk49 >= 249 && e->params.door.unk49 <= 250 && e->player_dist_xz <= 8192)
                     e->state = 1;
                 break;
             case 1:
                 if (e->anim_frame == 0 && e->anim_frame + step * 4 > 0) {
                     SOUND(e, 208);
                     if (e->kind == OBJECT_KIND_ITEM_GATE)
-                        ground_item_set_hidden(e->params.snd.fade_range, 1);
+                        ground_item_set_hidden(e->params.b[4], 1);
                 }
                 if (e->anim_frame < 3072 && speed + e->anim_frame >= 3072)
                     SOUND(e, 210);
@@ -755,23 +744,23 @@ void objects_update(void)
                 }
                 break;
             case 2:
-                if (e->unk49 == 252 || e->unk49 == 250) {
+                if (e->params.door.unk49 == 252 || e->params.door.unk49 == 250) {
                     e->state = 255;
                     break;
                 }
                 if (e->player_dist_xz < 8192)
                     break;
-                if (!(e->unk49 & 0x80)) {
-                    e->anim = e->unk49 == 0;
+                if (!(e->params.door.unk49 & 0x80)) {
+                    e->anim = e->params.door.unk49 == 0;
                     e->anim_frame = 0;
                 }
                 e->state = 3;
                 SOUND(e, 208);
                 break;
             case 3:
-                if (e->unk49 & 0x80) {
+                if (e->params.door.unk49 & 0x80) {
                     if (speed < e->anim_frame) {
-                        e->anim_frame = (e->anim_frame - e->unk48) & 0xfff;
+                        e->anim_frame = (e->anim_frame - e->params.door.unk48) & 0xfff;
                         break;
                     }
                 } else {
@@ -779,7 +768,7 @@ void objects_update(void)
                         e->anim_frame = (e->anim_frame + speed) & 0xfff;
                         break;
                     }
-                    e->anim = e->unk49;
+                    e->anim = e->params.door.unk49;
                 }
                 e->anim_frame = 0;
                 e->state = 0;
@@ -791,12 +780,12 @@ void objects_update(void)
                     e->anim_frame &= 0xfff;
                 break;
             case 5:
-                if (world_state.tint_level < 54 || H50(e) >= 600) {
+                if (world_state.tint_level < 54 || e->kind_data.part.h50 >= 600) {
                     e->state = 6;
-                    H50(e) = 0;
+                    e->kind_data.part.h50 = 0;
                     SOUND(e, 208);
                 } else {
-                    H50(e)++;
+                    e->kind_data.part.h50++;
                 }
                 break;
             case 6:
@@ -819,14 +808,14 @@ void objects_update(void)
                 break;
             case 9:
                 if ((rand() >> 12) == 0) {
-                    if (H50(e) % 20 == 0) {
+                    if (e->kind_data.part.h50 % 20 == 0) {
                         e->state = 10;
                         e->visibility = 0;
-                        H50(e) = 0;
+                        e->kind_data.part.h50 = 0;
                         SOUND(e, 208);
                     }
                 } else {
-                    H50(e)++;
+                    e->kind_data.part.h50++;
                 }
                 break;
             case 10:
@@ -855,7 +844,7 @@ void objects_update(void)
             break;
         }
         case OBJECT_KIND_GROUP_GATE: {
-            int step = e->unk48;
+            int step = e->params.door.unk48;
             short speed = step;
             AreaObject *o;
             int j;
@@ -871,19 +860,19 @@ void objects_update(void)
                     e->anim_frame = (e->anim_frame + speed) & 0xfff;
                     break;
                 }
-                if (e->unk49 != 255 && e->unk49 != 252) {
+                if (e->params.door.unk49 != 255 && e->params.door.unk49 != 252) {
                     e->anim = 1;
                     e->anim_frame = 0;
                 }
                 e->state = 255;
-                if (e->params.snd.volume == 255)
+                if (e->params.b[3] == 255)
                     break;
-                group = e->params.snd.volume;
+                group = e->params.b[3];
                 for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
                     if ((o->kind == OBJECT_KIND_DOOR || o->kind == OBJECT_KIND_GATE)
                         && o->params.door.lock == group) {
                         if (o->state == 0) {
-                            o->unk49 = 252;
+                            o->params.door.unk49 = 252;
                             o->state = 1;
                             o->anim = 0;
                             o->anim_frame = 0;
@@ -902,18 +891,18 @@ void objects_update(void)
                     e->anim = 0;
                     e->anim_frame = 0;
                     e->state = 0;
-                    if (e->params.snd.volume == 255)
+                    if (e->params.b[3] == 255)
                         break;
-                    group = e->params.snd.volume;
+                    group = e->params.b[3];
                     for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
                         if (o->kind == OBJECT_KIND_DOOR && o->params.door.lock == group) {
                             if (o->state == 0) {
-                                o->unk49 = 252;
+                                o->params.door.unk49 = 252;
                                 o->state = 1;
                                 o->anim = 0;
                                 o->anim_frame = 0;
                             } else if (o->state == 255) {
-                                o->unk49 = 0;
+                                o->params.door.unk49 = 0;
                                 o->state = 3;
                                 o->anim = 1;
                                 o->anim_frame = 0;
@@ -932,14 +921,14 @@ void objects_update(void)
             u_long a = (u_long)rand() >> 8;
             u_long b = (u_long)rand() >> 6;
             u_long c = (u_long)rand() >> 8;
-            if (B50(e))
-                B50(e)--;
+            if (e->kind_data.b[0])
+                e->kind_data.b[0]--;
             if (e->state == 0) {
-                if (e->player_dist_xz < 1024 && B50(e) == 0) {
+                if (e->player_dist_xz < 1024 && e->kind_data.b[0] == 0) {
                     memset(dmg, 0, 18);
                     dmg[3] = 100;
                     player_hit(dmg, 4096, 0, (long *)&e->position);
-                    B50(e) = 20;
+                    e->kind_data.b[0] = 20;
                 }
                 if (e->scale.vy > 4096) {
                     e->scale.vx = e->scale.vx - 512 - a;
@@ -956,7 +945,7 @@ void objects_update(void)
                 e->scale.vy = 0;
                 e->scale.vz = 0;
                 e->state = 2;
-            } else if (rand() < 2048 && B50(e) == 0) {
+            } else if (rand() < 2048 && e->kind_data.b[0] == 0) {
                 e->state = 0;
             }
             break;
@@ -966,36 +955,36 @@ void objects_update(void)
             break;
         case 4:
         case 8:
-            if (e->unk48)
-                e->unk48--;
-            if (e->player_dist_xz < e->scale.vx / 4 && e->unk48 == 0) {
+            if (e->params.b[0])
+                e->params.b[0]--;
+            if (e->player_dist_xz < e->scale.vx / 4 && e->params.b[0] == 0) {
                 if (e->kind == 4) {
                     memset(dmg, 0, 18);
                     dmg[3] = 180;
                     player_hit(dmg, 4096, 0, (long *)&e->position);
-                    e->unk48 = 20;
+                    e->params.b[0] = 20;
                 } else if (e->kind == 8) {
                     memset(dmg2, 0, 18);
                     dmg2[6] = 135;
                     player_hit(dmg2, 4096, 5120, (long *)&e->position);
-                    e->unk48 = 20;
+                    e->params.b[0] = 20;
                 }
             }
             if (e->state >= 5) {
-                e->position = vis_table_b.entries[H50(e)].position;
+                e->position = vis_table_b.entries[e->kind_data.part.h50].position;
                 e->position.vy -= 1280;
                 e->scale.vx = e->scale.vy = e->scale.vz = 0;
-                H52(e) = rcos(e->rotation.vy - 1024) * 384 / 4096;
+                e->kind_data.part.motion[0] = rcos(e->rotation.vy - 1024) * 384 / 4096;
                 e->kind_data.part.motion[1] = 0;
                 e->kind_data.part.motion[2] = rsin(e->rotation.vy - 1024) * 384 / 4096;
-                e->position.vx += H52(e);
+                e->position.vx += e->kind_data.part.motion[0];
                 e->position.vz += e->kind_data.part.motion[2];
                 e->state = 0;
             } else if (e->state >= 3) {
-                H52(e) = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 5;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy - 1024) << 7) / 4096;
-                e->position.vx += H52(e) - rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] - rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] - rand() / 256;
                 e->scale.vx += 1024;
@@ -1003,10 +992,10 @@ void objects_update(void)
                 e->scale.vz += 1024;
                 e->state++;
             } else {
-                H52(e) = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 6;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy - 1024) << 7) / 4096;
-                e->position.vx += H52(e) + rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] + rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] + rand() / 256;
                 e->scale.vx += 1024;
@@ -1019,31 +1008,31 @@ void objects_update(void)
             object_spawn_forward_parts(e, (u16)(240 - i));
             break;
         case 6:
-            if (e->unk48)
-                e->unk48--;
-            if (e->player_dist_xz < e->scale.vx / 4 && e->unk48 == 0) {
+            if (e->params.b[0])
+                e->params.b[0]--;
+            if (e->player_dist_xz < e->scale.vx / 4 && e->params.b[0] == 0) {
                 memset(dmg, 0, 18);
                 dmg[3] = 100;
                 player_hit(dmg, 4096, 0, (long *)&e->position);
-                e->unk48 = 20;
+                e->params.b[0] = 20;
             }
             if (e->state >= 5) {
-                e->position = vis_table_b.entries[H50(e)].position;
+                e->position = vis_table_b.entries[e->kind_data.part.h50].position;
                 e->position.vx -= rcos(e->rotation.vy) * 1280 / 4096;
                 e->position.vy -= 2000;
                 e->position.vz -= rsin(e->rotation.vy) * 1280 / 4096;
                 e->scale.vx = e->scale.vy = e->scale.vz = 0;
-                H52(e) = rcos(e->rotation.vy) * 384 / 4096;
+                e->kind_data.part.motion[0] = rcos(e->rotation.vy) * 384 / 4096;
                 e->kind_data.part.motion[1] = 128;
                 e->kind_data.part.motion[2] = rsin(e->rotation.vy) * 384 / 4096;
-                e->position.vx += H52(e);
+                e->position.vx += e->kind_data.part.motion[0];
                 e->position.vz += e->kind_data.part.motion[2];
                 e->state = 0;
             } else if (e->state >= 3) {
-                H52(e) = e->state * (rcos(e->rotation.vy) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 6;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy) << 7) / 4096;
-                e->position.vx += H52(e) - rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] - rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] - rand() / 256;
                 e->scale.vx += 1024;
@@ -1051,10 +1040,10 @@ void objects_update(void)
                 e->scale.vz += 1024;
                 e->state++;
             } else {
-                H52(e) = e->state * (rcos(e->rotation.vy) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 7;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy) << 7) / 4096;
-                e->position.vx += H52(e) + rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] + rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] + rand() / 256;
                 e->scale.vx += 1024;
@@ -1076,7 +1065,7 @@ void objects_update(void)
                 break;
             if ((pad_state.held & pad_state.buttons[PAD_ACTION_EVENT])
                 && vis_table_a.object_sequence_state == 0
-                && W50(e) != 0xffffff && W48(e) != 0xffffff) {
+                && (e->kind_data.words[0] & 0xffffff) != 0xffffff && (e->params.words[0] & 0xffffff) != 0xffffff) {
                 vis_table_a.object_sequence_state = 1;
                 player_stop_motion();
                 pad_clear_input();
@@ -1115,17 +1104,17 @@ void objects_update(void)
                 break;
             }
             if (vis_table_a.object_sequence_state != 3) {
-                if (W50(e) != 0xffffff)
+                if ((e->kind_data.words[0] & 0xffffff) != 0xffffff)
                     break;
             } else {
                 object_sequence_push.vx = 0;
                 object_sequence_push.vz = 0;
             }
             vis_table_a.object_sequence_state = 4;
-            area_request_load(e->params.snd.sound_flags, e->params.snd.sound_flags, e->params.snd.sound_flags, e->params.snd.sound_flags,
-                          e->params.snd.sound_flags, (s8)B50(e), B52(e), B51(e), (s8)e->params.snd.volume,
-                          (s8)e->params.door.lock, (s8)e->params.snd.fade_range);
-            if (W48(e) != 0xffffff) {
+            area_request_load(e->params.b[5], e->params.b[5], e->params.b[5], e->params.b[5],
+                          e->params.b[5], (s8)e->kind_data.b[0], e->kind_data.sb[2], e->kind_data.sb[1], (s8)e->params.b[3],
+                          (s8)e->params.b[7], (s8)e->params.b[4]);
+            if ((e->params.words[0] & 0xffffff) != 0xffffff) {
                 vis_table_b.push_x = -object_sequence_push.vx * 2;
                 vis_table_b.push_z = -object_sequence_push.vz * 2;
                 viewer.position.vx = e->position.vx - 2048;
@@ -1134,8 +1123,8 @@ void objects_update(void)
                 viewer.walk_velocity.vx = 0;
                 viewer.walk_velocity.vz = 0;
             }
-            if (e->params.door.n_blocks != 255) {
-                int yaw = e->params.door.n_blocks << 10;
+            if (e->params.b[6] != 255) {
+                int yaw = e->params.b[6] << 10;
 
                 viewer.view_rot.vy += yaw;
             }
@@ -1163,7 +1152,7 @@ void objects_update(void)
             if (!((pad_state.held & pad_state.buttons[PAD_ACTION_EVENT]) && turn > -400 && turn < 400)
                 && e->kind != OBJECT_KIND_WALK_IN_WARP)
                 goto away;
-            if (B50(e))
+            if (e->kind_data.b[0])
                 break;
             viewer.warp_return.x = viewer.position.vx >> 12;
             viewer.warp_return.area = area_state.loaded_area;
@@ -1175,21 +1164,21 @@ void objects_update(void)
             viewer.warp_return.yaw = e->rotation.vy + 2048;
             for (j = 240, o = vis_table_b.entries; j != 0; j--, o++) {
                 if (o->kind == e->kind)
-                    B50(o) = 1;
+                    o->kind_data.b[0] = 1;
             }
-            x = e->unk49 + 64;
-            y = e->params.snd.sound + 64;
-            z = e->params.snd.volume + 64;
+            x = e->params.b[1] + 64;
+            y = e->params.b[2] + 64;
+            z = e->params.b[3] + 64;
             play_warp_sound();
             fade_run_frames(2, 0, 0x1000, 0x100);
-            area = e->unk48;
+            area = e->params.b[0];
             lit = area;
             lit2 = area;
             do {
                 cd_wait_frame();
                 area_load_update();
             } while (area_state.loading != 0);
-            viewer.view_rot.vy = e->params.door.lock << 10;
+            viewer.view_rot.vy = e->params.b[7] << 10;
             viewer.view_rot.vx = 0;
             if (area != area_state.loaded_area) {
                 area_request_load(area, area, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
@@ -1206,9 +1195,9 @@ void objects_update(void)
             viewer.shake_yaw = 0;
             viewer.shake_pitch = 0;
             viewer.rotation = viewer.view_rot;
-            viewer.position.vx = (x << 12) + ((s8)e->params.snd.fade_range << 7);
-            viewer.position.vz = (z << 12) + ((s8)e->params.door.n_blocks << 7);
-            viewer.position.vy = (y << 12) + ((s8)e->params.snd.sound_flags << 7) - 1600;
+            viewer.position.vx = (x << 12) + ((s8)e->params.b[4] << 7);
+            viewer.position.vz = (z << 12) + ((s8)e->params.b[6] << 7);
+            viewer.position.vy = (y << 12) + ((s8)e->params.b[5] << 7) - 1600;
             viewer.submerged_acid = 0;
             viewer.submerged = 0;
             player_stop_motion();
@@ -1242,7 +1231,7 @@ void objects_update(void)
             lighting_clear_requests();
             break;
         away:
-            B50(e) = 0;
+            e->kind_data.b[0] = 0;
             break;
         }
         default:
@@ -1511,7 +1500,7 @@ void ground_items_load(GroundItemFileEntry *src)
 /* The nearest lying item in view of the viewer within the request's reach
  * (its record's radius plus req->radius); -1 when none. */
 ADDRESS(0x80053174, 0x1e8)
-int ground_item_find_in_reach(CollisionState *req, int unused)
+int ground_item_find_in_reach(CollisionRequest *req, int unused)
 {
     GroundItem *c;
     ItemType *rec;

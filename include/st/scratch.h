@@ -41,7 +41,12 @@ typedef struct {
     MeshHeader *header;  /* 0x20 */
     u8 *normals;         /* 0x24 */
     u8 unk28[4];         /* 0x28 */
-    u_long *unk2C;       /* 0x2c: mesh_nclip_triangle's three screen-point words */
+    /* 0x2c: one word, two phases: mesh_nclip_triangle's first screen-point
+     * pointer, and the near-face renderers' saved RGB (gte_strgb/gte_ldrgb) */
+    union {
+        u_long *ptr;
+        CVECTOR rgb;
+    } unk2C;
     u_long *unk30;       /* 0x30 */
     u_long *vertex_out;  /* 0x34 */
     u_long *unk38;       /* 0x38: world_project_parts' output start for the current part */

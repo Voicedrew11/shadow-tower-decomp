@@ -125,7 +125,7 @@ void map_use_item_on_object(short id)
     req.speed = 0;
     req.heading = 0;
     if (id == 0x130) {
-        if (object_find_in_reach((CollisionState *)&req) == 4) {
+        if (object_find_in_reach(&req) == 4) {
             fdat_801edb84 = 1;
             game_progress.item_use_result = 1;
         } else {

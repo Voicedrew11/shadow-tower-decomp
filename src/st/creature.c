@@ -445,7 +445,7 @@ int vector_point_segment_distance(int x, int y, int z, int r, VECTOR *a, VECTOR 
  * 1 and 4 also require it inside the viewer's view cone; mode 0 returns the
  * first hit, otherwise the nearest. */
 ADDRESS(0x8004bb88, 0x2f8)
-int creature_find_in_reach(CollisionState *req, int arg1)
+int creature_find_in_reach(CollisionRequest *req, int arg1)
 {
     Creature *e;
     CreatureType *r;

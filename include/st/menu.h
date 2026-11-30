@@ -163,6 +163,12 @@ typedef struct {
 
 #define MENU_CARD_SCRATCH ((MenuCardScratch *)0x1f800000)
 
+/* The viewer's 21 equipment slots (viewer.equipment, st/data.h) as one block:
+ * the status screens copy it whole and index it through this view. */
+typedef struct {
+    u16 ids[21];
+} EquipmentSlots;
+
 typedef struct {
     MenuState state;     /* 0x000 */
     u8 unk5C[0x174 - 0x5c]; /* 0x05c */
@@ -184,7 +190,7 @@ typedef struct {
     u8 unk20C[0x50];     /* 0x20c */
     s16 bonus_changes[14]; /* 0x25c: attribute changes */
     u8 unk278[0x292 - 0x278]; /* 0x278 */
-    u16 saved_equipment[21]; /* 0x292: copy of viewer.equipment (equip_apply_slot_change, equip_restore_slots) */
+    EquipmentSlots saved_equipment; /* 0x292: copy of viewer.equipment (equip_apply_slot_change, equip_restore_slots) */
     s16 unk2BC;          /* 0x2bc */
     s16 choice_index;    /* 0x2be */
     s16 choice_id;       /* 0x2c0 */
@@ -258,17 +264,11 @@ typedef struct {
     u8 unk278[2];
     u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' element_amount */
     u16 armour_elements[6]; /* 0x286 */
-    u16 saved_equipment[21]; /* 0x292: MenuScratch.saved_equipment */
+    EquipmentSlots saved_equipment; /* 0x292: MenuScratch.saved_equipment */
     s16 equip_weight;    /* 0x2bc: sum of the shown records' weight */
 } MenuAttrScratch;
 
 #define MENU_ATTR ((MenuAttrScratch *)0x1f800000)
-
-/* The viewer's 21 equipment slots (viewer.equipment, st/data.h) as one block:
- * the status screens copy it whole and index it through this view. */
-typedef struct {
-    u16 ids[21];
-} EquipmentSlots;
 
 #define MENU_SLOTS ((EquipmentSlots *)viewer.equipment)
 

@@ -299,7 +299,7 @@ void map_use_item_on_object(short id)
         req.speed = 0;
         req.height = 1600;
         req.heading = 0;
-        if (object_find_in_reach((CollisionState *)&req) == 12) {
+        if (object_find_in_reach(&req) == 12) {
             game_progress.item_use_result = 1;
             fdat_801edfd0 = 1;
         } else {

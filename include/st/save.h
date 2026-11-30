@@ -7,6 +7,7 @@
 #define ST_SAVE_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <st/menu.h>
@@ -38,9 +39,30 @@ typedef struct {
     u16 unk[7];
 } StHalves7;
 
+/* Save 0x18bc..0x1ce4: the inventory, equipment and versus block. VS.EXE
+ * addresses it as one unit for each of its two players' saves
+ * (item_request_any_available, match_award_requested_item); item ids
+ * 0..265 index the byte arrays, which ST copies as 0x4f words. */
+typedef struct {
+    u32 creature_killed_bits[5]; /* 0x000: game_progress.creature_kind_bits[1]; VS: the creatures a player owns */
+    u8 items_lost[0x13c];  /* 0x014: game_progress.vs_items_lost: items lost in a versus match */
+    u8 inventory_counts[0x13c]; /* 0x150: the Inventory.counts bytes */
+    u32 placed_bits[10]; /* 0x28c: vis_table_c.placed_bits */
+    u16 equipment[21];   /* 0x2b4: the 21 equipment slots (st/equip_slots.h) */
+    u8 unk2DE[2];
+    s32 lineup[3];       /* 0x2e0: game_progress.vs_lineup: the VS team (VsLineup.slot, card_screen_run) */
+    u8 item_durability[314]; /* 0x2ec: each ItemType's durability */
+    u8 unk426[2];
+} StSaveVersus;
+
+typedef char StSaveVersusInventoryAt0x150[offsetof(StSaveVersus, inventory_counts) == 0x150 ? 1 : -1];
+typedef char StSaveVersusEquipmentAt0x2B4[offsetof(StSaveVersus, equipment) == 0x2b4 ? 1 : -1];
+typedef char StSaveVersusDurabilityAt0x2EC[offsetof(StSaveVersus, item_durability) == 0x2ec ? 1 : -1];
+typedef char StSaveVersusSize[sizeof(StSaveVersus) == 0x428 ? 1 : -1];
+
 /* The save-data image save_pack_data fills and save_unpack_data reads. */
 typedef struct {
-    u32 save_id;         /* 0x0000: game_progress.save_id */
+    u32 save_id;         /* 0x0000: game_progress.save_id; VS compares the card file's first word */
     u8 loaded_ids[5];    /* 0x0004: area_state.loaded_area..unk8 */
     u8 unk9[3];
     u32 creatures_gone[0x60]; /* 0x000c: game_progress.creatures_gone */
@@ -63,7 +85,7 @@ typedef struct {
     u16 creatures_killed;
     u8 unk1800;
     u8 cunes_found;
-    u8 items_found;
+    u8 items_found;      /* 0x1802: VS: the header count + 1 for a newly won item (match_award_requested_item) */
     u8 unk1803;
     s16 attributes[14];
     s16 attribute_bonuses[14];
@@ -76,15 +98,7 @@ typedef struct {
     u8 unk18B3;
     u8 settings[6];      /* 0x18b4: settings (game_settings) */
     u8 unk18BA[2];
-    u32 creature_killed_bits[5];
-    u32 vs_items_lost[0x4f];
-    u32 inventory_counts[0x4f]; /* 0x1a0c: inventory */
-    u32 placed_bits[10];
-    u16 equipment[21];
-    u8 unk1B9A[2];
-    u32 vs_lineup[3];
-    u8 item_durability[314]; /* 0x1ba8: each ItemType's durability */
-    u8 unk1CE2[2];
+    StSaveVersus versus; /* 0x18bc: the block VS.EXE reads and trades between two saves */
     u32 area_light_modes[24]; /* 0x1ce4: lighting.area_mode */
     u16 shop_ids[14];
     u8 shop_stock[14];
@@ -94,8 +108,12 @@ typedef struct {
 typedef char StSaveDataEventFlagsAt0x144C[offsetof(StSaveData, event_flags) == 0x144c ? 1 : -1];
 typedef char StSaveDataSeenBitsAt0x14B4[offsetof(StSaveData, creature_seen_bits) == 0x14b4 ? 1 : -1];
 typedef char StSaveDataGroundItemCountsAt0x14C8[offsetof(StSaveData, ground_item_counts) == 0x14c8 ? 1 : -1];
-typedef char StSaveDataKilledBitsAt0x18BC[offsetof(StSaveData, creature_killed_bits) == 0x18bc ? 1 : -1];
+typedef char StSaveDataItemsFoundAt0x1802[offsetof(StSaveData, items_found) == 0x1802 ? 1 : -1];
+typedef char StSaveDataVersusAt0x18BC[offsetof(StSaveData, versus) == 0x18bc ? 1 : -1];
+typedef char StSaveDataDurabilityAt0x1BA8[offsetof(StSaveData, versus.item_durability) == 0x1ba8 ? 1 : -1];
+typedef char StSaveDataLightModesAt0x1CE4[offsetof(StSaveData, area_light_modes) == 0x1ce4 ? 1 : -1];
 typedef char StSaveDataSize[sizeof(StSaveData) == 0x1d88 ? 1 : -1];
+typedef char StSaveDataPairSize[sizeof(StSaveData[2]) == 0x3b10 ? 1 : -1];
 
 void item_counts_clear(void);
 void save_reset_new_game(void);

@@ -57,7 +57,7 @@ typedef char VsModelPartSize[sizeof(VsModelPart) == 0x28 ? 1 : -1];
 typedef struct {
     u_long unk0 : 8;
     u_long len : 8;
-    u_long unk16 : 8;
+    u_long unk2 : 8;     /* byte 2 */
     u_long code : 8;
 } VsFaceTag;
 

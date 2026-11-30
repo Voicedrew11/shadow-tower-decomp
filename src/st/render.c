@@ -561,10 +561,10 @@ void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2)
     ScratchPad *sp = SCRATCHPAD;
     u_char *base = sp->vertices;
 
-    sp->unk2C = (u_long *)(base + i0);
+    sp->unk2C.ptr = (u_long *)(base + i0);
     sp->unk30 = (u_long *)(base + i1);
     sp->vertex_out = (u_long *)(base + i2);
-    gte_ldsxy3(*sp->unk2C, *sp->unk30, *sp->vertex_out);
+    gte_ldsxy3(*sp->unk2C.ptr, *sp->unk30, *sp->vertex_out);
     gte_nclip();
     gte_stopz(&SCRATCHPAD->opz);
 }
@@ -2429,8 +2429,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -2479,8 +2479,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -2619,8 +2619,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -2678,8 +2678,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -4656,7 +4656,7 @@ void world_draw_objects(void)
             continue;
         case 31:
             /* A sound over a rectangle of the floor. */
-            if (player_in_cell_rect(e->position.vx >> 12, e->position.vz >> 12, e->unk48, e->unk49, 0x8000)) {
+            if (player_in_cell_rect(e->position.vx >> 12, e->position.vz >> 12, e->params.snd.unk48, e->params.snd.unk49, 0x8000)) {
                 if ((s32)(e->kind_data.snd.next_tick - now) >= 0)
                     continue;
                 if (e->params.snd.sound_flags & 2)
@@ -4665,12 +4665,12 @@ void world_draw_objects(void)
                     e->kind_data.snd.next_tick = now + (e->params.snd.period * 6 + (rand() >> 6));
                 else
                     e->kind_data.snd.next_tick = now + e->params.snd.period * 6;
-                range = e->unk48 << 11;
+                range = e->params.snd.unk48 << 11;
                 d = viewer.position.vx - (e->position.vx + range);
                 if (d < 0)
                     d = -d;
                 d = range - d;
-                range = e->unk49 << 11;
+                range = e->params.snd.unk49 << 11;
                 dz = viewer.position.vz - (e->position.vz + range);
                 if (dz < 0)
                     dz = -dz;
@@ -4710,7 +4710,7 @@ void world_draw_objects(void)
             break;
         case OBJECT_KIND_SOUND:
             /* A sound around a point. */
-            if (player_in_centred_rect(e->position.vx, e->position.vz, e->unk48 << 8, e->unk49 << 8, 0x8000)) {
+            if (player_in_centred_rect(e->position.vx, e->position.vz, e->params.snd.unk48 << 8, e->params.snd.unk49 << 8, 0x8000)) {
                 if ((s32)(e->kind_data.snd.next_tick - now) >= 0)
                     continue;
                 if (e->params.snd.sound_flags & 2)
@@ -4720,9 +4720,9 @@ void world_draw_objects(void)
                 else
                     e->kind_data.snd.next_tick = now + e->params.snd.period * 60;
                 {
-                    int inner = (e->unk48 << 7) - (e->params.snd.fade_range << 7);
+                    int inner = (e->params.snd.unk48 << 7) - (e->params.snd.fade_range << 7);
 
-                    range = e->unk48 << 7;
+                    range = e->params.snd.unk48 << 7;
                     if (e->player_dist_xz >= inner && range != inner)
                         volume = e->params.snd.volume * (range - e->player_dist_xz) / (range - inner);
                     else

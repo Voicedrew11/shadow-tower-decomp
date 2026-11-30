@@ -17,6 +17,6 @@
 #include <vs/pad.h>
 
 DATA(0x8015ffc0, 0x400, ".bss")
-VsCardHeader save_headers[2];
+CardHeader save_headers[2];
 DATA(0x801603c0, 0x48, ".bss")
 VsPadState vs_pad_state;
