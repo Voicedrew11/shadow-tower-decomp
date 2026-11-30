@@ -155,7 +155,7 @@ class PartialImageTests(unittest.TestCase):
         functions = tuple(Function('ST.EXE', va, 8, 8, 1, f'func_{va:08x}', 'test', 'test')
                           for va in claimed)
         return Manifest({profile.name: profile},
-                        (Unit('st.control', 'ST.EXE', 'src/st/control.c', profile.name, functions),))
+                        (Unit('st.control', 'ST.EXE', 'src/units/st/control.c', profile.name, functions),))
 
     def test_unclaimed_game_function_skips_the_native_link(self):
         catalog = self.catalog(0x80014000, 0x80014008, 0x80014010, vendored=(0x80014010,))

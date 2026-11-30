@@ -153,7 +153,7 @@ KfMenuResult menu_list_interact(
     return menu_list_interact_impl(list, confirmation, preview, static_cast<s32>(id), bank, trade);
 }}
 '''
-    if name in ('src/psx/main.c', 'src/game/main.c', 'src/open/main.c', 'src/end/main.c'):
+    if name in ('src/boot/main.c', 'src/game/main.c', 'src/open/main.c', 'src/frontend/ending/main.c'):
         text = re.sub(r'\b(void|int) main\(', r'extern "C" \1 main(', text)
     return text
 
