@@ -6,6 +6,7 @@ from pathlib import Path
 
 from scripts.psxbuild.sdk import (
     ASPSX_FILE_NAME_LIMIT,
+    ASPSX_MAX_FILE_NAME,
     check_file_names,
     compile_c,
     normalize_line_markers,
@@ -31,7 +32,7 @@ class LineMarkerTests(unittest.TestCase):
         text = b'# 1 "src/st/main.c"\n# 1 "/nix/store/x-psyq/include/LIBGPU.H" 1\nint y;\n'
         self.assertEqual(normalize_line_markers(text), text)
 
-    def test_only_the_main_name_is_recorded_in_full(self) -> None:
+    def test_code_files_are_bounded_in_full_headers_by_basename(self) -> None:
         deep = 'd/' * 200 + 'x.h'
         check_file_names(f'# 1 "src/a.c"\n# 1 "{deep}" 1\n'.encode())
         main = 'm' * (ASPSX_FILE_NAME_LIMIT - 2) + '.c'
@@ -39,7 +40,10 @@ class LineMarkerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'records at most'):
             check_file_names(f'# 1 "{main}x"\n'.encode())
         with self.assertRaisesRegex(ValueError, 'records at most'):
+            check_file_names(f'# 1 "a.c"\n# 1 "{"f/" * 130}x.c" 1\n'.encode())
+        with self.assertRaisesRegex(ValueError, 'records at most'):
             check_file_names(f'# 1 "a.c"\n# 1 "d/{"h" * 300}.h" 1\n'.encode())
+        self.assertEqual(ASPSX_MAX_FILE_NAME, ASPSX_FILE_NAME_LIMIT)
 
     def test_preprocessor_command_spells_the_source_relative(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

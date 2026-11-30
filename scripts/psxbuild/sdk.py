@@ -217,17 +217,21 @@ def normalize_line_markers(preprocessed: bytes) -> bytes:
 # it). Probed 2026-11-30 with 20..1000-character names: 2.79D never hangs (the
 # KF2 note was about ASPSX 1.07), and up to 252 characters the object's code,
 # data and relocations are identical to a short-name control. cc1psx-272cdk
-# writes the main file's name (the first line marker: the unit source as cpp
-# was given it) in full and every later file switch as a basename, so only
-# that name and the basenames are bounded.
+# writes the full marker name for the main source and before each function
+# (the file that holds it: a unit source or a fragment, e.g.
+# `src/game/player/player_status.c`) and a basename at every other file
+# switch, so code files are bounded in full and headers by their basename.
 ASPSX_FILE_NAME_LIMIT = 252
+# The name the manifest path lint reads (normalized checkout-relative paths).
+ASPSX_MAX_FILE_NAME = ASPSX_FILE_NAME_LIMIT
 
 
 def check_file_names(preprocessed: bytes) -> None:
     """Refuse cpp output naming a file ASPSX cannot record (ASPSX_FILE_NAME_LIMIT)."""
-    for index, match in enumerate(LINE_MARKER_RE.finditer(preprocessed)):
+    for match in LINE_MARKER_RE.finditer(preprocessed):
         name = match.group(2).decode('latin-1')
-        recorded = name if index == 0 else posixpath.basename(name)
+        header = name.lower().endswith('.h')
+        recorded = posixpath.basename(name) if header else name
         if len(recorded) > ASPSX_FILE_NAME_LIMIT:
             raise ValueError(f'{recorded}: {len(recorded)} characters; ASPSX {ASPSX_VERSION} '
                              f'records at most {ASPSX_FILE_NAME_LIMIT} per file name (shorten '
