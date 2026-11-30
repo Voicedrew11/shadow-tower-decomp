@@ -287,6 +287,9 @@ class ScannerTests(unittest.TestCase):
                                   "SDATA(0x80080000, 0x8)"])
         self.assertTrue(remaining[0].startswith("/*"))
         self.assertNotIn("SDATA(0x80080000, 0x8)", remaining)
+        # The blank lines around the claims collapse to one.
+        self.assertEqual(remaining[4:7], ["#include <st/player.h>", "",
+                                          "ADDRESS(0x80020000, 0x10)"])
 
     def test_parse_fragment(self) -> None:
         fragment = parse_fragment("3. src/game/x.c [a@0x1 .. b@0x2; 2 fn; data d1,d2; "

@@ -816,14 +816,20 @@ def extract_range_claims(lines: list[str]) -> tuple[list[str], list[str]]:
     """Split off RODATA/JUMPTABLES/SDATA lines (with a comment block right above).
 
     Returns (remaining lines, claim lines in order). The file's head comment
-    (a block that starts on the first line) is never taken.
+    (a block that starts on the first line) is never taken, and a blank line
+    the removal would double is dropped (blank lines are not tokens).
     """
     remaining: list[str] = []
     claims: list[str] = []
+    removed = False
     for line in lines:
         if not _range_claim(line):
+            if removed and not line.strip() and (not remaining or not remaining[-1].strip()):
+                continue
+            removed = False
             remaining.append(line)
             continue
+        removed = True
         block_start = len(remaining)
         if block_start and remaining[-1].rstrip().endswith("*/"):
             probe = block_start - 1
