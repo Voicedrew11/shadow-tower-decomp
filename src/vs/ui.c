@@ -14,6 +14,11 @@
 #include <vs/menu.h>
 #include <vs/card.h>
 
+/* card_draw_file_list's fighter picture table (the module's constant pool) and
+ * its two RECT initializers (8 bytes each, so .sdata under -G8). */
+RODATA(0x8001117c, 0xc0)
+SDATA(0x80063260, 0x10)
+
 /* The text clip window (ST.EXE's text_clip_left..text_clip_dropped). */
 DATA(0x80063390, 0x2, ".sbss")
 static s16 text_clip_left;
@@ -28,11 +33,6 @@ DATA(0x8006339c, 0x4, ".sbss")
 static s32 DAT_8006339c;
 DATA(0x800633a0, 0x4, ".sbss")
 static s32 text_clip_dropped;
-
-/* card_draw_file_list's fighter picture table (the module's constant pool) and
- * its two RECT initializers (8 bytes each, so .sdata under -G8). */
-RODATA(0x8001117c, 0xc0)
-SDATA(0x80063260, 0x10)
 
 /*
  * Takes the next primitive from the current packet buffer, or returns once
