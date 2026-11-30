@@ -2443,12 +2443,8 @@ int card_check_saves_changed(void)
  * from the loser; then writes both records back. Returns a bit per
  * player whose write failed.
  *
- * Not exact (frame size only, every instruction agrees): retail's frame is
- * 56 bytes with eight untouched bytes at sp+24, right after `zero`; this
- * build's is 48. The allocation matches, HI is not spilled and nothing is
- * caller-saved, so the slot is a declared local of up to 8 bytes that the
- * code never uses; no twin names it (an unused `char number[3];` as in
- * card_overwrite_player_save would make the function exact).
+ * The unused `number` (card_overwrite_player_save's) is retail's eight
+ * untouched bytes at sp+24, right after `zero`, in a 56-byte frame.
  */
 ADDRESS(0x8001c5e0, 0x2d8)
 int match_award_requested_item(int side, int again)
@@ -2457,6 +2453,7 @@ int match_award_requested_item(int side, int again)
     int failed = 0;
     u16 id = requested_items[side];
     char zero[2] = "\x82\x4f";
+    char number[3]; /* unused */
     VsSaveVersus *win = &saves[side].versus;
     VsSaveVersus *lose = &saves[1 - side].versus;
     int started = failed;
