@@ -123,7 +123,7 @@ typedef union {
 
 /*
  * A 32-byte list record card_draw_file_list lists: one memory card save file
- * (src/st/menu.c): its directory name, the number in its name and bytes
+ * (src/game/save/card.c): its directory name, the number in its name and bytes
  * from its header.
  */
 typedef struct {
@@ -149,7 +149,7 @@ typedef struct {
 
 /*
  * The memory card screens' view of the menu scratchpad block's first 0x1f4
- * bytes (src/st/menu.c): the screen state halfwords (MenuState.half), the
+ * bytes (src/game/save/card.c): the screen state halfwords (MenuState.half), the
  * SwCARD and HwCARD event descriptors (EvSpIOE, EvSpERROR, EvSpTIMOUT,
  * EvSpNEW each) and both ports' directories. Later fields are MenuScratch's.
  */
@@ -178,7 +178,7 @@ typedef struct {
     s16 attributes_clamped[14]; /* 0x1b4: attribute values */
     u8 unk1D0[0x24];     /* 0x1d0 */
     CardDirectory *card; /* 0x1f4: the listed records: the current port's directory */
-    s16 port;            /* 0x1f8: the memory card port (src/st/menu.c) */
+    s16 port;            /* 0x1f8: the memory card port (src/game/save/card.c, card_screen.c) */
     s16 row_count;       /* 0x1fa: list length */
     s16 has_new_row;     /* 0x1fc */
     s16 file_row;        /* 0x1fe: cursor row */
@@ -202,7 +202,7 @@ typedef struct {
     MenuMessages *item_messages; /* 0x2cc */
     u32 *ring_magic_bits; /* 0x2d0: 36 words of grid cell bits (menu_equip_info_run) */
     u32 *ring_magic;     /* 0x2d4: one bit per grid cell */
-    s16 hp_before;       /* 0x2d8: viewer.hp when the equip info page opened (src/st/menu_equip_arrange.c, src/st/menu.c) */
+    s16 hp_before;       /* 0x2d8: viewer.hp when the equip info page opened (src/st/menu_equip_arrange.c, src/game/menu/equip_info.c) */
     s16 mp_before;       /* 0x2da: viewer.mp */
     u16 mode;            /* 0x2dc */
     u16 main_row;        /* 0x2de: selected row of the pause menu (and the save prompt's choice) */

@@ -309,7 +309,7 @@ profile = "probe-gcc272cdk-o2-g0"
 [[unit]]
 unit = "st.menu"
 image = "ST.EXE"
-source = "src/st/menu.c"
+source = "src/units/st/menu.c"
 profile = "probe-gcc272cdk-o2-g8"
 
 [[unit]]

@@ -399,7 +399,7 @@ typedef struct {
     u16 combo_first;
     u16 combo_second;
     u16 pressed_repeat;  /* 0x0c: bits the menu loop menu_main_run consumes; the memory card
-                          * screens' port-select bits (src/st/menu.c); the id grid screen's
+                          * screens' port-select bits (src/game/save/card.c); the id grid screen's
                           * pressed bits (src/st/idgrid.c) */
     u8 no_input;         /* 0x0e: 1 while the controller is disconnected */
     u8 unkF;
