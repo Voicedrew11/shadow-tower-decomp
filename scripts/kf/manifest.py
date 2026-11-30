@@ -43,7 +43,6 @@ UNIT_WRAPPER_ROOT = "src/units"
 # TODO(layout stage 3): the 13 split units; delete each name as its split lands.
 PENDING_SPLIT_UNITS = frozenset({
     "st.render",
-    "st.objects_ground_items",
     "st.menu",
     "st.menu_equip_arrange",
     "vs.main",

@@ -231,7 +231,7 @@ profile = "probe-gcc272cdk-o2-g0"
 [[unit]]
 unit = "st.objects_ground_items"
 image = "ST.EXE"
-source = "src/st/objects_ground_items.c"
+source = "src/units/st/objects_ground_items.c"
 profile = "probe-gcc272cdk-o2-g8"
 
 [[unit]]

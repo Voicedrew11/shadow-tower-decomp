@@ -19,7 +19,7 @@
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
  * visible list. */
 /* The request fields CollisionState starts with, as a stack request (src/game/item/item.c,
- * ground_items_update in src/st/objects_ground_items.c); the reach finders
+ * ground_items_update in src/game/item/ground_item.c); the reach finders
  * (creature_find_in_reach, object_find_in_reach, ground_item_find_in_reach)
  * read only these. */
 typedef struct {
@@ -715,7 +715,7 @@ void ground_item_set_hidden(int index, int mode);
 /* src/game/object/object_load.c */
 void objects_load(u8 *src);
 
-/* src/st/objects_ground_items.c (player_in_cell_rect, player_in_centred_rect, fade_run_frames: st/funcs.h) */
+/* src/game/object/object.c (player_in_cell_rect, player_in_centred_rect, fade_run_frames: st/funcs.h) */
 int object_find_usable(int i, CollisionState *req);
 void object_start_kind(AreaObject *e, int kind);
 AreaObject *object_alloc(int start, int n, int now);
@@ -749,7 +749,7 @@ typedef struct {
     u16 block;
 } GroundItemFileEntry;
 
-/* src/st/objects_ground_items.c (ground_items_clear: st/funcs.h; item_model_slots_clear: st/area.h) */
+/* src/game/item/ground_item.c (ground_items_clear: st/funcs.h; item_model_slots_clear: st/area.h) */
 void ground_items_load(GroundItemFileEntry *src);
 void player_warp(StWarp *to, int keep);
 void player_warp_to_save_point(void);
