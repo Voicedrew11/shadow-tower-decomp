@@ -48,6 +48,18 @@ ran under the HX DOS extender. The DOS builds give the same output:
   the 2.79 objects and Psy-Q 3.0's PSYLINK 1.29 cannot read the link
   script, so 2.73D from SDevTC 2.4 is used.
 
+Debug file names: cc1 turns cpp's line markers into `.file` directives
+(the full name for the main source and before each function, naming the
+unit source or fragment that holds it; a basename at every other file
+switch), and ASPSX 2.79D records each as `C:\NAME` behind a one-byte length
+in the object's debug records, which PSYLINK sends to the `.SYM` file only.
+A name over 252 characters wraps that length and leaves an object `lnk.py`
+cannot read; 2.79D does not hang on long names (that was ASPSX 1.07), and
+up to the limit the code, data and relocations are identical to a
+short-name control (probed with 20-1000 characters). `compile_c` spells
+marker names without `./..` steps and refuses longer names
+(`ASPSX_FILE_NAME_LIMIT` in `scripts/psxbuild/sdk.py`).
+
 | Environment variable | Contents |
 | --- | --- |
 | `PSYQ_LIB` | Runtime Library 4.2 archives (LIBPAD from the 4.2.1 patch) |
