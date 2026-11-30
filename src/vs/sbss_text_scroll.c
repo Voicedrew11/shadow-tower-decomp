@@ -20,10 +20,10 @@
 
 DATA(0x80063340, 0x2, ".sbss")
 u16 text_scroll;
-/* Unreferenced (layout evidence only). */
+/* Unreferenced; the layout is the same without it, so it may be alignment padding. */
 DATA(0x80063342, 0x2, ".sbss")
 u16 DAT_80063342;
-/* Unreferenced (layout evidence only). */
+/* Unreferenced; the layout is the same without it, so it may be alignment padding. */
 DATA(0x80063344, 0x4, ".sbss")
 s32 DAT_80063344;
 /* Unreferenced (layout evidence only). */

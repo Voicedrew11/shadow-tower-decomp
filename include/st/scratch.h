@@ -2,7 +2,7 @@
  * The scratchpad (fixed data cache at 0x1f800000) as ST.EXE's game code
  * uses it. Every access is an absolute `lui 0x1f80` base with no
  * relocation, so the sources spell the fixed address. The mesh renderers,
- * the visible-set culling and the src/st/prim.c GTE helpers use disjoint words;
+ * the visible-set culling and the src/st/render.c GTE helpers use disjoint words;
  * only those are named, the rest stay opaque.
  */
 #ifndef ST_SCRATCH_H
@@ -41,7 +41,12 @@ typedef struct {
     MeshHeader *header;  /* 0x20 */
     u8 *normals;         /* 0x24 */
     u8 unk28[4];         /* 0x28 */
-    u_long *unk2C;       /* 0x2c: mesh_nclip_triangle's three screen-point words */
+    /* 0x2c: one word, two phases: mesh_nclip_triangle's first screen-point
+     * pointer, and the near-face renderers' saved RGB (gte_strgb/gte_ldrgb) */
+    union {
+        u_long *ptr;
+        CVECTOR rgb;
+    } unk2C;
     u_long *unk30;       /* 0x30 */
     u_long *vertex_out;  /* 0x34 */
     u_long *unk38;       /* 0x38: world_project_parts' output start for the current part */
@@ -95,7 +100,7 @@ typedef struct {
     u8 unk188[0x28];     /* 0x188 */
     s32 part_vertex_count; /* 0x1b0..0x1e0: per-frame counters world_draw saves back to world_state; this one counts vertices projected */
     s32 part_faces;      /* 0x1b4: faces the world renderers submitted */
-    s32 unk1B8;          /* 0x1b8 */
+    s32 saved_prim_count; /* 0x1b8: world_state.prim_count, kept here by world_draw across the world renderers */
     s32 part_prims;      /* 0x1bc: primitives they emitted undivided */
     s32 part_div_prims;  /* 0x1c0: primitives RCpoly* emitted (4^ndiv each) */
     s32 unk1C4;          /* 0x1c4 */

@@ -115,7 +115,7 @@ int player_distance_in_reach(CollisionState *t)
 }
 
 ADDRESS(0x8003c000, 0x54)
-int func_8003c000(int x, int y, int z, int range, int kind)
+int player_distance_within_wide(int x, int y, int z, int range, int kind)
 {
     return vector_distance_xz_within_rev((VECTOR *)&viewer.position.vx, x, y, z, range + 256, 1000, kind);
 }
@@ -743,15 +743,15 @@ static short shake[2];
  * overlay_area_start) and the unreferenced word before them: retail allocates
  * the three as one small COMMON batch right after shake, in hash-bucket
  * order. They are this object's: another object's small data would start
- * eight-aligned, and st.area_load reads DAT_800881dc with lui pairs, so it
- * does not request it (its tentative DAT_800881d8 merges into this one).
+ * eight-aligned, and st.area_load reads overlay_load_target with lui pairs, so it
+ * does not request it (its tentative overlay_area_hooks merges into this one).
  */
 DATA(0x800881d4, 0x4, ".sbss")
 s32 DAT_800881d4;
 DATA(0x800881d8, 0x4, ".sbss")
-u8 *DAT_800881d8;
+u8 *overlay_area_hooks;
 DATA(0x800881dc, 0x4, ".sbss")
-u8 *DAT_800881dc[1];
+u8 *overlay_load_target[1];
 
 /* Steps the screen shake started by player_take_damage. */
 ADDRESS(0x8003d594, 0x1f4)
@@ -1329,7 +1329,7 @@ void func_8003ec4c(volatile u8 *p)
  * TIM's own position unless `absolute`.
  */
 ADDRESS(0x8003ec5c, 0x1dc)
-void tim_load_images_at(void *data, DVECTOR *pix, DVECTOR *clut, int absolute)
+void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
 {
     typedef struct {
         u_long byte_count;
@@ -1973,7 +1973,7 @@ void player_update_hand_action(u8 hand)
                 req.position = p;
                 req.radius = 1024;
                 req.height = 1024;
-                r = creature_find_in_reach((CollisionState *)&req, 4);
+                r = creature_find_in_reach(&req, 4);
                 if (r != -1) {
                     d = viewer.rotation.vy - (short)vis_table_a.entries[r].player_heading;
                     if (d > 2048) {

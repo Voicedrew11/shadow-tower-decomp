@@ -85,7 +85,7 @@ void menu_equip_open(void)
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)p);
     copy_words(sp->state.block, (u32 *)(p + 4), 5376);
     p += *(u32 *)p + 4;
-    tim_load_images_at(p + 4, &sp->image_vram[2], &sp->image_vram[3], 1);
+    tim_load_images_at((u_long *)(p + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     equip_menu_saved_ids[0] = viewer.equipment[EQUIP_SLOT_RIGHT_HAND];
     equip_menu_saved_ids[1] = viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE];
     equip_menu_saved_ids[2] = viewer.equipment[EQUIP_SLOT_LEFT_HAND];

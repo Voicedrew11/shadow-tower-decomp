@@ -167,12 +167,12 @@ int cd_read_member(u16 archive, u16 member, u_long *buf)
 }
 
 ADDRESS(0x800160c8, 0xc4)
-void *load_st_file_alloc(char *name)
+u_long *load_st_file_alloc(char *name)
 {
     char path[64];
     CdlFILE file;
     u32 size;
-    void *buf;
+    u_long *buf;
 
     strcpy(path, "\\ST\\");
     strcat(path, name);
@@ -187,7 +187,7 @@ void *load_st_file_alloc(char *name)
 }
 
 ADDRESS(0x8001618c, 0xc0)
-int load_st_file(void *buf, char *name, u32 size)
+int load_st_file(u_long *buf, char *name, u32 size)
 {
     char path[64];
     CdlFILE file;

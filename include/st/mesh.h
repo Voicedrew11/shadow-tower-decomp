@@ -76,7 +76,7 @@ typedef struct {
 #define MESH_WORD_HI(word) (((u_short *)&(word))[1])
 
 /* A model part's header: offsets of its normal and face arrays (from the
- * model base + 12) and its face counts per primitive kind. src/st/prim.c's
+ * model base + 12) and its face counts per primitive kind. src/st/render.c's
  * ModelPart views the same 40-byte records from 12 bytes later (its
  * retail code addresses them that way). */
 typedef struct {
@@ -116,7 +116,7 @@ typedef union {
     DIVPOLYGON4 d4;
 } MeshDiv;
 
-/* Tint callbacks (each renderer has its own pair; the FT3 pair is in src/st/prim.c). */
+/* Tint callbacks (each renderer has its own pair; the FT3 pair is in src/st/render.c). */
 void mesh_ft3_tint_a(CVECTOR *rgb);
 void mesh_ft3_tint_b(CVECTOR *rgb);
 

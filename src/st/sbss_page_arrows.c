@@ -21,8 +21,9 @@
 DATA(0x80088190, 0x2, ".sbss")
 u16 talk_stream_file;
 DATA(0x80088192, 0x2, ".sbss")
-u16 DAT_80088192;
-/* Unreferenced (layout evidence only). */
+u16 menu_page_arrow_shown;
+/* Unreferenced; needed only if 0x80088190-0x8008819f is one object (else
+ * DAT_80088198 would sit here); layout alone does not decide. */
 DATA(0x80088194, 0x4, ".sbss")
 s32 DAT_80088194;
 /* Unreferenced (layout evidence only). */

@@ -247,8 +247,10 @@ all inside the one non-exact function `world_project_parts` (`0x8001cee8`-
   data-only units linked before the code (`link = "first"`); the `.data`
   tables from `0x8008038c` and every `.bss` object to data-only units
   linked after the code. Unreferenced holes are unused statics (`.data`, `.sdata`)
-  or layout-evidenced objects confirmed by the linked `.SYM` (`.sbss`,
-  `.bss`).
+  or layout-evidenced objects (`.sbss`, `.bss`): the linked `.SYM` confirms
+  that the native link places them where the source says, not that retail
+  had an object there; a hole at the end of an object's window may be
+  alignment padding.
 - A new object's `.sbss` contribution starts eight-aligned, while COMMON
   after the same object's statics does not: retail's `0x800881d4`-
   `0x800881df` is one COMMON batch right after `st.player`'s static
@@ -313,10 +315,9 @@ equals retail. The link confirmed the END.EXE rules above and these:
 
 ## VS.EXE
 
-VS.EXE links natively; 38 bytes differ from retail, all inside the two
-non-exact functions `fighters_load_round` and `match_award_requested_item` (frame size
-only). The read-only data, `.data`, `.sdata` and every `.sbss`/`.bss`
-placement equal retail. The link established:
+VS.EXE links natively, byte-identical to retail. The read-only data,
+`.data`, `.sdata` and every `.sbss`/`.bss` placement equal retail. The link
+established:
 
 - Each object's constants and switch tables stay together in cc1 order
   (`read_only = "together"`, as in the FDAT overlays), so a VS unit claims
@@ -325,7 +326,8 @@ placement equal retail. The link established:
 - The `.sbss` run `0x80063300`-`0x8006338f` and the first `.data`/`.sdata`
   belong to data-only units linked before the start-up module
   (`link = "first"`); the `.bss` objects to data-only units after the code,
-  with layout-evidenced holes confirmed by the linked `.SYM`.
+  with layout-evidenced holes placed as the linked `.SYM` confirms (a
+  hole at the end of an object's window may be alignment padding).
 - Seven read-only words after the last unit's switch tables
   (`0x80011f34`-`0x80011f4f`) hold PSYLINK's bss group bounds: a data-only
   unit linked last defines them as `const` pointers to the link labels
@@ -406,11 +408,14 @@ ASPSX 2.79D and PSYLINK 2.73D chain:
   only at an eight-aligned address, and every request inside one
   eight-byte window belongs to the object that allocates the window's
   first request. Where the semantic spellings in such a window do not
-  ascend in bucket, the identities keep their address names (their
-  `data_identities.tsv` notes give the reviewed name), as at ST.EXE
-  `0x80088188`, `0x8008818c`, `0x80088192`, `0x800881a2`, `0x800881d8` and
-  `0x800881dc`, and VS.EXE `0x80063304`, `0x80063308`, `0x80063328`,
-  `0x8006333e`, `0x8006335a`, `0x8006335c`, `0x80063364` and `0x8006337a`.
+  ascend in bucket, the words take spellings chosen inside the bucket
+  order (WIP, as for the STR.EXE and END.EXE buffers): ST.EXE
+  `0x80088188`, `0x8008818c`, `0x80088192`, `0x800881d8` and `0x800881dc`,
+  and VS.EXE `0x80063304`, `0x80063308`, `0x80063328`, `0x8006335a`,
+  `0x8006335c`, `0x80063364` and `0x8006337a`. Only ST.EXE `0x800881a2` and
+  VS.EXE `0x8006333e` keep their address names for this reason (no
+  spelling fits both images; their `data_identities.tsv` notes give the
+  reviewed name).
 - `kf verify data` accepts a unit's COMMON placement only when the current
   link's `.SYM` (`scripts/kf/linked_symbols.py`) puts every request at its
   claim, and the link report's input hashes all match the working tree.

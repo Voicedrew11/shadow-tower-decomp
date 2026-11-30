@@ -315,7 +315,7 @@ extern Viewer viewer;
  * called without arguments unless noted. area_state.hooks is set only by
  * the area loader area_load_update: to area_hooks_default (every slot
  * area_hook_none) while an area loads, then to the loaded overlay's table
- * (DAT_800881d8). The value sources of each called slot are listed in
+ * (overlay_area_hooks). The value sources of each called slot are listed in
  * config/retail/indirect_pointers.tsv. */
 typedef struct {
     void (*examine)();   /* 0x00: the examine action, (position, facing) (player_examine) */

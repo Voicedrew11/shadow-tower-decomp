@@ -122,7 +122,7 @@ void game_load_start_file(void)
     int y;
 
     buf = mem_alloc(0x4000);
-    load_st_file(buf, "FN.", 0x4000);
+    load_st_file((u_long *)buf, "FN.", 0x4000);
     cursor = buf;
     area_state.loaded_area = area_state.loaded_world = area_state.loaded_images = area_state.loaded_sound_bank =
         area_state.unk8 = area_state.area = text_read_number(&cursor, 3);

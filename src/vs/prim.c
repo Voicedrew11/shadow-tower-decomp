@@ -1,6 +1,6 @@
 /*
  * VS.EXE: scratchpad vertex access and the three-point NCLIP (WIP module).
- * VS's copies of ST.EXE's func_80017cb0 and mesh_nclip_triangle (src/st/prim.c).
+ * VS's copies of ST.EXE's func_80017cb0 and mesh_nclip_triangle (src/st/render.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

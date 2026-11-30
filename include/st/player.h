@@ -32,14 +32,14 @@ void equip_load_item_slot_pictures(void);
 struct StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...); /* src/st/effect_spawn.c: the effect spawned (st/effect.h) or NULL */
 #ifndef ST_AREA_REQUEST_LOAD_OLD_STYLE /* one caller has no prototype in scope */
 KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
-                   u8 f5);           /* src/st/area_request.c */
+                   u8 f5);           /* src/st/area_load.c */
 #endif
 
 /* src/st/player.c: state, stats, wear, damage, models */
 void player_kill(int unused);
 void player_check_fall_death(void);
 void player_update_submersion(void);
-int func_8003c000(int x, int y, int z, int range, int kind);
+int player_distance_within_wide(int x, int y, int z, int range, int kind);
 void player_reset_state(void);
 short player_step_status_timer(short *level, short *peak, int ramp, int max, int apply);
 void area_load_set_blocking(int r, int g, int b, int arg3, int arg4, int arg5);

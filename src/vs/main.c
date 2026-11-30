@@ -92,9 +92,9 @@ s32 round_phase;
 s32 round_index;
 s32 mesh_semi_trans;
 s32 camera_speed;
-s16 DAT_8006335a;
+s16 menu_sound_vab_id;
 s32 mesh_mirror;
-u32 DAT_80063364;
+u32 round_timer;
 s32 choice_slider;
 
 /* Loads archive member `member` into `buf`, nonzero on success
@@ -611,18 +611,16 @@ void cd_open_vs_archives(void)
  * character), registers its animations, and resets its state from its
  * character's data block.
  *
- * Not exact: the frame only. Retail's is 80 bytes (ours 64): sp+16..31 is
- * never referenced and the loop's spilled offset sits at sp+32. Sixteen
- * bytes ahead of the spill slot are either a 32-byte outgoing argument
- * area (a call with seven or eight arguments that left no code) or an
- * unused 16-byte local; nothing in the image names either, so none is
- * invented. The code itself is retail's once the fighter is indexed as
+ * The code is retail's once the fighter is indexed as
  * shared_buffer.fighter[i] at every use and the page and palette row are
- * i * 4 and i * 12 at the call.
+ * i * 4 and i * 12 at the call. The two unused RECTs (match_load_resources'
+ * pair for tim_load_images_at) are retail's never-referenced sp+16..31,
+ * which puts the loop's spilled offset at sp+32 in an 80-byte frame.
  */
 ADDRESS(0x800140d8, 0x3a8)
 void fighters_load_round(void)
 {
+    RECT pos, clut; /* unused */
     int member;
     int i;
 
@@ -803,9 +801,9 @@ void camera_update(void)
             eye.vz = look.vz + (look.vx - shared_buffer.fighter[1].position.vx) * 3;
         }
         if (round_phase == 0) {
-            if ((s32)DAT_80063364 < 34) {
+            if ((s32)round_timer < 34) {
                 look.vx = 0;
-                look.vz = DAT_80063364 * 300 - 10000;
+                look.vz = round_timer * 300 - 10000;
             } else {
                 look.vx = 0;
                 look.vz = 0;
@@ -934,7 +932,7 @@ void round_draw_frame(void)
     vs_gfx_state.prim_alloc_count = 0;
     vs_gfx_state.prim_count = 0;
     vs_gfx_state.vertex_face_counts[1] = 0;
-    vs_gfx_state.unk832C = 0;
+    vs_gfx_state.div_prim_count = 0;
     vs_gfx_state.unk8330 = 0;
     vs_gfx_state.unk8338[0] = 0;
     vs_gfx_state.unk8338[1] = 0;
@@ -943,10 +941,10 @@ void round_draw_frame(void)
     vs_gfx_state.unk8338[4] = 0;
     anim_sets_retire();
     anim_slots_retire();
-    if (round_phase == 0 && round_draw_opening(DAT_80063364++)) {
+    if (round_phase == 0 && round_draw_opening(round_timer++)) {
         fight_banner = 3;
         round_phase = 1;
-        DAT_80063364 = vs_pad_state.vsync_count + 1800;
+        round_timer = vs_pad_state.vsync_count + 1800;
         screen_start_frame = vs_pad_state.vsync_count;
         while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
             ;
@@ -974,7 +972,7 @@ void round_draw_frame(void)
                 hud_draw_dialog_box(left - FRAME_CLOCK(), 0);
             }
         }
-        end = DAT_80063364;
+        end = round_timer;
         if (FRAME_CLOCK() < end)
             hud_draw_clock(end - FRAME_CLOCK());
         else
@@ -993,7 +991,7 @@ void round_draw_frame(void)
             hud_draw_banner(18, choice_slider + 6);
             hud_draw_dialog_box(16, 0);
         }
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 4:
     draw:
@@ -1005,7 +1003,7 @@ void round_draw_frame(void)
             else
                 hud_draw_banner(0, 16);
         }
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 5:
         if (ELAPSED() < 30) {
@@ -1023,7 +1021,7 @@ void round_draw_frame(void)
         }
         a = (shared_buffer.fighter[0].hp << 12) / shared_buffer.fighter[0].data.max_hp;
         b = (shared_buffer.fighter[1].hp << 12) / shared_buffer.fighter[1].data.max_hp;
-        DAT_80063364 = 0;
+        round_timer = 0;
         screen_start_frame = vs_pad_state.vsync_count;
         if (a == b) {
             round_phase = 4;
@@ -1055,7 +1053,7 @@ void round_draw_frame(void)
             fighter_set_semi_trans(9 - round_phase, 1);
             goto result;
         }
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 8:
     case 9:
@@ -1071,13 +1069,13 @@ void round_draw_frame(void)
             else
                 hud_draw_banner(2, 16);
         }
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 16:
         hud_draw_banner(9, ELAPSED());
         hud_draw_banner(19, ELAPSED());
         hud_draw_dialog_box(ELAPSED(), 1);
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 17:
         hud_draw_banner(19, 16 - ELAPSED());
@@ -1086,7 +1084,7 @@ void round_draw_frame(void)
         hud_draw_banner(14, ELAPSED());
         hud_draw_banner(11, ELAPSED());
         hud_draw_dialog_box(11, 1);
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 18:
         if (ELAPSED() >= 20)
@@ -1099,7 +1097,7 @@ void round_draw_frame(void)
         hud_draw_banner(17, ELAPSED() - 4);
         hud_draw_banner(18, ELAPSED() / 3);
         hud_draw_dialog_box(16, 1);
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 19:
         hud_draw_banner(10, 16 - ELAPSED());
@@ -1114,7 +1112,7 @@ void round_draw_frame(void)
         hud_draw_banner(19, ELAPSED() - 4);
         hud_draw_banner(9, ELAPSED() - 4);
         hud_draw_dialog_box(16, 1);
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     case 20:
         if (ELAPSED() < 20) {
@@ -1135,7 +1133,7 @@ void round_draw_frame(void)
             hud_draw_banner(18, choice_slider + 6);
         }
         hud_draw_dialog_box(16, 1);
-        hud_draw_clock(DAT_80063364);
+        hud_draw_clock(round_timer);
         break;
     }
     if (round_phase != 0) {
@@ -1250,7 +1248,7 @@ void round_play(void)
 
     camera_speed = 100;
     round_phase = PHASE_START;
-    DAT_80063364 = 0;
+    round_timer = 0;
     if (requested_items[0] != -1 && requested_item_2p != -1)
         both_items_requested = 1;
     else
@@ -1281,7 +1279,7 @@ void round_play(void)
                 if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_DOWN)
                     choice = 1;
                 if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
-                    DAT_80063364 += vs_pad_state.vsync_count;
+                    round_timer += vs_pad_state.vsync_count;
                     round_phase = PHASE_FIGHT;
                     screen_start_frame = vs_pad_state.vsync_count;
                     while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
@@ -1290,7 +1288,7 @@ void round_play(void)
                 }
                 if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_CROSS) {
                     if (choice == 0) {
-                        DAT_80063364 += vs_pad_state.vsync_count;
+                        round_timer += vs_pad_state.vsync_count;
                         round_phase = PHASE_FIGHT;
                         screen_start_frame = vs_pad_state.vsync_count;
                         while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
@@ -1319,7 +1317,7 @@ void round_play(void)
                 ;
             fight_banner = 12;
             round_phase = PHASE_PAUSE;
-            DAT_80063364 -= vs_pad_state.vsync_count;
+            round_timer -= vs_pad_state.vsync_count;
             screen_start_frame = vs_pad_state.vsync_count;
         }
         if ((vs_pad_state.pads[0].pressed & PAD_BUTTON_SELECT)
@@ -1332,20 +1330,20 @@ void round_play(void)
             vs_pad_state.pan_hold_frames = 0;
         }
         if (round_phase == PHASE_FIGHT) {
-            if (DAT_80063364 <= vs_pad_state.vsync_count) {
+            if (round_timer <= vs_pad_state.vsync_count) {
                 round_phase = PHASE_TIME_UP;
                 screen_start_frame = vs_pad_state.vsync_count;
             } else {
                 if (shared_buffer.fighter[0].hp == 0) {
                     if (shared_buffer.fighter[1].hp == 0) {
                         round_phase = PHASE_DRAW;
-                        DAT_80063364 -= vs_pad_state.vsync_count;
+                        round_timer -= vs_pad_state.vsync_count;
                         screen_start_frame = vs_pad_state.vsync_count;
                     } else {
                         ko = 0;
                         side = 1;
                         round_phase = PHASE_SECOND_WINS;
-                        DAT_80063364 -= vs_pad_state.vsync_count;
+                        round_timer -= vs_pad_state.vsync_count;
                         screen_start_frame = vs_pad_state.vsync_count;
                         fighter_set_semi_trans(ko, side);
                     }
@@ -1353,18 +1351,18 @@ void round_play(void)
                     ko = 1;
                     side = 1;
                     round_phase = PHASE_FIRST_WINS;
-                    DAT_80063364 -= vs_pad_state.vsync_count;
+                    round_timer -= vs_pad_state.vsync_count;
                     screen_start_frame = vs_pad_state.vsync_count;
                     fighter_set_semi_trans(ko, side);
                 }
                 if (fighter_is_out_of_bounds(0)) {
                     round_phase = PHASE_KO_FIRST;
-                    DAT_80063364 -= vs_pad_state.vsync_count;
+                    round_timer -= vs_pad_state.vsync_count;
                     screen_start_frame = vs_pad_state.vsync_count;
                 }
                 if (fighter_is_out_of_bounds(1)) {
                     round_phase = PHASE_KO_SECOND;
-                    DAT_80063364 -= vs_pad_state.vsync_count;
+                    round_timer -= vs_pad_state.vsync_count;
                     screen_start_frame = vs_pad_state.vsync_count;
                 }
             }
@@ -1382,8 +1380,8 @@ void round_play(void)
         }
         effects_run();
         if (round_phase != PHASE_START && round_phase != PHASE_PAUSE) {
-            fighter_update(DAT_80063364 & 1);
-            fighter_update(1 - (DAT_80063364 & 1));
+            fighter_update(round_timer & 1);
+            fighter_update(1 - (round_timer & 1));
             fighters_push_apart();
         }
         vs_pad_state.pads[0].pressed = 0;
@@ -1425,7 +1423,7 @@ void match_load_resources(void)
     clut.y = 480;
     p = arena_model_0;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words((u32 *)vs_menu_messages[1].offsets, (u32 *)(p + 1), 0x1500);
+    copy_words((u32 *)vs_menu_messages[1].offsets, (p + 1), 0x1500);
     p = (u_long *)((u8 *)p + (p[0] + 4));
     tim_load_images_at(p + 1, (DVECTOR *)&pos, (DVECTOR *)&clut);
     DrawSync(0);
@@ -1625,7 +1623,7 @@ int main(void)
     DrawSync(0);
     *NEXT_PROGRAM_BYTE = 1;
     SsSetMVol(0, 0);
-    SsVabClose(DAT_8006335a);
+    SsVabClose(menu_sound_vab_id);
     SsEnd();
     *MAILBOX_BYTE_2 = 0;
     PadStop();

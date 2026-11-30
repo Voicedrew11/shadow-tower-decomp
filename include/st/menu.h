@@ -163,6 +163,12 @@ typedef struct {
 
 #define MENU_CARD_SCRATCH ((MenuCardScratch *)0x1f800000)
 
+/* The viewer's 21 equipment slots (viewer.equipment, st/data.h) as one block:
+ * the status screens copy it whole and index it through this view. */
+typedef struct {
+    u16 ids[21];
+} EquipmentSlots;
+
 typedef struct {
     MenuState state;     /* 0x000 */
     u8 unk5C[0x174 - 0x5c]; /* 0x05c */
@@ -184,7 +190,7 @@ typedef struct {
     u8 unk20C[0x50];     /* 0x20c */
     s16 bonus_changes[14]; /* 0x25c: attribute changes */
     u8 unk278[0x292 - 0x278]; /* 0x278 */
-    u16 saved_equipment[21]; /* 0x292: copy of viewer.equipment (equip_apply_slot_change, equip_restore_slots) */
+    EquipmentSlots saved_equipment; /* 0x292: copy of viewer.equipment (equip_apply_slot_change, equip_restore_slots) */
     s16 unk2BC;          /* 0x2bc */
     s16 choice_index;    /* 0x2be */
     s16 choice_id;       /* 0x2c0 */
@@ -228,15 +234,16 @@ typedef struct {
  * equipment slot (MenuAttrScratch.recs). */
 typedef struct {
     u8 weight;
-    u8 element;          /* 0x1: kind - 9, indexes unk27A/unk286 */
+    u8 element;          /* 0x1: kind - 9, indexes accessory_elements/armour_elements */
     u16 element_amount;  /* 0x2 */
     s16 attributes[14];  /* 0x4 */
 } EquipSlotRecord;
 
 /*
  * The status screens' phase of the same block: seven attribute rows of 14
- * from +0x1b4 (MenuScratch's unk1B4 and unk25C are the first and last),
- * over the list fields the other screens keep there (player_total_attributes).
+ * from +0x1b4 (MenuScratch's attributes_clamped and bonus_changes are the
+ * first and last), over the list fields the other screens keep there
+ * (player_total_attributes).
  */
 typedef struct {
     u8 unk0[8];
@@ -255,19 +262,13 @@ typedef struct {
     s16 base_attributes[14]; /* 0x240: viewer.base_attributes */
     s16 bonus_changes[14]; /* 0x25c: attribute_bonuses - prev_attribute_bonuses */
     u8 unk278[2];
-    u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' unk2 */
+    u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' element_amount */
     u16 armour_elements[6]; /* 0x286 */
-    u16 saved_equipment[21]; /* 0x292: MenuScratch.saved_equipment */
-    s16 equip_weight;    /* 0x2bc: sum of the shown records' unk24 */
+    EquipmentSlots saved_equipment; /* 0x292: MenuScratch.saved_equipment */
+    s16 equip_weight;    /* 0x2bc: sum of the shown records' weight */
 } MenuAttrScratch;
 
 #define MENU_ATTR ((MenuAttrScratch *)0x1f800000)
-
-/* The viewer's 21 equipment slots (viewer.equipment, st/data.h) as one block:
- * the status screens copy it whole and index it through this view. */
-typedef struct {
-    u16 ids[21];
-} EquipmentSlots;
 
 #define MENU_SLOTS ((EquipmentSlots *)viewer.equipment)
 
@@ -331,7 +332,7 @@ typedef char GameProgressItemUseResultAt0x16D8[offsetof(GameProgress, item_use_r
 
 /* .sbss words the area list page (menu_area_info_*) reads with lui; their
  * owner is unknown. */
-extern s32 DAT_8008818c;
+extern s32 area_info_first_row;
 extern u16 area_info_list_shown;
 
 /* Option page state bytes; owner unknown. */
@@ -347,11 +348,11 @@ extern MenuMessages menu_messages;
  * pounds, heights in feet): the whole part and the tenths. The shop, the
  * equipment info, the creature book and the arrange screens use them. */
 extern u16 menu_figure_whole;
-extern u16 DAT_80088188;
+extern u16 menu_figure_tenths;
 
 /* The status pages' toggle between the attribute and the figure page. */
 extern u16 menu_second_page;
-extern u16 DAT_80088192;
+extern u16 menu_page_arrow_shown;
 
 
 /* Seven list slots cleared together by card_draw_port_choice. */

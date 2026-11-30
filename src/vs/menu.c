@@ -112,13 +112,13 @@ int menu_vs_setup_run(void)
         u_long *message = LOAD_BUFFER;
 
         cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, message);
-        copy_words((u32 *)&vs_menu_messages[1], (u32 *)&message[1], 0x1500);
+        copy_words((u32 *)&vs_menu_messages[1], &message[1], 0x1500);
         message = (u_long *)((message[0] + sizeof(*message)) + (u8 *)message);
         tim_load_images_at(message + 1, &sp->item_font_vram, &sp->item_font_clut);
         DrawSync(0);
         message = LOAD_BUFFER;
         cd_read_member(VS_ARCHIVE_STAT, 8, message);
-        copy_words((u32 *)&vs_menu_messages[0], (u32 *)&message[1], 0x1500);
+        copy_words((u32 *)&vs_menu_messages[0], &message[1], 0x1500);
         message = (u_long *)((message[0] + sizeof(*message)) + (u8 *)message);
         tim_load_images_at(message + 1, &sp->message_font_vram, &sp->message_font_clut);
         DrawSync(0);
@@ -833,7 +833,7 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
                     sp->holding = 0;
                 }
             } else if ((PRESSED & PAD_BUTTON_TRIANGLE) && !edit.holding) {
-                DAT_8006335c = 0;
+                menu_second_page_shown = 0;
                 play_confirm_sound();
                 if (sp->cursor < 0) {
                     id = TEAM[-sp->cursor - 1];
@@ -899,9 +899,9 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
             play_cancel_sound();
             sp->mode = 1;
         } else if (PRESSED & PAD_BUTTON_R1) {
-            DAT_8006335c = 1;
+            menu_second_page_shown = 1;
         } else if (PRESSED & PAD_BUTTON_L1) {
-            DAT_8006335c = 0;
+            menu_second_page_shown = 0;
         }
         vs_pad_state.pads[0].pressed = 0;
         vs_pad_state.pads[1].pressed = 0;
@@ -1002,13 +1002,13 @@ void menu_creature_select_run(int player)
     cd_read_member(VS_ARCHIVE_CRT, 400, (u_long *)sp->state.creature_select.entries);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, buf);
-    copy_words((u32 *)&vs_menu_messages[1], (u32 *)&buf[1], 0x1500);
+    copy_words((u32 *)&vs_menu_messages[1], &buf[1], 0x1500);
     buf = (u_long *)((buf[0] + sizeof(*buf)) + (u8 *)buf);
     tim_load_images_at(buf + 1, &sp->item_font_vram, &sp->item_font_clut);
     DrawSync(0);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_SCREEN_MESSAGES, buf);
-    copy_words((u32 *)&vs_menu_messages[0], (u32 *)&buf[1], 0x1500);
+    copy_words((u32 *)&vs_menu_messages[0], &buf[1], 0x1500);
     buf = (u_long *)((buf[0] + sizeof(*buf)) + (u8 *)buf);
     tim_load_images_at(buf + 1, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -1047,12 +1047,12 @@ void menu_creature_select_run(int player)
     pos.vy = 124;
     vs_cd_state.load_cursor = buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, buf);
-    copy_words((u32 *)&vs_menu_messages[1], (u32 *)&buf[1], 0x1500);
+    copy_words((u32 *)&vs_menu_messages[1], &buf[1], 0x1500);
     tim = (u_long *)((u8 *)buf + vs_cd_state.load_buffer[0]);
     tim_load_images_at(tim + 2, &sp->item_font_vram, &sp->item_font_clut);
     DrawSync(0);
     cd_read_member(VS_ARCHIVE_STAT, 8, buf);
-    copy_words((u32 *)&vs_menu_messages[0], (u32 *)&buf[1], 0x1500);
+    copy_words((u32 *)&vs_menu_messages[0], &buf[1], 0x1500);
     tim = (u_long *)((u8 *)buf + vs_cd_state.load_buffer[0]);
     tim_load_images_at(tim + 2, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -1086,8 +1086,8 @@ ADDRESS(0x800193e8, 0x224)
 int item_request_any_available(int player)
 {
     int found = 0;
-    VsSaveVersus *mine = &saves[player].versus;
-    VsSaveVersus *other = &saves[~player & 1].versus;
+    StSaveVersus *mine = &saves[player].versus;
+    StSaveVersus *other = &saves[~player & 1].versus;
     int i;
 
     for (i = 0; i < 266; i++) {
@@ -1151,8 +1151,8 @@ void menu_item_request_run(int player)
     DVECTOR clut = {544, 502};
     DVECTOR pos;
     VsMenuScratch *sp = VS_MENU_SCRATCH;
-    VsSaveVersus *mine;
-    VsSaveVersus *other;
+    StSaveVersus *mine;
+    StSaveVersus *other;
     u_long *buf;
     s16 shown;
     s16 id;
@@ -1746,7 +1746,7 @@ int card_read_file_headers(void)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char path[32];
-    VsCardHeader header;
+    CardHeader header;
     int i, fd;
 
     i = sp->card->count;
@@ -1759,15 +1759,15 @@ int card_read_file_headers(void)
         lseek(fd, 0, SEEK_SET);
         if (read(fd, &header, 512) == -1)
             return -1;
-        (i + sp->card->files)->area = header.area;
-        (i + sp->card->files)->sp_total = header.sp_total;
-        (i + sp->card->files)->items_found = header.items_found;
+        (i + sp->card->files)->area = header.title.area;
+        (i + sp->card->files)->sp_total = header.title.sp_total;
+        (i + sp->card->files)->items_found = header.title.items_found;
         close(fd);
     }
     return 1;
 }
 
-/* The save file list: returns 1 with the chosen file in unk1C2, 0 on
+/* The save file list: returns 1 with the chosen file in file_row, 0 on
  * cancel. */
 ADDRESS(0x8001afcc, 0x348)
 int card_choose_file(int first)
@@ -1944,13 +1944,13 @@ int card_read_blocks(int fd, int offset, u8 *buf, int size)
 
 /* Loads the chosen save file into `save`: 1 on success, 0 on failure. */
 ADDRESS(0x8001b504, 0x34c)
-int card_load_game(VsSave *save)
+int card_load_game(StSaveData *save)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
-    VsSave *loaded;
+    StSaveData *loaded;
     char path[32];
-    VsCardHeader *dst;
-    VsCardHeader *header;
+    CardHeader *dst;
+    CardHeader *header;
     int tries = 3;
     int fd, sum, i;
     u16 count;
@@ -1993,7 +1993,7 @@ read:
         tries--;
         goto read;
     }
-    if (sum != header->data_sum) {
+    if (sum != header->title.data_sum) {
         if (!tries) {
             close(fd);
             sp->state.menu.half[0] = MSG_CARD_CORRUPTED;
@@ -2014,7 +2014,7 @@ read:
                 count++;
         }
     }
-    dst->items_found = count;
+    dst->title.items_found = count;
     free(header);
     return 1;
 }
@@ -2022,12 +2022,12 @@ read:
 /* Writes `save` to its card file, creating it first when asked: 1 on
  * success, 0 on failure. */
 ADDRESS(0x8001b850, 0x290)
-int card_save_game(VsSave *save)
+int card_save_game(StSaveData *save)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char number[3];
     char path[32];
-    VsCardHeader *header;
+    CardHeader *header;
     int tries = 3;
     int blocks = 2;
     int create;
@@ -2085,7 +2085,7 @@ write:
         lseek(fd, 0, SEEK_SET);
         goto write;
     }
-    header->data_sum = sum;
+    header->title.data_sum = sum;
     lseek(fd, 0, SEEK_SET);
     if (write(fd, header, 512) == -1) {
         if (!tries) {
@@ -2123,7 +2123,7 @@ void card_format(int port)
         (pad).pressed = 0;                                         \
     } while (0)
 
-int card_overwrite_player_save(VsSave *save);
+int card_overwrite_player_save(StSaveData *save);
 
 /*
  * The card screen of player `port`: loads its pictures, then steps
@@ -2152,7 +2152,7 @@ int card_screen_run(int mode, int port)
     gfx_setup_320x240();
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_MESSAGES, buf);
-    copy_words((u32 *)vs_menu_messages[0].offsets, (u32 *)(buf + 1), 0x1500);
+    copy_words((u32 *)vs_menu_messages[0].offsets, (buf + 1), 0x1500);
     buf = (u_long *)((u8 *)buf + (buf[0] + 4));
     tim_load_images_at(buf + 1, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -2279,7 +2279,7 @@ again:
         requested_item_2p = -1;
         requested_items[0] = -1;
         strcpy(save_file_names[port], sp->card->files[sp->file_row].name);
-        DAT_80063328[port] = sp->file_row;
+        save_source_rows[port] = sp->file_row;
         if (port == 0)
             save_loaded_1p = 1;
         else
@@ -2315,12 +2315,12 @@ done:
         face.vy = 124;
         vs_cd_state.load_cursor = menu_buf = vs_cd_state.load_buffer;
         cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, menu_buf);
-        copy_words((u32 *)vs_menu_messages[1].offsets, (u32 *)&menu_buf[1], 0x1500);
+        copy_words((u32 *)vs_menu_messages[1].offsets, &menu_buf[1], 0x1500);
         tim = (u_long *)((u8 *)menu_buf + vs_cd_state.load_buffer[0]);
         tim_load_images_at(tim + 2, &sp->item_font_vram, &sp->item_font_clut);
         DrawSync(0);
         cd_read_member(VS_ARCHIVE_STAT, 8, menu_buf);
-        copy_words((u32 *)vs_menu_messages[0].offsets, (u32 *)&menu_buf[1], 0x1500);
+        copy_words((u32 *)vs_menu_messages[0].offsets, &menu_buf[1], 0x1500);
         tim = (u_long *)((u8 *)menu_buf + vs_cd_state.load_buffer[0]);
         tim_load_images_at(tim + 2, &sp->message_font_vram, &sp->message_font_clut);
         DrawSync(0);
@@ -2349,12 +2349,12 @@ done:
  * there) is still declared ahead of `path` and never used.
  */
 ADDRESS(0x8001c378, 0x1b8)
-int card_overwrite_player_save(VsSave *save)
+int card_overwrite_player_save(StSaveData *save)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char number[3];
     char path[32];
-    VsCardHeader *header;
+    CardHeader *header;
     char *name;
     int tries = 3;
     int fd, sum;
@@ -2399,7 +2399,7 @@ write:
         lseek(fd, 0, SEEK_SET);
         goto write;
     }
-    header->data_sum = sum;
+    header->title.data_sum = sum;
     lseek(fd, 0, SEEK_SET);
     if (write(fd, header, 512) == -1) {
         if (!tries) {
@@ -2443,12 +2443,8 @@ int card_check_saves_changed(void)
  * from the loser; then writes both records back. Returns a bit per
  * player whose write failed.
  *
- * Not exact (frame size only, every instruction agrees): retail's frame is
- * 56 bytes with eight untouched bytes at sp+24, right after `zero`; this
- * build's is 48. The allocation matches, HI is not spilled and nothing is
- * caller-saved, so the slot is a declared local of up to 8 bytes that the
- * code never uses; no twin names it (an unused `char number[3];` as in
- * card_overwrite_player_save would make the function exact).
+ * The unused `number` (card_overwrite_player_save's) is retail's eight
+ * untouched bytes at sp+24, right after `zero`, in a 56-byte frame.
  */
 ADDRESS(0x8001c5e0, 0x2d8)
 int match_award_requested_item(int side, int again)
@@ -2457,8 +2453,9 @@ int match_award_requested_item(int side, int again)
     int failed = 0;
     u16 id = requested_items[side];
     char zero[2] = "\x82\x4f";
-    VsSaveVersus *win = &saves[side].versus;
-    VsSaveVersus *lose = &saves[1 - side].versus;
+    char number[3]; /* unused */
+    StSaveVersus *win = &saves[side].versus;
+    StSaveVersus *lose = &saves[1 - side].versus;
     int started = failed;
     u16 count;
     int i;
@@ -2467,19 +2464,19 @@ int match_award_requested_item(int side, int again)
         if (!(saves[side].collected_bits[id / 32] & (1 << (id % 32)))) {
             /* The count is reached through its own address (header + 0x40),
              * not as a member of the header element. */
-            count = *(u16 *)&save_headers[side].items_found + 1;
+            count = *(u16 *)&save_headers[side].title.items_found + 1;
             saves[side].items_found = count;
             if (count >= 100) {
-                save_headers[side].items_found_text[0] = zero[0];
-                save_headers[side].items_found_text[1] = zero[1] + count / 100 % 10;
+                save_headers[side].title.text[48] = zero[0];
+                save_headers[side].title.text[49] = zero[1] + count / 100 % 10;
             }
             if (count >= 10) {
-                save_headers[side].items_found_text[2] = zero[0];
-                save_headers[side].items_found_text[3] = zero[1] + count / 10 % 10;
+                save_headers[side].title.text[50] = zero[0];
+                save_headers[side].title.text[51] = zero[1] + count / 10 % 10;
             }
-            save_headers[side].items_found_text[4] = zero[0];
-            save_headers[side].items_found_text[5] = zero[1] + count % 10;
-            *(u16 *)&save_headers[side].items_found = count;
+            save_headers[side].title.text[52] = zero[0];
+            save_headers[side].title.text[53] = zero[1] + count % 10;
+            *(u16 *)&save_headers[side].title.items_found = count;
             saves[side].collected_bits[id / 32] |= 1 << (id % 32);
         }
         win->inventory_counts[id] = 1;

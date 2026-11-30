@@ -188,7 +188,7 @@ void menu_item_request_draw_details(int page)
         n = 0;
         k = 2;
         count = vis_table_c.types[id].attributes;
-        DAT_8006337a = 1;
+        ui_number_narrow = 1;
         for (i = 0, name_x = count_x; i < 4; i++) {
             int label_x;
             int value_x;
@@ -209,7 +209,7 @@ void menu_item_request_draw_details(int page)
             name_x += 70;
         }
     done:
-        DAT_8006337a = 0;
+        ui_number_narrow = 0;
         text_y += 60;
         ui_draw_text(VS_MESSAGE(501), count_x, text_y, &sp->style[0]);
         ui_draw_number(saves[1 - page].versus.item_durability[id] | DIGITS(3), count_x + 70, text_y,

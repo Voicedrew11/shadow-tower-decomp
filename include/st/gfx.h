@@ -1,6 +1,6 @@
 /*
  * ST.EXE graphics state at 0x8015d090 (world_state) and the functions of
- * src/st/view.c, render.c, gfx.c, prim.c, quad.c and fade.c. Unmodeled ranges stay opaque;
+ * src/st/view.c and src/st/render.c. Unmodeled ranges stay opaque;
  * address-derived names stay until behaviour is proven.
  */
 #ifndef ST_GFX_H
@@ -158,10 +158,13 @@ typedef struct {
     u_long *ot2_cur;
     StPacketBuffer packets[2];
     StPacketBuffer *packet; /* 0x8304 */
-    void *area_geometry[4]; /* 0x8308: primitive-pointer slots (func_80017c5c) */
+    void *area_geometry[4]; /* 0x8308: area model pointers: [0] the world model, [1] the
+                          * collision model (area_load_current_blocking; world_set_area_geometry) */
     void *unk8318;
     s32 vertex_face_counts[2];
-    s32 prim_count;      /* 0x8324: primitives added by quad_add_at_depth */
+    s32 prim_count;      /* 0x8324: primitives added this frame: quad_add_at_depth, the HUD
+                          * sprite/rect draws, and the model draws through ScratchPad.prim_count;
+                          * world_draw keeps it in ScratchPad.saved_prim_count */
     s32 prim_alloc_count; /* 0x8328: primitives allocated by quad_add_at_depth */
     s32 div_prim_count;
     s32 unk8330;
@@ -267,7 +270,7 @@ StTexAnim *texanim_find_free(void);
 int texanim_start(RECT *rect, int period, int step, int type, short area);
 void texanim_update(void);
 
-/* src/st/gfx.c */
+/* src/st/render.c: display modes and the frame */
 void gfx_init(void);
 void gfx_setup_640x480(void);
 void gfx_setup_640x240(void);
@@ -278,16 +281,16 @@ void gfx_draw_ot(void);
 void gfx_end_frame(void);
 void gfx_set_camera(VECTOR *pos, SVECTOR *rot);
 
-/* src/st/prim.c (the FT3 tint pair is declared with the other renderers'
- * in st/mesh.h) */
+/* src/st/render.c: model and area geometry helpers (the FT3 tint pair is
+ * declared with the other renderers' in st/mesh.h) */
 void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
 void func_80017c5c(u16 index, void *p);
-void func_80017c8c(u16 index, void *p);
+void world_set_area_geometry(u16 index, void *p);
 u_char *func_80017cb0(u16 offset);
 void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2);
 void lighting_load_gte(u32 t, int flags);
 
-/* src/st/quad.c */
+/* src/st/render.c: screen quads and the loading screen */
 void quad_draw_now(int x0, int y0, int x1, int y1, u8 u, u8 v, u8 w, u8 h, u8 semi,
                    u16 tpage, u16 clut, u8 r, u8 g, u8 b);
 void quad_add(int x0, int y0, int x1, int y1, int u, int v, int w, int h, u8 semi,
@@ -301,7 +304,7 @@ void quad_add_at_depth(int x0, int y0, int x1, int y1, int u, int v, int w, int 
                    int tpage, int clut, int r, int g, int b, int depth);
 void area_draw_entry_fade(void);
 
-/* src/st/fade.c */
+/* src/st/render.c: screen fades */
 void fade_draw_additive(void);
 void fade_draw_subtractive(void);
 void fade_add_color(int r, int g, int b, int scale, int mode);

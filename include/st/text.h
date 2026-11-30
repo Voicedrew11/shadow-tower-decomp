@@ -14,7 +14,7 @@
 extern u16 text_scroll_list;
 extern u16 DAT_800881a2;
 extern u16 text_scroll_mode;
-extern u16 number_narrow; /* set by menu_arrange_icons_draw around the grid columns */
+extern u16 ui_number_narrow; /* set by menu_arrange_icons_draw around the grid columns */
 
 /* The XA stream file of the talk being played (xa_talk.c); talk_draw_overlay
  * draws the talk picture opaque for files 5, 25 and 30. Owner unknown. */

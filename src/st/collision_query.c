@@ -12,8 +12,9 @@
 
 /*
  * Records the source the request resolved to (the viewer, table A entry
- * unk5C or table B entry unk64): its position, its horizontal distance
- * from `pos` and its two levels at unk44C0/unk44C2.
+ * creature_in_reach or table B entry object_in_reach): its position, its
+ * horizontal distance from `pos` and its radius and height (hit_body_radius,
+ * hit_body_height).
  */
 ADDRESS(0x800492f4, 0x250)
 void collision_locate_hit_body(VECTOR *pos)
@@ -49,7 +50,7 @@ void collision_locate_hit_body(VECTOR *pos)
         v->hit_body_position = b->position;
         n = b->flags;
         if (n & 0x10)
-            v->hit_body_radius = r->radius * b->unk48 >> 7;
+            v->hit_body_radius = r->radius * b->params.b[0] >> 7;
         else
             v->hit_body_radius = r->radius;
         vis_lists.hit_body_height = r->height;
@@ -59,7 +60,7 @@ void collision_locate_hit_body(VECTOR *pos)
 /*
  * Resolves the request by its kind bits (2: collision_test_map, 0x10: a table A
  * target, 0x40: creature_find_touching, 0x20: a table B entry, 0x80: a projectile)
- * with its height unk1E added for the duration; returns and records the
+ * with its height added for the duration; returns and records the
  * bits that hit.
  */
 ADDRESS(0x80049544, 0x184)
@@ -71,7 +72,7 @@ int collision_query(CollisionState *req)
         hits = collision_test_map(req);
     req->position.vy += req->height;
     if (req->tests & 0x10) {
-        if ((vis_lists.creature_in_reach = creature_find_in_reach(req, (req->tests & 0x400) ? 2 : 0)) != -1)
+        if ((vis_lists.creature_in_reach = creature_find_in_reach((CollisionRequest *)req, (req->tests & 0x400) ? 2 : 0)) != -1)
             hits |= 0x10;
     } else
         vis_lists.creature_in_reach = -1;
@@ -81,7 +82,7 @@ int collision_query(CollisionState *req)
     } else
         vis_lists.creature_touching = -1;
     if (req->tests & 0x20) {
-        if ((vis_lists.object_in_reach = object_find_in_reach(req)) != -1)
+        if ((vis_lists.object_in_reach = object_find_in_reach((CollisionRequest *)req)) != -1)
             hits |= 0x40;
     } else
         vis_lists.object_in_reach = -1;

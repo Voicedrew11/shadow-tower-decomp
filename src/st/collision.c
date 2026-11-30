@@ -294,7 +294,7 @@ void collision_test_triangles(VECTOR *pos, int kind)
 }
 
 /* collision_test_triangles for the parts' quads (vertex order 0, 1, 3, 2); its
- * floor-kind bit 0x800 is gated by bit 6 of unk47E0, not bit 0. */
+ * floor-kind bit 0x800 is gated by bit 6 of floor_kinds_off, not bit 0. */
 ADDRESS(0x80047884, 0x124c)
 void collision_test_quads(VECTOR *pos, int kind)
 {
@@ -657,7 +657,7 @@ heights:
     vis_lists.acid_surface_y = sp->acid_surface_y;
     vis_lists.ceiling_normal = sp->ceiling_normal;
     vis_lists.floor_normal = sp->floor_normal;
-    /* the wall normals: SVECTORs over vis_lists' unk8C and unk9C fields */
+    /* the wall normals: SVECTORs over vis_lists' wall_normal and low_wall_normal fields */
     vis_lists.wall_normal = sp->wall_normal;
     vis_lists.reach_wall_normal = sp->reach_wall_normal;
     vis_lists.low_wall_normal = sp->low_wall_normal;

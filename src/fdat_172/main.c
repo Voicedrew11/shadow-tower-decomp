@@ -249,7 +249,7 @@ void map_pick_creature_move(void)
 void map_pick_creature_move(void);
 
 /* The current entry's handler: entries below 56 other than kind 1 are kept
- * in range (unk03 3) until the item scene ran; then the animation steps as
+ * in range (visibility 3) until the item scene ran; then the animation steps as
  * creature_step_script does, kind 1 replaying animation 9 while entry 48 sleeps. */
 ADDRESS(0x801edbf8, 0x140)
 void map_step_creature(void)
@@ -299,7 +299,7 @@ void map_use_item_on_object(short id)
         req.speed = 0;
         req.height = 1600;
         req.heading = 0;
-        if (object_find_in_reach((CollisionState *)&req) == 12) {
+        if (object_find_in_reach(&req) == 12) {
             game_progress.item_use_result = 1;
             fdat_801edfd0 = 1;
         } else {
@@ -337,7 +337,7 @@ void map_slide_ground_item(void)
     item->depth_bias += 2;
 }
 
-/* Marks every active table A entry: unk36 0xfff and range bits 0xd. */
+/* Marks every active table A entry: fade 0xfff and range bits 0xd. */
 ADDRESS(0x801edef8, 0x50)
 void creatures_restart_fade_in(void)
 {

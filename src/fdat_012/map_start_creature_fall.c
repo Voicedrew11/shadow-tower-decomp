@@ -107,7 +107,7 @@ void map_start_creature_fall(Creature *e)
     c->prev_state = 2;
     c->area = 1;
     c->draw_flags = 0;
-    c->unk20 = info;
+    c->item_flags = info;
     distance = e->player_dist_xz;
     c->vertical_speed = 0;
     c->bounces = 0;

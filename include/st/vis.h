@@ -19,7 +19,9 @@
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
  * visible list. */
 /* The request fields CollisionState starts with, as a stack request (src/st/item.c,
- * ground_items_update in src/st/objects_ground_items.c). */
+ * ground_items_update in src/st/objects_ground_items.c); the reach finders
+ * (creature_find_in_reach, object_find_in_reach, ground_item_find_in_reach)
+ * read only these. */
 typedef struct {
     s32 tests;
     VECTOR position;
@@ -247,8 +249,8 @@ typedef struct Creature {
     u8 region;
     u8 zone;             /* 0x07: zone, 0xfd: the previous zone (creatures_bind_previous_zone) */
     u8 anim;             /* 0x08 */
-    u8 unk09;
-    u8 unk0A;
+    u8 vram_tag_count;   /* 0x09: the type's vram_tag_count (creatures_load); never read */
+    u8 unk0A;            /* 0x0a: creatures_load stores CreatureType.kind (u16) here, truncated; never read */
     u8 model_slot;       /* 0x0b: model slot - 128 */
     u8 vram_tag;         /* 0x0c: heap/VRAM tag: picks the texture column and CLUT row (creature_model_load) */
     u8 spawn_cost;       /* 0x0d: added to vis_table_a.spawn_cost_total while live */
@@ -416,12 +418,15 @@ typedef struct {
     SVECTOR rotation;    /* 0x34: rotation; vy is the yaw */
     SVECTOR scale;       /* 0x3c: scale */
     StAnimState anim_slot; /* 0x44: its animation state */
-    u8 unk48;            /* 0x48: sound kinds: area width (2048 units) */
-    u8 unk49;            /* 0x49: sound kinds: area depth */
-    /* 0x4a: by kind: a sound source's sound (src/st/objects.c) or the record
-     * swap and open state of a door (src/st/save.c) */
+    /* 0x48: the record's 8 parameter bytes, copied from the area file in one
+     * go (objects_load) and read by kind: a sound source's area and sound
+     * (src/st/objects.c), a door's speed, start state, record swap and lock
+     * (src/st/save.c), or the bytes other kinds keep (b, h, words; the
+     * three bytes from 0x48 are 0xffffff when unset) */
     union {
         struct {
+            u8 unk48;    /* 0x48: area width (2048 units) */
+            u8 unk49;    /* 0x49: area depth */
             u8 sound;    /* 0x4a: sound id */
             u8 volume;   /* 0x4b: volume */
             u8 fade_range; /* 0x4c: fade range */
@@ -429,11 +434,16 @@ typedef struct {
             u16 period;  /* 0x4e: repeat period */
         } snd;
         struct {
+            u8 unk48;    /* 0x48: swing step (x4 per frame) */
+            u8 unk49;    /* 0x49: start state: its anim unless bit 7, 0xf8..0xfe special */
             u16 block_a; /* 0x4a: first record of one swap range */
             u16 block_b; /* 0x4c: first record of the other */
             u8 n_blocks; /* 0x4e: records to swap */
             u8 lock;     /* 0x4f: key item - 272; 255 unlocked, 251/252 open from one side */
         } door;
+        u8 b[8];
+        u16 h[4];
+        u32 words[2];
     } params;
     /* 0x50: by kind: a sound source's timer and voice, a spawned part's
      * entry index and motion, or the bytes other kinds keep */
@@ -525,7 +535,8 @@ typedef struct {
     StAnimState anim_slot; /* 0x04: its animation state */
     VECTOR position;     /* 0x08: position */
     SVECTOR rotation;    /* 0x18: rotation; vy is the facing */
-    u16 unk20;           /* 0x20 */
+    u16 item_flags;      /* 0x20: the item type's flags; never read. ground_items_load copies
+                          * GroundItemFileEntry.unk02 instead, 0 in every placed retail entry */
     u8 state;            /* 0x22: state; 0 and 4 are not drawn */
     u8 prev_state;
     u8 draw_flags;       /* 0x24 */
@@ -573,7 +584,9 @@ typedef char CreatureTableSize[sizeof(CreatureTable) == 0x61d8 ? 1 : -1];
 typedef char AreaObjectRotationAt0x34[offsetof(AreaObject, rotation) == 0x34 ? 1 : -1];
 typedef char AreaObjectScaleAt0x3C[offsetof(AreaObject, scale) == 0x3c ? 1 : -1];
 typedef char AreaObjectAnimSlotAt0x44[offsetof(AreaObject, anim_slot) == 0x44 ? 1 : -1];
-typedef char AreaObjectUnk48At0x48[offsetof(AreaObject, unk48) == 0x48 ? 1 : -1];
+typedef char AreaObjectParamsAt0x48[offsetof(AreaObject, params) == 0x48 ? 1 : -1];
+typedef char AreaObjectSoundAt0x4A[offsetof(AreaObject, params.snd.sound) == 0x4a ? 1 : -1];
+typedef char AreaObjectDoorLockAt0x4F[offsetof(AreaObject, params.door.lock) == 0x4f ? 1 : -1];
 typedef char AreaObjectKindDataAt0x50[offsetof(AreaObject, kind_data) == 0x50 ? 1 : -1];
 typedef char AreaObjectVoiceAt0x54[offsetof(AreaObject, kind_data.snd.voice) == 0x54 ? 1 : -1];
 typedef char AreaObjectMotionAt0x52[offsetof(AreaObject, kind_data.part.motion) == 0x52 ? 1 : -1];
@@ -592,7 +605,7 @@ typedef char ItemTypeWeightAt0x24[offsetof(ItemType, weight) == 0x24 ? 1 : -1];
 typedef char ItemTypeSize[sizeof(ItemType) == 44 ? 1 : -1];
 typedef char GroundItemAnimSlotAt0x4[offsetof(GroundItem, anim_slot) == 0x4 ? 1 : -1];
 typedef char GroundItemRotationAt0x18[offsetof(GroundItem, rotation) == 0x18 ? 1 : -1];
-typedef char GroundItemUnk20At0x20[offsetof(GroundItem, unk20) == 0x20 ? 1 : -1];
+typedef char GroundItemItemFlagsAt0x20[offsetof(GroundItem, item_flags) == 0x20 ? 1 : -1];
 typedef char GroundItemSize[sizeof(GroundItem) == 48 ? 1 : -1];
 typedef char ItemTableTypesAt0x118[offsetof(ItemTable, types) == 0x118 ? 1 : -1];
 typedef char ItemTableEntriesAt0x3710[offsetof(ItemTable, entries) == 0x3710 ? 1 : -1];
@@ -621,9 +634,9 @@ void collision_transform_vertices(VECTOR *pos);
 void collision_test_triangles(VECTOR *pos, int kind);
 void collision_test_quads(VECTOR *pos, int kind);
 int collision_test_map(CollisionState *req);
-int creature_find_in_reach(CollisionState *req, int arg1);
+int creature_find_in_reach(CollisionRequest *req, int arg1);
 int creature_find_touching(CollisionState *req);
-int object_find_in_reach(CollisionState *req);
+int object_find_in_reach(CollisionRequest *req);
 /* src/st/player.c */
 int player_distance_in_reach(CollisionState *t);
 
@@ -721,7 +734,7 @@ void object_spawn_side_parts_alt(AreaObject *e, int arg);
 /* One 24-byte table C entry of an area file. */
 typedef struct {
     u16 item;            /* 0x00: ItemType index, 0xffff none */
-    u16 unk02;
+    u16 unk02;           /* 0x02: copied into GroundItem.item_flags; 0 in every placed retail entry */
     u8 cell_x;           /* 0x04..0x06: cell */
     u8 cell_y;
     u8 cell_z;
@@ -744,7 +757,7 @@ void player_warp_back(void);
 int item_is_uncollected(int id);
 void item_record_pickup(u16 *id);
 void ground_item_remove(GroundItem *c);
-int ground_item_find_in_reach(CollisionState *req, int unused);
+int ground_item_find_in_reach(CollisionRequest *req, int unused);
 
 /* 0x8005335c: no source yet. */
 void ground_item_pick_up(GroundItem *c, int arg1);

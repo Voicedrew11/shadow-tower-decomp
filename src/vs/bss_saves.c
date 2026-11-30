@@ -13,4 +13,4 @@
 #include <vs/card.h>
 
 DATA(0x801a0a80, 0x3b10, ".bss")
-VsSave saves[2];
+StSaveData saves[2];
