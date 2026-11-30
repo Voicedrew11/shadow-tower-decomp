@@ -148,7 +148,7 @@ AreaObject *object_alloc(int start, int n, int now)
         if (e->type == 0xffff)
             return e;
         if (now != -1) {
-            age = now - *(u16 *)&e->params.snd.fade_range;
+            age = now - e->params.h[2];
             if (age < 0)
                 age += 0x10000;
             if (oldest < age)
@@ -176,38 +176,38 @@ void objects_toggle_by_link_id(key)
         case 'T':
         case 0xa2:
         case 0xa3:
-            if (e->unk48 == key)
-                e->unk48 = 0xff;
+            if (e->params.b[0] == key)
+                e->params.b[0] = 0xff;
             break;
         case '_':
-            if (e->unk48 == key) {
+            if (e->params.b[0] == key) {
                 e->state = 1;
-                ((u8 *)&e->params.snd.period)[1] = ((u8 *)&e->params.snd.period)[1] == 0;
+                e->params.b[7] = e->params.b[7] == 0;
             }
             break;
         case 'X':
-            if (e->unk49 == key) {
+            if (e->params.b[1] == key) {
                 e->state = 1;
-                e->unk48 = e->unk48 == 0;
+                e->params.b[0] = e->params.b[0] == 0;
             }
             break;
         case 'Q':
-            if (e->params.snd.sound_flags == key)
-                e->unk48 = e->unk48 ? 0 : 0xff;
+            if (e->params.b[5] == key)
+                e->params.b[0] = e->params.b[0] ? 0 : 0xff;
             break;
         case 'R':
         case 'U':
         case 'Z':
-            if (((u8 *)&e->params.snd.period)[1] == key)
-                e->unk48 = e->unk48 ? 0 : 0xff;
+            if (e->params.b[7] == key)
+                e->params.b[0] = e->params.b[0] ? 0 : 0xff;
             break;
         case 'Y':
-            if (e->unk48 == key)
+            if (e->params.b[0] == key)
                 e->state = 1;
             break;
         case 'V':
-            if (e->params.snd.sound == key)
-                e->unk49 = e->unk49 ? 0 : 0xff;
+            if (e->params.b[2] == key)
+                e->params.b[1] = e->params.b[1] ? 0 : 0xff;
             break;
         }
         e++;
@@ -227,10 +227,10 @@ int object_try_key(AreaObject *e, int id)
     case OBJECT_KIND_GROUP_GATE:
         if (e->state != 0)
             return 0;
-        if (((u8 *)&e->params.snd.period)[1] >= 0xfe)
+        if (e->params.door.lock >= 0xfe)
             return 2;
-        if (((u8 *)&e->params.snd.period)[1] == id - DOOR_KEY_ITEM_BASE) {
-            ((u8 *)&e->params.snd.period)[1] = 0xff;
+        if (e->params.door.lock == id - DOOR_KEY_ITEM_BASE) {
+            e->params.door.lock = 0xff;
             return 1;
         }
         return 3;
@@ -312,9 +312,9 @@ int object_move_child(AreaObject *src, AreaObject *e, SVECTOR *from, SVECTOR *to
 
     switch (src->state) {
     case 0:
-        if (src->unk48 == 0xff)
+        if (src->params.b[0] == 0xff)
             return 0;
-        if (e->unk48 == 0)
+        if (e->params.b[0] == 0)
             src->kind_data.b[0] = 0;
         else
             src->kind_data.b[0] = steps - 1;
@@ -362,7 +362,7 @@ int object_move_child(AreaObject *src, AreaObject *e, SVECTOR *from, SVECTOR *to
         if (fade)
             e->anim_frame = 4095;
         if (area_state.loading == 0)
-            e->unk48 = 0xff;
+            e->params.b[0] = 0xff;
         src->state = 99;
         return 1;
     }
@@ -449,7 +449,7 @@ AreaObject *object_spawn_part(src, kind, state, arg3, size, angle, ox, oy, oz)
     int n;
 
     e->type = kind;
-    e->unk48 = 0;
+    e->params.b[0] = 0;
     e->block = src->block;
     e->kind = state;
     e->kind_data.part.h50 = arg3;
@@ -531,7 +531,7 @@ static SVECTOR object_sequence_push;
 #define B52(e) ((e)->kind_data.sb[2])
 
 /* The three bytes from 0x48 and from 0x50, 0xffffff when unset. */
-#define W48(e) (*(u_long *)&(e)->unk48 & 0xffffff)
+#define W48(e) ((e)->params.words[0] & 0xffffff)
 #define W50(e) ((e)->kind_data.words[0] & 0xffffff)
 
 /* Starts the entry's sound n (its record's sounds start at 208). */
@@ -589,7 +589,7 @@ void objects_update(void)
         switch (e->kind) {
         case OBJECT_KIND_DOOR:
         case OBJECT_KIND_MODEL_DOOR: {
-            int step = e->unk48;
+            int step = e->params.door.unk48;
             short speed = step;
 
             speed *= 4;
@@ -601,7 +601,7 @@ void objects_update(void)
                     else
                         e->visibility = 2;
                 }
-                if (e->unk49 >= 249 && e->unk49 <= 250 && e->player_dist_xz <= 8192)
+                if (e->params.door.unk49 >= 249 && e->params.door.unk49 <= 250 && e->player_dist_xz <= 8192)
                     e->state = 1;
                 break;
             case 1:
@@ -661,21 +661,21 @@ void objects_update(void)
                 }
                 break;
             case 2:
-                if (e->unk49 == 252 || e->unk49 == 250) {
+                if (e->params.door.unk49 == 252 || e->params.door.unk49 == 250) {
                     e->state = 255;
                     break;
                 }
                 if (e->player_dist_xz < 8192)
                     break;
-                if (!(e->unk49 & 0x80)) {
-                    e->anim = e->unk49 == 0;
+                if (!(e->params.door.unk49 & 0x80)) {
+                    e->anim = e->params.door.unk49 == 0;
                     e->anim_frame = 0;
                 }
                 e->state = 3;
                 SOUND(e, 208);
                 break;
             case 3:
-                if (e->unk49 & 0x80) {
+                if (e->params.door.unk49 & 0x80) {
                     if (step * 4 < e->anim_frame) {
                         e->anim_frame = (e->anim_frame - speed) & 0xfff;
                         break;
@@ -687,8 +687,8 @@ void objects_update(void)
                         break;
                     }
                     SWAP_RECORDS(e);
-                    if (!(e->unk49 & 0x80))
-                        e->anim = e->unk49;
+                    if (!(e->params.door.unk49 & 0x80))
+                        e->anim = e->params.door.unk49;
                 }
                 e->anim_frame = 0;
                 e->state = 0;
@@ -728,22 +728,22 @@ void objects_update(void)
         }
         case OBJECT_KIND_GATE:
         case OBJECT_KIND_ITEM_GATE: {
-            int step = e->unk48;
+            int step = e->params.door.unk48;
             short speed = step;
 
             speed *= 4;
             switch (e->state) {
             case 0:
                 if (e->kind == OBJECT_KIND_ITEM_GATE)
-                    ground_item_set_hidden(e->params.snd.fade_range, 0);
-                if (e->unk49 >= 249 && e->unk49 <= 250 && e->player_dist_xz <= 8192)
+                    ground_item_set_hidden(e->params.b[4], 0);
+                if (e->params.door.unk49 >= 249 && e->params.door.unk49 <= 250 && e->player_dist_xz <= 8192)
                     e->state = 1;
                 break;
             case 1:
                 if (e->anim_frame == 0 && e->anim_frame + step * 4 > 0) {
                     SOUND(e, 208);
                     if (e->kind == OBJECT_KIND_ITEM_GATE)
-                        ground_item_set_hidden(e->params.snd.fade_range, 1);
+                        ground_item_set_hidden(e->params.b[4], 1);
                 }
                 if (e->anim_frame < 3072 && speed + e->anim_frame >= 3072)
                     SOUND(e, 210);
@@ -755,23 +755,23 @@ void objects_update(void)
                 }
                 break;
             case 2:
-                if (e->unk49 == 252 || e->unk49 == 250) {
+                if (e->params.door.unk49 == 252 || e->params.door.unk49 == 250) {
                     e->state = 255;
                     break;
                 }
                 if (e->player_dist_xz < 8192)
                     break;
-                if (!(e->unk49 & 0x80)) {
-                    e->anim = e->unk49 == 0;
+                if (!(e->params.door.unk49 & 0x80)) {
+                    e->anim = e->params.door.unk49 == 0;
                     e->anim_frame = 0;
                 }
                 e->state = 3;
                 SOUND(e, 208);
                 break;
             case 3:
-                if (e->unk49 & 0x80) {
+                if (e->params.door.unk49 & 0x80) {
                     if (speed < e->anim_frame) {
-                        e->anim_frame = (e->anim_frame - e->unk48) & 0xfff;
+                        e->anim_frame = (e->anim_frame - e->params.door.unk48) & 0xfff;
                         break;
                     }
                 } else {
@@ -779,7 +779,7 @@ void objects_update(void)
                         e->anim_frame = (e->anim_frame + speed) & 0xfff;
                         break;
                     }
-                    e->anim = e->unk49;
+                    e->anim = e->params.door.unk49;
                 }
                 e->anim_frame = 0;
                 e->state = 0;
@@ -855,7 +855,7 @@ void objects_update(void)
             break;
         }
         case OBJECT_KIND_GROUP_GATE: {
-            int step = e->unk48;
+            int step = e->params.door.unk48;
             short speed = step;
             AreaObject *o;
             int j;
@@ -871,19 +871,19 @@ void objects_update(void)
                     e->anim_frame = (e->anim_frame + speed) & 0xfff;
                     break;
                 }
-                if (e->unk49 != 255 && e->unk49 != 252) {
+                if (e->params.door.unk49 != 255 && e->params.door.unk49 != 252) {
                     e->anim = 1;
                     e->anim_frame = 0;
                 }
                 e->state = 255;
-                if (e->params.snd.volume == 255)
+                if (e->params.b[3] == 255)
                     break;
-                group = e->params.snd.volume;
+                group = e->params.b[3];
                 for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
                     if ((o->kind == OBJECT_KIND_DOOR || o->kind == OBJECT_KIND_GATE)
                         && o->params.door.lock == group) {
                         if (o->state == 0) {
-                            o->unk49 = 252;
+                            o->params.door.unk49 = 252;
                             o->state = 1;
                             o->anim = 0;
                             o->anim_frame = 0;
@@ -902,18 +902,18 @@ void objects_update(void)
                     e->anim = 0;
                     e->anim_frame = 0;
                     e->state = 0;
-                    if (e->params.snd.volume == 255)
+                    if (e->params.b[3] == 255)
                         break;
-                    group = e->params.snd.volume;
+                    group = e->params.b[3];
                     for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
                         if (o->kind == OBJECT_KIND_DOOR && o->params.door.lock == group) {
                             if (o->state == 0) {
-                                o->unk49 = 252;
+                                o->params.door.unk49 = 252;
                                 o->state = 1;
                                 o->anim = 0;
                                 o->anim_frame = 0;
                             } else if (o->state == 255) {
-                                o->unk49 = 0;
+                                o->params.door.unk49 = 0;
                                 o->state = 3;
                                 o->anim = 1;
                                 o->anim_frame = 0;
@@ -966,19 +966,19 @@ void objects_update(void)
             break;
         case 4:
         case 8:
-            if (e->unk48)
-                e->unk48--;
-            if (e->player_dist_xz < e->scale.vx / 4 && e->unk48 == 0) {
+            if (e->params.b[0])
+                e->params.b[0]--;
+            if (e->player_dist_xz < e->scale.vx / 4 && e->params.b[0] == 0) {
                 if (e->kind == 4) {
                     memset(dmg, 0, 18);
                     dmg[3] = 180;
                     player_hit(dmg, 4096, 0, (long *)&e->position);
-                    e->unk48 = 20;
+                    e->params.b[0] = 20;
                 } else if (e->kind == 8) {
                     memset(dmg2, 0, 18);
                     dmg2[6] = 135;
                     player_hit(dmg2, 4096, 5120, (long *)&e->position);
-                    e->unk48 = 20;
+                    e->params.b[0] = 20;
                 }
             }
             if (e->state >= 5) {
@@ -1019,13 +1019,13 @@ void objects_update(void)
             object_spawn_forward_parts(e, (u16)(240 - i));
             break;
         case 6:
-            if (e->unk48)
-                e->unk48--;
-            if (e->player_dist_xz < e->scale.vx / 4 && e->unk48 == 0) {
+            if (e->params.b[0])
+                e->params.b[0]--;
+            if (e->player_dist_xz < e->scale.vx / 4 && e->params.b[0] == 0) {
                 memset(dmg, 0, 18);
                 dmg[3] = 100;
                 player_hit(dmg, 4096, 0, (long *)&e->position);
-                e->unk48 = 20;
+                e->params.b[0] = 20;
             }
             if (e->state >= 5) {
                 e->position = vis_table_b.entries[H50(e)].position;
@@ -1122,9 +1122,9 @@ void objects_update(void)
                 object_sequence_push.vz = 0;
             }
             vis_table_a.object_sequence_state = 4;
-            area_request_load(e->params.snd.sound_flags, e->params.snd.sound_flags, e->params.snd.sound_flags, e->params.snd.sound_flags,
-                          e->params.snd.sound_flags, (s8)B50(e), B52(e), B51(e), (s8)e->params.snd.volume,
-                          (s8)e->params.door.lock, (s8)e->params.snd.fade_range);
+            area_request_load(e->params.b[5], e->params.b[5], e->params.b[5], e->params.b[5],
+                          e->params.b[5], (s8)B50(e), B52(e), B51(e), (s8)e->params.b[3],
+                          (s8)e->params.b[7], (s8)e->params.b[4]);
             if (W48(e) != 0xffffff) {
                 vis_table_b.push_x = -object_sequence_push.vx * 2;
                 vis_table_b.push_z = -object_sequence_push.vz * 2;
@@ -1134,8 +1134,8 @@ void objects_update(void)
                 viewer.walk_velocity.vx = 0;
                 viewer.walk_velocity.vz = 0;
             }
-            if (e->params.door.n_blocks != 255) {
-                int yaw = e->params.door.n_blocks << 10;
+            if (e->params.b[6] != 255) {
+                int yaw = e->params.b[6] << 10;
 
                 viewer.view_rot.vy += yaw;
             }
@@ -1177,19 +1177,19 @@ void objects_update(void)
                 if (o->kind == e->kind)
                     B50(o) = 1;
             }
-            x = e->unk49 + 64;
-            y = e->params.snd.sound + 64;
-            z = e->params.snd.volume + 64;
+            x = e->params.b[1] + 64;
+            y = e->params.b[2] + 64;
+            z = e->params.b[3] + 64;
             play_warp_sound();
             fade_run_frames(2, 0, 0x1000, 0x100);
-            area = e->unk48;
+            area = e->params.b[0];
             lit = area;
             lit2 = area;
             do {
                 cd_wait_frame();
                 area_load_update();
             } while (area_state.loading != 0);
-            viewer.view_rot.vy = e->params.door.lock << 10;
+            viewer.view_rot.vy = e->params.b[7] << 10;
             viewer.view_rot.vx = 0;
             if (area != area_state.loaded_area) {
                 area_request_load(area, area, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
@@ -1206,9 +1206,9 @@ void objects_update(void)
             viewer.shake_yaw = 0;
             viewer.shake_pitch = 0;
             viewer.rotation = viewer.view_rot;
-            viewer.position.vx = (x << 12) + ((s8)e->params.snd.fade_range << 7);
-            viewer.position.vz = (z << 12) + ((s8)e->params.door.n_blocks << 7);
-            viewer.position.vy = (y << 12) + ((s8)e->params.snd.sound_flags << 7) - 1600;
+            viewer.position.vx = (x << 12) + ((s8)e->params.b[4] << 7);
+            viewer.position.vz = (z << 12) + ((s8)e->params.b[6] << 7);
+            viewer.position.vy = (y << 12) + ((s8)e->params.b[5] << 7) - 1600;
             viewer.submerged_acid = 0;
             viewer.submerged = 0;
             player_stop_motion();

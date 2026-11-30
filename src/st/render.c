@@ -561,10 +561,10 @@ void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2)
     ScratchPad *sp = SCRATCHPAD;
     u_char *base = sp->vertices;
 
-    sp->unk2C = (u_long *)(base + i0);
+    sp->unk2C.ptr = (u_long *)(base + i0);
     sp->unk30 = (u_long *)(base + i1);
     sp->vertex_out = (u_long *)(base + i2);
-    gte_ldsxy3(*sp->unk2C, *sp->unk30, *sp->vertex_out);
+    gte_ldsxy3(*sp->unk2C.ptr, *sp->unk30, *sp->vertex_out);
     gte_nclip();
     gte_stopz(&SCRATCHPAD->opz);
 }
@@ -2221,7 +2221,7 @@ void world_transform_parts(VECTOR *trans)
 /*
  * Projects each visible record's part vertices (RTPT in threes, then RTPS)
  * into the shared transformed-vertex buffer, with a depth-cue value from
- * the lighting's near/far depths (ScratchPad.depth_cue_near/unk68).
+ * the lighting's near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 /*
  * Not exact (same size, same instructions): retail keeps the unk38 copy
@@ -2429,8 +2429,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -2479,8 +2479,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -2619,8 +2619,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -2678,8 +2678,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C);
-                    gte_ldrgb(&sp->unk2C);
+                    gte_strgb(&sp->unk2C.rgb);
+                    gte_ldrgb(&sp->unk2C.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -3858,7 +3858,7 @@ void fade_add_color(int r, int g, int b, int scale, int mode)
 /*
  * Projects the current part's model-space vertices (RTPS) into the
  * transformed-vertex buffer, with a depth-cue value from the lighting's
- * near/far depths (ScratchPad.depth_cue_near/unk68).
+ * near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 #define MODEL_PROJECT(sp, out, in, n)                                          \
     while (n--) {                                                              \
@@ -4656,7 +4656,7 @@ void world_draw_objects(void)
             continue;
         case 31:
             /* A sound over a rectangle of the floor. */
-            if (player_in_cell_rect(e->position.vx >> 12, e->position.vz >> 12, e->unk48, e->unk49, 0x8000)) {
+            if (player_in_cell_rect(e->position.vx >> 12, e->position.vz >> 12, e->params.snd.unk48, e->params.snd.unk49, 0x8000)) {
                 if ((s32)(e->kind_data.snd.next_tick - now) >= 0)
                     continue;
                 if (e->params.snd.sound_flags & 2)
@@ -4665,12 +4665,12 @@ void world_draw_objects(void)
                     e->kind_data.snd.next_tick = now + (e->params.snd.period * 6 + (rand() >> 6));
                 else
                     e->kind_data.snd.next_tick = now + e->params.snd.period * 6;
-                range = e->unk48 << 11;
+                range = e->params.snd.unk48 << 11;
                 d = viewer.position.vx - (e->position.vx + range);
                 if (d < 0)
                     d = -d;
                 d = range - d;
-                range = e->unk49 << 11;
+                range = e->params.snd.unk49 << 11;
                 dz = viewer.position.vz - (e->position.vz + range);
                 if (dz < 0)
                     dz = -dz;
@@ -4710,7 +4710,7 @@ void world_draw_objects(void)
             break;
         case OBJECT_KIND_SOUND:
             /* A sound around a point. */
-            if (player_in_centred_rect(e->position.vx, e->position.vz, e->unk48 << 8, e->unk49 << 8, 0x8000)) {
+            if (player_in_centred_rect(e->position.vx, e->position.vz, e->params.snd.unk48 << 8, e->params.snd.unk49 << 8, 0x8000)) {
                 if ((s32)(e->kind_data.snd.next_tick - now) >= 0)
                     continue;
                 if (e->params.snd.sound_flags & 2)
@@ -4720,9 +4720,9 @@ void world_draw_objects(void)
                 else
                     e->kind_data.snd.next_tick = now + e->params.snd.period * 60;
                 {
-                    int inner = (e->unk48 << 7) - (e->params.snd.fade_range << 7);
+                    int inner = (e->params.snd.unk48 << 7) - (e->params.snd.fade_range << 7);
 
-                    range = e->unk48 << 7;
+                    range = e->params.snd.unk48 << 7;
                     if (e->player_dist_xz >= inner && range != inner)
                         volume = e->params.snd.volume * (range - e->player_dist_xz) / (range - inner);
                     else
@@ -8769,7 +8769,7 @@ void lighting_blend_back(StLightInit *init, StLight *light, short t)
     light->back.b = math_lerp(light->back.b, init->back.b, t);
 }
 
-/* Blends unk68, keeping unk6A at least 4096 beyond it. */
+/* Blends depth_cue_near, keeping depth_cue_far at least 4096 beyond it. */
 ADDRESS(0x800322f8, 0x60)
 void lighting_blend_near(StLightInit *init, StLight *light, short t)
 {
@@ -8778,7 +8778,7 @@ void lighting_blend_near(StLightInit *init, StLight *light, short t)
         light->depth_cue_far = light->depth_cue_near + 4096;
 }
 
-/* Blends unk6A, keeping unk68 at least 4096 below it. */
+/* Blends depth_cue_far, keeping depth_cue_near at least 4096 below it. */
 ADDRESS(0x80032358, 0x60)
 void lighting_blend_far(StLightInit *init, StLight *light, short t)
 {
@@ -8790,7 +8790,7 @@ void lighting_blend_far(StLightInit *init, StLight *light, short t)
 /*
  * Blends the parts of `init` that `flags` selects into the first 48
  * environments: 1 matrix 0, 2 the colour matrix, 4 the back colour,
- * 8 unk68, 0x10 unk6A.
+ * 8 depth_cue_near, 0x10 depth_cue_far.
  */
 ADDRESS(0x800323b8, 0x178)
 void lighting_blend(int flags, StLightInit *init, short t)
@@ -8839,12 +8839,12 @@ void lighting_blend(int flags, StLightInit *init, short t)
 /* Blends a back colour (no part when any component is 255) and the two
  * halfwords (none when 0xffff) into the environments. */
 ADDRESS(0x80032530, 0x94)
-void lighting_blend_back_ranges(r, g, b, unk68, unk6A, t)
+void lighting_blend_back_ranges(r, g, b, near, far, t)
 u8 r;
 u8 g;
 u8 b;
-int unk68;
-int unk6A;
+int near;
+int far;
 short t;
 {
     StLightInit init;
@@ -8856,12 +8856,12 @@ short t;
         init.back.g = g;
         init.back.b = b;
     }
-    if (unk68 != 0xffff) {
-        init.depth_cue_near = unk68;
+    if (near != 0xffff) {
+        init.depth_cue_near = near;
         flags |= 8;
     }
-    if (unk6A != 0xffff) {
-        init.depth_cue_far = unk6A;
+    if (far != 0xffff) {
+        init.depth_cue_far = far;
         flags |= 0x10;
     }
     lighting_blend(flags, &init, t);

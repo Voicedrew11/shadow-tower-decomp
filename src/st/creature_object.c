@@ -20,6 +20,6 @@ AreaObject *creature_alloc_object(Creature *e, int id)
 
     e->unk48.b.spawned_object = b - vis_table_b.entries + 106;
     b->type = id;
-    b->unk48 = 0;
+    b->params.b[0] = 0;
     return b;
 }

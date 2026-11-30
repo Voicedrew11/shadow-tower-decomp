@@ -590,7 +590,7 @@ ADDRESS(0x801ee610, 0x1c4)
 void map_take_equipment_raise_object(void)
 {
     AreaObject *d16 = &vis_table_b.entries[16];
-    u8 *speed = &d16->unk48;
+    u8 *speed = &d16->params.door.unk48;
     GroundItem *c28 = &vis_table_c.entries[28];
     Inventory *items = &inventory;
     ItemType *kind;
@@ -761,7 +761,7 @@ void map_open_object(void)
     d->kind = OBJECT_KIND_GATE;
     d->anim = 0;
     d->anim_frame = 0;
-    step = d->unk48 * 4;
+    step = d->params.door.unk48 * 4;
     do {
         if (d->anim_frame == 0)
             object_play_sound(d, d->type * 3 + 0xd0);

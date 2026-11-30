@@ -171,7 +171,7 @@ void player_examine(long *pos, SVECTOR *rot)
                     b->state = 1;
                     b->anim = 0;
                 }
-                if (b->state == 255 && b->unk49 != 252) {
+                if (b->state == 255 && b->params.door.unk49 != 252) {
                     b->state = 3;
                     b->anim = 1;
                 }
@@ -180,7 +180,7 @@ void player_examine(long *pos, SVECTOR *rot)
         case OBJECT_KIND_MESSAGE:
             d = (u16)(b->rotation.vy - b->player_heading) & 0xfff;
             if (d < 512 || d > 3584)
-                talk_show_message(b->unk48);
+                talk_show_message(b->params.b[0]);
             break;
         case OBJECT_KIND_HEALING:
             viewer.hp = viewer.max_hp;

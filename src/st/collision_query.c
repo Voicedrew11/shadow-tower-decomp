@@ -49,7 +49,7 @@ void collision_locate_hit_body(VECTOR *pos)
         v->hit_body_position = b->position;
         n = b->flags;
         if (n & 0x10)
-            v->hit_body_radius = r->radius * b->unk48 >> 7;
+            v->hit_body_radius = r->radius * b->params.b[0] >> 7;
         else
             v->hit_body_radius = r->radius;
         vis_lists.hit_body_height = r->height;
