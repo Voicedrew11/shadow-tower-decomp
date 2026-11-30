@@ -1,8 +1,8 @@
 /*
  * FDAT_092.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), its area handlers, the shared move
- * picker and entry handler (src/lib/fdat_creature_pick_move.inc,
+ * picker and entry handler (src/maps/common/creature_pick_move.c,
  * fdat_creature_step_script.inc)
  * and the gate scene's two parts. One object, because the picker's switch
  * table is 8-aligned after creature_run_script_command's in the same read-only run and

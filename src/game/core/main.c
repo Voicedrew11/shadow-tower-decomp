@@ -4,7 +4,7 @@
  * reader follow (WIP module). The unit is -G8: the "FN." file name is an
  * .sdata literal, and the heap words, defined elsewhere, get the absolute
  * lui pairs ASPSX gives small data it does not own. It ends at
- * game_load_start_file; the game loop follows in its own unit (src/st/loop.c).
+ * game_load_start_file; the game loop follows in its own unit (src/game/core/game_loop.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

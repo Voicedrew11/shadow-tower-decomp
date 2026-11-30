@@ -1,6 +1,6 @@
 /*
  * VS.EXE: jittered placement (WIP module). VS's copy of ST.EXE's
- * effect_jitter_offset (src/st/creature.c).
+ * effect_jitter_offset (src/game/creature/creature.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

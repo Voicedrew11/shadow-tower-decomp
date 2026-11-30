@@ -24,7 +24,7 @@
  * it is small data here and every access is an absolute lui pair. */
 #include <optxt/state.h>
 
-/* PSX.EXE's next-program byte and the mailbox byte after it (see src/psx/main.c). */
+/* PSX.EXE's next-program byte and the mailbox byte after it (see src/boot/main.c). */
 #define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
 #define MAILBOX_BYTE_1 ((u8 *)0x800103f1)
 /* PSX.EXE's program table index of ST.EXE. */

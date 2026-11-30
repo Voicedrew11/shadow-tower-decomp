@@ -1,6 +1,6 @@
 /*
  * FDAT_142.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), then its map handlers through its
  * own move picker. One object, because the picker's switch table is
  * 8-aligned after creature_run_script_command's in the same read-only run.

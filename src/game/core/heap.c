@@ -1,7 +1,7 @@
 /*
  * ST.EXE: block heap functions (wait, compact, initialise, allocate, header
  * accessors) and the malloc3 wrappers (WIP module). Split from
- * src/st/memory.c only because heap_find_free there is not exact.
+ * src/game/core/memory.c only because heap_find_free there is not exact.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

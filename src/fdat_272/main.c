@@ -1,6 +1,6 @@
 /*
  * FDAT_272.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
  * palette blend. One object: the blend reads map_update_events's RECT
  * initializer (cc1 pools one copy of equal constants), the read-only run

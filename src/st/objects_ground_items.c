@@ -1251,7 +1251,7 @@ void objects_update(void)
         vis_table_b.push_z = 0;
 }
 
-/* src/st/area_load.c: from here on its calls see the prototype. */
+/* src/game/area/area_load.c: from here on its calls see the prototype. */
 KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
                    u8 f5);
 

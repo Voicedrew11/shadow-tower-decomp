@@ -4,7 +4,7 @@
 /*
  * The FDAT.T map code overlays: ST.EXE loads one entry at 0x801eb560 (the
  * end of its bss) and calls through the handler table at its first byte.
- * Every overlay starts with the same 21 functions (src/lib/fdat_common.inc),
+ * Every overlay starts with the same 21 functions (src/maps/common/creature_commands.c),
  * spelled with their FDAT_002.BIN addresses; its own handlers follow.
  */
 #include <kf/lib/types.h>
@@ -35,7 +35,7 @@ void player_compute_derived_stats(int arg);
 void player_update_durability_warning(void);
 
 /*
- * ST.EXE's positional sound starters and player_hit (src/st/sound.c,
+ * ST.EXE's positional sound starters and player_hit (src/game/sound/sound.c,
  * src/st/player_damage.c). The overlays keep the voice the starters return
  * (Creature.voice, stored from $v0 after the call), which ST.EXE's own
  * st/funcs.h declares void; the overlay units therefore declare these here
@@ -45,7 +45,7 @@ int sound_play_at_range(int id, VECTOR *pos, short volume, int range, int fade, 
 int sound_play_at(int id, VECTOR *pos, short volume, int note);
 void player_hit(u16 *damage, u16 scale, u16 effect, long *from);
 
-/* src/lib/fdat_common.inc */
+/* src/maps/common/creature_commands.c */
 void creature_clear_contact_hit(Creature *e);
 void creature_start_script(Creature *e, int id);
 void creature_turn_toward(short angle, int step);
@@ -68,7 +68,7 @@ void creature_force_talk(Creature *e, int fixed, int arg2);
 void creature_spawn_now(Creature *e);
 void map_hook_none(void);
 
-/* The map handlers several overlays share (src/lib/fdat_creature_pick_move.inc
+/* The map handlers several overlays share (src/maps/common/creature_pick_move.c
  * and fdat_creature_step_script.inc), claimed at FDAT_002.BIN's addresses. */
 void creature_pick_move(void);
 void creature_step_script(void);

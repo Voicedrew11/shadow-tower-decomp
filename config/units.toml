@@ -529,7 +529,7 @@ image = "OPTXT.EXE"
 source = "src/units/optxt/state.c"
 profile = "probe-gcc272cdk-o2-g8"
 
-# VS.EXE: VS's own copies of ST.EXE functions (src/vs/); shared fragments in src/lib/.
+# VS.EXE: VS's own copies of ST.EXE functions (src/versus/); shared fragments in src/game/.
 # Every VS unit defines VS_EXE: a VS port shares its ST twin's name, and where
 # the port's signature differs, the ST header hides the ST prototype under it.
 

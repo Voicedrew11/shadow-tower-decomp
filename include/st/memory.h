@@ -1,5 +1,5 @@
 /*
- * ST.EXE memory helpers (src/st/memory.c): word/halfword copy and fill, the
+ * ST.EXE memory helpers (src/game/core/memory.c): word/halfword copy and fill, the
  * block heap whose blocks carry a 12-byte header, and the malloc3 wrappers.
  */
 #ifndef ST_MEMORY_H

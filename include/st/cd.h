@@ -1,8 +1,8 @@
 /*
  * ST.EXE CD state block at 0x80088200 (bss) and the CD functions that use
  * it: the frame wait, vsync counters and read-request ring callbacks
- * (src/st/cdreq.c), CD position helpers (src/st/cdpos.c), and the request
- * queue and archive file readers (src/st/cd.c). Field names stay
+ * (src/game/cd/cd_request.c), CD position helpers (src/game/cd/cd_wait.c), and the request
+ * queue and archive file readers (src/game/cd/cd_file.c). Field names stay
  * address-derived until their behaviour is proven.
  */
 #ifndef ST_CD_H
@@ -57,7 +57,7 @@ typedef struct {
     s16 stream_sectors;
     s16 stream_left;
     volatile u8 status; /* completion state the callbacks set; stores keep their own slot */
-    volatile u8 bank_step; /* bank requests (src/st/sound.c): load step; stores keep their own slot */
+    volatile u8 bank_step; /* bank requests (src/game/sound/sound.c): load step; stores keep their own slot */
     u8 unk12[2];
     CdlLOC read_loc; /* copied from loc as a read starts */
     CdlLOC loc;
@@ -143,7 +143,7 @@ typedef char StCdLoadingFileAt0xa6c[(offsetof(StCdState, loading_file) == 0xa6c)
 
 extern StCdState cd_state;
 
-/* src/st/cdreq.c */
+/* src/game/cd/cd_request.c */
 void cd_wait_frame(void);
 void vsync_wait_tick(void);
 void vsync_handler(void);
@@ -156,12 +156,12 @@ int int_to_bcd(u8 value);
 u32 cd_loc_to_sector(CdlLOC *pos);
 void cd_sector_to_loc(volatile CdlLOC *pos, u32 sector);
 
-/* src/st/cdpos.c */
+/* src/game/cd/cd_wait.c */
 void cd_loc_add_sectors(CdlLOC *pos, int offset, CdlLOC *out);
 void cd_wait_idle(void);
 void cd_request_wait_free(StCdRequest *request);
 
-/* src/st/cd.c */
+/* src/game/cd/cd_file.c */
 int cd_checksum_mismatch(u32 *data, int sectors);
 StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, void (*done)());
 int cd_archive_member_locate(int archive, int member, CdlLOC *loc);

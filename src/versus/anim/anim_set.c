@@ -159,14 +159,14 @@ void model_fixup_face_indices(Model *model)
  * animation slots (initialise, retire, free), a malloc wrapper and the
  * animation node lists: initialisation, key lookup, insertion, removal,
  * the node command interpreter and the block runner. The
- * list functions are ST.EXE's (src/lib/anim_list*.inc, shared with
+ * list functions are ST.EXE's (src/game/anim/anim_list*.c, shared with
  * src/st/render.c); the rest are VS's copies of ST.EXE's src/st/render.c
  * and anim_set.c functions. VS keeps anim_list_find_id further on in this
  * file.
  */
 
 /* VS's first copy of anim_register; the second is anim_register
- * (src/vs/anim_slots.c). */
+ * (src/versus/anim/anim_slots.c). */
 ADDRESS(0x80023764, 0x3c)
 void anim_set_register(u16 id, StAnimFile *file)
 {
@@ -309,7 +309,7 @@ void debug_print_matrix(MATRIX *m)
 
 /*
  * Animation record and list composition, ST.EXE's
- * (src/lib/anim_compose.inc, shared with src/st/anim_set.c).
+ * (src/game/anim/anim_compose.c, shared with src/game/anim/anim_set.c).
  */
 
 #include "../../game/anim/anim_compose.c"
@@ -609,7 +609,7 @@ void fighter_draw_skeletal(void)
 }
 
 /*
- * Node list lookup by id, ST.EXE's (src/lib/anim_list_find_id.inc,
+ * Node list lookup by id, ST.EXE's (src/game/anim/anim_list_find_id.c,
  * shared with src/st/anim.c), and a fighter's posed node vertex.
  */
 

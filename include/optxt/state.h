@@ -1,6 +1,6 @@
 /*
- * OPTXT.EXE: the opening's state word (src/optxt/state.c), shared with
- * src/optxt/main.c.
+ * OPTXT.EXE: the opening's state word (src/units/optxt/state.c), shared with
+ * src/frontend/opening/main.c.
  */
 #ifndef OPTXT_STATE_H
 #define OPTXT_STATE_H

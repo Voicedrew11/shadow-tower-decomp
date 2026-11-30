@@ -1,7 +1,7 @@
 /*
  * The first ten of the 21 functions every FDAT overlay starts with (shared
- * fragment): built by src/lib/fdat_common_a.c and included in place by the
- * fused overlay sources. The claims are FDAT_002.BIN's addresses.
+ * fragment), included in place by each overlay's main source. The claims
+ * are FDAT_002.BIN's addresses.
  */
 
 /* Clears the entry's contact_hit. */

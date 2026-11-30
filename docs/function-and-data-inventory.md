@@ -32,11 +32,11 @@ symbols or pretending that WIP names are original symbols:
 | 36 `FDAT_nnn.BIN` | 943 (23–37 each) | 0 | 943 |
 | **Total** | **4,021** | **2,087** | **1,934** |
 
-PSX.EXE `main` is reconstructed (`src/psx/main.c`) with its six data
+PSX.EXE `main` is reconstructed (`src/boot/main.c`) with its six data
 identities and reviewed relocations, STR.EXE's twenty game functions
-(`src/str/main.c`), TITLE.EXE's eighteen (`src/title/main.c`), OPTXT.EXE's
-eighteen (`src/optxt/main.c`, seventeen exact) and END.EXE's fifteen
-(`src/end/main.c`) with their data; every other game identity is
+(`src/frontend/movie/main.c`), TITLE.EXE's eighteen (`src/frontend/title/main.c`), OPTXT.EXE's
+eighteen (`src/frontend/opening/main.c`, seventeen exact) and END.EXE's fifteen
+(`src/frontend/ending/main.c`) with their data; every other game identity is
 address-only with a candidate signature from the static MIPS live-in
 heuristic (`kf inventory seed`). The tables are WIP, and the rules below
 say how they grew.

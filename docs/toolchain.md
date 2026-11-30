@@ -1,7 +1,7 @@
 # SDK and source-to-EXE toolchain
 
 The tools below were chosen by reproducing Shadow Tower's (`SLUS-00863`)
-retail bytes. `PSX.EXE` is rebuilt byte-identical from `src/psx/main.c`
+retail bytes. `PSX.EXE` is rebuilt byte-identical from `src/boot/main.c`
 (see [executable linking](executable-linking.md)). That proves this chain
 can produce the retail program; it does not prove these are the binaries
 FromSoftware ran. Where a fact is only a probe, it says so.

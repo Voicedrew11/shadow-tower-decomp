@@ -1,7 +1,7 @@
 /*
  * VS.EXE: stopping the drive, opening an archive, resetting the CD request
  * ring and a random particle offset (WIP module). The first two are VS's
- * copies of ST.EXE's cd_stop_drive and cd_archive_open (src/st/cd.c).
+ * copies of ST.EXE's cd_stop_drive and cd_archive_open (src/game/cd/cd_file.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

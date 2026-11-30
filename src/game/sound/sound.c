@@ -2,7 +2,7 @@
  * ST.EXE: the sound module (WIP, 0x80057b48..0x8005850c): the fixed sound
  * effects, the sound system's start and stop, the positional and plain
  * sound players over the sound state block (sound_state). Its key-off and
- * VAB bank loads continue in src/st/sound_bank.c.
+ * VAB bank loads continue in src/game/sound/sound_bank.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

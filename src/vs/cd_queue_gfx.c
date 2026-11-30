@@ -1,7 +1,7 @@
 /*
  * VS.EXE: the frame wait, the CD read-request ring callbacks, the request
  * queue and archive member lookup, the frame buffer swap and the VRAM
- * clear (WIP module). VS's copies of ST.EXE functions from src/st/cdreq.c,
+ * clear (WIP module). VS's copies of ST.EXE functions from src/game/cd/cd_request.c,
  * cdpos.c, cd.c, gfx.c and ui.c; VS keeps a second copy of the ring
  * callbacks in src/vs/cd_read.c.
  */

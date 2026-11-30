@@ -23,31 +23,31 @@ int cd_archive_member_locate(int archive, int member, CdlLOC *loc); /* ST cd_arc
 void gfx_flip(void);                 /* ST gfx_flip */
 void gfx_draw_ot(void);                 /* ST gfx_draw_ot */
 
-/* src/vs/anim_set.c */
+/* src/versus/anim/anim_set.c */
 void anim_set_free(struct StAnimSet *set);
 void anim_sets_free_all(void);
 void *mem_alloc_main_ram(u32 size);           /* ST mem_alloc_checked */
 void anim_set_alloc(struct StAnimSet **out);
 
-/* src/vs/anim_set.c */
+/* src/versus/anim/anim_set.c */
 int anim_set_pose(struct StAnimSet **setp, int id, int clip, u_long frame); /* ST anim_prepare_any + anim_set_pose */
 
-/* src/vs/anim_slots.c */
+/* src/versus/anim/anim_slots.c */
 int anim_pose(struct StAnimSlot **slotp, int id, int clip, int frame); /* ST anim_prepare + anim_pose */
 
-/* src/vs/model_mirror.c */
+/* src/versus/model/model_mirror.c */
 void model_draw_mirrored(void);
 
-/* src/vs/anim_vertices.c */
+/* src/versus/anim/anim_vertices.c */
 void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count); /* ST vertices_sub */
 
-/* The second renderer set (src/vs/mesh.c). */
+/* The second renderer set (src/versus/model/mesh.c). */
 void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot);
 void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot);
 void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot);
 void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot);
 
-/* src/vs/sparks_burst.c */
+/* src/versus/effect/sparks_burst.c */
 void sparks_start_burst(int n);
 
 /* src/vs/cd_read.c */
@@ -65,26 +65,26 @@ int cd_checksum_mismatch(u32 *data, int sectors); /* ST cd_checksum_mismatch */
 void cd_read_sectors(CdlLOC *loc, u_long *buf, int sectors); /* ST cd_read_sectors */
 void cd_read_file_extent(u_long *buf, StFileExtent *file, u32 size); /* ST cd_read_file_extent */
 
-/* src/vs/cd_archive.c */
+/* src/versus/cd/cd_archive.c */
 void cd_stop_drive(void);                 /* ST cd_stop_drive */
 void cd_archive_open(u16 archive, char *name); /* ST cd_archive_open */
 
 /* src/vs/main.c */
 void tim_load_images_at(u_long *data, DVECTOR *pos, DVECTOR *clut_pos);
 
-/* src/vs/anim_set.c */
+/* src/versus/anim/anim_set.c */
 void *mem_alloc_main_ram(u32 size);            /* malloc, NULL outside main RAM */
 
-/* src/vs/tim_load_async.c */
+/* src/versus/gfx/tim_async.c */
 int cd_queue_busy(void);
 
 /* src/vs/cd_queue_gfx.c */
 void clear_vram(void);
 
-/* src/vs/cd_archive.c */
+/* src/versus/cd/cd_archive.c */
 void cd_init(void);
 
-/* src/vs/mesh.c */
+/* src/versus/model/mesh.c */
 void mesh_draw_part_nccs(u_short part);
 
 /* VS main module callees (src/vs/main.c). */
@@ -94,17 +94,17 @@ void tim_load_images_shifted(u_long *data, int page, int clut_y);  /* src/vs/mai
 void fighter_offset_textures(int id);                              /* src/vs/main.c */
 void pad_clear_input(void);                                /* src/vs/main.c */
 int card_check_saves_changed(void);                                 /* src/vs/menu.c */
-void anim_set_register(u16 id, StAnimFile *file);            /* src/vs/anim_set.c */
-void anim_register(u16 id, StAnimFile *file);            /* src/vs/anim_slots.c */
-void model_fixup_face_indices(Model *model);                       /* src/vs/anim_set.c */
+void anim_set_register(u16 id, StAnimFile *file);            /* src/versus/anim/anim_set.c */
+void anim_register(u16 id, StAnimFile *file);            /* src/versus/anim/anim_slots.c */
+void model_fixup_face_indices(Model *model);                       /* src/versus/anim/anim_set.c */
 int load_file(u_long *buf, char *name, u32 size);    /* src/vs/cd_read.c */
 void rcnt2_handler(void);                                /* src/vs/main.c */
 void vsync_handler(void);                                /* src/vs/main.c */
 void sound_init(void);                                /* src/vs/main.c */
 void cd_open_vs_archives(void);                                /* src/vs/main.c */
-void load_menu_sound_bank(void);                                /* src/vs/menu_sound.c */
-void gfx_setup_320x240(void);                                /* src/vs/gfx_setup.c */
-void gfx_setup_640x240(void);                                /* src/vs/gfx_setup.c */
+void load_menu_sound_bank(void);                                /* src/versus/sound/menu_sound.c */
+void gfx_setup_320x240(void);                                /* src/versus/gfx/display.c */
+void gfx_setup_640x240(void);                                /* src/versus/gfx/display.c */
 int menu_vs_setup_run(void);                                 /* not reconstructed */
 int match_award_requested_item(int won, int again);                   /* not reconstructed */
 void gfx_init(void);                                /* src/vs/main.c */
@@ -118,15 +118,15 @@ void xa_cue_bgm(int channel);                         /* src/vs/main.c */
 void fighter_set_semi_trans(int id, int mode);                    /* src/vs/main.c */
 void debug_pan_display(void);                                /* src/vs/main.c */
 void fighters_play_anim_sounds(void);                                /* src/vs/main.c */
-void sparks_clear_all(void);                                /* src/vs/sparks_clear.c */
-int fighters_push_apart(void);                                 /* src/vs/fighter_push.c */
-int fighter_is_out_of_bounds(int id);                               /* src/vs/fighter_damage.c */
+void sparks_clear_all(void);                                /* src/versus/effect/sparks_clear.c */
+int fighters_push_apart(void);                                 /* src/versus/fighter/fighter_push.c */
+int fighter_is_out_of_bounds(int id);                               /* src/versus/fighter/fighter_damage.c */
 void effects_clear(void);                                /* src/vs/effect_spawn_run.c */
 void effects_run(void);                                /* src/vs/effect_spawn_run.c */
 void fighter_update(int id);                              /* not reconstructed */
 int effect_attack_move(int arg0, u_long height, int spin);    /* src/vs/effect_spawn_run.c */
-void fighter_apply_attack_hit(u8 id, u8 attack);                    /* src/vs/fighter_damage.c */
-void anim_set_node_vertex(int id, int node, int index, VECTOR *out); /* src/vs/anim_set.c */
-int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out); /* src/vs/anim_get_vertex.c */
+void fighter_apply_attack_hit(u8 id, u8 attack);                    /* src/versus/fighter/fighter_damage.c */
+void anim_set_node_vertex(int id, int node, int index, VECTOR *out); /* src/versus/anim/anim_set.c */
+int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out); /* src/versus/anim/anim_get_vertex.c */
 
 #endif

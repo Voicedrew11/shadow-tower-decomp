@@ -1,6 +1,6 @@
 /*
- * ST.EXE main, shutdown and FN. table reader (src/st/main.c) and the game
- * loop (src/st/loop.c).
+ * ST.EXE main, shutdown and FN. table reader (src/game/core/main.c) and the game
+ * loop (src/game/core/game_loop.c).
  */
 #ifndef ST_MAIN_H
 #define ST_MAIN_H

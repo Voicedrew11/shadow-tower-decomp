@@ -26,7 +26,7 @@
 /*
  * A full-screen semi-transparent overlay.
  */
-/* src/vs/mesh.c's part renderer, called here without a
+/* src/versus/model/mesh.c's part renderer, called here without a
  * prototype: retail passes the int part number unconverted. */
 void mesh_draw_part_nccs();
 
@@ -704,9 +704,9 @@ void hud_draw_round_banner(int kind, int level, int size);
 void hud_draw_gauges(int level);                           /* below */
 void hud_draw_round_wins(int phase, int scale);
 void hud_draw_fighter_names(int level);                           /* below */
-void fighter_draw_skeletal(void);                                /* src/vs/anim_set.c */
-void fighter_draw_vertex_anim(void);                                /* src/vs/fighter_vertex_anim.c */
-void fighter_draw_shadow(int n, int scale);                    /* src/vs/fighter_shadow.c */
+void fighter_draw_skeletal(void);                                /* src/versus/anim/anim_set.c */
+void fighter_draw_vertex_anim(void);                                /* src/versus/fighter/fighter_vertex_anim.c */
+void fighter_draw_shadow(int n, int scale);                    /* src/versus/fighter/fighter_shadow.c */
 
 /* x, or 0 when it is negative. */
 #define FLOOR0(x) ((x) < 0 ? 0 : (x))

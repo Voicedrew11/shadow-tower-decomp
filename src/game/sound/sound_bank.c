@@ -1,7 +1,7 @@
 /*
  * ST.EXE: sound key-off and the VAB bank loads that run through the CD
  * request ring (WIP module, 0x8005850c..0x80058c04). It continues
- * src/st/sound.c, which ends at the non-exact sound_key_on so that these
+ * src/game/sound/sound.c, which ends at the non-exact sound_key_on so that these
  * functions keep their retail offsets in their own unit.
  */
 #include <kf/lib/address.h>

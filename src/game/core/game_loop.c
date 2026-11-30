@@ -2,7 +2,7 @@
  * ST.EXE: the game loop, which returns to PSX.EXE with the next program
  * (WIP module). Its unit is -G8: the loop reads its exit word $gp-relative
  * and copies the clear RECT from an .sdata literal. It is split from
- * src/st/main.c only because game_load_start_file there is not exact.
+ * src/game/core/main.c only because game_load_start_file there is not exact.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

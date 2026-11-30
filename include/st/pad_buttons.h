@@ -4,7 +4,7 @@
  * bit per button in the controller's own order. These are not LIBETC.H's
  * PADLup.. bits, which use PadRead()'s layout.
  *
- * Evidence: pad_set_default_buttons (src/st/pad.c) assigns the twelve actions
+ * Evidence: pad_set_default_buttons (src/game/input/pad.c) assigns the twelve actions
  * these defaults in the order of the button configuration screen's labels
  * (STAT.T member 0 messages 209..220: forward, back, left turn, right turn,
  * move left, move right, look up, look down, right hand, left hand, event,

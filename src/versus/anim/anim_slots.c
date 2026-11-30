@@ -1,5 +1,5 @@
 /*
- * VS.EXE: clip key lookup, ST.EXE's (src/lib/anim_find_key.inc, shared
+ * VS.EXE: clip key lookup, ST.EXE's (src/game/anim/anim_find_key.c, shared
  * with src/st/anim.c), VS's second copy of anim_register and its
  * vertex-animation slot release (WIP module).
  */

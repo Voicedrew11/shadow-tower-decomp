@@ -32,7 +32,7 @@ extern VsSoundBank sound_banks[2];
 extern char seq_attr_table[];
 extern char voice_status[24];
 
-/* src/vs/menu_sound.c: the menu sound effects (SsUtKeyOn tones 11-14). */
+/* src/versus/sound/menu_sound.c: the menu sound effects (SsUtKeyOn tones 11-14). */
 void play_cursor_sound(void);
 void play_cancel_sound(void);
 void play_refuse_sound(void);

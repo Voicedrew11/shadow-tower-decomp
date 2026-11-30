@@ -17,7 +17,7 @@
 #include <st/area.h>
 #include <st/funcs.h>
 
-/* The unit z vector vector_from_angles_zyx turns (src/st/math.c). */
+/* The unit z vector vector_from_angles_zyx turns (src/game/math/math.c). */
 DATA(0x8008809c, 0x8, ".sdata")
 SVECTOR unit_vector_z = {0, 0, 4096, 0};
 

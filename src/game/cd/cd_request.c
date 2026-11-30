@@ -1,6 +1,6 @@
 /*
  * ST.EXE: the frame wait, the vsync counters, the CD read-request ring
- * callbacks and BCD/CD position helpers (WIP module). src/st/cdpos.c
+ * callbacks and BCD/CD position helpers (WIP module). src/game/cd/cd_wait.c
  * continues it: the two were split while cd_sector_to_loc was not exact.
  */
 #include <kf/lib/address.h>

@@ -155,7 +155,7 @@ the island report and the README executable block.
 
 ## PSX.EXE
 
-`src/psx/main.c` reconstructs `main` (`0x80010068`, `0xe8` bytes): it
+`src/boot/main.c` reconstructs `main` (`0x80010068`, `0xe8` bytes): it
 loads `cdrom:<NAME>.EXE;1` with the BIOS `Load`, clears the EXEC stack
 fields, calls `Exec`, then reads the next program's index from the byte at
 `0x800103f0`. With the `probe-gcc272cdk-o2-g8` profile and the link above,
@@ -186,7 +186,7 @@ identities are admitted.
 
 ## END.EXE
 
-`src/end/main.c` reconstructs END.EXE's fifteen game functions as one unit
+`src/frontend/ending/main.c` reconstructs END.EXE's fifteen game functions as one unit
 (`probe-gcc272cdk-o2-g8`); with the `IMAGE_LINKS` entry above the whole
 129,024-byte file equals retail. The link confirmed these placement rules for
 PSYLINK 2.73D:
@@ -204,7 +204,7 @@ PSYLINK 2.73D:
 
 ## STR.EXE
 
-`src/str/main.c` reconstructs STR.EXE's twenty game functions as one unit
+`src/frontend/movie/main.c` reconstructs STR.EXE's twenty game functions as one unit
 (`probe-gcc272cdk-o2-g8`); with the `IMAGE_LINKS` entry above the whole
 141,312-byte file equals retail. It is END.EXE's closest relative: the same
 movie player (24-bit only, with a global end frame) and CD helpers, plus a
@@ -259,7 +259,7 @@ all inside the one non-exact function `world_project_parts` (`0x8001cee8`-
   two.
 - Seven read-only words after the last unit's switch tables
   (`0x80013974`-`0x8001398f`) are defined by a data-only unit linked last
-  (`src/st/rdata_bss_bounds.c`) as `const` pointers: `_bss_org`,
+  (`src/units/st/rdata_bss_bounds.c`) as `const` pointers: `_bss_org`,
   `_bss_orgend` three times, `_bss_orgend + 0x84` (past the overlay's id
   word and handler table) and `_bss_orgend + 0x43e0` twice (the extent of
   `FDAT_272.BIN` with its bss, the largest overlay). `main` places the heap
@@ -270,7 +270,7 @@ all inside the one non-exact function `world_project_parts` (`0x8001cee8`-
 
 ## TITLE.EXE
 
-`src/title/main.c` reconstructs TITLE.EXE's eighteen game functions as one
+`src/frontend/title/main.c` reconstructs TITLE.EXE's eighteen game functions as one
 unit (`probe-gcc272cdk-o2-g8`); with its `IMAGE_LINKS` entry the whole
 96,256-byte file equals retail. TITLE.EXE alone loads at `0x80012000`.
 `main` loads `\ST\TITLE\TITLE.MIC`, streams `\ST\TITLE\TITLE.XA` and runs
@@ -295,8 +295,8 @@ game candidates (LIBSND, LIBSPU and LIBPAD members; see
 
 ## OPTXT.EXE
 
-`src/optxt/main.c` reconstructs OPTXT.EXE's eighteen game functions as one
-unit (`probe-gcc272cdk-o2-g8`) and `src/optxt/state.c` defines the opening's
+`src/frontend/opening/main.c` reconstructs OPTXT.EXE's eighteen game functions as one
+unit (`probe-gcc272cdk-o2-g8`) and `src/units/optxt/state.c` defines the opening's
 state word; with the `IMAGE_LINKS` entry above the whole 61,440-byte file
 equals retail. The link confirmed the END.EXE rules above and these:
 
@@ -310,7 +310,7 @@ equals retail. The link confirmed the END.EXE rules above and these:
   is read and written only with absolute `lui` pairs, which no symbol of the
   unit gets: ASPSX sees a unit's own small data before its text and
   addresses it through `$gp`. It is an `int` global of another object
-  (`src/optxt/state.c`): `main.c` only declares it, and PSYLINK places the
+  (`src/units/optxt/state.c`): `main.c` only declares it, and PSYLINK places the
   small COMMON at the end of `.sbss`, after `main.c`'s statics.
 
 ## VS.EXE
@@ -336,7 +336,7 @@ established:
 - The bss group starts at `0x80063300`, the next eight-byte boundary after
   at least five more bytes of zero, unreferenced `.sdata` past the last
   literal at `0x800632f3`; a data-only unit linked last holds two zero
-  words there (`src/vs/sdata_zero_words.c`).
+  words there (`src/units/vs/sdata_zero_words.c`).
 
 ## PS-X EXE header
 

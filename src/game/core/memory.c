@@ -2,7 +2,7 @@
  * ST.EXE: word/halfword copy and fill helpers and the first block heap
  * functions: merge, release and search (WIP module). The module ends at
  * heap_find_free, which is not exact, so that the heap functions after it
- * keep their retail offsets in their own unit (src/st/heap.c).
+ * keep their retail offsets in their own unit (src/game/core/heap.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

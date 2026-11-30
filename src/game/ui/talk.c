@@ -2,7 +2,7 @@
  * ST.EXE: XA voice stream wait and stop, the still images shown with the
  * streams, and the table A entry talk sequence (WIP module,
  * 0x800541f4..0x800549c8; xa_ready_callback/xa_start_stream open the file in
- * src/st/xa.c). -G8: the store to the 2-byte extern talk_stream_file is the
+ * src/game/sound/xa.c). -G8: the store to the 2-byte extern talk_stream_file is the
  * assembler's lui $at form.
  */
 #include <kf/lib/address.h>

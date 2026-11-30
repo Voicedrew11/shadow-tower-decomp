@@ -1,6 +1,6 @@
 /*
  * VS.EXE: emitting from the current effect, slot allocation and slot
- * presets (WIP module). VS's copies of ST.EXE's src/st/effect.c functions.
+ * presets (WIP module). VS's copies of ST.EXE's src/game/effect/effect.c functions.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

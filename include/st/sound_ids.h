@@ -1,5 +1,5 @@
 /*
- * ST.EXE fixed sound effect ids (sound_play, src/st/sound.c): voices of the
+ * ST.EXE fixed sound effect ids (sound_play, src/game/sound/sound.c): voices of the
  * common sound bank. Named by the code that plays them; ids not listed
  * stay numeric.
  */
