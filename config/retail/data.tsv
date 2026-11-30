@@ -264,7 +264,7 @@ ST.EXE	0x80087f84	0x77784	0x4	defined	proven	DAT_80087f84	s32	src/st/render.c st
 ST.EXE	0x80087f88	0x77788	0x8c	unclassified	coverage-gap			payload-complement	may contain missed code, tables, constants, padding, or writable data
 ST.EXE	0x80088014	0x77814	0x4	defined	proven	DAT_80088014	u32	retail-layout;src/st/render.c st.render	unreferenced zero .sdata word between st.render's literals (to 0x80088013) and the effect script's (0x80088018)
 ST.EXE	0x80088018	0x77818	0x24	unclassified	coverage-gap			payload-complement	may contain missed code, tables, constants, padding, or writable data
-ST.EXE	0x8008803c	0x7783c	0x2	defined	proven	vertical_speed_pitch	s16	asm;src/st/player.c st.player	$gp+0x17c .sdata halfword player_update_motion halves each frame
+ST.EXE	0x8008803c	0x7783c	0x2	defined	proven	vertical_speed_pitch	s16	asm;src/game/player/player_motion.c st.player	$gp+0x17c .sdata halfword player_update_motion halves each frame
 ST.EXE	0x8008803e	0x7783e	0x12	unclassified	coverage-gap			payload-complement	may contain missed code, tables, constants, padding, or writable data
 ST.EXE	0x80088050	0x77850	0x4	defined	proven	guard_sound_frame	s32	asm;band J	small-data word player_enter_hurt_state compares with viewer+0x23c; .sdata after player_swap_hand_items constants
 ST.EXE	0x80088054	0x77854	0x48	unclassified	coverage-gap			payload-complement	may contain missed code, tables, constants, padding, or writable data

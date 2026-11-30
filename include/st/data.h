@@ -127,7 +127,7 @@ typedef struct {
     u16 items_found;
     u8 card_screen_done;
     u8 save_warp_request; /* 0x2b: cleared after the warp player_warp_to_save_point runs */
-    u32 status_flags;    /* 0x2c: flag bits the HUD shows (hud_update); status flags (src/st/player.c) */
+    u32 status_flags;    /* 0x2c: flag bits the HUD shows (hud_update); status flags (src/units/st/player.c) */
     u16 creatures_killed; /* 0x30 */
     u8 unk32;
     u8 play_frames; /* incremented every vsync, wraps at 60 */

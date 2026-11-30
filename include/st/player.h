@@ -1,5 +1,5 @@
 /*
- * ST.EXE player state functions (src/st/player.c, WIP module): the
+ * ST.EXE player state functions (src/units/st/player.c, WIP module): the
  * viewer block's hit points, status timers, equipment bonuses and
  * durability, damage and its screen shake, the equipment model and item
  * slots, and the equipment effects. The viewer block itself is st/data.h's
@@ -35,7 +35,7 @@ KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 
                    u8 f5);           /* src/game/area/area_load.c */
 #endif
 
-/* src/st/player.c: state, stats, wear, damage, models */
+/* src/units/st/player.c: state, stats, wear, damage, models */
 void player_kill(int unused);
 void player_check_fall_death(void);
 void player_update_submersion(void);
@@ -68,7 +68,7 @@ int player_get_launch_vector(int length, VECTOR *pos, SVECTOR *dir, SVECTOR *rot
 /* Not reconstructed exactly yet (0x8003f910); called with two arguments. */
 void player_fire_magic_shot(int kind, int slot, ...);
 
-/* src/st/player.c: held items, magic, view, hand swaps */
+/* src/units/st/player.c: held items, magic, view, hand swaps */
 void player_update_cast(u8 hand);
 void player_cast_magic(u8 magic, u8 hand);
 void player_swap_hand_items(u8 a, u8 b);

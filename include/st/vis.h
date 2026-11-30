@@ -81,7 +81,7 @@ typedef struct {
     u16 sources[0x80];   /* 0x44ce */
     u16 visible[0x80];   /* 0x45ce */
     u8 unk46CE[0x47ce - 0x46ce];
-    s16 floor_push_x;    /* 0x47ce..0x47d2: floor push sum (collision_test_*), decayed by src/st/player.c */
+    s16 floor_push_x;    /* 0x47ce..0x47d2: floor push sum (collision_test_*), decayed by src/game/player/player_motion.c */
     s16 floor_push_y;
     s16 floor_push_z;
     u8 unk47D4[0x47d8 - 0x47d4];
@@ -637,7 +637,7 @@ int collision_test_map(CollisionState *req);
 int creature_find_in_reach(CollisionRequest *req, int arg1);
 int creature_find_touching(CollisionState *req);
 int object_find_in_reach(CollisionRequest *req);
-/* src/st/player.c */
+/* src/game/player/player_status.c */
 int player_distance_in_reach(CollisionState *t);
 
 /* src/game/creature/creature.c */

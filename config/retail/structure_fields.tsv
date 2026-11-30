@@ -75,7 +75,7 @@ StCdPayload	0	8	image	RECT	candidate	asm;ST.EXE 0x800460c0/0x800460e4/0x800461e0
 StCdPayload	0	8	bank	StCdBankPayload	candidate	asm;ST.EXE 0x80058bbc/0x80058bc0/0x80058bcc	Bank interpretation of the same eight bytes; signed slot/member then buffer pointer.
 StEffectDef	0	1	unk0	u8	opaque	include/st/effect.h	no supported meaning yet
 StEffectDef	1	1	unk1	u8	opaque	include/st/effect.h	no supported meaning yet
-StEffectDef	2	2	mp_cost	u16	candidate	asm;src/st/menu_equip_arrange.c st.menu_equip_arrange;src/st/player.c st.player	magic point cost, shown by the equipment screen and taken by the cast
+StEffectDef	2	2	mp_cost	u16	candidate	asm;src/st/menu_equip_arrange.c st.menu_equip_arrange;src/units/st/player.c st.player	magic point cost, shown by the equipment screen and taken by the cast
 StEffectDef	4	6	physical_damage	u16[3]	candidate	asm;include/st/effect.h	physical damage terms
 StEffectDef	10	12	element_damage	u16[6]	candidate	asm;include/st/effect.h	element damage terms
 StEffectDef	22	2	hit_effect	u16	candidate	asm;include/st/effect.h	effect on hit
