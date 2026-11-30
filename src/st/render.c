@@ -3494,7 +3494,7 @@ void world_draw(void)
     sp->prim_count.halves[0] = 240;
     sp->part_vertex_count = world_state.vertex_face_counts[0];
     sp->part_faces = world_state.vertex_face_counts[1];
-    sp->unk1B8 = world_state.prim_count;
+    sp->saved_prim_count = world_state.prim_count;
     sp->part_prims = world_state.prim_alloc_count;
     sp->part_div_prims = world_state.div_prim_count;
     sp->unk1C4 = world_state.unk8330;
@@ -3554,7 +3554,7 @@ void world_draw(void)
     world_state.vertex_face_counts[0] = sp->part_vertex_count;
     world_state.vertex_face_counts[1] = sp->part_faces;
     world_state.prim_alloc_count = sp->part_prims;
-    world_state.prim_count = sp->unk1B8;
+    world_state.prim_count = sp->saved_prim_count;
     world_state.div_prim_count = sp->part_div_prims;
     world_state.unk8330 = sp->unk1C4;
     world_state.unk8334 = sp->unk1CC;

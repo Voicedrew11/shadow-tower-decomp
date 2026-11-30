@@ -225,7 +225,7 @@ void save_unpack_data(StSaveData *save)
             entry->area = save->ground_items[i].area;
             r = &vis_table_c.types[entry->item];
             entry->anim_slot.slot = NULL;
-            entry->unk20 = r->flags;
+            entry->item_flags = r->flags;
             entry->prev_state = 0;
             entry->draw_flags = 0;
             entry->bounces = 0;
@@ -251,7 +251,7 @@ void save_unpack_data(StSaveData *save)
             entry->area = save->ground_items[16 + i].area;
             r = &vis_table_c.types[entry->item];
             entry->anim_slot.slot = NULL;
-            entry->unk20 = r->flags;
+            entry->item_flags = r->flags;
             entry->prev_state = 0;
             entry->draw_flags = 0;
             entry->bounces = 0;

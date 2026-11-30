@@ -90,7 +90,7 @@ typedef struct {
     s32 vertex_face_counts[2];
     s32 prim_count;
     s32 prim_alloc_count;
-    s32 unk832C;
+    s32 div_prim_count;  /* as ST.EXE's: cleared in gfx_begin_frame; VS never adds to it */
     s32 unk8330;
     s32 unk8334;
     s32 unk8338[5];

@@ -1480,7 +1480,7 @@ void ground_items_load(GroundItemFileEntry *src)
         c->rotation.vx = src->rot_x & 0xfff;
         c->rotation.vy = src->facing & 0xfff;
         c->rotation.vz = src->rot_z & 0xfff;
-        c->unk20 = src->unk02;
+        c->item_flags = src->unk02;
         c->vertical_speed = 0;
         if (c->item == 0xffff) {
             c->state = GROUND_ITEM_NONE;

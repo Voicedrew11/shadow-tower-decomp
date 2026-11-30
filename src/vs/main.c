@@ -934,7 +934,7 @@ void round_draw_frame(void)
     vs_gfx_state.prim_alloc_count = 0;
     vs_gfx_state.prim_count = 0;
     vs_gfx_state.vertex_face_counts[1] = 0;
-    vs_gfx_state.unk832C = 0;
+    vs_gfx_state.div_prim_count = 0;
     vs_gfx_state.unk8330 = 0;
     vs_gfx_state.unk8338[0] = 0;
     vs_gfx_state.unk8338[1] = 0;
