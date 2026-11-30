@@ -176,8 +176,8 @@ void cd_read_file_extent(u_long *buf, StFileExtent *file, u32 size);
 #ifndef VS_EXE
 int cd_read_member(u16 archive, u16 member, u_long *buf);
 #endif
-void *load_st_file_alloc(char *name);
-int load_st_file(void *buf, char *name, u32 size);
+u_long *load_st_file_alloc(char *name);
+int load_st_file(u_long *buf, char *name, u32 size);
 void cd_stop_drive(void);
 void cd_archive_open(u16 archive, char *name);
 void cd_init(void);
