@@ -15,6 +15,7 @@ from scripts.kf.model import (
     DataIdentity,
     data_identities,
     identity_names,
+    include_edges,
     scan_jumptable_claims,
     scan_rodata_claims,
     scan_sdata_claims,
@@ -32,6 +33,30 @@ LANGUAGE_SUFFIXES = {
     "c": {".c"},
     "assembly": {".s", ".asm"},
 }
+
+# Unit sources live at src/units/<image key>/<unit suffix>.c, so the path is
+# the unit name. Until every unit has moved there (layout stage 2) the rule is
+# enforced only for sources already under src/units/; stage 2 sets this True.
+REQUIRE_UNIT_WRAPPERS = False
+UNIT_WRAPPER_ROOT = "src/units"
+# Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
+# includes. These two predate the rule and are deleted by layout stage 2.
+LEGACY_ORPHANS = frozenset({"src/lib/fdat_common_a.c", "src/lib/fdat_common_b.c"})
+FRAGMENT_SUFFIXES = {".c", ".inc"}
+
+
+def _max_source_path() -> int | None:
+    """Longest repo-relative source/fragment path the pinned assembler takes.
+
+    cc1 writes each file's (normalized) path into the assembly it hands
+    ASPSX; KF2's ASPSX 1.07 hung on long names. scripts.psxbuild.sdk sets
+    ASPSX_MAX_FILE_NAME once the 2.79 probe finds a limit.
+    TODO(layout stage 1): None until that probe reports.
+    """
+    from scripts.psxbuild import sdk
+
+    limit = getattr(sdk, "ASPSX_MAX_FILE_NAME", None)
+    return int(limit) if limit is not None else None
 
 
 @dataclass(frozen=True)
@@ -517,13 +542,101 @@ def _check_link_order(path: Path, name: str, image: str, start: int, first: bool
         )
 
 
+def _relative(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(REPO.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def _fragment_users(path: Path, rows: list[tuple[str, str, Path]]) -> dict[Path, list[str]]:
+    """Map each fragment (resolved) to the units that include it, in manifest order.
+
+    ROWS are (unit, image, source) for the C units whose source exists. A file
+    is a unit source or a fragment, never both; a unit includes a fragment
+    once; and an image compiles a fragment in at most one of its units (a
+    second copy would define its functions and data twice in one program).
+    """
+    sources = {source.resolve(): name for name, _image, source in rows}
+    users: dict[Path, list[str]] = {}
+    per_image: dict[tuple[Path, str], list[str]] = {}
+    for name, image, source in rows:
+        first: dict[Path, str] = {}
+        for edge in include_edges(source):
+            target = edge.target.resolve()
+            where = f"{_relative(edge.includer)}:{edge.line}"
+            if target in sources:
+                raise ValueError(
+                    f"{where}: {_relative(target)} is the source of unit "
+                    f"{sources[target]!r} and a fragment of unit {name!r}; a file is "
+                    "one or the other")
+            if target in first:
+                raise ValueError(f"{where}: unit {name!r} includes {_relative(target)} "
+                                 f"again (first at {first[target]})")
+            first[target] = where
+            users.setdefault(target, []).append(name)
+            per_image.setdefault((target, image), []).append(name)
+    for (target, image), names in per_image.items():
+        if len(names) > 1:
+            raise ValueError(
+                f"{path}: fragment {_relative(target)} is included by {len(names)} {image} "
+                f"units ({', '.join(names)}); a fragment has at most one includer per image")
+    return users
+
+
+def _check_wrapper_path(path: Path, name: str, image: str, source: Path) -> None:
+    """A unit source under src/units/ is named src/units/<image key>/<suffix>.c."""
+    if not (REQUIRE_UNIT_WRAPPERS or source.as_posix().startswith(f"{UNIT_WRAPPER_ROOT}/")):
+        return
+    key = image_key(image)
+    stem = name[len(key) + 1:] if name.startswith(f"{key}.") else name
+    expected = f"{UNIT_WRAPPER_ROOT}/{key}/{stem}{source.suffix}"
+    if source.as_posix() != expected:
+        raise ValueError(f"{path}: unit {name!r} source {source.as_posix()} must be {expected}")
+
+
+def _check_path_lengths(paths: list[str]) -> None:
+    limit = _max_source_path()
+    if limit is None:
+        return
+    long = [item for item in paths if len(item) > limit]
+    if long:
+        raise ValueError(f"source paths longer than the assembler's {limit}-character file "
+                         f"name limit: {', '.join(long)}")
+
+
+def _check_source_tree(unit_sources: set[str], fragments: set[str], root: Path = REPO) -> None:
+    """Every src/**/*.c (and *.inc) is a unit source or an included fragment."""
+    orphans = sorted(
+        relative
+        for file in (root / "src").rglob("*")
+        if file.suffix in FRAGMENT_SUFFIXES and file.is_file()
+        # Dot files are disposable copies (kf hypotheses) and never units.
+        and not file.name.startswith(".")
+        and (relative := file.relative_to(root).as_posix()) not in unit_sources
+        and relative not in fragments and relative not in LEGACY_ORPHANS
+    )
+    if orphans:
+        raise ValueError(
+            f"no unit lists or includes {', '.join(orphans)}; every src/ C file is a "
+            "config/units.toml source or a fragment a unit includes")
+
+
 def load(
     path: Path = UNITS_MANIFEST,
     *,
     config_dir: Path = RETAIL_CONFIG,
     require_sources: bool = True,
     write_bindings_file: bool = False,
+    check_tree: bool | None = None,
 ) -> Manifest:
+    """Load and validate the manifest.
+
+    CHECK_TREE (default: when loading the repository's own manifest with its
+    sources) also rejects src/ C files that no unit lists or includes.
+    """
+    if check_tree is None:
+        check_tree = require_sources and path.resolve() == UNITS_MANIFEST.resolve()
     try:
         with path.open("rb") as stream:
             data = tomllib.load(stream)
@@ -541,6 +654,22 @@ def load(
 
     source_users = Counter(Path(str(row.get("source", ""))) for row in raw_units
                            if isinstance(row, dict))
+    # Fragments first: a fragment's data rule depends on how many units include it.
+    c_rows = []
+    for row in raw_units:
+        if not isinstance(row, dict):
+            continue
+        row_source = Path(str(row.get("source", "")))
+        if (row_source.suffix.lower() == ".c" and not row_source.is_absolute()
+                and ".." not in row_source.parts and (REPO / row_source).is_file()):
+            c_rows.append((str(row.get("unit", "")), str(row.get("image", "")).upper(),
+                           REPO / row_source))
+    fragment_users = _fragment_users(path, c_rows)
+    shared_fragments = frozenset(
+        fragment for fragment, users in fragment_users.items() if len(users) > 1)
+    fragment_paths = {_relative(fragment) for fragment in fragment_users}
+    _check_path_lengths(sorted({*(_relative(source) for _name, _image, source in c_rows),
+                                *fragment_paths}))
     catalog = load_catalog(config_dir)
     identities = identity_names(config_dir)
     vendored_names = {
@@ -596,6 +725,7 @@ def load(
             raise ValueError(
                 f"{path}: unit {name!r} source suffix does not match {profile.language}"
             )
+        _check_wrapper_path(path, name, image, source)
         if not source_path.is_file():
             if require_sources:
                 raise ValueError(f"{path}: unit {name!r} source is missing: {source}")
@@ -626,7 +756,7 @@ def load(
                 "(NAME or NAME=value)"
             )
         defines = tuple(raw_defines)
-        claims, data_claims = scan_source(source_path)
+        claims, data_claims = scan_source(source_path, shared_fragments=shared_fragments)
         rodata_claims = scan_rodata_claims(source_path)
         jumptable_claims = scan_jumptable_claims(source_path)
         sdata_claims = scan_sdata_claims(source_path)
@@ -724,6 +854,8 @@ def load(
                 "line": claim.line,
                 "ordinal": ordinal,
             })
+    if check_tree:
+        _check_source_tree({source.as_posix() for source in source_users}, fragment_paths)
     if write_bindings_file:
         write_bindings(binding_rows)
     return Manifest(profiles, tuple(units))
