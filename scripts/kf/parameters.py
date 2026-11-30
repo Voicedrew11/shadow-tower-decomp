@@ -16,6 +16,7 @@ from pylibclang import cindex
 
 from scripts.kf.check_types import select_units
 from scripts.kf.clangd import environment, unit_arguments
+from scripts.kf.fragments import is_transient
 from scripts.kf.manifest import load as load_manifest
 from scripts.kf.paths import REPO
 from scripts.kf.retail import IMAGE_KEYS, IMAGE_NAMES
@@ -222,6 +223,9 @@ def collect(units, compiler: str, sdk: Path, *, root: Path = REPO) -> dict:
     headers.update(str(path.relative_to(root)) for path in (root / "src").rglob("*.inc"))
     sources = {str(path.relative_to(root)) for base in ("src", "vendor/src")
                for path in (root / base).rglob("*.c")}
+    # Transient tool copies (kf hypotheses' .kf-hyp-* fragments) are not project files.
+    headers = {path for path in headers if not is_transient(path)}
+    sources = {path for path in sources if not is_transient(path)}
     unowned = {(row["file"], row["offset"], row["name"], row["type"]): row
                for scan in scans for row in scan["unowned_parameters"]}
     return {"schema_version": 1, "variants": len(units), "scans": scans,
@@ -229,7 +233,9 @@ def collect(units, compiler: str, sdk: Path, *, root: Path = REPO) -> dict:
             "by_type": group_types(parameters),
             "coverage": {
                 "included_files": sorted(included), "unseen_headers": sorted(headers - included),
-                "unselected_sources": sorted(sources - {unit.source for unit in units}),
+                # A source file a selected unit includes is a covered fragment.
+                "unselected_sources": sorted(sources - {unit.source for unit in units}
+                                             - included),
                 "unowned_parameters": [unowned[key] for key in sorted(unowned)],
                 "limitations": [
                     "Only active declarations in selected manifest C variants and included "
