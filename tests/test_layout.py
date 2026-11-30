@@ -241,7 +241,7 @@ class Fixture:
     def tree(self) -> dict[str, str]:
         return {path.relative_to(self.root).as_posix(): path.read_text()
                 for path in sorted(self.root.rglob("*")) if path.is_file()
-                and "build" not in path.parts}
+                and path.relative_to(self.root).parts[0] != "build"}
 
     def close(self) -> None:
         self._directory.cleanup()
