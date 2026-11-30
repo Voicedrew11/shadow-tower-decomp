@@ -543,7 +543,7 @@ void func_80017c5c(u16 index, void *p)
 }
 
 ADDRESS(0x80017c8c, 0x24)
-void func_80017c8c(u16 index, void *p)
+void world_set_area_geometry(u16 index, void *p)
 {
     world_state.area_geometry[index] = p;
 }

@@ -37,7 +37,7 @@ void area_load_current_blocking(void);
 void player_shift_position(int dx, int dy, int dz);
 
 /* src/st/area_cb.c */
-void func_80045568(void);
+void area_load_reset_step(void);
 void area_load_records_done(void);
 void area_load_overlay_done(void);
 void area_load_tables_done(void);
@@ -45,7 +45,7 @@ void area_load_world_done(void);
 void area_load_collision_done(void);
 void area_load_images_done(StCdRequest *request);
 void area_stream_set_ready(StCdRequest *request);
-void func_80045664(void);
+void area_load_skip_to_commit(void);
 void area_request_commit(void);
 
 /* src/st/image_stream.c */

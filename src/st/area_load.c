@@ -420,7 +420,7 @@ busy:
  */
 
 ADDRESS(0x80045568, 0x14)
-void func_80045568(void)
+void area_load_reset_step(void)
 {
     area_state.load_step = 0;
 }
@@ -475,7 +475,7 @@ void area_stream_set_ready(StCdRequest *request)
 }
 
 ADDRESS(0x80045664, 0x18)
-void func_80045664(void)
+void area_load_skip_to_commit(void)
 {
     area_state.load_step = 8;
 }

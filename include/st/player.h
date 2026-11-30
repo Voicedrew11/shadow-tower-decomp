@@ -39,7 +39,7 @@ KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 
 void player_kill(int unused);
 void player_check_fall_death(void);
 void player_update_submersion(void);
-int func_8003c000(int x, int y, int z, int range, int kind);
+int player_distance_within_wide(int x, int y, int z, int range, int kind);
 void player_reset_state(void);
 short player_step_status_timer(short *level, short *peak, int ramp, int max, int apply);
 void area_load_set_blocking(int r, int g, int b, int arg3, int arg4, int arg5);

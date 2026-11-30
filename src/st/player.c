@@ -115,7 +115,7 @@ int player_distance_in_reach(CollisionState *t)
 }
 
 ADDRESS(0x8003c000, 0x54)
-int func_8003c000(int x, int y, int z, int range, int kind)
+int player_distance_within_wide(int x, int y, int z, int range, int kind)
 {
     return vector_distance_xz_within_rev((VECTOR *)&viewer.position.vx, x, y, z, range + 256, 1000, kind);
 }
