@@ -1767,7 +1767,7 @@ int card_read_file_headers(void)
     return 1;
 }
 
-/* The save file list: returns 1 with the chosen file in unk1C2, 0 on
+/* The save file list: returns 1 with the chosen file in file_row, 0 on
  * cancel. */
 ADDRESS(0x8001afcc, 0x348)
 int card_choose_file(int first)

@@ -228,15 +228,16 @@ typedef struct {
  * equipment slot (MenuAttrScratch.recs). */
 typedef struct {
     u8 weight;
-    u8 element;          /* 0x1: kind - 9, indexes unk27A/unk286 */
+    u8 element;          /* 0x1: kind - 9, indexes accessory_elements/armour_elements */
     u16 element_amount;  /* 0x2 */
     s16 attributes[14];  /* 0x4 */
 } EquipSlotRecord;
 
 /*
  * The status screens' phase of the same block: seven attribute rows of 14
- * from +0x1b4 (MenuScratch's unk1B4 and unk25C are the first and last),
- * over the list fields the other screens keep there (player_total_attributes).
+ * from +0x1b4 (MenuScratch's attributes_clamped and bonus_changes are the
+ * first and last), over the list fields the other screens keep there
+ * (player_total_attributes).
  */
 typedef struct {
     u8 unk0[8];

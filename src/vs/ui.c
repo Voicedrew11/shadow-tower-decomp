@@ -721,7 +721,7 @@ void card_draw_checking(void)
 }
 
 /*
- * Draws message 370 + unk1BC, the highlight bar over the choice unk1CC
+ * Draws message 370 + port, the highlight bar over the choice mode
  * selects, clears the two seven-entry tables and draws four tiles of the
  * picture at (896, 512).
  */

@@ -158,10 +158,13 @@ typedef struct {
     u_long *ot2_cur;
     StPacketBuffer packets[2];
     StPacketBuffer *packet; /* 0x8304 */
-    void *area_geometry[4]; /* 0x8308: primitive-pointer slots (func_80017c5c) */
+    void *area_geometry[4]; /* 0x8308: area model pointers: [0] the world model, [1] the
+                          * collision model (area_load_current_blocking; world_set_area_geometry) */
     void *unk8318;
     s32 vertex_face_counts[2];
-    s32 prim_count;      /* 0x8324: primitives added by quad_add_at_depth */
+    s32 prim_count;      /* 0x8324: primitives added this frame: quad_add_at_depth, the HUD
+                          * sprite/rect draws, and the model draws through ScratchPad.prim_count;
+                          * world_draw keeps it in ScratchPad.saved_prim_count */
     s32 prim_alloc_count; /* 0x8328: primitives allocated by quad_add_at_depth */
     s32 div_prim_count;
     s32 unk8330;

@@ -24,6 +24,6 @@ DATA(0x80063324, 0x4, ".sbss")
 s32 round_phase;
 DATA(0x80063328, 0x4, ".sbss")
 u16 save_source_rows[2];
-/* Unreferenced (layout evidence only). */
+/* Unreferenced; the layout is the same without it, so it may be alignment padding. */
 DATA(0x8006332c, 0x4, ".sbss")
 s32 DAT_8006332c;

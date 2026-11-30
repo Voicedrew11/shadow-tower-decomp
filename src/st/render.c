@@ -2221,7 +2221,7 @@ void world_transform_parts(VECTOR *trans)
 /*
  * Projects each visible record's part vertices (RTPT in threes, then RTPS)
  * into the shared transformed-vertex buffer, with a depth-cue value from
- * the lighting's near/far depths (ScratchPad.depth_cue_near/unk68).
+ * the lighting's near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 /*
  * Not exact (same size, same instructions): retail keeps the unk38 copy
@@ -3858,7 +3858,7 @@ void fade_add_color(int r, int g, int b, int scale, int mode)
 /*
  * Projects the current part's model-space vertices (RTPS) into the
  * transformed-vertex buffer, with a depth-cue value from the lighting's
- * near/far depths (ScratchPad.depth_cue_near/unk68).
+ * near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 #define MODEL_PROJECT(sp, out, in, n)                                          \
     while (n--) {                                                              \
@@ -3909,7 +3909,7 @@ void fade_add_color(int r, int g, int b, int scale, int mode)
         }                                                                      \
     }
 
-/* Draws viewer model slot `slot` (skipped while its unk130 is -1). */
+/* Draws viewer model slot `slot` (skipped while viewer.action_timers.halves[slot] is -1). */
 ADDRESS(0x80021ac4, 0x54c)
 void player_draw_equipment_model(u8 slot)
 {
@@ -5945,8 +5945,8 @@ void ui_add_draw_mode(int abr, int x, int y)
 /*
  * Steps the talk picture overlay one frame: fades the screen, fades the
  * TALKMSG.T picture talk_load_image uploads in and out, and counts the
- * frames in unk1EE19 (unk1EE17 is the picture mode, unk1EE18 the fade
- * length).
+ * frames in talk_frame (talk_overlay_mode is the picture mode,
+ * talk_fade_length the fade length).
  */
 ADDRESS(0x80028784, 0x4a8)
 void talk_draw_overlay(void)
@@ -8769,7 +8769,7 @@ void lighting_blend_back(StLightInit *init, StLight *light, short t)
     light->back.b = math_lerp(light->back.b, init->back.b, t);
 }
 
-/* Blends unk68, keeping unk6A at least 4096 beyond it. */
+/* Blends depth_cue_near, keeping depth_cue_far at least 4096 beyond it. */
 ADDRESS(0x800322f8, 0x60)
 void lighting_blend_near(StLightInit *init, StLight *light, short t)
 {
@@ -8778,7 +8778,7 @@ void lighting_blend_near(StLightInit *init, StLight *light, short t)
         light->depth_cue_far = light->depth_cue_near + 4096;
 }
 
-/* Blends unk6A, keeping unk68 at least 4096 below it. */
+/* Blends depth_cue_far, keeping depth_cue_near at least 4096 below it. */
 ADDRESS(0x80032358, 0x60)
 void lighting_blend_far(StLightInit *init, StLight *light, short t)
 {
@@ -8790,7 +8790,7 @@ void lighting_blend_far(StLightInit *init, StLight *light, short t)
 /*
  * Blends the parts of `init` that `flags` selects into the first 48
  * environments: 1 matrix 0, 2 the colour matrix, 4 the back colour,
- * 8 unk68, 0x10 unk6A.
+ * 8 depth_cue_near, 0x10 depth_cue_far.
  */
 ADDRESS(0x800323b8, 0x178)
 void lighting_blend(int flags, StLightInit *init, short t)
@@ -8837,14 +8837,14 @@ void lighting_blend(int flags, StLightInit *init, short t)
 }
 
 /* Blends a back colour (no part when any component is 255) and the two
- * halfwords (none when 0xffff) into the environments. */
+ * depth-cue depths (none when 0xffff) into the environments. */
 ADDRESS(0x80032530, 0x94)
-void lighting_blend_back_ranges(r, g, b, unk68, unk6A, t)
+void lighting_blend_back_ranges(r, g, b, depth_cue_near, depth_cue_far, t)
 u8 r;
 u8 g;
 u8 b;
-int unk68;
-int unk6A;
+int depth_cue_near;
+int depth_cue_far;
 short t;
 {
     StLightInit init;
@@ -8856,12 +8856,12 @@ short t;
         init.back.g = g;
         init.back.b = b;
     }
-    if (unk68 != 0xffff) {
-        init.depth_cue_near = unk68;
+    if (depth_cue_near != 0xffff) {
+        init.depth_cue_near = depth_cue_near;
         flags |= 8;
     }
-    if (unk6A != 0xffff) {
-        init.depth_cue_far = unk6A;
+    if (depth_cue_far != 0xffff) {
+        init.depth_cue_far = depth_cue_far;
         flags |= 0x10;
     }
     lighting_blend(flags, &init, t);
@@ -9036,7 +9036,7 @@ void lighting_clear_requests(void)
     lighting.columns = 0;
 }
 
-/* An environment field blended from unk1EE0C to unk1EE10 by t / 64 with
+/* An environment field blended from light_from to light_to by t / 64 with
  * weight w for the start (unsigned for the colours, signed for the
  * ranges). */
 #define LIGHT_BLEND(field, w) \

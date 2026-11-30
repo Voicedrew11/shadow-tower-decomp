@@ -4,7 +4,7 @@
  * fused overlay sources. The claims are FDAT_002.BIN's addresses.
  */
 
-/* Clears the entry's unkBC. */
+/* Clears the entry's contact_hit. */
 ADDRESS(0x801eb7ac, 0x8)
 void creature_clear_contact_hit(Creature *e)
 {

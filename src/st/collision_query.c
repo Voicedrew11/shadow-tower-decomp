@@ -12,8 +12,9 @@
 
 /*
  * Records the source the request resolved to (the viewer, table A entry
- * unk5C or table B entry unk64): its position, its horizontal distance
- * from `pos` and its two levels at unk44C0/unk44C2.
+ * creature_in_reach or table B entry object_in_reach): its position, its
+ * horizontal distance from `pos` and its radius and height (hit_body_radius,
+ * hit_body_height).
  */
 ADDRESS(0x800492f4, 0x250)
 void collision_locate_hit_body(VECTOR *pos)
@@ -59,7 +60,7 @@ void collision_locate_hit_body(VECTOR *pos)
 /*
  * Resolves the request by its kind bits (2: collision_test_map, 0x10: a table A
  * target, 0x40: creature_find_touching, 0x20: a table B entry, 0x80: a projectile)
- * with its height unk1E added for the duration; returns and records the
+ * with its height added for the duration; returns and records the
  * bits that hit.
  */
 ADDRESS(0x80049544, 0x184)

@@ -565,7 +565,7 @@ int creature_find_touching(CollisionState *req)
     return -1;
 }
 
-/* Makes e the current entry (unk6138) and caches its record, and for a
+/* Makes e the current entry (vis_table_a.current) and caches its record, and for a
  * follower the entry it follows. */
 ADDRESS(0x8004c03c, 0xb8)
 void creature_set_current(Creature *e)

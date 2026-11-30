@@ -48,8 +48,8 @@ typedef struct {
 typedef struct {
     u8 unk0[8];
     StCdRequest requests[VS_CD_REQUESTS];
-    StCdRequest *next_free; /* 0xd8: the next free entry (ST: unk9D4) */
-    StCdRequest *current; /* 0xdc: the entry being read (ST: unk9D8) */
+    StCdRequest *next_free; /* 0xd8: the next free entry (ST: next_free) */
+    StCdRequest *current; /* 0xdc: the entry being read (ST: current) */
     VsArchive archives[VS_ARCHIVES]; /* 0xe0: by archive number (cd_archive_open) */
     u_long *load_cursor; /* 0x4a0: load cursor in load_buffer (lineup_screen_show); the menu file buffer (card_screen_run) */
     u_long load_buffer[0x8000]; /* 0x4a4: the 0x20000-byte load buffer */
@@ -100,13 +100,13 @@ typedef struct {
     StAnimSet anim_sets[12]; /* 0xa51c: 12 skeletal-animation slots (ST: 16 at 0xa77c) */
     MeshVertex projected_vertices[1024]; /* 0xa7ec: the renderers' transformed vertices (VsScratchPad.vertices) */
     u8 unkC7EC[4];
-    SVECTOR posed_vertices[0x2000]; /* 0xc7f0: the vertices anim_pose interpolates (ST: unkEB40) */
+    SVECTOR posed_vertices[0x2000]; /* 0xc7f0: the vertices anim_pose interpolates (ST: posed_vertices) */
     u8 unk1C7F0[0x2c970 - 0x1c7f0];
     u8 drawn_frames;     /* 0x2c970: frames drawn since the last rate update (round_play) */
     u8 frame_rate;       /* 0x2c971: the frame rate round_play shows */
     u8 frame;            /* 0x2c972: index of the current DRAWENV and buffers (ST: 0x1ecc2) */
     u8 unk2C973;
-    u8 loading_screen_active; /* 0x2c974: set while the loading display runs (ST: unk1ECC4) */
+    u8 loading_screen_active; /* 0x2c974: set while the loading display runs (ST: loading_screen_active) */
     u8 unk2C975[0x2c998 - 0x2c975];
     MATRIX view_matrix;  /* 0x2c998: the camera matrix */
     u8 unk2C9B8[0x2ca78 - 0x2c9b8];

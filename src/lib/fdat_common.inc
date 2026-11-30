@@ -130,8 +130,8 @@ void creature_run_script_command(Creature *e)
 }
 
 /*
- * Updates the current entry's alert state (unk1D) and picks its next action
- * (unk44) from the viewer's range and bearing (unk60 keeps the range bits).
+ * Updates the current entry's alert state (status.bytes[1]) and picks its next
+ * action from the viewer's range and bearing (range_bits keeps the range bits).
  */
 ADDRESS(0x801ec6a4, 0x528)
 void creature_choose_action(void)

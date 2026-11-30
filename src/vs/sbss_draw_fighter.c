@@ -24,6 +24,6 @@ DATA(0x80063304, 0x4, ".sbss")
 s32 tim_load_member_x;
 DATA(0x80063308, 0x4, ".sbss")
 s32 tim_load_member_y;
-/* Unreferenced (layout evidence only). */
+/* Unreferenced; the layout is the same without it, so it may be alignment padding. */
 DATA(0x8006330c, 0x4, ".sbss")
 s32 DAT_8006330c;
