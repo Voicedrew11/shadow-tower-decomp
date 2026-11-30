@@ -1086,8 +1086,8 @@ ADDRESS(0x800193e8, 0x224)
 int item_request_any_available(int player)
 {
     int found = 0;
-    VsSaveVersus *mine = &saves[player].versus;
-    VsSaveVersus *other = &saves[~player & 1].versus;
+    StSaveVersus *mine = &saves[player].versus;
+    StSaveVersus *other = &saves[~player & 1].versus;
     int i;
 
     for (i = 0; i < 266; i++) {
@@ -1151,8 +1151,8 @@ void menu_item_request_run(int player)
     DVECTOR clut = {544, 502};
     DVECTOR pos;
     VsMenuScratch *sp = VS_MENU_SCRATCH;
-    VsSaveVersus *mine;
-    VsSaveVersus *other;
+    StSaveVersus *mine;
+    StSaveVersus *other;
     u_long *buf;
     s16 shown;
     s16 id;
@@ -1746,7 +1746,7 @@ int card_read_file_headers(void)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char path[32];
-    VsCardHeader header;
+    CardHeader header;
     int i, fd;
 
     i = sp->card->count;
@@ -1759,9 +1759,9 @@ int card_read_file_headers(void)
         lseek(fd, 0, SEEK_SET);
         if (read(fd, &header, 512) == -1)
             return -1;
-        (i + sp->card->files)->area = header.area;
-        (i + sp->card->files)->sp_total = header.sp_total;
-        (i + sp->card->files)->items_found = header.items_found;
+        (i + sp->card->files)->area = header.title.area;
+        (i + sp->card->files)->sp_total = header.title.sp_total;
+        (i + sp->card->files)->items_found = header.title.items_found;
         close(fd);
     }
     return 1;
@@ -1944,13 +1944,13 @@ int card_read_blocks(int fd, int offset, u8 *buf, int size)
 
 /* Loads the chosen save file into `save`: 1 on success, 0 on failure. */
 ADDRESS(0x8001b504, 0x34c)
-int card_load_game(VsSave *save)
+int card_load_game(StSaveData *save)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
-    VsSave *loaded;
+    StSaveData *loaded;
     char path[32];
-    VsCardHeader *dst;
-    VsCardHeader *header;
+    CardHeader *dst;
+    CardHeader *header;
     int tries = 3;
     int fd, sum, i;
     u16 count;
@@ -1993,7 +1993,7 @@ read:
         tries--;
         goto read;
     }
-    if (sum != header->data_sum) {
+    if (sum != header->title.data_sum) {
         if (!tries) {
             close(fd);
             sp->state.menu.half[0] = MSG_CARD_CORRUPTED;
@@ -2014,7 +2014,7 @@ read:
                 count++;
         }
     }
-    dst->items_found = count;
+    dst->title.items_found = count;
     free(header);
     return 1;
 }
@@ -2022,12 +2022,12 @@ read:
 /* Writes `save` to its card file, creating it first when asked: 1 on
  * success, 0 on failure. */
 ADDRESS(0x8001b850, 0x290)
-int card_save_game(VsSave *save)
+int card_save_game(StSaveData *save)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char number[3];
     char path[32];
-    VsCardHeader *header;
+    CardHeader *header;
     int tries = 3;
     int blocks = 2;
     int create;
@@ -2085,7 +2085,7 @@ write:
         lseek(fd, 0, SEEK_SET);
         goto write;
     }
-    header->data_sum = sum;
+    header->title.data_sum = sum;
     lseek(fd, 0, SEEK_SET);
     if (write(fd, header, 512) == -1) {
         if (!tries) {
@@ -2123,7 +2123,7 @@ void card_format(int port)
         (pad).pressed = 0;                                         \
     } while (0)
 
-int card_overwrite_player_save(VsSave *save);
+int card_overwrite_player_save(StSaveData *save);
 
 /*
  * The card screen of player `port`: loads its pictures, then steps
@@ -2349,12 +2349,12 @@ done:
  * there) is still declared ahead of `path` and never used.
  */
 ADDRESS(0x8001c378, 0x1b8)
-int card_overwrite_player_save(VsSave *save)
+int card_overwrite_player_save(StSaveData *save)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char number[3];
     char path[32];
-    VsCardHeader *header;
+    CardHeader *header;
     char *name;
     int tries = 3;
     int fd, sum;
@@ -2399,7 +2399,7 @@ write:
         lseek(fd, 0, SEEK_SET);
         goto write;
     }
-    header->data_sum = sum;
+    header->title.data_sum = sum;
     lseek(fd, 0, SEEK_SET);
     if (write(fd, header, 512) == -1) {
         if (!tries) {
@@ -2457,8 +2457,8 @@ int match_award_requested_item(int side, int again)
     int failed = 0;
     u16 id = requested_items[side];
     char zero[2] = "\x82\x4f";
-    VsSaveVersus *win = &saves[side].versus;
-    VsSaveVersus *lose = &saves[1 - side].versus;
+    StSaveVersus *win = &saves[side].versus;
+    StSaveVersus *lose = &saves[1 - side].versus;
     int started = failed;
     u16 count;
     int i;
@@ -2467,19 +2467,19 @@ int match_award_requested_item(int side, int again)
         if (!(saves[side].collected_bits[id / 32] & (1 << (id % 32)))) {
             /* The count is reached through its own address (header + 0x40),
              * not as a member of the header element. */
-            count = *(u16 *)&save_headers[side].items_found + 1;
+            count = *(u16 *)&save_headers[side].title.items_found + 1;
             saves[side].items_found = count;
             if (count >= 100) {
-                save_headers[side].items_found_text[0] = zero[0];
-                save_headers[side].items_found_text[1] = zero[1] + count / 100 % 10;
+                save_headers[side].title.text[48] = zero[0];
+                save_headers[side].title.text[49] = zero[1] + count / 100 % 10;
             }
             if (count >= 10) {
-                save_headers[side].items_found_text[2] = zero[0];
-                save_headers[side].items_found_text[3] = zero[1] + count / 10 % 10;
+                save_headers[side].title.text[50] = zero[0];
+                save_headers[side].title.text[51] = zero[1] + count / 10 % 10;
             }
-            save_headers[side].items_found_text[4] = zero[0];
-            save_headers[side].items_found_text[5] = zero[1] + count % 10;
-            *(u16 *)&save_headers[side].items_found = count;
+            save_headers[side].title.text[52] = zero[0];
+            save_headers[side].title.text[53] = zero[1] + count % 10;
+            *(u16 *)&save_headers[side].title.items_found = count;
             saves[side].collected_bits[id / 32] |= 1 << (id % 32);
         }
         win->inventory_counts[id] = 1;

@@ -1,6 +1,6 @@
 /*
  * The 21 equipment slots of viewer.equipment (st/data.h), the save image's
- * copy (StSaveData.equipment, st/save.h) and VS.EXE's copy of a save.
+ * copy (StSaveData.versus.equipment, st/save.h) and VS.EXE's copy of a save.
  *
  * Evidence: the equip screen's slot list (menu_equip_draw_slots,
  * src/st/menu_equip_arrange.c) draws row n with STAT.T member 0 message

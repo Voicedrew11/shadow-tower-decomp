@@ -44,16 +44,25 @@ int card_wait_hw_event(void);
 void card_read_directory(int port);
 void card_probe(int port, int mode);
 int card_check_inserted(int port);
+/* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
 int card_ask_yes_no(void);
 int card_choose_port(void);
+#endif
 int card_read_file_headers(void);
+/* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
 int card_choose_file(void);
+#endif
 int card_write_blocks(int fd, int offset, u8 *data, int size);
 int card_read_blocks(int fd, int offset, u8 *data, int size);
+/* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
 int card_load_game(u8 *data);
 int card_save_game(u8 *data);
 long card_format(int port);
 int card_screen_run(int arg);
+#endif
 int menu_end_game_run(void);
 void pause_screen_run(void);
 int menu_game_over_run(void);
