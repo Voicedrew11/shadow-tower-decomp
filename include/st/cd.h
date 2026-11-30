@@ -18,7 +18,10 @@
 #include <st/cd_requests.h>
 
 #define ST_CD_REQUESTS 48
-#define ST_ARCHIVES 9
+/* Archive table slots: the 0x24 bytes after the nine tables ST opens are
+ * three more 12-byte tables that nothing touches, ending at loading_file,
+ * as VS.EXE's port of this block has 12 (VS_ARCHIVES, vs/data.h). */
+#define ST_ARCHIVES 12
 
 /* The request's eight-byte image/bank payload. */
 struct StSoundBuf;
@@ -122,9 +125,8 @@ typedef struct {
     StCdRequest *current;
     /* 0x9dc: the archives game_load_common_data opens: 0 MO, 1 FDAT, 2 CHR0\M00,
      * 3 STAT (menu_equip_info_run seeks to member 1), 4 CRT, 5 ITEM, 6 ICON,
-     * 7 EQUIP, 8 TALKMSG */
+     * 7 EQUIP, 8 TALKMSG; 9..11 are never opened */
     StArchive archives[ST_ARCHIVES];
-    u8 unkA48[0xa6c - 0xa48];
     CdlFILE loading_file; /* \LOAD02.TIM;1, searched by loading_screen_find_file, read by loading_screen_show */
     u_long *load_cursor; /* 0xa84: load cursor into cd_file_buffer, which follows this block (src/st/menu.c) */
 } StCdState;
@@ -135,7 +137,7 @@ typedef char StCdRequestRingAt0x14[(offsetof(StCdState, requests) == 0x14) ? 1 :
 typedef char StCdFreeAt0x9d4[(offsetof(StCdState, next_free) == 0x9d4) ? 1 : -1];
 typedef char StCdCurrentAt0x9d8[(offsetof(StCdState, current) == 0x9d8) ? 1 : -1];
 typedef char StCdArchivesAt0x9dc[(offsetof(StCdState, archives) == 0x9dc) ? 1 : -1];
-typedef char StCdUnkA48At0xa48[(offsetof(StCdState, unkA48) == 0xa48) ? 1 : -1];
+typedef char StCdArchivesSize[(sizeof(((StCdState *)0)->archives) == 12 * 12) ? 1 : -1];
 typedef char StCdLoadingFileAt0xa6c[(offsetof(StCdState, loading_file) == 0xa6c) ? 1 : -1];
 
 
