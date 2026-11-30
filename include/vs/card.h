@@ -97,7 +97,7 @@ extern VsSave saves[2];
 
 /* The file list rows the two players' saves were loaded from
  * (card_screen_run; bss). */
-extern u16 DAT_80063328[2];
+extern u16 save_source_rows[2];
 
 /* The card file headers of the two players' saves (0x8015ffc0, bss). */
 extern VsCardHeader save_headers[2];

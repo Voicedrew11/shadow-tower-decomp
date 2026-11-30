@@ -9,7 +9,7 @@
 #include <sys/types.h>
 
 /* The menu sound bank's VAB id (0x8006335a, bss). */
-extern s16 DAT_8006335a;
+extern s16 menu_sound_vab_id;
 
 /* The bank's VAB body and header buffers (bss). */
 extern u_char menu_vab_body[];

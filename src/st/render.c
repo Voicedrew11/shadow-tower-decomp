@@ -543,7 +543,7 @@ void func_80017c5c(u16 index, void *p)
 }
 
 ADDRESS(0x80017c8c, 0x24)
-void func_80017c8c(u16 index, void *p)
+void world_set_area_geometry(u16 index, void *p)
 {
     world_state.area_geometry[index] = p;
 }
@@ -2221,7 +2221,7 @@ void world_transform_parts(VECTOR *trans)
 /*
  * Projects each visible record's part vertices (RTPT in threes, then RTPS)
  * into the shared transformed-vertex buffer, with a depth-cue value from
- * the lighting's near/far depths (ScratchPad.depth_cue_near/unk68).
+ * the lighting's near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 /*
  * Not exact (same size, same instructions): retail keeps the unk38 copy
@@ -3494,7 +3494,7 @@ void world_draw(void)
     sp->prim_count.halves[0] = 240;
     sp->part_vertex_count = world_state.vertex_face_counts[0];
     sp->part_faces = world_state.vertex_face_counts[1];
-    sp->unk1B8 = world_state.prim_count;
+    sp->saved_prim_count = world_state.prim_count;
     sp->part_prims = world_state.prim_alloc_count;
     sp->part_div_prims = world_state.div_prim_count;
     sp->unk1C4 = world_state.unk8330;
@@ -3554,7 +3554,7 @@ void world_draw(void)
     world_state.vertex_face_counts[0] = sp->part_vertex_count;
     world_state.vertex_face_counts[1] = sp->part_faces;
     world_state.prim_alloc_count = sp->part_prims;
-    world_state.prim_count = sp->unk1B8;
+    world_state.prim_count = sp->saved_prim_count;
     world_state.div_prim_count = sp->part_div_prims;
     world_state.unk8330 = sp->unk1C4;
     world_state.unk8334 = sp->unk1CC;
@@ -3858,7 +3858,7 @@ void fade_add_color(int r, int g, int b, int scale, int mode)
 /*
  * Projects the current part's model-space vertices (RTPS) into the
  * transformed-vertex buffer, with a depth-cue value from the lighting's
- * near/far depths (ScratchPad.depth_cue_near/unk68).
+ * near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 #define MODEL_PROJECT(sp, out, in, n)                                          \
     while (n--) {                                                              \
@@ -3909,7 +3909,7 @@ void fade_add_color(int r, int g, int b, int scale, int mode)
         }                                                                      \
     }
 
-/* Draws viewer model slot `slot` (skipped while its unk130 is -1). */
+/* Draws viewer model slot `slot` (skipped while viewer.action_timers.halves[slot] is -1). */
 ADDRESS(0x80021ac4, 0x54c)
 void player_draw_equipment_model(u8 slot)
 {
@@ -5641,7 +5641,7 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
     u32 div;
     int i;
 
-    if (number_narrow)
+    if (ui_number_narrow)
         width -= 4;
     if (MENU_SCRATCH->font_mode == MENU_FONT_LOW_RES)
         base = 64;
@@ -5945,8 +5945,8 @@ void ui_add_draw_mode(int abr, int x, int y)
 /*
  * Steps the talk picture overlay one frame: fades the screen, fades the
  * TALKMSG.T picture talk_load_image uploads in and out, and counts the
- * frames in unk1EE19 (unk1EE17 is the picture mode, unk1EE18 the fade
- * length).
+ * frames in talk_frame (talk_overlay_mode is the picture mode,
+ * talk_fade_length the fade length).
  */
 ADDRESS(0x80028784, 0x4a8)
 void talk_draw_overlay(void)
@@ -6628,14 +6628,14 @@ void menu_area_info_draw(void)
         level = (u16)area_info_blink - 24;
     arrow.b = arrow.g = arrow.r = level * 4 + 96;
     if (area_info_list_shown != 0) {
-        if (DAT_8008818c != 0) {
+        if (area_info_first_row != 0) {
             sp->rect.x = 160;
             sp->rect.y = 43;
             sp->rect.w = 16;
             sp->rect.h = 8;
             ui_draw_arrow(&sp->rect, &sp->cursor_color, 3072);
         }
-        if (DAT_8008818c != 25) {
+        if (area_info_first_row != 25) {
             sp->rect.x = 160;
             sp->rect.y = 220;
             sp->rect.w = 16;
@@ -7542,11 +7542,11 @@ void shop_draw_confirm(void)
     }
     if (vis_table_c.types[id].weight) {
         menu_figure_whole = vis_table_c.types[id].weight * 100 / 454;
-        DAT_80088188 = vis_table_c.types[id].weight * 1000 / 454;
+        menu_figure_tenths = vis_table_c.types[id].weight * 1000 / 454;
         ui_draw_text(MESSAGE(MSG_WEIGHT), 220, 156, &sp->style[0]);
         ui_draw_number_fixed(menu_figure_whole | DIGITS(3), 248, 156, &sp->style[4]);
         ui_draw_glyph(78, 269, 156, &sp->style[0]);
-        ui_draw_number_fixed((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 275, 156,
+        ui_draw_number_fixed((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 275, 156,
                       &sp->style[4]);
         ui_draw_glyph(108, 281, 156, &sp->style[0]);
     }
@@ -7826,17 +7826,17 @@ void menu_equip_info_draw_stats(void)
         sp->value_style = &sp->style[4];
     w = *p++;
     menu_figure_whole = w * 100 / 454;
-    DAT_80088188 = w * 1000 / 454;
+    menu_figure_tenths = w * 1000 / 454;
     ui_draw_number(menu_figure_whole | DIGITS(3), 494, 211, sp->value_style);
     ui_draw_glyph(18, 534, 211, sp->value_style);
-    ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 542, 211, sp->value_style);
+    ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 542, 211, sp->value_style);
     ui_draw_glyph(14, 554, 211, sp->value_style);
     w = *p;
     menu_figure_whole = w * 100 / 454;
-    DAT_80088188 = w * 1000 / 454;
+    menu_figure_tenths = w * 1000 / 454;
     ui_draw_number(menu_figure_whole | DIGITS(3), 566, 211, sp->value_style);
     ui_draw_glyph(18, 606, 211, sp->value_style);
-    ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 614, 211, sp->value_style);
+    ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 614, 211, sp->value_style);
 }
 
 /*
@@ -7925,11 +7925,11 @@ void menu_equip_info_draw_item(void)
     ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 0xf0004);
     if (vis_table_c.types[sp->choice_id].weight) {
         menu_figure_whole = vis_table_c.types[sp->choice_id].weight * 100 / 454;
-        DAT_80088188 = vis_table_c.types[sp->choice_id].weight * 1000 / 454;
+        menu_figure_tenths = vis_table_c.types[sp->choice_id].weight * 1000 / 454;
         ui_draw_text(MESSAGE(MSG_HI_WEIGHT), 188, 217, &sp->style[0]);
         ui_draw_number(menu_figure_whole | DIGITS(3), 224, 217, &sp->style[4]);
         ui_draw_glyph(18, 264, 217, &sp->style[0]);
-        ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 272, 217,
+        ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 272, 217,
                       &sp->style[4]);
         ui_draw_glyph(53, 287, 217, &sp->style[0]);
     }
@@ -8035,7 +8035,7 @@ void menu_equip_info_draw(void)
     sp->cursor_color.b = 0;
     sp->cursor_color.r = (u8)sp->blink_level * 4 + 96;
     sp->cursor_color.g = (u8)sp->blink_level * 2 + 48;
-    if (DAT_80088192) {
+    if (menu_page_arrow_shown) {
         if (menu_second_page == 0)
             ui_draw_arrow(&right, &sp->cursor_color, 0);
         else
@@ -8180,10 +8180,10 @@ void menu_creature_book_draw_entry(void)
                       61, &sp->style[4]);
         ui_draw_glyph(54, 595, 61, &sp->style[4]);
         menu_figure_whole = item->weight * 100 / 454;
-        DAT_80088188 = item->weight * 1000 / 454;
+        menu_figure_tenths = item->weight * 1000 / 454;
         ui_draw_number(menu_figure_whole | DIGITS(4), 522, 76, &sp->style[4]);
         ui_draw_glyph(18, 574, 76, &sp->style[4]);
-        ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 582, 76, &sp->style[4]);
+        ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 582, 76, &sp->style[4]);
         ui_draw_glyph(53, 594, 76, &sp->style[4]);
         if (item->pairs[0][1]) {
             ui_draw_number((u16)item->pairs[0][1] | DIGITS(3), 522, 91, &sp->style[4]);
@@ -8423,10 +8423,10 @@ void menu_arrange_icons_draw_caption(void)
         if (vis_table_c.types[id].weight) {
             ui_draw_text(MESSAGE(MSG_HI_WEIGHT), 250, 215, &sp->style[0]);
             menu_figure_whole = vis_table_c.types[id].weight * 100 / 454;
-            DAT_80088188 = vis_table_c.types[id].weight * 1000 / 454;
+            menu_figure_tenths = vis_table_c.types[id].weight * 1000 / 454;
             ui_draw_number(menu_figure_whole | DIGITS(3), 300, 215, &sp->style[4]);
             ui_draw_glyph(18, 339, 215, &sp->style[0]);
-            ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 346, 215,
+            ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 346, 215,
                           &sp->style[4]);
             ui_draw_glyph(53, 362, 215, &sp->style[0]);
         }
@@ -8580,7 +8580,7 @@ void menu_arrange_icons_draw(void)
     sp->cursor_color.g = (u8)sp->blink_level * 2 + 48;
     if (sp->mode & 0x8000)
         menu_draw_button_prompt();
-    number_narrow = 1;
+    ui_number_narrow = 1;
     if (sp->mode & 0x1) {
         menu_arrange_icons_draw_hand();
         menu_arrange_icons_draw_bag();
@@ -8591,7 +8591,7 @@ void menu_arrange_icons_draw(void)
             menu_arrange_icons_draw_bag();
         menu_arrange_icons_draw_details();
     }
-    number_narrow = 0;
+    ui_number_narrow = 0;
     if ((short)(sp->cursor % 8) < 4)
         ui_draw_arrow(&arrow, &color, 0);
     else
@@ -8769,7 +8769,7 @@ void lighting_blend_back(StLightInit *init, StLight *light, short t)
     light->back.b = math_lerp(light->back.b, init->back.b, t);
 }
 
-/* Blends unk68, keeping unk6A at least 4096 beyond it. */
+/* Blends depth_cue_near, keeping depth_cue_far at least 4096 beyond it. */
 ADDRESS(0x800322f8, 0x60)
 void lighting_blend_near(StLightInit *init, StLight *light, short t)
 {
@@ -8778,7 +8778,7 @@ void lighting_blend_near(StLightInit *init, StLight *light, short t)
         light->depth_cue_far = light->depth_cue_near + 4096;
 }
 
-/* Blends unk6A, keeping unk68 at least 4096 below it. */
+/* Blends depth_cue_far, keeping depth_cue_near at least 4096 below it. */
 ADDRESS(0x80032358, 0x60)
 void lighting_blend_far(StLightInit *init, StLight *light, short t)
 {
@@ -8790,7 +8790,7 @@ void lighting_blend_far(StLightInit *init, StLight *light, short t)
 /*
  * Blends the parts of `init` that `flags` selects into the first 48
  * environments: 1 matrix 0, 2 the colour matrix, 4 the back colour,
- * 8 unk68, 0x10 unk6A.
+ * 8 depth_cue_near, 0x10 depth_cue_far.
  */
 ADDRESS(0x800323b8, 0x178)
 void lighting_blend(int flags, StLightInit *init, short t)
@@ -8837,14 +8837,14 @@ void lighting_blend(int flags, StLightInit *init, short t)
 }
 
 /* Blends a back colour (no part when any component is 255) and the two
- * halfwords (none when 0xffff) into the environments. */
+ * depth-cue depths (none when 0xffff) into the environments. */
 ADDRESS(0x80032530, 0x94)
-void lighting_blend_back_ranges(r, g, b, unk68, unk6A, t)
+void lighting_blend_back_ranges(r, g, b, depth_cue_near, depth_cue_far, t)
 u8 r;
 u8 g;
 u8 b;
-int unk68;
-int unk6A;
+int depth_cue_near;
+int depth_cue_far;
 short t;
 {
     StLightInit init;
@@ -8856,12 +8856,12 @@ short t;
         init.back.g = g;
         init.back.b = b;
     }
-    if (unk68 != 0xffff) {
-        init.depth_cue_near = unk68;
+    if (depth_cue_near != 0xffff) {
+        init.depth_cue_near = depth_cue_near;
         flags |= 8;
     }
-    if (unk6A != 0xffff) {
-        init.depth_cue_far = unk6A;
+    if (depth_cue_far != 0xffff) {
+        init.depth_cue_far = depth_cue_far;
         flags |= 0x10;
     }
     lighting_blend(flags, &init, t);
@@ -9036,7 +9036,7 @@ void lighting_clear_requests(void)
     lighting.columns = 0;
 }
 
-/* An environment field blended from unk1EE0C to unk1EE10 by t / 64 with
+/* An environment field blended from light_from to light_to by t / 64 with
  * weight w for the start (unsigned for the colours, signed for the
  * ranges). */
 #define LIGHT_BLEND(field, w) \

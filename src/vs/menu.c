@@ -833,7 +833,7 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
                     sp->holding = 0;
                 }
             } else if ((PRESSED & PAD_BUTTON_TRIANGLE) && !edit.holding) {
-                DAT_8006335c = 0;
+                menu_second_page_shown = 0;
                 play_confirm_sound();
                 if (sp->cursor < 0) {
                     id = TEAM[-sp->cursor - 1];
@@ -899,9 +899,9 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
             play_cancel_sound();
             sp->mode = 1;
         } else if (PRESSED & PAD_BUTTON_R1) {
-            DAT_8006335c = 1;
+            menu_second_page_shown = 1;
         } else if (PRESSED & PAD_BUTTON_L1) {
-            DAT_8006335c = 0;
+            menu_second_page_shown = 0;
         }
         vs_pad_state.pads[0].pressed = 0;
         vs_pad_state.pads[1].pressed = 0;
@@ -1767,7 +1767,7 @@ int card_read_file_headers(void)
     return 1;
 }
 
-/* The save file list: returns 1 with the chosen file in unk1C2, 0 on
+/* The save file list: returns 1 with the chosen file in file_row, 0 on
  * cancel. */
 ADDRESS(0x8001afcc, 0x348)
 int card_choose_file(int first)
@@ -2279,7 +2279,7 @@ again:
         requested_item_2p = -1;
         requested_items[0] = -1;
         strcpy(save_file_names[port], sp->card->files[sp->file_row].name);
-        DAT_80063328[port] = sp->file_row;
+        save_source_rows[port] = sp->file_row;
         if (port == 0)
             save_loaded_1p = 1;
         else

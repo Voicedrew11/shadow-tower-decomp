@@ -58,10 +58,10 @@ typedef struct {
     s16 show_backdrop;   /* 0x1ca: card_screen_run's mode (menu_vs_setup_run clears it) */
     u16 mode;            /* 0x1cc (ST unk2DC); card_screen_run shifts its step bit through it */
     s16 main_row;        /* 0x1ce: the versus setup cursor line (menu_vs_setup_draw_options) */
-    s16 cursor;          /* 0x1d0: the list cursor row (ST unk2E0) */
+    s16 cursor;          /* 0x1d0: the list cursor row (ST cursor) */
     s16 scroll;          /* 0x1d2: the item grid row (menu_creature_book_draw_entry) */
-    u8 blink_phase;      /* 0x1d4: cursor blink phase (ST unk2E4) */
-    u8 font_mode;        /* 0x1d5: font mode (ST unk2E5) */
+    u8 blink_phase;      /* 0x1d4: cursor blink phase (ST blink_phase) */
+    u8 font_mode;        /* 0x1d5: font mode (ST font_mode) */
     u8 holding;          /* 0x1d6: a lineup slot is picked up (menu_creature_select_draw_grid) */
     u8 unk1D7;
     DVECTOR message_font_vram; /* 0x1d8: the message/menu font page's VRAM position (card_screen_run, menu_creature_select_run) */
@@ -72,16 +72,16 @@ typedef struct {
     u8 unk1EC[0x1f0 - 0x1ec];
     CVECTOR style[8];    /* 0x1f0: text colours (ST 0x300) */
     u8 unk210[4];
-    CVECTOR cursor_color; /* 0x214: highlight colour (ST unk32C) */
-    RECT cursor_rect;    /* 0x218: highlight bar (ST unk330) */
-    CVECTOR border_color; /* 0x220 (ST unk338) */
-    RECT rect;           /* 0x224 (ST unk33C) */
-    CVECTOR fill_color;  /* 0x22c (ST unk344) */
-    RECT inner_rect;     /* 0x230 (ST unk348) */
-    RECT image_rect;     /* 0x238 (ST unk350) */
-    DVECTOR tex_pos;     /* 0x240: texture position in VRAM (ST unk358) */
-    DVECTOR clut_pos;    /* 0x244: CLUT position in VRAM (ST unk35C) */
-    u16 blink_level;     /* 0x248: blink offset (ST unk360) */
+    CVECTOR cursor_color; /* 0x214: highlight colour (ST cursor_color) */
+    RECT cursor_rect;    /* 0x218: highlight bar (ST cursor_rect) */
+    CVECTOR border_color; /* 0x220 (ST border_color) */
+    RECT rect;           /* 0x224 (ST rect) */
+    CVECTOR fill_color;  /* 0x22c (ST fill_color) */
+    RECT inner_rect;     /* 0x230 (ST inner_rect) */
+    RECT image_rect;     /* 0x238 (ST image_rect) */
+    DVECTOR tex_pos;     /* 0x240: texture position in VRAM (ST tex_pos) */
+    DVECTOR clut_pos;    /* 0x244: CLUT position in VRAM (ST clut_pos) */
+    u16 blink_level;     /* 0x248: blink offset (ST blink_level) */
 } VsMenuScratch;
 
 /* Layout check: the offset the code proves. */

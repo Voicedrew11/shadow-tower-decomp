@@ -22,7 +22,7 @@
  * New-game defaults.
  *
  * The three flags whose masks take two instructions (bits 17, 16 and 15
- * of unk1444) are each cleared twice. The repeat leaves no instruction
+ * of game_progress.event_flags2) are each cleared twice. The repeat leaves no instruction
  * (cse cannot fold it because the merged mask is not a valid operand,
  * combine can), but flow has already counted the mask's second use, and
  * that is what ranks those three masks ahead of 0x7fffffff in local-alloc

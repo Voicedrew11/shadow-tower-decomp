@@ -21,7 +21,7 @@
 DATA(0x80063360, 0x4, ".sbss")
 s32 mesh_mirror;
 DATA(0x80063364, 0x4, ".sbss")
-u32 DAT_80063364;
+u32 round_timer;
 /* Unreferenced (layout evidence only). */
 DATA(0x80063368, 0x4, ".sbss")
 s32 DAT_80063368;

@@ -206,7 +206,7 @@ void creature_finish_fade_in(Creature *e)
     e->status.bytes[2] &= 0xf2;
 }
 
-/* Hands the entry to creature_talk, finishing its fade-in first when unk04 is set. */
+/* Hands the entry to creature_talk, finishing its fade-in first when draw_state is set. */
 ADDRESS(0x801ed388, 0x88)
 void creature_force_talk(Creature *e, int fixed, int arg2)
 {

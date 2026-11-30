@@ -247,7 +247,7 @@ typedef struct Creature {
     u8 region;
     u8 zone;             /* 0x07: zone, 0xfd: the previous zone (creatures_bind_previous_zone) */
     u8 anim;             /* 0x08 */
-    u8 unk09;
+    u8 vram_tag_count;   /* 0x09: the type's vram_tag_count (creatures_load); never read */
     u8 unk0A;
     u8 model_slot;       /* 0x0b: model slot - 128 */
     u8 vram_tag;         /* 0x0c: heap/VRAM tag: picks the texture column and CLUT row (creature_model_load) */
@@ -525,7 +525,8 @@ typedef struct {
     StAnimState anim_slot; /* 0x04: its animation state */
     VECTOR position;     /* 0x08: position */
     SVECTOR rotation;    /* 0x18: rotation; vy is the facing */
-    u16 unk20;           /* 0x20 */
+    u16 item_flags;      /* 0x20: the item type's flags; never read. ground_items_load copies
+                          * GroundItemFileEntry.unk02 instead, 0 in every placed retail entry */
     u8 state;            /* 0x22: state; 0 and 4 are not drawn */
     u8 prev_state;
     u8 draw_flags;       /* 0x24 */
@@ -592,7 +593,7 @@ typedef char ItemTypeWeightAt0x24[offsetof(ItemType, weight) == 0x24 ? 1 : -1];
 typedef char ItemTypeSize[sizeof(ItemType) == 44 ? 1 : -1];
 typedef char GroundItemAnimSlotAt0x4[offsetof(GroundItem, anim_slot) == 0x4 ? 1 : -1];
 typedef char GroundItemRotationAt0x18[offsetof(GroundItem, rotation) == 0x18 ? 1 : -1];
-typedef char GroundItemUnk20At0x20[offsetof(GroundItem, unk20) == 0x20 ? 1 : -1];
+typedef char GroundItemItemFlagsAt0x20[offsetof(GroundItem, item_flags) == 0x20 ? 1 : -1];
 typedef char GroundItemSize[sizeof(GroundItem) == 48 ? 1 : -1];
 typedef char ItemTableTypesAt0x118[offsetof(ItemTable, types) == 0x118 ? 1 : -1];
 typedef char ItemTableEntriesAt0x3710[offsetof(ItemTable, entries) == 0x3710 ? 1 : -1];
@@ -721,7 +722,7 @@ void object_spawn_side_parts_alt(AreaObject *e, int arg);
 /* One 24-byte table C entry of an area file. */
 typedef struct {
     u16 item;            /* 0x00: ItemType index, 0xffff none */
-    u16 unk02;
+    u16 unk02;           /* 0x02: copied into GroundItem.item_flags; 0 in every placed retail entry */
     u8 cell_x;           /* 0x04..0x06: cell */
     u8 cell_y;
     u8 cell_z;

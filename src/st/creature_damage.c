@@ -74,9 +74,9 @@ void creature_drop_item(Creature *e, int id)
     slot->anim_slot.slot = NULL;
     slot->position = e->position;
     slot->position.vy -= e->height >> 1;
-    /* One 8-byte copy of the rotation (rot_x..unk92) over the item's (rot_x..unk1E). */
+    /* One 8-byte copy of the rotation with its pad (0x8c..0x93) over the item's (0x18..0x1f). */
     slot->rotation = e->rotation;
-    slot->unk20 = rec->flags;
+    slot->item_flags = rec->flags;
     slot->state = GROUND_ITEM_FALLING;
     slot->prev_state = 1;
     slot->draw_flags = 0;

@@ -332,7 +332,7 @@ void creatures_load(CreatureFileEntry *src)
         e->home_block = src->home_block;
         e->region = vis_records[e->home_block].region;
         e->zone = vis_records[e->home_block].zone;
-        e->unk09 = t->vram_tag_count;
+        e->vram_tag_count = t->vram_tag_count;
         e->model_slot = e->type;
         e->visibility = 0;
         e->drop_item0 = ids[0] = src->drop_items[0];

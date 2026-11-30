@@ -71,13 +71,13 @@ void play_warp_sound(void)
 }
 
 ADDRESS(0x80057c78, 0x2c)
-void func_80057c78(void)
+void play_warp_sound_high(void)
 {
     sound_key_on(SOUND_WARP, 128, 128, 50);
 }
 
 ADDRESS(0x80057ca4, 0x24)
-void func_80057ca4(void)
+void play_double_damage_sound(void)
 {
     sound_play(SOUND_DOUBLE_DAMAGE, 128);
 }

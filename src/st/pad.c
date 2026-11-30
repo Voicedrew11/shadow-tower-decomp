@@ -148,7 +148,8 @@ void pad_init(void)
 }
 
 /* Per-frame button words: held, newly pressed, auto-repeat and the two-button
- * combinations of unk36/unk38 with unk32/unk34 (unk14 = 1..5). */
+ * combinations of the event and magic/menu buttons (buttons[10]/[11]) with
+ * the hand buttons (buttons[8]/[9]) (combo = 1..5). */
 ADDRESS(0x80057744, 0x2e4)
 void pad_read(void)
 {

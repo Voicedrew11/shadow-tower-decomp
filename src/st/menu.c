@@ -813,8 +813,8 @@ void fade_screen_to_black(void)
 
 /*
  * The equip info page: sorts the table C ids held into one list per kind,
- * draws the slot pictures, then lets the player pick a slot (unk2DC 1)
- * and an item for it from its list (unk2C7: the list kind; 10 is the
+ * draws the slot pictures, then lets the player pick a slot (mode 1)
+ * and an item for it from its list (list_kind; 10 is the
  * magic grid), recomputing the figures as the choice changes.
  *
  * Shapes retail's code fixes: the archive is reached through one pointer
@@ -944,7 +944,7 @@ void menu_equip_info_run(void)
 
         ClearImage(&clear, 0, 0, 0);
         DrawSync(0);
-        DAT_80088192 = 0;
+        menu_page_arrow_shown = 0;
         menu_equip_info_draw();
         menu_equip_info_draw();
         equip_load_slot_picture(slots[0]);
@@ -1440,7 +1440,7 @@ void menu_equip_info_run(void)
             }
         }
     next:
-        DAT_80088192 = 1;
+        menu_page_arrow_shown = 1;
         frame_rate_update();
         menu_equip_info_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
@@ -2739,9 +2739,9 @@ void menu_area_info_run(void)
                     sp->state.map.scroll++;
                 }
             }
-            DAT_8008818c = sp->state.map.scroll;
+            area_info_first_row = sp->state.map.scroll;
         } else {
-            DAT_8008818c = 0;
+            area_info_first_row = 0;
         }
         if (moved) {
             for (i = 0; i < 10; i++)
@@ -3158,9 +3158,9 @@ int card_wait_hw_event(void)
 }
 
 /*
- * Reads port's directory into its CardDirectory: when unk2DC's high byte is set
+ * Reads port's directory into its CardDirectory: when mode's high byte is set
  * it first measures the space all files use, then lists this game's files
- * and records the lowest unused file number in unk204.
+ * and records the lowest unused file number in free_file_number.
  */
 ADDRESS(0x8006103c, 0x3ac)
 void card_read_directory(int port)
@@ -3311,7 +3311,7 @@ int card_check_inserted(int port)
 }
 
 /*
- * A yes/no dialog over the menu loop: returns the choice in unk202, or -1
+ * A yes/no dialog over the menu loop: returns the choice in dialog_choice, or -1
  * when the card in the selected port goes away (probed every third frame).
  */
 ADDRESS(0x800615d8, 0x120)
@@ -3357,7 +3357,7 @@ int card_ask_yes_no(void)
     return sp->dialog_choice;
 }
 
-/* The port choice: 1 with unk1F4 set to the chosen port, 0 when cancelled. */
+/* The port choice: 1 with port and card set to the chosen port, 0 when cancelled. */
 ADDRESS(0x800616f8, 0x154)
 int card_choose_port(void)
 {
@@ -3447,7 +3447,7 @@ int card_read_file_headers(void)
 /*
  * The file list: moves the cursor over the port's files (plus a "new file"
  * row when there is room) and asks for confirmation. Returns 1 with the
- * chosen row in unk1FE, 0 when cancelled, -1 when the card goes away.
+ * chosen row in file_row, 0 when cancelled, -1 when the card goes away.
  */
 ADDRESS(0x80061a08, 0x32c)
 int card_choose_file(void)
@@ -3660,7 +3660,7 @@ int card_read_blocks(int fd, int offset, u8 *data, int size)
 }
 
 /*
- * Loads the selected save file (row unk1FE) into data: opens it, skips the
+ * Loads the selected save file (row file_row) into data: opens it, skips the
  * header and reads 7560 bytes, checking the sum against the record's.
  */
 ADDRESS(0x8006205c, 0x1cc)
@@ -3716,7 +3716,7 @@ read:
 }
 
 /*
- * Saves to the selected file, or to a new file numbered unk204: builds the
+ * Saves to the selected file, or to a new file numbered free_file_number: builds the
  * header (the title with the file number, the area name and the play
  * time, an icon by file number), writes the 7560 bytes of data after it,
  * then the header again with the data's sum, and records the position the
@@ -3725,7 +3725,7 @@ read:
  * The header's block count is a local set at the top and used once. Its
  * `li` is not in the header block when sched1 orders it (local-alloc moves
  * a once-used constant's initialisation down to the use afterwards), which
- * is what leaves the unk1FE load ahead of the icon store.
+ * is what leaves the file_row load ahead of the icon store.
  */
 ADDRESS(0x80062228, 0x998)
 int card_save_game(u8 *data)

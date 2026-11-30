@@ -28,4 +28,4 @@ u16 menu_second_page;
 DATA(0x800881ac, 0x2, ".sbss")
 u16 text_scroll_mode;
 DATA(0x800881ae, 0x2, ".sbss")
-u16 number_narrow;
+u16 ui_number_narrow;

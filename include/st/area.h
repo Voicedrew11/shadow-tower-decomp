@@ -10,16 +10,16 @@
 #include <sys/types.h>
 #include <st/cd.h>
 
-/* 0x800881dc: set to the overlay area start next to DAT_800881d8; the area
+/* 0x800881dc: set to the overlay area start next to overlay_area_hooks; the area
  * module addresses it as an extern with lui, not $gp, and as an aggregate:
  * retail keeps its load in front of a store through a pointer, which the
  * scheduler only does for an in-struct read. */
-extern u8 *DAT_800881dc[1];
+extern u8 *overlay_load_target[1];
 /* Tables game_load_common_data fills from its pack; WIP extents. */
 extern u8 common_anim_pack[];
 
 /* src/st/area_load.c */
-extern u8 *DAT_800881d8;
+extern u8 *overlay_area_hooks;
 void area_hook_none(void);
 void image_stream_set_ready(StCdRequest *request);
 void area_reload_images(void);
@@ -37,7 +37,7 @@ void area_load_current_blocking(void);
 void player_shift_position(int dx, int dy, int dz);
 
 /* src/st/area_cb.c */
-void func_80045568(void);
+void area_load_reset_step(void);
 void area_load_records_done(void);
 void area_load_overlay_done(void);
 void area_load_tables_done(void);
@@ -45,7 +45,7 @@ void area_load_world_done(void);
 void area_load_collision_done(void);
 void area_load_images_done(StCdRequest *request);
 void area_stream_set_ready(StCdRequest *request);
-void func_80045664(void);
+void area_load_skip_to_commit(void);
 void area_request_commit(void);
 
 /* src/st/image_stream.c */

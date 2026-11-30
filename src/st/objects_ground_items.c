@@ -37,7 +37,7 @@
 
 RODATA(0x800125d0, 0x17c)
 
-/* The first entry (other than unk71B0) whose record radius, widened by the
+/* The first entry (other than vis_table_b.current) whose record radius, widened by the
  * request's and shortened along its heading, reaches the request at a
  * matching height; -1 when none. */
 ADDRESS(0x8004f53c, 0x1dc)
@@ -518,8 +518,8 @@ void object_spawn_side_parts_alt(e, arg)
 /* objects_update's switch table (a door's swing side). */
 
 /* The (x, z) push a kind 224 entry gives the player while its entries rise:
- * written to the object push words vis_table_b.push_x/unk71A8, which
- * player_update_walk adds to the viewer's push (viewer.push_x/unk1D0). */
+ * written to the object push words vis_table_b.push_x/push_z, which
+ * player_update_walk adds to the viewer's push (viewer.push_x/push_z). */
 DATA(0x800881e0, 0x8, ".sbss")
 static SVECTOR object_sequence_push;
 
@@ -1393,7 +1393,7 @@ void ground_items_clear(void)
         c->state = GROUND_ITEM_NONE;
         c++;
     }
-    /* Ten words each; the tenth of unk0070 is the first of unk0094. */
+    /* Ten words each; the tenth of collected_bits is the first of model_slots. */
     i = 10;
     while (i--) {
         vis_table_c.placed_bits[i] = 0;
@@ -1480,7 +1480,7 @@ void ground_items_load(GroundItemFileEntry *src)
         c->rotation.vx = src->rot_x & 0xfff;
         c->rotation.vy = src->facing & 0xfff;
         c->rotation.vz = src->rot_z & 0xfff;
-        c->unk20 = src->unk02;
+        c->item_flags = src->unk02;
         c->vertical_speed = 0;
         if (c->item == 0xffff) {
             c->state = GROUND_ITEM_NONE;

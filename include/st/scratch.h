@@ -95,7 +95,7 @@ typedef struct {
     u8 unk188[0x28];     /* 0x188 */
     s32 part_vertex_count; /* 0x1b0..0x1e0: per-frame counters world_draw saves back to world_state; this one counts vertices projected */
     s32 part_faces;      /* 0x1b4: faces the world renderers submitted */
-    s32 unk1B8;          /* 0x1b8 */
+    s32 saved_prim_count; /* 0x1b8: world_state.prim_count, kept here by world_draw across the world renderers */
     s32 part_prims;      /* 0x1bc: primitives they emitted undivided */
     s32 part_div_prims;  /* 0x1c0: primitives RCpoly* emitted (4^ndiv each) */
     s32 unk1C4;          /* 0x1c4 */

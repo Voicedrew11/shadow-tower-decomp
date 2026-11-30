@@ -128,7 +128,7 @@ RODATA(0x80011574, 0x14)
 #define Z4(sp, i) (VTX(sp, 0).z + VTX(sp, (i) + 16).z + VTX(sp, (i) + 17).z + VTX(sp, (i) + 1).z)
 
 /*
- * Draws fighter n's guard flash while it blocks (state 1..5 in unk4DF14
+ * Draws fighter n's guard flash while it blocks (state 1..5 in guard_flash
  * picks the rings' colours): a three-ring disc at its hit radius in front
  * of it, scaled by its hit radius and height.
  */

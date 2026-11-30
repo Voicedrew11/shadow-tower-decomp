@@ -76,7 +76,7 @@ void map_restore_progress(void)
  * Each frame: beats the live table A entries 0..4 whose trigger has fired
  * and sets their flag (2..5): entries 3 and 4 once table B entry 20's state
  * is 1, entry 2 once entry 1 is open, entry 1 once door 12 is idle, entry 0
- * while the viewer's unk178 is 57. Kills the viewer on unk178 68.
+ * while the viewer's block is 57. Kills the viewer on block 68.
  */
 ADDRESS(0x801ed58c, 0x244)
 void map_update_events(void)

@@ -34,7 +34,7 @@ SDATA(0x80088064, 0x38)
 
 /* A tentative definition, so that ASPSX reaches it through $gp; st.player
  * allocates it. */
-u8 *DAT_800881d8;
+u8 *overlay_area_hooks;
 
 /* The empty area handler: every slot of the default table at 0x8008038c
  * (area_hooks_default) until an area's own handlers are loaded. */
@@ -124,8 +124,8 @@ void game_load_common_data(void)
     area_state.area = 0;
     area_state.load_step = 0;
     vis_table_a.object_sequence_state = 0;
-    DAT_800881d8 = overlay_area_start + 4;
-    DAT_800881dc[0] = overlay_area_start;
+    overlay_area_hooks = overlay_area_start + 4;
+    overlay_load_target[0] = overlay_area_start;
     cd_archive_open(ARCHIVE_CHR, "CHR0\\M00.T");
     cd_archive_open(ARCHIVE_MO, "COM\\MO.T");
     cd_archive_open(ARCHIVE_FDAT, "COM\\FDAT.T");
@@ -420,7 +420,7 @@ busy:
  */
 
 ADDRESS(0x80045568, 0x14)
-void func_80045568(void)
+void area_load_reset_step(void)
 {
     area_state.load_step = 0;
 }
@@ -475,7 +475,7 @@ void area_stream_set_ready(StCdRequest *request)
 }
 
 ADDRESS(0x80045664, 0x18)
-void func_80045664(void)
+void area_load_skip_to_commit(void)
 {
     area_state.load_step = 8;
 }
@@ -543,7 +543,7 @@ void area_load_update(void)
     case 1:
         area_state.load_step = 240;
         area_state.hooks = &area_hooks_default;
-        cd_queue_read_member(ARCHIVE_FDAT, area_state.request_area * 10 + 2, DAT_800881dc[0],
+        cd_queue_read_member(ARCHIVE_FDAT, area_state.request_area * 10 + 2, overlay_load_target[0],
             area_load_overlay_done);
         viewer.block_record = NULL;
         viewer.block = -1;
@@ -630,7 +630,7 @@ void area_load_update(void)
             placements_expand((StPlacement *)(p + 1));
             area_restore_snapshot(area_state.request_area);
             game_progress.areas_visited[area_state.request_area] |= 1;
-            area_state.hooks = (AreaHooks *)DAT_800881d8;
+            area_state.hooks = (AreaHooks *)overlay_area_hooks;
             texanim_clear_all();
             area_state.hooks->loaded();
             vis_table_a.zone = 254;
