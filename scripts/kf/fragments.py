@@ -12,11 +12,18 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 import posixpath
 import re
 
 
-QUOTED_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"\n]+)"')
+# A quoted #include line as cpp reads it: after the name only blanks and
+# comments may follow (`/* ... */`, `//`, or a block comment continued on the
+# next line). cpppsx rejects any other trailing text ("`#include' expects
+# \"FILENAME\""), so such a line is not an include. This is the one include
+# rule every tool uses (model, manifest, layout, clangd, the audits).
+QUOTED_INCLUDE_RE = re.compile(
+    r'^\s*#\s*include\s+"([^"\n]+)"\s*(?:/\*.*?\*/\s*)*(?:(?://|/\*).*)?$')
 FRAGMENT_SUFFIXES = (".c", ".inc")
 HEADER_ROOTS = ("include/", "vendor/include/")
 
@@ -52,11 +59,31 @@ def is_transient(path: str) -> bool:
     return any(part.startswith(".") for part in path.split("/"))
 
 
+def quoted_include(line: str) -> str | None:
+    """The name a quoted ``#include`` line includes, or None."""
+    match = QUOTED_INCLUDE_RE.match(line)
+    return match[1] if match else None
+
+
+def fragment_include(line: str) -> str | None:
+    """The name a quoted ``#include`` of a fragment (``.c``/``.inc``) includes,
+    or None for any other line (headers included)."""
+    name = quoted_include(line)
+    return name if name is not None and name.endswith(FRAGMENT_SUFFIXES) else None
+
+
 def quoted_includes(text: str) -> list[tuple[int, str]]:
     """``(line, target)`` for every quoted ``#include`` line, in text order."""
-    return [(number, match[1])
+    return [(number, name)
             for number, line in enumerate(text.splitlines(), 1)
-            if (match := QUOTED_INCLUDE_RE.match(line))]
+            if (name := quoted_include(line)) is not None]
+
+
+def fragment_includes(text: str) -> list[tuple[int, str]]:
+    """``(line, target)`` for every quoted ``#include`` of a fragment, in text order."""
+    return [(number, name)
+            for number, line in enumerate(text.splitlines(), 1)
+            if (name := fragment_include(line)) is not None]
 
 
 def inclusions(source: str, read: Callable[[str], str | None]) -> tuple[Inclusion, ...]:
@@ -78,10 +105,9 @@ def inclusions(source: str, read: Callable[[str], str | None]) -> tuple[Inclusio
         text = text_of(path)
         if text is None:
             return
-        for line, target in quoted_includes(text):
+        for line, target in fragment_includes(text):
             fragment = resolve(path, target)
-            if (fragment.startswith("../") or posixpath.isabs(fragment)
-                    or not fragment.endswith(FRAGMENT_SUFFIXES) or fragment in parents):
+            if fragment.startswith("../") or posixpath.isabs(fragment) or fragment in parents:
                 continue
             if text_of(fragment) is None:
                 continue
@@ -91,6 +117,24 @@ def inclusions(source: str, read: Callable[[str], str | None]) -> tuple[Inclusio
 
     walk(source, (), frozenset({source}))
     return tuple(found)
+
+
+def tree_files(root: Path) -> list[str]:
+    """Every C file under ROOT/src that is project source: the ``.c`` and
+    ``.inc`` files (checkout-relative, sorted) less transient copies."""
+    src = root / "src"
+    if not src.is_dir():
+        return []
+    return sorted(relative for file in src.rglob("*")
+                  if file.suffix in FRAGMENT_SUFFIXES and file.is_file()
+                  and not is_transient(relative := file.relative_to(root).as_posix()))
+
+
+def orphans(root: Path, unit_sources, fragments) -> list[str]:
+    """The src/ C files (``tree_files``) that are neither a unit source nor a
+    fragment some unit reaches."""
+    known = {*unit_sources, *fragments}
+    return [path for path in tree_files(root) if path not in known]
 
 
 def reachable(sources, read: Callable[[str], str | None]) -> set[str]:

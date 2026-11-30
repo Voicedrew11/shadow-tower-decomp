@@ -9,6 +9,7 @@ from dataclasses import dataclass, replace
 from pathlib import Path
 
 from scripts.kf.delink import Datum, Function, Module, _ranges, load_catalog
+from scripts.kf.fragments import orphans as tree_orphans
 from scripts.kf.model import (
     Claim,
     DataClaim,
@@ -42,16 +43,15 @@ UNIT_WRAPPER_ROOT = "src/units"
 # Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
 # includes. These two predate the rule and are deleted by layout stage 2.
 LEGACY_ORPHANS = frozenset({"src/lib/fdat_common_a.c", "src/lib/fdat_common_b.c"})
-FRAGMENT_SUFFIXES = {".c", ".inc"}
 
 
 def _max_source_path() -> int | None:
     """Longest repo-relative source/fragment path the pinned assembler takes.
 
     cc1 writes each file's (normalized) path into the assembly it hands
-    ASPSX; KF2's ASPSX 1.07 hung on long names. scripts.psxbuild.sdk sets
-    ASPSX_MAX_FILE_NAME once the 2.79 probe finds a limit.
-    TODO(layout stage 1): None until that probe reports.
+    ASPSX; KF2's ASPSX 1.07 hung on long names. The 2.79 probe found the
+    limit scripts.psxbuild.sdk records as ASPSX_MAX_FILE_NAME (None would
+    switch the lint off).
     """
     from scripts.psxbuild import sdk
 
@@ -607,15 +607,9 @@ def _check_path_lengths(paths: list[str]) -> None:
 
 def _check_source_tree(unit_sources: set[str], fragments: set[str], root: Path = REPO) -> None:
     """Every src/**/*.c (and *.inc) is a unit source or an included fragment."""
-    orphans = sorted(
-        relative
-        for file in (root / "src").rglob("*")
-        if file.suffix in FRAGMENT_SUFFIXES and file.is_file()
-        # Dot files are disposable copies (kf hypotheses) and never units.
-        and not file.name.startswith(".")
-        and (relative := file.relative_to(root).as_posix()) not in unit_sources
-        and relative not in fragments and relative not in LEGACY_ORPHANS
-    )
+    # Dot files are disposable copies (kf hypotheses) and never units.
+    orphans = [path for path in tree_orphans(root, unit_sources, fragments)
+               if path not in LEGACY_ORPHANS]
     if orphans:
         raise ValueError(
             f"no unit lists or includes {', '.join(orphans)}; every src/ C file is a "

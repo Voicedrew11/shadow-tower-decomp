@@ -12,6 +12,7 @@ from scripts.kf import manifest as manifest_module
 from scripts.kf.hypotheses import function_source, include_chain, materialize
 from scripts.kf.manifest import (
     _check_path_lengths,
+    _max_source_path,
     _check_source_tree,
     _check_wrapper_path,
     _fragment_users,
@@ -117,6 +118,26 @@ class FragmentRuleTests(unittest.TestCase):
         with mock.patch.object(manifest_module, "_max_source_path", return_value=40), \
                 self.assertRaisesRegex(ValueError, "40-character .*lingering"):
             _check_path_lengths(paths)
+
+    def test_path_length_lint_uses_the_assembler_limit(self) -> None:
+        # The lint reads scripts.psxbuild.sdk's probed limit, unmocked.
+        from scripts.psxbuild.sdk import ASPSX_FILE_NAME_LIMIT
+
+        self.assertEqual(_max_source_path(), ASPSX_FILE_NAME_LIMIT)
+        fits = 'src/' + 'a' * (ASPSX_FILE_NAME_LIMIT - 6) + '.c'
+        self.assertEqual(len(fits), ASPSX_FILE_NAME_LIMIT)
+        _check_path_lengths([fits])
+        with self.assertRaisesRegex(ValueError, f"{ASPSX_FILE_NAME_LIMIT}-character"):
+            _check_path_lengths([fits[:-2] + 'a.c'])
+
+    def test_fragment_include_may_carry_a_comment(self) -> None:
+        self.paths['src/units/st/sample.c'].write_text(
+            WRAPPER.replace('a.c"', 'a.c" /* first */').replace('b.c"', 'b.c" // second'))
+        users = _fragment_users(Path("units.toml"), [
+            ("st.sample", "ST.EXE", self.paths['src/units/st/sample.c'])])
+        self.assertEqual(len(users), 3)
+        claims, _data = scan_source(self.paths['src/units/st/sample.c'])
+        self.assertEqual([claim.name for claim in claims], ['a', 'c', 'b'])
 
     def test_shared_fragment_data_needs_its_image(self) -> None:
         self.paths['src/game/a.c'].write_text('DATA(0x80030000, 4, ".data")\nint a = 0;\n')

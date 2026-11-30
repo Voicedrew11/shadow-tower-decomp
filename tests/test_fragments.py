@@ -17,8 +17,17 @@ import unittest
 from unittest import mock
 
 from scripts.kf import booleans, casts, parameters
-from scripts.kf.clangd import commands, generate, prefix_path
-from scripts.kf.fragments import inclusions, is_header, is_transient, reachable, resolve
+from scripts.kf.clangd import commands, generate, prefix_path, prefix_text
+from scripts.kf.fragments import (
+    fragment_include,
+    inclusions,
+    is_header,
+    is_transient,
+    orphans,
+    quoted_include,
+    reachable,
+    resolve,
+)
 from scripts.kf.manifest import Manifest, Profile, Unit
 from scripts.kf.warnings import normalize_location
 
@@ -134,6 +143,34 @@ class FragmentDiscoveryTests(unittest.TestCase):
         self.assertTrue(is_transient("src/game/.kf-hyp-12-0-first.c"))
         self.assertFalse(is_transient("src/game/first.c"))
 
+    def test_include_lines_follow_cpp(self) -> None:
+        # cpppsx takes blanks and comments after the name and rejects other text.
+        self.assertEqual(quoted_include('#include "a.c"'), "a.c")
+        self.assertEqual(quoted_include('  #  include   "a.c"   '), "a.c")
+        self.assertEqual(quoted_include('#include "a.c" /* why */'), "a.c")
+        self.assertEqual(quoted_include('#include "a.c" /* x */ /* y */ // z'), "a.c")
+        self.assertEqual(quoted_include('#include "a.c" // why'), "a.c")
+        self.assertEqual(quoted_include('#include "a.c" /* continued'), "a.c")
+        self.assertIsNone(quoted_include('#include "a.c" junk'))
+        self.assertIsNone(quoted_include('#include <a.h>'))
+        self.assertIsNone(quoted_include('/* #include "a.c" */'))
+        self.assertEqual(fragment_include('#include "lib/x.inc" /* shared */'), "lib/x.inc")
+        self.assertIsNone(fragment_include('#include "local.h"'))
+        files = {"src/a.c": '#include "b.c" /* tail */\n#include "c.c" junk\n',
+                 "src/b.c": "", "src/c.c": ""}
+        self.assertEqual([item.fragment for item in inclusions("src/a.c", reader(files))],
+                         ["src/b.c"])
+
+    def test_orphans_are_src_c_files_nobody_reaches(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("src/units/st/a.c", "src/game/b.c", "src/game/.kf-hyp-1-b.c",
+                         "src/lib/old.inc", "src/game/notes.h"):
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text("")
+            self.assertEqual(orphans(root, {"src/units/st/a.c"}, {"src/game/b.c"}),
+                             ["src/lib/old.inc"])
+
 
 class ClangdFragmentTests(unittest.TestCase):
     def entries(self, repo: Path, image: str, prefixes=None) -> dict[str, dict]:
@@ -175,6 +212,15 @@ class ClangdFragmentTests(unittest.TestCase):
             self.assertEqual(tail[marker - 1], f'#include "{repo}/src/game/first.c"')
             self.assertEqual(tail[-1], "")
             self.assertIn("int shared_ready(int value)", tail)
+
+    def test_prefix_keeps_a_comment_after_an_include(self) -> None:
+        files = {"src/units/st/a.c": '#include "../../game/b.c" /* first,\n'
+                                     '   continued */\n#include "../../game/c.c"\n',
+                 "src/game/b.c": "", "src/game/c.c": ""}
+        found = inclusions("src/units/st/a.c", reader(files))
+        self.assertEqual([item.fragment for item in found], ["src/game/b.c", "src/game/c.c"])
+        text = prefix_text(found[1], Path("/repo"), reader(files))
+        self.assertIn('#include "/repo/src/game/b.c" /* first,\n   continued */\n', text)
 
     def test_shared_fragment_follows_the_selected_image(self) -> None:
         with TemporaryDirectory() as directory:

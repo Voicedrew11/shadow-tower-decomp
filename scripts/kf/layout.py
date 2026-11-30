@@ -71,6 +71,7 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from scripts.kf.fragments import fragment_include
 from scripts.kf.model import (
     ADDRESS_AT_RE,
     C_ONLY_GUARD_RE,
@@ -435,7 +436,8 @@ def read_units_map(path: Path) -> UnitsMap:
 # Source scanning: top-level items of one unit file
 # --------------------------------------------------------------------------
 
-IMPLEMENTATION_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+"([^"\n]+\.(?:inc|c))"\s*$')
+# Respelling a quoted include keeps whatever follows the name; which lines are
+# includes at all is fragments.QUOTED_INCLUDE_RE's call (fragment_include).
 QUOTED_INCLUDE_RE = re.compile(r'^(\s*#\s*include\s+")([^"\n]+)(".*)$')
 HEADER_INCLUDE_RE = re.compile(r'^\s*#\s*include\s+([<"])([^>"\n]+\.[hH])[>"]')
 DEFINE_RE = re.compile(r"^\s*#\s*(?:define|undef)\s+(\w+)")
@@ -584,12 +586,12 @@ def scan_items(lines: list[str], token: str, directory: Path, *, root: Path | No
             pending = []
             index = end + 1
             continue
-        include = IMPLEMENTATION_INCLUDE_RE.match(text)
-        if include:
-            path = directory / include.group(1)
+        include = fragment_include(text)
+        if include is not None:
+            path = directory / include
             names = implementation_functions(path, token, seen) if path.is_file() else []
             target = (os.path.relpath(path.resolve(), root.resolve()).replace(os.sep, "/")
-                      if root is not None else include.group(1))
+                      if root is not None else include)
             items.append(Item("I", names[0] if names else None, index, index, tuple(names), target))
         index += 1
     return items
@@ -1202,9 +1204,9 @@ def build_citation_index(units_map: UnitsMap, root: Path) -> CitationIndex:
             for name in _claimed_names(path, token):
                 table.setdefault(name, relative)
             for line in path.read_text(encoding="utf-8").splitlines():
-                match = IMPLEMENTATION_INCLUDE_RE.match(line)
-                if match:
-                    stack.append(path.parent / match.group(1))
+                include = fragment_include(line)
+                if include is not None:
+                    stack.append(path.parent / include)
     return CitationIndex(direct, choices, names, image_of)
 
 

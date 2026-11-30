@@ -103,7 +103,9 @@ def prefix_text(inclusion: Inclusion, repo: Path, read) -> str:
         for text in read(path).splitlines()[:line - 1]:
             match = QUOTED_INCLUDE_RE.match(text)
             if match:
-                text = f"#include {_quoted(repo / resolve(path, match[1]))}"
+                # Keep what follows the name: a comment may continue below.
+                name = _quoted(repo / resolve(path, match[1]))
+                text = f"#include {name}{text[match.end(1) + 1:]}"
             elif CONDITIONAL_OPEN_RE.match(text):
                 depth += 1
             elif CONDITIONAL_CLOSE_RE.match(text):
