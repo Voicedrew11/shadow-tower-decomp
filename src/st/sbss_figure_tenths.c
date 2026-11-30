@@ -18,6 +18,6 @@
 #include <st/menu.h>
 
 DATA(0x80088188, 0x2, ".sbss")
-u16 DAT_80088188;
+u16 menu_figure_tenths;
 DATA(0x8008818c, 0x4, ".sbss")
-s32 DAT_8008818c;
+s32 area_info_first_row;

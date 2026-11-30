@@ -21,9 +21,9 @@
 DATA(0x80063300, 0x4, ".sbss")
 VsFighter *current_fighter;
 DATA(0x80063304, 0x4, ".sbss")
-s32 DAT_80063304;
+s32 tim_load_member_x;
 DATA(0x80063308, 0x4, ".sbss")
-s32 DAT_80063308;
+s32 tim_load_member_y;
 /* Unreferenced (layout evidence only). */
 DATA(0x8006330c, 0x4, ".sbss")
 s32 DAT_8006330c;

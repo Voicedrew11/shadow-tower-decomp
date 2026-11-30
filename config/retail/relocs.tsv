@@ -1511,7 +1511,7 @@ ST.EXE	0x8002738c	0x16b8c		mips26	reachable-code	0x800273a0	load		j		manual-deco
 ST.EXE	0x800273c0	0x16bc0		mips26	reachable-code	0x800273fc	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800273d0	0x16bd0		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800273ec	0x16bec		mips26	reachable-code	0x800273f8	load		j		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x80027484	0x16c84	0x80027488	mips_hi16_lo16	reachable-code	0x800881ae	bss	number_narrow	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x80027484	0x16c84	0x80027488	mips_hi16_lo16	reachable-code	0x800881ae	bss	ui_number_narrow	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80027508	0x16d08		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80027510	0x16d10		mips26	reachable-code	0x80027688	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800275bc	0x16dbc		mips26	reachable-code	0x800275f4	load		j		manual-decoded	reviewed	st.render asm review
@@ -1781,9 +1781,9 @@ ST.EXE	0x8002b144	0x1a944		mips_gprel16	reachable-code	0x80087f34	load	area_info
 ST.EXE	0x8002b148	0x1a948		mips26	reachable-code	0x8002b15c	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002b150	0x1a950		mips_gprel16	reachable-code	0x80087f34	load	area_info_blink	lhu	gp	manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002b160	0x1a960	0x8002b164	mips_hi16_lo16	reachable-code	0x800881a8	bss	area_info_list_shown	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002b17c	0x1a97c	0x8002b180	mips_hi16_lo16	reachable-code	0x8008818c	bss	DAT_8008818c	lui+lw		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002b17c	0x1a97c	0x8002b180	mips_hi16_lo16	reachable-code	0x8008818c	bss	area_info_first_row	lui+lw		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002b1b4	0x1a9b4		mips26	reachable-code	0x8002916c	load		jal		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002b1bc	0x1a9bc	0x8002b1c0	mips_hi16_lo16	reachable-code	0x8008818c	bss	DAT_8008818c	lui+lw		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002b1bc	0x1a9bc	0x8002b1c0	mips_hi16_lo16	reachable-code	0x8008818c	bss	area_info_first_row	lui+lw		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002b1f4	0x1a9f4		mips26	reachable-code	0x8002916c	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002b22c	0x1aa2c	0x8002b230	mips_hi16_lo16	reachable-code	0x800881a8	bss	area_info_list_shown	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002b248	0x1aa48		mips26	reachable-code	0x8002b25c	load		j		manual-decoded	reviewed	st.render asm review
@@ -2081,13 +2081,13 @@ ST.EXE	0x8002e138	0x1d938		mips26	reachable-code	0x800276bc	load		jal		manual-de
 ST.EXE	0x8002e14c	0x1d94c	0x8002e150	mips_hi16_lo16	reachable-code	0x801c76f8	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e1d0	0x1d9d0	0x8002e1d4	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e1ec	0x1d9ec	0x8002e1f0	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002e200	0x1da00	0x8002e204	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002e200	0x1da00	0x8002e204	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e208	0x1da08		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e21c	0x1da1c	0x8002e220	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e228	0x1da28		mips26	reachable-code	0x800276bc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e23c	0x1da3c		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e250	0x1da50	0x8002e254	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002e258	0x1da58	0x8002e25c	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002e258	0x1da58	0x8002e25c	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e278	0x1da78		mips26	reachable-code	0x800276bc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e28c	0x1da8c		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002e2d4	0x1dad4		mips26	reachable-code	0x80028364	load		jal		manual-decoded	reviewed	st.render asm review
@@ -2154,20 +2154,20 @@ ST.EXE	0x8002ef64	0x1e764		mips26	reachable-code	0x80027440	load		jal		manual-de
 ST.EXE	0x8002ef88	0x1e788		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f068	0x1e868	0x8002f06c	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f070	0x1e870	0x8002f074	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002f088	0x1e888	0x8002f08c	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002f088	0x1e888	0x8002f08c	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f090	0x1e890		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f0a4	0x1e8a4		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f0b8	0x1e8b8	0x8002f0bc	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002f0c4	0x1e8c4	0x8002f0c8	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002f0c4	0x1e8c4	0x8002f0c8	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f0e0	0x1e8e0		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f0f4	0x1e8f4		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f150	0x1e950	0x8002f154	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f158	0x1e958	0x8002f15c	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002f170	0x1e970	0x8002f174	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002f170	0x1e970	0x8002f174	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f178	0x1e978		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f18c	0x1e98c		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f19c	0x1e99c	0x8002f1a0	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002f1a8	0x1e9a8	0x8002f1ac	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002f1a8	0x1e9a8	0x8002f1ac	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f1c4	0x1e9c4		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f274	0x1ea74	0x8002f278	mips_hi16_lo16	reachable-code	0x80165090	bss	world_state	lui+addiu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f3b4	0x1ebb4		mips26	reachable-code	0x8007c704	load		jal		manual-decoded	reviewed	st.render asm review
@@ -2184,13 +2184,13 @@ ST.EXE	0x8002f680	0x1ee80		mips26	reachable-code	0x8002f1f8	load		jal		manual-de
 ST.EXE	0x8002f688	0x1ee88	0x8002f690	mips_hi16_lo16	reachable-code	0x801c76f8	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f710	0x1ef10	0x8002f714	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f72c	0x1ef2c	0x8002f730	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002f740	0x1ef40	0x8002f744	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002f740	0x1ef40	0x8002f744	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f748	0x1ef48		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f760	0x1ef60	0x8002f764	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f76c	0x1ef6c		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f784	0x1ef84		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f79c	0x1ef9c	0x8002f7a0	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002f7a4	0x1efa4	0x8002f7a8	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002f7a4	0x1efa4	0x8002f7a8	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f7c4	0x1efc4		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f7dc	0x1efdc		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002f828	0x1f028	0x8002f82c	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.render asm review
@@ -2222,7 +2222,7 @@ ST.EXE	0x8002fcd4	0x1f4d4	0x8002fcec	mips_hi16_lo16	reachable-code	0x801cd184	bs
 ST.EXE	0x8002fce0	0x1f4e0	0x8002fcec	mips_hi16_lo16	reachable-code	0x801cd184	bss	pad_state	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002fce4	0x1f4e4	0x8002fce8	mips_hi16_lo16	reachable-code	0x800881aa	bss	menu_second_page	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002fd30	0x1f530		mips26	reachable-code	0x8002fd44	load		j		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x8002fd64	0x1f564	0x8002fd68	mips_hi16_lo16	reachable-code	0x80088192	bss	DAT_80088192	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x8002fd64	0x1f564	0x8002fd68	mips_hi16_lo16	reachable-code	0x80088192	bss	menu_page_arrow_shown	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002fd78	0x1f578	0x8002fd7c	mips_hi16_lo16	reachable-code	0x800881aa	bss	menu_second_page	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002fd94	0x1f594		mips26	reachable-code	0x8002fda4	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8002fda4	0x1f5a4		mips26	reachable-code	0x8002916c	load		jal		manual-decoded	reviewed	st.render asm review
@@ -2288,11 +2288,11 @@ ST.EXE	0x80030700	0x1ff00		mips26	reachable-code	0x80027440	load		jal		manual-de
 ST.EXE	0x80030714	0x1ff14		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80030774	0x1ff74	0x80030778	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8003077c	0x1ff7c	0x80030780	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x80030794	0x1ff94	0x80030798	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x80030794	0x1ff94	0x80030798	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x8003079c	0x1ff9c		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800307b0	0x1ffb0		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800307c4	0x1ffc4	0x800307c8	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x800307cc	0x1ffcc	0x800307d0	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x800307cc	0x1ffcc	0x800307d0	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800307ec	0x1ffec		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80030800	0x20000		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80030824	0x20024		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
@@ -2369,11 +2369,11 @@ ST.EXE	0x80031538	0x20d38	0x8003153c	mips_hi16_lo16	reachable-code	0x801e0d50	bs
 ST.EXE	0x80031548	0x20d48		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800315a8	0x20da8	0x800315ac	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800315bc	0x20dbc	0x800315c0	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x800315c8	0x20dc8	0x800315cc	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x800315c8	0x20dc8	0x800315cc	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800315d0	0x20dd0		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800315e4	0x20de4		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x800315f8	0x20df8	0x800315fc	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x80031600	0x20e00	0x80031604	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x80031600	0x20e00	0x80031604	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031620	0x20e20		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031634	0x20e34		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031648	0x20e48		mips26	reachable-code	0x80029548	load		jal		manual-decoded	reviewed	st.render asm review
@@ -2399,7 +2399,7 @@ ST.EXE	0x80031b20	0x21320	0x80031b24	mips_hi16_lo16	reachable-code	0x80088008	lo
 ST.EXE	0x80031b3c	0x2133c		mips26	reachable-code	0x800174c4	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031b84	0x21384		mips26	reachable-code	0x80031b98	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031bcc	0x213cc		mips26	reachable-code	0x800319a8	load		jal		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x80031bdc	0x213dc	0x80031be0	mips_hi16_lo16	reachable-code	0x800881ae	bss	number_narrow	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x80031bdc	0x213dc	0x80031be0	mips_hi16_lo16	reachable-code	0x800881ae	bss	ui_number_narrow	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031bf0	0x213f0		mips26	reachable-code	0x80030be4	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031bf8	0x213f8		mips26	reachable-code	0x80030fa0	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031c00	0x21400		mips26	reachable-code	0x80031c64	load		j		manual-decoded	reviewed	st.render asm review
@@ -2407,7 +2407,7 @@ ST.EXE	0x80031c44	0x21444		mips26	reachable-code	0x80030be4	load		jal		manual-de
 ST.EXE	0x80031c4c	0x2144c		mips26	reachable-code	0x80031c5c	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031c54	0x21454		mips26	reachable-code	0x80030fa0	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031c5c	0x2145c		mips26	reachable-code	0x80031674	load		jal		manual-decoded	reviewed	st.render asm review
-ST.EXE	0x80031c68	0x21468	0x80031c6c	mips_hi16_lo16	reachable-code	0x800881ae	bss	number_narrow	lui+sh		manual-decoded	reviewed	st.render asm review
+ST.EXE	0x80031c68	0x21468	0x80031c6c	mips_hi16_lo16	reachable-code	0x800881ae	bss	ui_number_narrow	lui+sh		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031ca8	0x214a8		mips26	reachable-code	0x80031cb8	load		j		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031cb8	0x214b8		mips26	reachable-code	0x8002916c	load		jal		manual-decoded	reviewed	st.render asm review
 ST.EXE	0x80031cc8	0x214c8		mips26	reachable-code	0x800286a8	load		jal		manual-decoded	reviewed	st.render asm review
@@ -4150,8 +4150,8 @@ ST.EXE	0x8004468c	0x33e8c	0x80044690	mips_hi16_lo16	reachable-code	0x801b5920	bs
 ST.EXE	0x8004468c	0x33e8c	0x800446b0	mips_hi16_lo16	reachable-code	0x801b5920	bss	area_state	lui+sh		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800446cc	0x33ecc	0x800446d0	mips_hi16_lo16	reachable-code	0x80013980	load	overlay_area_start	lui+lw		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800446dc	0x33edc	0x800446e0	mips_hi16_lo16	reachable-code	0x801c02a1	bss	vis_table_a	lui+sb		manual-decoded	reviewed	st.area_load asm review
-ST.EXE	0x800446e8	0x33ee8		mips_gprel16	reachable-code	0x800881d8	bss	DAT_800881d8	sw	gp	manual-decoded	reviewed	st.area_load asm review
-ST.EXE	0x800446ec	0x33eec	0x800446f0	mips_hi16_lo16	reachable-code	0x800881dc	bss	DAT_800881dc	lui+sw		manual-decoded	reviewed	st.area_load asm review
+ST.EXE	0x800446e8	0x33ee8		mips_gprel16	reachable-code	0x800881d8	bss	overlay_area_hooks	sw	gp	manual-decoded	reviewed	st.area_load asm review
+ST.EXE	0x800446ec	0x33eec	0x800446f0	mips_hi16_lo16	reachable-code	0x800881dc	bss	overlay_load_target	lui+sw		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800446f4	0x33ef4		mips26	reachable-code	0x80016294	load		jal		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80044700	0x33f00	0x80044708	mips_hi16_lo16	reachable-code	0x80011f24	load		lui+addiu		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80044704	0x33f04		mips26	reachable-code	0x80016294	load		jal		manual-decoded	reviewed	st.area_load asm review
@@ -4368,7 +4368,7 @@ ST.EXE	0x80045890	0x35090	0x80045894	mips_hi16_lo16	reachable-code	0x8004557c	lo
 ST.EXE	0x800458a4	0x350a4		mips26	reachable-code	0x80015d54	load		jal		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800458ac	0x350ac		mips26	reachable-code	0x80045f68	load		j		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800458b8	0x350b8	0x800458bc	mips_hi16_lo16	reachable-code	0x80045594	load		lui+addiu		manual-decoded	reviewed	st.area_load asm review
-ST.EXE	0x800458c0	0x350c0	0x800458c4	mips_hi16_lo16	reachable-code	0x800881dc	bss	DAT_800881dc	lui+lw		manual-decoded	reviewed	st.area_load asm review
+ST.EXE	0x800458c0	0x350c0	0x800458c4	mips_hi16_lo16	reachable-code	0x800881dc	bss	overlay_load_target	lui+lw		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800458d0	0x350d0	0x800458d8	mips_hi16_lo16	reachable-code	0x8008038c	load		lui+addiu		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800458ec	0x350ec		mips26	reachable-code	0x80015d54	load		jal		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x800458f4	0x350f4	0x800458f8	mips_hi16_lo16	reachable-code	0x8017bed0	bss	vis_records	lui+addiu		manual-decoded	reviewed	st.area_load asm review
@@ -4414,7 +4414,7 @@ ST.EXE	0x80045cdc	0x354dc		mips26	reachable-code	0x80052f30	load		jal		manual-de
 ST.EXE	0x80045cf4	0x354f4		mips26	reachable-code	0x80031de4	load		jal		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80045d04	0x35504		mips26	reachable-code	0x80055f9c	load		jal		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80045d0c	0x3550c	0x80045d14	mips_hi16_lo16	reachable-code	0x801cba08	bss	game_progress	lui+addiu		manual-decoded	reviewed	st.area_load asm review
-ST.EXE	0x80045d2c	0x3552c		mips_gprel16	reachable-code	0x800881d8	bss	DAT_800881d8	lw	gp	manual-decoded	reviewed	st.area_load asm review
+ST.EXE	0x80045d2c	0x3552c		mips_gprel16	reachable-code	0x800881d8	bss	overlay_area_hooks	lw	gp	manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80045d30	0x35530		mips26	reachable-code	0x80016878	load		jal		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80045d50	0x35550	0x80045d54	mips_hi16_lo16	reachable-code	0x801dd228	bss	sound_state	lui+addiu		manual-decoded	reviewed	st.area_load asm review
 ST.EXE	0x80045da0	0x355a0		mips26	reachable-code	0x8001531c	load		jal		manual-decoded	reviewed	st.area_load asm review
@@ -6185,7 +6185,7 @@ ST.EXE	0x8005b1c0	0x4a9c0	0x8005b1c4	mips_hi16_lo16	reachable-code	0x80012924	lo
 ST.EXE	0x8005b1cc	0x4a9cc	0x8005b1d0	mips_hi16_lo16	reachable-code	0x800881aa	bss	menu_second_page	lui+sh		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005b20c	0x4aa0c		mips26	reachable-code	0x80079be4	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005b214	0x4aa14		mips26	reachable-code	0x80079a60	load		jal		manual-decoded	reviewed	st.menu asm review
-ST.EXE	0x8005b21c	0x4aa1c	0x8005b220	mips_hi16_lo16	reachable-code	0x80088192	bss	DAT_80088192	lui+sh		manual-decoded	reviewed	st.menu asm review
+ST.EXE	0x8005b21c	0x4aa1c	0x8005b220	mips_hi16_lo16	reachable-code	0x80088192	bss	menu_page_arrow_shown	lui+sh		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005b224	0x4aa24		mips26	reachable-code	0x8002fc4c	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005b22c	0x4aa2c		mips26	reachable-code	0x8002fc4c	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005b238	0x4aa38		mips26	reachable-code	0x80059204	load		jal		manual-decoded	reviewed	st.menu asm review
@@ -6330,7 +6330,7 @@ ST.EXE	0x8005c684	0x4be84		mips26	reachable-code	0x8005a3a8	load		jal		manual-de
 ST.EXE	0x8005c68c	0x4be8c		mips26	reachable-code	0x8005c6dc	load		j		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005c6c8	0x4bec8		mips26	reachable-code	0x80057cc8	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005c6d0	0x4bed0		mips26	reachable-code	0x8005c6dc	load		j		manual-decoded	reviewed	st.menu asm review
-ST.EXE	0x8005c6dc	0x4bedc	0x8005c6e0	mips_hi16_lo16	reachable-code	0x80088192	bss	DAT_80088192	lui+sh		manual-decoded	reviewed	st.menu asm review
+ST.EXE	0x8005c6dc	0x4bedc	0x8005c6e0	mips_hi16_lo16	reachable-code	0x80088192	bss	menu_page_arrow_shown	lui+sh		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005c6e4	0x4bee4		mips26	reachable-code	0x800164b4	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005c6ec	0x4beec		mips26	reachable-code	0x8002fc4c	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x8005c714	0x4bf14		mips26	reachable-code	0x8005b390	load		j		manual-decoded	reviewed	st.menu asm review
@@ -6686,9 +6686,9 @@ ST.EXE	0x800601c4	0x4f9c4		mips26	reachable-code	0x8006030c	load		j		manual-deco
 ST.EXE	0x800601cc	0x4f9cc	0x800601d0	mips_hi16_lo16	reachable-code	0x800881a8	bss	area_info_list_shown	lui+lhu		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x80060204	0x4fa04		mips26	reachable-code	0x80057d10	load		jal		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x80060244	0x4fa44		mips26	reachable-code	0x80057d10	load		jal		manual-decoded	reviewed	st.menu asm review
-ST.EXE	0x80060260	0x4fa60	0x80060264	mips_hi16_lo16	reachable-code	0x8008818c	bss	DAT_8008818c	lui+sw		manual-decoded	reviewed	st.menu asm review
+ST.EXE	0x80060260	0x4fa60	0x80060264	mips_hi16_lo16	reachable-code	0x8008818c	bss	area_info_first_row	lui+sw		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x80060268	0x4fa68		mips26	reachable-code	0x80060278	load		j		manual-decoded	reviewed	st.menu asm review
-ST.EXE	0x80060270	0x4fa70	0x80060274	mips_hi16_lo16	reachable-code	0x8008818c	bss	DAT_8008818c	lui+sw		manual-decoded	reviewed	st.menu asm review
+ST.EXE	0x80060270	0x4fa70	0x80060274	mips_hi16_lo16	reachable-code	0x8008818c	bss	area_info_first_row	lui+sw		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x800602cc	0x4facc	0x800602d0	mips_hi16_lo16	reachable-code	0x800881a8	bss	area_info_list_shown	lui+sh		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x800602ec	0x4faec	0x800602f0	mips_hi16_lo16	reachable-code	0x800881a8	bss	area_info_list_shown	lui+sh		manual-decoded	reviewed	st.menu asm review
 ST.EXE	0x800602f4	0x4faf4		mips26	reachable-code	0x800164b4	load		jal		manual-decoded	reviewed	st.menu asm review
@@ -7490,13 +7490,13 @@ ST.EXE	0x80065568	0x54d68		mips26	reachable-code	0x800276bc	load		jal		manual-de
 ST.EXE	0x80065598	0x54d98	0x8006559c	mips_hi16_lo16	reachable-code	0x801c76f8	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065614	0x54e14	0x80065618	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065630	0x54e30	0x80065634	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x80065644	0x54e44	0x80065648	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x80065644	0x54e44	0x80065648	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x8006564c	0x54e4c		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065664	0x54e64	0x80065668	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065670	0x54e70		mips26	reachable-code	0x800276bc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065684	0x54e84		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065698	0x54e98	0x8006569c	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x800656a0	0x54ea0	0x800656a4	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x800656a0	0x54ea0	0x800656a4	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800656c0	0x54ec0		mips26	reachable-code	0x800276bc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800656d4	0x54ed4		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800656ec	0x54eec		mips26	reachable-code	0x80065708	load		j		manual-decoded	reviewed	st.menu_equip_arrange asm review
@@ -7506,22 +7506,22 @@ ST.EXE	0x800657cc	0x54fcc		mips26	reachable-code	0x800657e8	load		j		manual-deco
 ST.EXE	0x800657f0	0x54ff0	0x800657f4	mips_hi16_lo16	reachable-code	0x80198f28	bss	viewer	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065840	0x55040	0x80065844	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x8006585c	0x5505c	0x80065860	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x80065870	0x55070	0x80065874	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x80065870	0x55070	0x80065874	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065878	0x55078		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x8006588c	0x5508c	0x80065890	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065898	0x55098		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800658ac	0x550ac		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800658c0	0x550c0	0x800658c4	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x800658cc	0x550cc	0x800658d0	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x800658cc	0x550cc	0x800658d0	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800658e8	0x550e8		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800658fc	0x550fc		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065968	0x55168	0x8006596c	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065970	0x55170	0x80065974	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x80065988	0x55188	0x8006598c	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x80065988	0x55188	0x8006598c	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065990	0x55190		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800659a4	0x551a4		mips26	reachable-code	0x80026ecc	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800659b4	0x551b4	0x800659b8	mips_hi16_lo16	reachable-code	0x8008819e	bss	menu_figure_whole	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x800659c0	0x551c0	0x800659c4	mips_hi16_lo16	reachable-code	0x80088188	bss	DAT_80088188	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x800659c0	0x551c0	0x800659c4	mips_hi16_lo16	reachable-code	0x80088188	bss	menu_figure_tenths	lui+lhu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800659dc	0x551dc		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800659ec	0x551ec	0x800659f0	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80065a10	0x55210	0x80065a18	mips_hi16_lo16	reachable-code	0x801e1950	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
@@ -7728,14 +7728,14 @@ ST.EXE	0x8006777c	0x56f7c		mips26	reachable-code	0x8006616c	load		jal		manual-de
 ST.EXE	0x800677c4	0x56fc4		mips26	reachable-code	0x80028364	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80067808	0x57008		mips26	reachable-code	0x80028364	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x8006783c	0x5703c	0x80067840	mips_hi16_lo16	reachable-code	0x801c7820	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x80067850	0x57050	0x80067854	mips_hi16_lo16	reachable-code	0x800881ae	bss	number_narrow	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x80067850	0x57050	0x80067854	mips_hi16_lo16	reachable-code	0x800881ae	bss	ui_number_narrow	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x8006787c	0x5707c	0x80067880	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80067890	0x57090	0x80067940	mips_hi16_lo16	reachable-code	0x801c76f8	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800678b4	0x570b4	0x800678b8	mips_hi16_lo16	reachable-code	0x801e1950	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800678c4	0x570c4		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800678e4	0x570e4		mips26	reachable-code	0x80027440	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80067938	0x57138	0x80067940	mips_hi16_lo16	reachable-code	0x801c76f8	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
-ST.EXE	0x80067944	0x57144	0x80067948	mips_hi16_lo16	reachable-code	0x800881ae	bss	number_narrow	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
+ST.EXE	0x80067944	0x57144	0x80067948	mips_hi16_lo16	reachable-code	0x800881ae	bss	ui_number_narrow	lui+sh		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x80067998	0x57198		mips26	reachable-code	0x800679a8	load		j		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800679ac	0x571ac	0x800679b0	mips_hi16_lo16	reachable-code	0x801e0d50	bss	menu_messages	lui+addiu		manual-decoded	reviewed	st.menu_equip_arrange asm review
 ST.EXE	0x800679c8	0x571c8		mips26	reachable-code	0x8002732c	load		jal		manual-decoded	reviewed	st.menu_equip_arrange asm review
@@ -8442,7 +8442,7 @@ VS.EXE	0x80014a98	0x4298	0x80014a9c	mips_hi16_lo16	reachable-code	0x800633b0	bss
 VS.EXE	0x80014b58	0x4358		mips26	reachable-code	0x80014bbc	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80014b64	0x4364	0x80014b68	mips_hi16_lo16	reachable-code	0x800633b0	bss	shared_buffer	lui+addiu		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80014bc0	0x43c0		mips_gprel16	reachable-code	0x80063324	bss	round_phase	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80014bd0	0x43d0		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80014bd0	0x43d0		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80014bfc	0x43fc		mips26	reachable-code	0x80014c0c	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80014c14	0x4414	0x80014c18	mips_hi16_lo16	reachable-code	0x801624d0	bss	vs_gfx_state	lui+addiu		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80014c90	0x4490		mips26	reachable-code	0x80042ae4	load		jal		manual-decoded	reviewed	vs.main asm review
@@ -8475,13 +8475,13 @@ VS.EXE	0x8001509c	0x489c		mips26	reachable-code	0x8004787c	load		jal		manual-dec
 VS.EXE	0x800150c8	0x48c8		mips26	reachable-code	0x800237e4	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800150d0	0x48d0		mips26	reachable-code	0x800280e0	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800150d8	0x48d8		mips_gprel16	reachable-code	0x80063324	bss	round_phase	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x800150e8	0x48e8		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x800150f8	0x48f8		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x800150e8	0x48e8		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x800150f8	0x48f8		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800150fc	0x48fc		mips26	reachable-code	0x8002b078	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001510c	0x490c		mips_gprel16	reachable-code	0x8006331c	bss	fight_banner	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015114	0x4914		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015118	0x4918	0x8001511c	mips_hi16_lo16	reachable-code	0x801603c0	bss	vs_pad_state	lui+addiu		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x8001512c	0x492c		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x8001512c	0x492c		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015130	0x4930		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015134	0x4934		mips26	reachable-code	0x8003925c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015144	0x4944		mips26	reachable-code	0x800129bc	load		jal		manual-decoded	reviewed	vs.main asm review
@@ -8504,7 +8504,7 @@ VS.EXE	0x8001521c	0x4a1c		mips26	reachable-code	0x8002a360	load		jal		manual-dec
 VS.EXE	0x80015228	0x4a28		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015234	0x4a34		mips26	reachable-code	0x8002ab58	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001523c	0x4a3c	0x80015240	mips_hi16_lo16	reachable-code	0x801603c0	bss	vs_pad_state	lui+addiu		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015244	0x4a44		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015244	0x4a44		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015260	0x4a60		mips26	reachable-code	0x80015af4	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015268	0x4a68		mips26	reachable-code	0x80015af4	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015270	0x4a70	0x80015274	mips_hi16_lo16	reachable-code	0x801603c0	bss	vs_pad_state	lui+addiu		manual-decoded	reviewed	vs.main asm review
@@ -8538,7 +8538,7 @@ VS.EXE	0x800153f8	0x4bf8		mips26	reachable-code	0x80015af4	load		j		manual-decod
 VS.EXE	0x80015420	0x4c20		mips26	reachable-code	0x8002a360	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015428	0x4c28		mips26	reachable-code	0x80015af4	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015438	0x4c38	0x8001543c	mips_hi16_lo16	reachable-code	0x800633b0	bss	shared_buffer	lui+addiu		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x800154c4	0x4cc4		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x800154c4	0x4cc4		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800154c8	0x4cc8		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800154e8	0x4ce8		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800154ec	0x4cec		mips26	reachable-code	0x80015338	load		j		manual-decoded	reviewed	vs.main asm review
@@ -8658,7 +8658,7 @@ VS.EXE	0x80015ac4	0x52c4		mips26	reachable-code	0x8002a360	load		jal		manual-dec
 VS.EXE	0x80015acc	0x52cc		mips_gprel16	reachable-code	0x8006336c	bss	choice_slider	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015ad8	0x52d8		mips26	reachable-code	0x8002a360	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015ae8	0x52e8		mips26	reachable-code	0x8002ab58	load		jal		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015af0	0x52f0		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015af0	0x52f0		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015af4	0x52f4		mips26	reachable-code	0x800297fc	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015afc	0x52fc		mips_gprel16	reachable-code	0x80063324	bss	round_phase	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015b08	0x5308	0x80015b18	mips_hi16_lo16	reachable-code	0x800633b0	bss	shared_buffer	lui+addiu		manual-decoded	reviewed	vs.main asm review
@@ -8706,7 +8706,7 @@ VS.EXE	0x80015e18	0x5618		mips26	reachable-code	0x80028074	load		jal		manual-dec
 VS.EXE	0x80015e58	0x5658		mips_gprel16	reachable-code	0x80063354	bss	camera_speed	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015e5c	0x565c		mips_gprel16	reachable-code	0x80063330	bss	requested_items	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015e78	0x5678		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015e7c	0x567c		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015e7c	0x567c		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015e88	0x5688	0x80015e8c	mips_hi16_lo16	reachable-code	0x80063334	bss	requested_item_2p	lui+lw		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015e9c	0x569c		mips_gprel16	reachable-code	0x80063320	bss	both_items_requested	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015ea0	0x56a0		mips26	reachable-code	0x80015eac	load		j		manual-decoded	reviewed	vs.main asm review
@@ -8727,15 +8727,15 @@ VS.EXE	0x80015f20	0x5720		mips26	reachable-code	0x800129e8	load		jal		manual-dec
 VS.EXE	0x80015f28	0x5728		mips26	reachable-code	0x80014634	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015f30	0x5730		mips_gprel16	reachable-code	0x80063324	bss	round_phase	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015f40	0x5740		mips_gprel16	reachable-code	0x8006336c	bss	choice_slider	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015f78	0x5778		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015f78	0x5778		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015f84	0x5784		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015f8c	0x578c		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015f8c	0x578c		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015f90	0x5790		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015f94	0x5794		mips26	reachable-code	0x8003925c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015fa4	0x57a4		mips26	reachable-code	0x800160d4	load		j		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015fbc	0x57bc		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015fbc	0x57bc		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015fc8	0x57c8		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80015fd0	0x57d0		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80015fd0	0x57d0		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015fd4	0x57d4		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015fd8	0x57d8		mips26	reachable-code	0x8003925c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80015fe8	0x57e8		mips26	reachable-code	0x800160d4	load		j		manual-decoded	reviewed	vs.main asm review
@@ -8757,35 +8757,35 @@ VS.EXE	0x8001606c	0x586c		mips_gprel16	reachable-code	0x80063324	bss	round_phase
 VS.EXE	0x8001609c	0x589c		mips26	reachable-code	0x800363f8	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800160b0	0x58b0		mips_gprel16	reachable-code	0x8006331c	bss	fight_banner	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800160b8	0x58b8		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x800160bc	0x58bc		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x800160cc	0x58cc		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x800160bc	0x58bc		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x800160cc	0x58cc		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800160d0	0x58d0		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001613c	0x593c		mips26	reachable-code	0x800138a0	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016144	0x5944		mips26	reachable-code	0x80016150	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016150	0x5950		mips_gprel16	reachable-code	0x80063324	bss	round_phase	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016160	0x5960		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016160	0x5960		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016180	0x5980		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016184	0x5984		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016188	0x5988		mips26	reachable-code	0x80016334	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016194	0x5994	0x80016198	mips_hi16_lo16	reachable-code	0x800633b0	bss	shared_buffer	lui+addiu		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800161cc	0x59cc		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x800161dc	0x59dc		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x800161dc	0x59dc		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800161e0	0x59e0		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800161e4	0x59e4		mips26	reachable-code	0x80016238	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800161f0	0x59f0		mips26	reachable-code	0x80016218	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016218	0x5a18		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016228	0x5a28		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016228	0x5a28		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001622c	0x5a2c		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016230	0x5a30		mips26	reachable-code	0x8001336c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016238	0x5a38		mips26	reachable-code	0x8002e510	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016248	0x5a48		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x8001624c	0x5a4c		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x8001625c	0x5a5c		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x8001624c	0x5a4c		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x8001625c	0x5a5c		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016260	0x5a60		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016264	0x5a64		mips26	reachable-code	0x8002e510	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016274	0x5a74		mips_gprel16	reachable-code	0x80063324	bss	round_phase	sw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016278	0x5a78		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016288	0x5a88		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	sw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016278	0x5a78		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016288	0x5a88		mips_gprel16	reachable-code	0x80063364	bss	round_timer	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001628c	0x5a8c		mips_gprel16	reachable-code	0x80063314	bss	screen_start_frame	sw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016290	0x5a90		mips26	reachable-code	0x80016334	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x800162b0	0x5ab0		mips26	reachable-code	0x8001381c	load		jal		manual-decoded	reviewed	vs.main asm review
@@ -8801,9 +8801,9 @@ VS.EXE	0x80016328	0x5b28		mips_gprel16	reachable-code	0x80063338	bss	round_index
 VS.EXE	0x8001632c	0x5b2c		mips26	reachable-code	0x80016468	load		j		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016334	0x5b34		mips26	reachable-code	0x800352fc	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001633c	0x5b3c		mips_gprel16	reachable-code	0x80063324	bss	round_phase	lw	gp	manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016354	0x5b54		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016354	0x5b54		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016358	0x5b58		mips26	reachable-code	0x80031478	load		jal		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016360	0x5b60		mips_gprel16	reachable-code	0x80063364	bss	DAT_80063364	lw	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016360	0x5b60		mips_gprel16	reachable-code	0x80063364	bss	round_timer	lw	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x8001636c	0x5b6c		mips26	reachable-code	0x80031478	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016374	0x5b74		mips26	reachable-code	0x8002dcd8	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016380	0x5b80		mips26	reachable-code	0x80015020	load		jal		manual-decoded	reviewed	vs.main asm review
@@ -8967,7 +8967,7 @@ VS.EXE	0x80016ba4	0x63a4		mips26	reachable-code	0x8002ef3c	load		jal		manual-dec
 VS.EXE	0x80016bb4	0x63b4		mips26	reachable-code	0x80012c2c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016bbc	0x63bc		mips26	reachable-code	0x80047390	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016bd4	0x63d4		mips26	reachable-code	0x8003b4cc	load		jal		manual-decoded	reviewed	vs.main asm review
-VS.EXE	0x80016bdc	0x63dc		mips_gprel16	reachable-code	0x8006335a	bss	DAT_8006335a	lh	gp	manual-decoded	reviewed	vs.main asm review
+VS.EXE	0x80016bdc	0x63dc		mips_gprel16	reachable-code	0x8006335a	bss	menu_sound_vab_id	lh	gp	manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016be0	0x63e0		mips26	reachable-code	0x8004182c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016be8	0x63e8		mips26	reachable-code	0x8003ae9c	load		jal		manual-decoded	reviewed	vs.main asm review
 VS.EXE	0x80016bf8	0x63f8		mips26	reachable-code	0x80043ff8	load		jal		manual-decoded	reviewed	vs.main asm review
@@ -9655,7 +9655,7 @@ VS.EXE	0x8001c054	0xb854	0x8001c060	mips_hi16_lo16	reachable-code	0x801a0a30	bss
 VS.EXE	0x8001c088	0xb888	0x8001c08c	mips_hi16_lo16	reachable-code	0x80063334	bss	requested_item_2p	lui+sw		manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c090	0xb890	0x8001c094	mips_hi16_lo16	reachable-code	0x80063330	bss	requested_items	lui+sw		manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c0b0	0xb8b0		mips26	reachable-code	0x80045924	load		jal		manual-decoded	reviewed	vs.menu asm review
-VS.EXE	0x8001c0b8	0xb8b8	0x8001c0bc	mips_hi16_lo16	reachable-code	0x80063328	bss	DAT_80063328	lui+addiu		manual-decoded	reviewed	vs.menu asm review
+VS.EXE	0x8001c0b8	0xb8b8	0x8001c0bc	mips_hi16_lo16	reachable-code	0x80063328	bss	save_source_rows	lui+addiu		manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c0d4	0xb8d4		mips_gprel16	reachable-code	0x80063380	bss	save_loaded_1p	sb	gp	manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c0d8	0xb8d8		mips26	reachable-code	0x8001c0e8	load		j		manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c0e4	0xb8e4		mips_gprel16	reachable-code	0x80063381	bss	save_loaded_2p	sb	gp	manual-decoded	reviewed	vs.menu asm review
@@ -9736,33 +9736,33 @@ VS.EXE	0x8001c820	0xc020		mips26	reachable-code	0x80035e68	load		jal		manual-dec
 VS.EXE	0x8001c828	0xc028		mips26	reachable-code	0x80035d6c	load		jal		manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c830	0xc030	0x8001c834	mips_hi16_lo16	reachable-code	0x801a0a80	bss	saves	lui+addiu		manual-decoded	reviewed	vs.menu asm review
 VS.EXE	0x8001c86c	0xc06c		mips26	reachable-code	0x8001c378	load		jal		manual-decoded	reviewed	vs.menu asm review
-VS.EXE	0x8001c8c8	0xc0c8	0x8001c8cc	mips_hi16_lo16	reachable-code	0x8006335a	bss	DAT_8006335a	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
+VS.EXE	0x8001c8c8	0xc0c8	0x8001c8cc	mips_hi16_lo16	reachable-code	0x8006335a	bss	menu_sound_vab_id	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c8e0	0xc0e0		mips26	reachable-code	0x8003d39c	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
-VS.EXE	0x8001c908	0xc108	0x8001c90c	mips_hi16_lo16	reachable-code	0x8006335a	bss	DAT_8006335a	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
+VS.EXE	0x8001c908	0xc108	0x8001c90c	mips_hi16_lo16	reachable-code	0x8006335a	bss	menu_sound_vab_id	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c920	0xc120		mips26	reachable-code	0x8003d39c	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
-VS.EXE	0x8001c948	0xc148	0x8001c94c	mips_hi16_lo16	reachable-code	0x8006335a	bss	DAT_8006335a	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
+VS.EXE	0x8001c948	0xc148	0x8001c94c	mips_hi16_lo16	reachable-code	0x8006335a	bss	menu_sound_vab_id	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c960	0xc160		mips26	reachable-code	0x8003d39c	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
-VS.EXE	0x8001c988	0xc188	0x8001c98c	mips_hi16_lo16	reachable-code	0x8006335a	bss	DAT_8006335a	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
+VS.EXE	0x8001c988	0xc188	0x8001c98c	mips_hi16_lo16	reachable-code	0x8006335a	bss	menu_sound_vab_id	lui+lh		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c9a0	0xc1a0		mips26	reachable-code	0x8003d39c	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c9bc	0xc1bc	0x8001c9c0	mips_hi16_lo16	reachable-code	0x80116580	bss	menu_vab_head	lui+addiu		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c9cc	0xc1cc	0x8001c9d8	mips_hi16_lo16	reachable-code	0x800ff580	bss	menu_vab_body	lui+addiu		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c9d4	0xc1d4		mips26	reachable-code	0x80041c2c	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
-VS.EXE	0x8001c9e0	0xc1e0	0x8001c9e4	mips_hi16_lo16	reachable-code	0x8006335a	bss	DAT_8006335a	lui+sh		manual-decoded	reviewed	vs.menu_sound asm review
+VS.EXE	0x8001c9e0	0xc1e0	0x8001c9e4	mips_hi16_lo16	reachable-code	0x8006335a	bss	menu_sound_vab_id	lui+sh		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c9ec	0xc1ec		mips26	reachable-code	0x8004235c	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001c9f4	0xc1f4		mips26	reachable-code	0x800426fc	load		jal		manual-decoded	reviewed	vs.menu_sound asm review
 VS.EXE	0x8001ca20	0xc220		mips26	reachable-code	0x80044dd4	load		jal		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001ca28	0xc228	0x8001ca2c	mips_hi16_lo16	reachable-code	0x801a4590	bss	vs_cd_state	lui+addiu		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001ca54	0xc254		mips26	reachable-code	0x80044de4	load		jal		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001ca78	0xc278	0x8001ca7c	mips_hi16_lo16	reachable-code	0x800633b0	bss	shared_buffer	lui+addiu		manual-decoded	reviewed	vs.tim_load_async asm review
-VS.EXE	0x8001ca84	0xc284	0x8001ca88	mips_hi16_lo16	reachable-code	0x80063304	bss	DAT_80063304	lui+lhu		manual-decoded	reviewed	vs.tim_load_async asm review
-VS.EXE	0x8001ca8c	0xc28c	0x8001ca90	mips_hi16_lo16	reachable-code	0x80063308	bss	DAT_80063308	lui+lhu		manual-decoded	reviewed	vs.tim_load_async asm review
+VS.EXE	0x8001ca84	0xc284	0x8001ca88	mips_hi16_lo16	reachable-code	0x80063304	bss	tim_load_member_x	lui+lhu		manual-decoded	reviewed	vs.tim_load_async asm review
+VS.EXE	0x8001ca8c	0xc28c	0x8001ca90	mips_hi16_lo16	reachable-code	0x80063308	bss	tim_load_member_y	lui+lhu		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001caa0	0xc2a0		mips26	reachable-code	0x80012c2c	load		jal		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001caa8	0xc2a8		mips26	reachable-code	0x80047390	load		jal		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001cae0	0xc2e0		mips26	reachable-code	0x8001d134	load		jal		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001caf4	0xc2f4	0x8001caf8	mips_hi16_lo16	reachable-code	0x8001ca74	load		lui+addiu		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001cafc	0xc2fc	0x8001cb00	mips_hi16_lo16	reachable-code	0x800633b0	bss	shared_buffer	lui+addiu		manual-decoded	reviewed	vs.tim_load_async asm review
-VS.EXE	0x8001cb04	0xc304	0x8001cb08	mips_hi16_lo16	reachable-code	0x80063304	bss	DAT_80063304	lui+sw		manual-decoded	reviewed	vs.tim_load_async asm review
-VS.EXE	0x8001cb0c	0xc30c	0x8001cb10	mips_hi16_lo16	reachable-code	0x80063308	bss	DAT_80063308	lui+sw		manual-decoded	reviewed	vs.tim_load_async asm review
+VS.EXE	0x8001cb04	0xc304	0x8001cb08	mips_hi16_lo16	reachable-code	0x80063304	bss	tim_load_member_x	lui+sw		manual-decoded	reviewed	vs.tim_load_async asm review
+VS.EXE	0x8001cb0c	0xc30c	0x8001cb10	mips_hi16_lo16	reachable-code	0x80063308	bss	tim_load_member_y	lui+sw		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001cb14	0xc314		mips26	reachable-code	0x8001d030	load		jal		manual-decoded	reviewed	vs.tim_load_async asm review
 VS.EXE	0x8001cb3c	0xc33c		mips26	reachable-code	0x80047390	load		jal		manual-decoded	reviewed	vs.cd_queue_gfx asm review
 VS.EXE	0x8001cb44	0xc344		mips26	reachable-code	0x80044024	load		jal		manual-decoded	reviewed	vs.cd_queue_gfx asm review
@@ -9861,7 +9861,7 @@ VS.EXE	0x8001d918	0xd118		mips26	reachable-code	0x8001d92c	load		j		manual-decod
 VS.EXE	0x8001d94c	0xd14c		mips26	reachable-code	0x8001d988	load		j		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x8001d95c	0xd15c		mips26	reachable-code	0x8001d3f0	load		jal		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x8001d978	0xd178		mips26	reachable-code	0x8001d984	load		j		manual-decoded	reviewed	vs.ui asm review
-VS.EXE	0x8001da10	0xd210	0x8001da14	mips_hi16_lo16	reachable-code	0x8006337a	bss	DAT_8006337a	lui+lhu		manual-decoded	reviewed	vs.ui asm review
+VS.EXE	0x8001da10	0xd210	0x8001da14	mips_hi16_lo16	reachable-code	0x8006337a	bss	ui_number_narrow	lui+lhu		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x8001da94	0xd294		mips26	reachable-code	0x8001d3f0	load		jal		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x8001da9c	0xd29c		mips26	reachable-code	0x8001dc14	load		j		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x8001db48	0xd348		mips26	reachable-code	0x8001db80	load		j		manual-decoded	reviewed	vs.ui asm review
@@ -9970,7 +9970,7 @@ VS.EXE	0x80020000	0xf800		mips26	reachable-code	0x8001e890	load		jal		manual-dec
 VS.EXE	0x80020034	0xf834	0x80020038	mips_hi16_lo16	reachable-code	0x80196230	bss	vs_menu_messages	lui+addiu		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x800200a0	0xf8a0		mips26	reachable-code	0x8001d8b8	load		jal		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x800200a8	0xf8a8		mips26	reachable-code	0x800202f0	load		j		manual-decoded	reviewed	vs.ui asm review
-VS.EXE	0x800200c8	0xf8c8	0x800200cc	mips_hi16_lo16	reachable-code	0x80063328	bss	DAT_80063328	lui+addiu		manual-decoded	reviewed	vs.ui asm review
+VS.EXE	0x800200c8	0xf8c8	0x800200cc	mips_hi16_lo16	reachable-code	0x80063328	bss	save_source_rows	lui+addiu		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x800200f8	0xf8f8		mips26	reachable-code	0x80020128	load		j		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x80020128	0xf928		mips26	reachable-code	0x8001dc48	load		jal		manual-decoded	reviewed	vs.ui asm review
 VS.EXE	0x80020148	0xf948		mips26	reachable-code	0x8001d8b8	load		jal		manual-decoded	reviewed	vs.ui asm review
@@ -10182,13 +10182,13 @@ VS.EXE	0x80022388	0x11b88		mips26	reachable-code	0x8001ca18	load		jal		manual-de
 VS.EXE	0x800223cc	0x11bcc		mips26	reachable-code	0x8001e530	load		jal		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x80022418	0x11c18		mips26	reachable-code	0x8001e530	load		jal		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x80022450	0x11c50	0x80022454	mips_hi16_lo16	reachable-code	0x80191e28	bss	vis_table_c	lui+addiu		manual-decoded	reviewed	vs.menu_item_request_list asm review
-VS.EXE	0x80022460	0x11c60	0x80022464	mips_hi16_lo16	reachable-code	0x8006337a	bss	DAT_8006337a	lui+sh		manual-decoded	reviewed	vs.menu_item_request_list asm review
+VS.EXE	0x80022460	0x11c60	0x80022464	mips_hi16_lo16	reachable-code	0x8006337a	bss	ui_number_narrow	lui+sh		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x80022478	0x11c78	0x8002247c	mips_hi16_lo16	reachable-code	0x80196230	bss	vs_menu_messages	lui+addiu		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x800224b8	0x11cb8	0x800224bc	mips_hi16_lo16	reachable-code	0x80196e30	bss	vs_menu_messages	lui+addiu		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x800224c8	0x11cc8		mips26	reachable-code	0x8001d8b8	load		jal		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x800224e8	0x11ce8		mips26	reachable-code	0x8001d9cc	load		jal		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x8002252c	0x11d2c	0x80022530	mips_hi16_lo16	reachable-code	0x80196230	bss	vs_menu_messages	lui+addiu		manual-decoded	reviewed	vs.menu_item_request_list asm review
-VS.EXE	0x8002253c	0x11d3c	0x80022540	mips_hi16_lo16	reachable-code	0x8006337a	bss	DAT_8006337a	lui+sh		manual-decoded	reviewed	vs.menu_item_request_list asm review
+VS.EXE	0x8002253c	0x11d3c	0x80022540	mips_hi16_lo16	reachable-code	0x8006337a	bss	ui_number_narrow	lui+sh		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x8002254c	0x11d4c	0x80022550	mips_hi16_lo16	reachable-code	0x800632b0	load		lui+addiu		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x80022574	0x11d74		mips26	reachable-code	0x8001d8b8	load		jal		manual-decoded	reviewed	vs.menu_item_request_list asm review
 VS.EXE	0x80022598	0x11d98	0x8002259c	mips_hi16_lo16	reachable-code	0x801a0a80	bss	saves	lui+addiu		manual-decoded	reviewed	vs.menu_item_request_list asm review

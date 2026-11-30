@@ -652,11 +652,11 @@ void menu_equip_draw_item_panel(void)
     if (id != -1) {
         if (vis_table_c.types[id].weight) {
             menu_figure_whole = vis_table_c.types[id].weight * 100 / 454;
-            DAT_80088188 = vis_table_c.types[id].weight * 1000 / 454;
+            menu_figure_tenths = vis_table_c.types[id].weight * 1000 / 454;
             ui_draw_text(MESSAGE(MSG_WEIGHT), 221, 156, &sp->style[0]);
             ui_draw_number_fixed(menu_figure_whole | DIGITS(3), 249, 156, &sp->style[4]);
             ui_draw_glyph(78, 269, 156, &sp->style[0]);
-            ui_draw_number_fixed((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 275, 156,
+            ui_draw_number_fixed((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 275, 156,
                           &sp->style[4]);
             ui_draw_glyph(108, 281, 156, &sp->style[0]);
         }
@@ -698,17 +698,17 @@ void menu_equip_draw_slots(void)
         value = &sp->style[4];
     }
     menu_figure_whole = viewer.equip_weight * 100 / 454;
-    DAT_80088188 = viewer.equip_weight * 1000 / 454;
+    menu_figure_tenths = viewer.equip_weight * 1000 / 454;
     ui_draw_text(MESSAGE(MSG_EQUIP_WEIGHT), 113, 26, label);
     ui_draw_number(menu_figure_whole | DIGITS(3), 181, 26, value);
     ui_draw_glyph(78, 212, 26, label);
-    ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 217, 26, value);
+    ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 217, 26, value);
     ui_draw_glyph(74, 230, 26, label);
     menu_figure_whole = viewer.equip_weight_limit * 100 / 454;
-    DAT_80088188 = viewer.equip_weight_limit * 1000 / 454;
+    menu_figure_tenths = viewer.equip_weight_limit * 1000 / 454;
     ui_draw_number(menu_figure_whole | DIGITS(3), 243, 26, value);
     ui_draw_glyph(78, 274, 26, label);
-    ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 279, 26, value);
+    ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 279, 26, value);
     for (i = 0; i < 5; i++) {
         y = 48 + i * 36;
         y2 = 64 + i * 36;
@@ -1418,7 +1418,7 @@ void menu_arrange_list_draw_details(void)
         n = 0;
         k = 2;
         count = vis_table_c.types[id].attributes;
-        number_narrow = 1;
+        ui_number_narrow = 1;
         for (i = 0; i < 4; i++) {
             for (j = 0; j < 4; j++) {
                 if (n == 14)
@@ -1437,7 +1437,7 @@ void menu_arrange_list_draw_details(void)
                 break;
         }
     done:
-        number_narrow = 0;
+        ui_number_narrow = 0;
         text_y += 60;
         if (vis_table_c.types[id].max_durability) {
             if (vis_table_c.types[id].durability < 4) {

@@ -140,8 +140,8 @@ extern s32 round_count;
 
 /* The VRAM position tim_load_member_async saves for its read's completion
  * callback tim_load_member_done (bss). */
-extern s32 DAT_80063304;
-extern s32 DAT_80063308;
+extern s32 tim_load_member_x;
+extern s32 tim_load_member_y;
 
 /* A fighter's attack record: its damage per kind (32 bytes, the stride
  * fighter_apply_attack_hit indexes). */
@@ -299,7 +299,7 @@ extern ItemTable vis_table_c;
 
 /* A switch menu_item_request_draw_details sets around its count list and ui_draw_number
  * reads (bss). */
-extern u16 DAT_8006337a;
+extern u16 ui_number_narrow;
 
 /* A light matrix, a light colour matrix, a back colour and the depth-cue
  * near and far depths, as the model renderers load them (fighter_draw_skeletal,
@@ -378,5 +378,5 @@ extern s32 DAT_800114cc;
 extern s32 DAT_8001150c;
 
 /* A halfword the team screen and the setup page read (bss, unowned). */
-extern u16 DAT_8006335c;
+extern u16 menu_second_page_shown;
 #endif

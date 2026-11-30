@@ -42,8 +42,8 @@ void tim_load_member_done(void)
 {
     DVECTOR pos;
 
-    pos.vx = DAT_80063304;
-    pos.vy = DAT_80063308;
+    pos.vx = tim_load_member_x;
+    pos.vy = tim_load_member_y;
     tim_load_images_at((u_long *)&shared_buffer, &pos, NULL);
     DrawSync(0);
 }
@@ -57,7 +57,7 @@ void tim_load_member_async(u16 archive, u16 member, s32 x, s32 y)
     int size;
 
     size = cd_archive_member_locate(archive, member, &loc);
-    DAT_80063304 = x;
-    DAT_80063308 = y;
+    tim_load_member_x = x;
+    tim_load_member_y = y;
     cd_request_queue(CD_REQUEST_READ, &loc, size, (u8 *)&shared_buffer, tim_load_member_done);
 }

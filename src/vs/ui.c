@@ -205,7 +205,7 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
     u32 div;
     int i;
 
-    if (DAT_8006337a)
+    if (ui_number_narrow)
         width -= 4;
     if (VS_MENU_SCRATCH->font_mode == MENU_FONT_LOW_RES)
         base = 64;
@@ -879,7 +879,7 @@ void card_draw_file_list(void)
             ui_draw_text(VS_MESSAGE(MSG_CARD_NEW_DATA), 64, sp->cursor_rect.y + 6, &sp->style[0]);
         } else {
             if (sp->mode & 0xff00)
-                ui_draw_number_fixed(0x2000000 | ((s16)DAT_80063328[sp->port] + 1), 38,
+                ui_draw_number_fixed(0x2000000 | ((s16)save_source_rows[sp->port] + 1), 38,
                               sp->cursor_rect.y + 6, &sp->style[0]);
             else
                 ui_draw_number_fixed(0x2000000 | (u16)(sp->first_row + i + 1), 38,

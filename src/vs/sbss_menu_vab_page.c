@@ -24,6 +24,6 @@
 DATA(0x80063358, 0x2, ".sbss")
 u16 DAT_80063358;
 DATA(0x8006335a, 0x2, ".sbss")
-s16 DAT_8006335a;
+s16 menu_sound_vab_id;
 DATA(0x8006335c, 0x2, ".sbss")
-u16 DAT_8006335c;
+u16 menu_second_page_shown;

@@ -5641,7 +5641,7 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
     u32 div;
     int i;
 
-    if (number_narrow)
+    if (ui_number_narrow)
         width -= 4;
     if (MENU_SCRATCH->font_mode == MENU_FONT_LOW_RES)
         base = 64;
@@ -6628,14 +6628,14 @@ void menu_area_info_draw(void)
         level = (u16)area_info_blink - 24;
     arrow.b = arrow.g = arrow.r = level * 4 + 96;
     if (area_info_list_shown != 0) {
-        if (DAT_8008818c != 0) {
+        if (area_info_first_row != 0) {
             sp->rect.x = 160;
             sp->rect.y = 43;
             sp->rect.w = 16;
             sp->rect.h = 8;
             ui_draw_arrow(&sp->rect, &sp->cursor_color, 3072);
         }
-        if (DAT_8008818c != 25) {
+        if (area_info_first_row != 25) {
             sp->rect.x = 160;
             sp->rect.y = 220;
             sp->rect.w = 16;
@@ -7542,11 +7542,11 @@ void shop_draw_confirm(void)
     }
     if (vis_table_c.types[id].weight) {
         menu_figure_whole = vis_table_c.types[id].weight * 100 / 454;
-        DAT_80088188 = vis_table_c.types[id].weight * 1000 / 454;
+        menu_figure_tenths = vis_table_c.types[id].weight * 1000 / 454;
         ui_draw_text(MESSAGE(MSG_WEIGHT), 220, 156, &sp->style[0]);
         ui_draw_number_fixed(menu_figure_whole | DIGITS(3), 248, 156, &sp->style[4]);
         ui_draw_glyph(78, 269, 156, &sp->style[0]);
-        ui_draw_number_fixed((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 275, 156,
+        ui_draw_number_fixed((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 275, 156,
                       &sp->style[4]);
         ui_draw_glyph(108, 281, 156, &sp->style[0]);
     }
@@ -7826,17 +7826,17 @@ void menu_equip_info_draw_stats(void)
         sp->value_style = &sp->style[4];
     w = *p++;
     menu_figure_whole = w * 100 / 454;
-    DAT_80088188 = w * 1000 / 454;
+    menu_figure_tenths = w * 1000 / 454;
     ui_draw_number(menu_figure_whole | DIGITS(3), 494, 211, sp->value_style);
     ui_draw_glyph(18, 534, 211, sp->value_style);
-    ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 542, 211, sp->value_style);
+    ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 542, 211, sp->value_style);
     ui_draw_glyph(14, 554, 211, sp->value_style);
     w = *p;
     menu_figure_whole = w * 100 / 454;
-    DAT_80088188 = w * 1000 / 454;
+    menu_figure_tenths = w * 1000 / 454;
     ui_draw_number(menu_figure_whole | DIGITS(3), 566, 211, sp->value_style);
     ui_draw_glyph(18, 606, 211, sp->value_style);
-    ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 614, 211, sp->value_style);
+    ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 614, 211, sp->value_style);
 }
 
 /*
@@ -7925,11 +7925,11 @@ void menu_equip_info_draw_item(void)
     ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 0xf0004);
     if (vis_table_c.types[sp->choice_id].weight) {
         menu_figure_whole = vis_table_c.types[sp->choice_id].weight * 100 / 454;
-        DAT_80088188 = vis_table_c.types[sp->choice_id].weight * 1000 / 454;
+        menu_figure_tenths = vis_table_c.types[sp->choice_id].weight * 1000 / 454;
         ui_draw_text(MESSAGE(MSG_HI_WEIGHT), 188, 217, &sp->style[0]);
         ui_draw_number(menu_figure_whole | DIGITS(3), 224, 217, &sp->style[4]);
         ui_draw_glyph(18, 264, 217, &sp->style[0]);
-        ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 272, 217,
+        ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 272, 217,
                       &sp->style[4]);
         ui_draw_glyph(53, 287, 217, &sp->style[0]);
     }
@@ -8035,7 +8035,7 @@ void menu_equip_info_draw(void)
     sp->cursor_color.b = 0;
     sp->cursor_color.r = (u8)sp->blink_level * 4 + 96;
     sp->cursor_color.g = (u8)sp->blink_level * 2 + 48;
-    if (DAT_80088192) {
+    if (menu_page_arrow_shown) {
         if (menu_second_page == 0)
             ui_draw_arrow(&right, &sp->cursor_color, 0);
         else
@@ -8180,10 +8180,10 @@ void menu_creature_book_draw_entry(void)
                       61, &sp->style[4]);
         ui_draw_glyph(54, 595, 61, &sp->style[4]);
         menu_figure_whole = item->weight * 100 / 454;
-        DAT_80088188 = item->weight * 1000 / 454;
+        menu_figure_tenths = item->weight * 1000 / 454;
         ui_draw_number(menu_figure_whole | DIGITS(4), 522, 76, &sp->style[4]);
         ui_draw_glyph(18, 574, 76, &sp->style[4]);
-        ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 582, 76, &sp->style[4]);
+        ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 582, 76, &sp->style[4]);
         ui_draw_glyph(53, 594, 76, &sp->style[4]);
         if (item->pairs[0][1]) {
             ui_draw_number((u16)item->pairs[0][1] | DIGITS(3), 522, 91, &sp->style[4]);
@@ -8423,10 +8423,10 @@ void menu_arrange_icons_draw_caption(void)
         if (vis_table_c.types[id].weight) {
             ui_draw_text(MESSAGE(MSG_HI_WEIGHT), 250, 215, &sp->style[0]);
             menu_figure_whole = vis_table_c.types[id].weight * 100 / 454;
-            DAT_80088188 = vis_table_c.types[id].weight * 1000 / 454;
+            menu_figure_tenths = vis_table_c.types[id].weight * 1000 / 454;
             ui_draw_number(menu_figure_whole | DIGITS(3), 300, 215, &sp->style[4]);
             ui_draw_glyph(18, 339, 215, &sp->style[0]);
-            ui_draw_number((u16)(DAT_80088188 - menu_figure_whole * 10) | DIGITS(1), 346, 215,
+            ui_draw_number((u16)(menu_figure_tenths - menu_figure_whole * 10) | DIGITS(1), 346, 215,
                           &sp->style[4]);
             ui_draw_glyph(53, 362, 215, &sp->style[0]);
         }
@@ -8580,7 +8580,7 @@ void menu_arrange_icons_draw(void)
     sp->cursor_color.g = (u8)sp->blink_level * 2 + 48;
     if (sp->mode & 0x8000)
         menu_draw_button_prompt();
-    number_narrow = 1;
+    ui_number_narrow = 1;
     if (sp->mode & 0x1) {
         menu_arrange_icons_draw_hand();
         menu_arrange_icons_draw_bag();
@@ -8591,7 +8591,7 @@ void menu_arrange_icons_draw(void)
             menu_arrange_icons_draw_bag();
         menu_arrange_icons_draw_details();
     }
-    number_narrow = 0;
+    ui_number_narrow = 0;
     if ((short)(sp->cursor % 8) < 4)
         ui_draw_arrow(&arrow, &color, 0);
     else

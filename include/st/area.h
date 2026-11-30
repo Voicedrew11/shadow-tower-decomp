@@ -10,16 +10,16 @@
 #include <sys/types.h>
 #include <st/cd.h>
 
-/* 0x800881dc: set to the overlay area start next to DAT_800881d8; the area
+/* 0x800881dc: set to the overlay area start next to overlay_area_hooks; the area
  * module addresses it as an extern with lui, not $gp, and as an aggregate:
  * retail keeps its load in front of a store through a pointer, which the
  * scheduler only does for an in-struct read. */
-extern u8 *DAT_800881dc[1];
+extern u8 *overlay_load_target[1];
 /* Tables game_load_common_data fills from its pack; WIP extents. */
 extern u8 common_anim_pack[];
 
 /* src/st/area_load.c */
-extern u8 *DAT_800881d8;
+extern u8 *overlay_area_hooks;
 void area_hook_none(void);
 void image_stream_set_ready(StCdRequest *request);
 void area_reload_images(void);

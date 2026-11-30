@@ -2,7 +2,7 @@
  * VS.EXE: the creature entry page (WIP module), VS's copy of ST.EXE's
  * creature book entry page menu_creature_book_draw_entry (src/st/render.c):
  * the creature comes from the team slot or the grid under the cursor, and
- * the page toggle is DAT_8006335c (ST.EXE's menu_second_page).
+ * the page toggle is menu_second_page_shown (ST.EXE's menu_second_page).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -60,7 +60,7 @@ void menu_creature_book_draw_entry(int player)
         vs_pad_state.pads[1].pressed_repeat = 0;
         vs_pad_state.pads[1].held = 0;
     }
-    if (DAT_8006335c == 0)
+    if (menu_second_page_shown == 0)
         ui_draw_arrow(&right, &sp->cursor_color, 0);
     else
         ui_draw_arrow(&left, &sp->cursor_color, 2048);
@@ -75,7 +75,7 @@ void menu_creature_book_draw_entry(int player)
         sp->style[0].cd &= 0x7f;
         ui_draw_cell_grid(&pos, &tex, &clut, &sp->style[0], 0xf0005);
     }
-    if (DAT_8006335c) {
+    if (menu_second_page_shown) {
         for (i = 0; i < 14; i++) {
             ui_draw_text(VS_MESSAGE(100 + i), 336, i * 15 + 16, &sp->style[0]);
             ui_draw_number((u16)item->attributes[i] | DIGITS(2), 582, i * 15 + 16, &sp->style[3]);

@@ -331,7 +331,7 @@ typedef char GameProgressItemUseResultAt0x16D8[offsetof(GameProgress, item_use_r
 
 /* .sbss words the area list page (menu_area_info_*) reads with lui; their
  * owner is unknown. */
-extern s32 DAT_8008818c;
+extern s32 area_info_first_row;
 extern u16 area_info_list_shown;
 
 /* Option page state bytes; owner unknown. */
@@ -347,11 +347,11 @@ extern MenuMessages menu_messages;
  * pounds, heights in feet): the whole part and the tenths. The shop, the
  * equipment info, the creature book and the arrange screens use them. */
 extern u16 menu_figure_whole;
-extern u16 DAT_80088188;
+extern u16 menu_figure_tenths;
 
 /* The status pages' toggle between the attribute and the figure page. */
 extern u16 menu_second_page;
-extern u16 DAT_80088192;
+extern u16 menu_page_arrow_shown;
 
 
 /* Seven list slots cleared together by card_draw_port_choice. */

@@ -23,7 +23,7 @@
 DATA(0x80063378, 0x2, ".sbss")
 u16 text_scroll_mode;
 DATA(0x8006337a, 0x2, ".sbss")
-u16 DAT_8006337a;
+u16 ui_number_narrow;
 /* Unreferenced (layout evidence only). */
 DATA(0x8006337c, 0x4, ".sbss")
 s32 DAT_8006337c;

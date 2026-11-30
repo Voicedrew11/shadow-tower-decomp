@@ -21,7 +21,7 @@
 DATA(0x80088190, 0x2, ".sbss")
 u16 talk_stream_file;
 DATA(0x80088192, 0x2, ".sbss")
-u16 DAT_80088192;
+u16 menu_page_arrow_shown;
 /* Unreferenced (layout evidence only). */
 DATA(0x80088194, 0x4, ".sbss")
 s32 DAT_80088194;

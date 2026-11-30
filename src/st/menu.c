@@ -944,7 +944,7 @@ void menu_equip_info_run(void)
 
         ClearImage(&clear, 0, 0, 0);
         DrawSync(0);
-        DAT_80088192 = 0;
+        menu_page_arrow_shown = 0;
         menu_equip_info_draw();
         menu_equip_info_draw();
         equip_load_slot_picture(slots[0]);
@@ -1440,7 +1440,7 @@ void menu_equip_info_run(void)
             }
         }
     next:
-        DAT_80088192 = 1;
+        menu_page_arrow_shown = 1;
         frame_rate_update();
         menu_equip_info_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
@@ -2739,9 +2739,9 @@ void menu_area_info_run(void)
                     sp->state.map.scroll++;
                 }
             }
-            DAT_8008818c = sp->state.map.scroll;
+            area_info_first_row = sp->state.map.scroll;
         } else {
-            DAT_8008818c = 0;
+            area_info_first_row = 0;
         }
         if (moved) {
             for (i = 0; i < 10; i++)
