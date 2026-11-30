@@ -1,8 +1,8 @@
 /*
  * ST.EXE: skeletal animation (WIP module): model files whose clips are
- * blocks of node commands (src/st/anim.c runs them), the 16 slots at
+ * blocks of node commands (src/game/anim/anim.c runs them), the 16 slots at
  * world_state.anim_sets that pose them, and composing the nodes' matrices
- * on the GTE. The slot functions mirror src/st/anim.c's vertex-animation
+ * on the GTE. The slot functions mirror src/game/anim/anim.c's vertex-animation
  * ones; this file repeats anim_register as anim_set_register.
  */
 #include <kf/lib/address.h>

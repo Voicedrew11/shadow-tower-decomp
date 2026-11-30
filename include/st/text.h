@@ -1,5 +1,5 @@
 /*
- * ST.EXE font glyphs, text and 2D menu primitives (src/st/render.c, WIP).
+ * ST.EXE font glyphs, text and 2D menu primitives (src/game/ui/text.c, src/game/ui/ui_draw.c, WIP).
  */
 #ifndef ST_TEXT_H
 #define ST_TEXT_H

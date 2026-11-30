@@ -420,7 +420,7 @@ typedef struct {
     StAnimState anim_slot; /* 0x44: its animation state */
     /* 0x48: the record's 8 parameter bytes, copied from the area file in one
      * go (objects_load) and read by kind: a sound source's area and sound
-     * (src/st/objects.c), a door's speed, start state, record swap and lock
+     * (src/game/world/world_objects.c), a door's speed, start state, record swap and lock
      * (src/game/save/save.c), or the bytes other kinds keep (b, h, words; the
      * three bytes from 0x48 are 0xffffff when unset) */
     union {
@@ -505,7 +505,7 @@ typedef struct {
 typedef struct {
     u8 unk0;
     u8 pickup_radius;    /* 0x01: pick-up reach (256 units) (ground_item_find_in_reach) */
-    u8 price;            /* 0x02: buying price (src/st/menu_shop.c) */
+    u8 price;            /* 0x02: buying price (src/game/menu/shop_draw.c) */
     u8 repair_price;     /* 0x03 */
     u8 model;            /* 0xff: none (game_load_start_file); player_load_equipment_model's model */
     u8 icon;             /* 0x05: its picture, ICON archive member (+200/+400/+600 by screen) */

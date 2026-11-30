@@ -107,8 +107,9 @@ extern VsMessages vs_menu_messages[2];
 #define VS_MESSAGE(i) ((u16 *)(vs_menu_messages[0].text + vs_menu_messages[0].offsets[i]))
 #define VS_ITEM_NAME(i) ((u16 *)(vs_menu_messages[1].text + vs_menu_messages[1].offsets[i]))
 
-/* VS's copies of ST.EXE's text and primitive helpers (src/st/render.c,
- * src/st/text.c), not reconstructed yet. */
+/* VS's copies of ST.EXE's text and primitive helpers (src/game/ui/text.c,
+ * src/game/ui/ui_draw.c, src/game/save/card_screen_draw.c and the menu draw
+ * fragments in src/game/menu/), not reconstructed yet. */
 void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color); /* ST ui_draw_text */
 void card_screen_draw(void);                                /* the menu screens' frame: draws and flips */
 void ui_fill_rect(RECT *r, CVECTOR *color, u16 semi);   /* ST ui_fill_rect */

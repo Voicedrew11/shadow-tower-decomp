@@ -1,5 +1,5 @@
 /*
- * ST.EXE lighting environments (src/st/light.c): the table at 0x8018b6d0
+ * ST.EXE lighting environments (src/game/world/lighting.c): the table at 0x8018b6d0
  * that holds the per-area light selection and the 0x6c-byte environments,
  * the 0x30-byte defaults it is filled from, and the selection and blend
  * functions. Address-derived names stay until behaviour is proven.
@@ -56,7 +56,7 @@ void lighting_quarter_turn_matrix(StLight *light, StLightMatrix *out, int index)
 int math_lerp(int from, int to, int t);
 void matrix_lerp(StLightMatrix *a, StLightMatrix *b, StLightMatrix *out, short t);
 
-/* src/st/light.c */
+/* src/game/world/lighting.c */
 void lighting_load_defaults(void);
 void lighting_build_matrices(void);
 void lighting_blend(int flags, StLightInit *init, short t);

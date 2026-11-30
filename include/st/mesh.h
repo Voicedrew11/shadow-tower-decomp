@@ -76,7 +76,7 @@ typedef struct {
 #define MESH_WORD_HI(word) (((u_short *)&(word))[1])
 
 /* A model part's header: offsets of its normal and face arrays (from the
- * model base + 12) and its face counts per primitive kind. src/st/render.c's
+ * model base + 12) and its face counts per primitive kind. src/game/model/mesh.c's
  * ModelPart views the same 40-byte records from 12 bytes later (its
  * retail code addresses them that way). */
 typedef struct {
@@ -116,7 +116,7 @@ typedef union {
     DIVPOLYGON4 d4;
 } MeshDiv;
 
-/* Tint callbacks (each renderer has its own pair; the FT3 pair is in src/st/render.c). */
+/* Tint callbacks (each renderer has its own pair; the FT3 pair is in src/game/model/mesh.c). */
 void mesh_ft3_tint_a(CVECTOR *rgb);
 void mesh_ft3_tint_b(CVECTOR *rgb);
 
@@ -142,13 +142,13 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 void mesh_div_draw_part(u_short part, u_int flags);
 
-/* The world renderers (src/st/world_transform.c, src/st/world_draw.c). */
+/* The world renderers (src/game/world/world_draw_near.c, src/game/world/world_draw_far.c). */
 void world_transform_parts(VECTOR *trans);
 void world_project_parts(VECTOR *trans);
 void world_draw(void);
 
 /*
- * The model renderers (src/st/model_draw.c). A model block (a
+ * The model renderers (src/game/model/model_draw.c). A model block (a
  * world_state.model_files slot) is a StAnimFile (st/anim.h): its part data is
  * at the offset `model`; node_count selects which of anim_prepare /
  * anim_prepare_any prepares it.
