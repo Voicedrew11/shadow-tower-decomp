@@ -1,5 +1,5 @@
 /*
- * ST.EXE area loading (src/st/area_*.c): the area request in area_state
+ * ST.EXE area loading (src/st/area_load.c): the area request in area_state
  * (st/data.h), its load state machine and the CD callbacks it queues.
  * Address-derived names stay until behaviour is proven.
  */
@@ -32,11 +32,11 @@ void item_model_slots_clear(void);
 extern u_long area_collision_buffer[];
 extern u_long area_world_buffer[];
 
-/* src/st/area_wait.c */
+/* src/st/area_load.c: the blocking load */
 void area_load_current_blocking(void);
 void player_shift_position(int dx, int dy, int dz);
 
-/* src/st/area_cb.c */
+/* src/st/area_load.c: the load steps and their CD callbacks */
 void area_load_reset_step(void);
 void area_load_records_done(void);
 void area_load_overlay_done(void);
@@ -56,7 +56,7 @@ void image_stream_update(void);
  * data, WIP owner; src/st/area_load.c). */
 extern AreaHooks area_hooks_default;
 
-/* src/st/area_request.c (also declared in st/player.h) */
+/* src/st/area_load.c (also declared in st/player.h) */
 #ifndef ST_AREA_REQUEST_LOAD_OLD_STYLE /* one caller has no prototype in scope */
 KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
                    u8 f5);

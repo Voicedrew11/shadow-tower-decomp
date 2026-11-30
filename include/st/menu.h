@@ -256,10 +256,10 @@ typedef struct {
     s16 base_attributes[14]; /* 0x240: viewer.base_attributes */
     s16 bonus_changes[14]; /* 0x25c: attribute_bonuses - prev_attribute_bonuses */
     u8 unk278[2];
-    u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' unk2 */
+    u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' element_amount */
     u16 armour_elements[6]; /* 0x286 */
     u16 saved_equipment[21]; /* 0x292: MenuScratch.saved_equipment */
-    s16 equip_weight;    /* 0x2bc: sum of the shown records' unk24 */
+    s16 equip_weight;    /* 0x2bc: sum of the shown records' weight */
 } MenuAttrScratch;
 
 #define MENU_ATTR ((MenuAttrScratch *)0x1f800000)

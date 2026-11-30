@@ -32,7 +32,7 @@ void equip_load_item_slot_pictures(void);
 struct StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...); /* src/st/effect_spawn.c: the effect spawned (st/effect.h) or NULL */
 #ifndef ST_AREA_REQUEST_LOAD_OLD_STYLE /* one caller has no prototype in scope */
 KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
-                   u8 f5);           /* src/st/area_request.c */
+                   u8 f5);           /* src/st/area_load.c */
 #endif
 
 /* src/st/player.c: state, stats, wear, damage, models */

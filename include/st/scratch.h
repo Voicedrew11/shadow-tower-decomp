@@ -2,7 +2,7 @@
  * The scratchpad (fixed data cache at 0x1f800000) as ST.EXE's game code
  * uses it. Every access is an absolute `lui 0x1f80` base with no
  * relocation, so the sources spell the fixed address. The mesh renderers,
- * the visible-set culling and the src/st/prim.c GTE helpers use disjoint words;
+ * the visible-set culling and the src/st/render.c GTE helpers use disjoint words;
  * only those are named, the rest stay opaque.
  */
 #ifndef ST_SCRATCH_H
