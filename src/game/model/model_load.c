@@ -1,0 +1,348 @@
+/*
+ * Model slots of creatures, ground items and area objects: the slot numbers,
+ * the load callbacks (texture offsets, heap block states), the archive
+ * loaders (a creature's models with its sound bank), and the per-frame syncs
+ * that load the models the world passes need and release the rest.
+ * Part of ST.EXE object st.render (src/units/st/render.c).
+ */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <LIBGPU.H>
+#include <psyq/libc.h>
+#include <st/data.h>
+#include <st/gfx.h>
+#include <LIBETC.H>
+#include <INLINE_C.H>
+#include <st/memory.h>
+#include <st/cd.h>
+#include <st/scratch.h>
+#include <st/funcs.h>
+#include <st/anim.h>
+#include <st/mesh.h>
+#include <st/light.h>
+#include <st/vis.h>
+#include <RAND.H>
+#include <kf/lib/null.h>
+#include <LIBCD.H>
+#include <st/tim.h>
+#include <GTEMAC.H>
+#include <LIBSND.H>
+#include <st/bank.h>
+#include <LIBSPU.H>
+#include <st/menu.h>
+#include <st/objects.h>
+#include <st/effect.h>
+#include <st/hud.h>
+#include <st/text.h>
+
+ADDRESS(0x80023208, 0x80)
+u16 object_model_slot(u16 id)
+{
+    if (id < 300)
+        return id + 256;
+    if (area_state.loading == 1 && area_state.tables_loaded == 1 && area_state.request_area != 0xff)
+        return area_state.request_area * 32 + 256 + id;
+    return area_state.loaded_area * 32 + 256 + id;
+}
+
+ADDRESS(0x80023288, 0x100)
+void creature_model_loaded(StAnimFile *file)
+{
+    DVECTOR a[4] = {{0, 0}, {64, 0}, {128, 0}, {192, 0}};
+    DVECTOR b[4] = {{0, 0}, {0, 3}, {0, 6}, {0, 9}};
+    u8 n = heap_get_tag(file);
+
+    model_offset_textures((Model *)((u8 *)file + file->model), &a[n], &b[n], 0);
+    heap_set_state(file, ST_BLOCK_USED);
+}
+
+ADDRESS(0x80023388, 0xe8)
+void creature_tim_loaded(u_long *tim)
+{
+    DVECTOR a[4] = {{0, 0}, {64, 0}, {128, 0}, {192, 0}};
+    DVECTOR b[4] = {{0, 0}, {0, 3}, {0, 6}, {0, 9}};
+    u8 n = heap_get_tag(tim);
+
+    tim_load_images_at(tim, &a[n], &b[n], 0);
+}
+
+ADDRESS(0x80023470, 0x194)
+void item_model_loaded(StAnimFile *file)
+{
+    DVECTOR a[16] = {
+        {0, 0},   {0, 32},   {0, 64},   {0, 96},   {0, 128},  {0, 160},  {0, 192},  {0, 224},
+        {64, 0},  {64, 32},  {64, 64},  {64, 96},  {64, 128}, {64, 160}, {64, 192}, {64, 224},
+    };
+    DVECTOR b[16] = {
+        {0, 0}, {0, 1}, {0, 2},  {0, 3},  {0, 4},  {0, 5},  {0, 6},  {0, 7},
+        {0, 8}, {0, 9}, {0, 10}, {0, 11}, {0, 12}, {0, 13}, {0, 14}, {0, 15},
+    };
+    u8 n = heap_get_tag(file);
+
+    model_offset_textures((Model *)((u8 *)file + file->model), &a[n], &b[n], 0);
+    heap_set_state(file, ST_BLOCK_USED);
+}
+
+ADDRESS(0x80023604, 0x184)
+void item_tim_loaded(u_long *tim)
+{
+    DVECTOR a[16] = {
+        {0, 0},   {0, 32},   {0, 64},   {0, 96},   {0, 128},  {0, 160},  {0, 192},  {0, 224},
+        {64, 0},  {64, 32},  {64, 64},  {64, 96},  {64, 128}, {64, 160}, {64, 192}, {64, 224},
+    };
+    DVECTOR b[16] = {
+        {0, 0}, {0, 1}, {0, 2},  {0, 3},  {0, 4},  {0, 5},  {0, 6},  {0, 7},
+        {0, 8}, {0, 9}, {0, 10}, {0, 11}, {0, 12}, {0, 13}, {0, 14}, {0, 15},
+    };
+    u8 n = heap_get_tag(tim);
+
+    tim_load_images_at(tim, &a[n], &b[n], 0);
+}
+
+ADDRESS(0x80023788, 0x20)
+void object_model_loaded(StAnimFile *file)
+{
+    heap_set_state(file, ST_BLOCK_USED);
+}
+
+/*
+ * Loads members `index` and `index + 1` of `archive` into one heap block
+ * (the larger size), then, when member `index + 2` exists, frees the other
+ * slots of the bank's column and loads it as a sound bank.
+ *
+ * A skipped bank advances from self; visited slots advance from the cursor.
+ * Keep these as distinct paths so no second VAB-field cursor spans the loop.
+ */
+ADDRESS(0x800237a8, 0x244)
+void creature_model_load(archive, index, slot, tag)
+int archive;
+int index;
+u16 slot;
+u8 tag;
+{
+    StVabSlot *self;
+    StVabSlot *p;
+    u32 second;
+    u32 size;
+    void *data;
+    int bank;
+    int i;
+
+    second = cd_archive_member_size(archive, index + 1);
+    size = cd_archive_member_size(archive, index);
+    if (size < second)
+        size = second;
+    data = heap_alloc(model_heap, size, &world_state.model_files[slot]);
+    if (data == NULL)
+        return;
+    heap_set_state(data, ST_BLOCK_LOADING);
+    heap_set_slot(data, slot);
+    heap_set_tag(data, tag);
+    if (second != 0)
+        cd_queue_read_member(archive, index + 1, data, creature_tim_loaded);
+    cd_queue_read_member(archive, index, data, creature_model_loaded);
+    if (cd_archive_member_size(archive, index + 2) == 0)
+        return;
+    bank = index / 5;
+    self = &sound_state.slots[8 + bank];
+    p = &sound_state.slots[8 + bank % 4];
+    for (i = 4; i--;) {
+        if (p == self) {
+            p = self + 4;
+            continue;
+        }
+        if (p->block != NULL) {
+            while (p->block[2] == ST_BLOCK_LOADING)
+                cd_wait_frame();
+            SsVabClose(p->vab);
+            p->vab = -1;
+            p->block = NULL;
+        }
+        p += 4;
+    }
+    if (self->block == NULL)
+        sound_bank_load(archive, index + 2, bank + 8);
+    else if (self->block[2] == 1)
+        self->block[2] = 2;
+}
+
+/*
+ * Loads member `index + 4` of `archive` into a heap block owned by
+ * world_state.model_files[slot - 16].
+ */
+ADDRESS(0x800239ec, 0xd0)
+void creature_second_model_load(archive, index, slot, tag)
+int archive;
+int index;
+u16 slot;
+u8 tag;
+{
+    int member;
+    u32 size;
+    void *data;
+
+    member = index + 4;
+    size = cd_archive_member_size(archive, member);
+    if (size == 0)
+        return;
+    data = heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
+    if (data == NULL)
+        return;
+    heap_set_state(data, ST_BLOCK_LOADING);
+    heap_set_slot(data, slot - 16);
+    heap_set_tag(data, tag);
+    cd_queue_read_member(archive, member, data, creature_model_loaded);
+}
+
+/* Loads members `index` and `index + 1` of `archive` into one heap block (the larger size). */
+ADDRESS(0x80023abc, 0x108)
+void item_model_load(archive, index, slot, tag)
+int archive;
+int index;
+u16 slot;
+u8 tag;
+{
+    u32 second;
+    u32 size;
+    void *data;
+
+    second = cd_archive_member_size(archive, index + 1);
+    size = cd_archive_member_size(archive, index);
+    if (size < second)
+        size = second;
+    data = heap_alloc(model_heap, size, &world_state.model_files[slot]);
+    if (data == NULL)
+        return;
+    heap_set_state(data, ST_BLOCK_LOADING);
+    heap_set_slot(data, slot);
+    heap_set_tag(data, tag);
+    cd_queue_read_member(archive, index + 1, data, item_tim_loaded);
+    cd_queue_read_member(archive, index, data, item_model_loaded);
+}
+
+ADDRESS(0x80023bc4, 0xa8)
+void object_model_load(int archive, int index, int slot)
+{
+    void *data;
+
+    data = heap_alloc(model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
+    if (data != NULL) {
+        heap_set_state(data, ST_BLOCK_LOADING);
+        heap_set_slot(data, slot);
+        cd_queue_read_member(archive, index, data, object_model_loaded);
+    }
+}
+
+ADDRESS(0x80023c6c, 0x26c)
+void creature_models_sync(int archive, int first, int slot, int count)
+{
+    ScratchPad *sp = SCRATCHPAD;
+    u8 *flags = sp->model_needed_cur;
+    int end = count + first;
+    int i;
+    u16 id;
+    void *a;
+    void *b;
+    StVabSlot *vslot;
+    s16 *vab;
+
+    for (i = first; i < end; i++, slot++) {
+        id = slot;
+        a = world_state.model_files[id];
+        b = world_state.model_files[id - 16];
+        if (*flags++) {
+            if (a == NULL) {
+                creature_model_load(archive, i * 5, id, sp->vram_tags[slot & 0xf]);
+            } else if (heap_get_state(a) == ST_BLOCK_RELEASABLE) {
+                if (heap_get_tag(a) != sp->vram_tags[slot & 0xf]) {
+                    heap_free(a);
+                    creature_model_load(archive, i * 5, id, sp->vram_tags[slot & 0xf]);
+                } else {
+                    heap_set_state(a, ST_BLOCK_USED);
+                }
+            }
+            if (b == NULL) {
+                creature_second_model_load(archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
+            } else if (heap_get_state(b) == ST_BLOCK_RELEASABLE) {
+                if (heap_get_tag(b) != sp->vram_tags[slot & 0xf]) {
+                    heap_free(b);
+                    creature_second_model_load(archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
+                } else {
+                    heap_set_state(b, ST_BLOCK_USED);
+                }
+            }
+        } else {
+            if (a != NULL && heap_get_state(a) != ST_BLOCK_LOADING)
+                heap_set_state(a, ST_BLOCK_RELEASABLE);
+            if (b != NULL && heap_get_state(b) != ST_BLOCK_LOADING)
+                heap_set_state(b, ST_BLOCK_RELEASABLE);
+            vslot = &sound_state.slots[i + 8];
+            vab = vslot->block;
+            if (vab != NULL && vab[2] == 1)
+                vab[2] = 2;
+        }
+    }
+}
+
+ADDRESS(0x80023ed8, 0x12c)
+void item_models_sync(int archive, int first, int slot, int count)
+{
+    u8 *flags = SCRATCHPAD->model_needed_cur;
+    int end = count + first;
+    int i;
+    void *p;
+
+    for (i = first; i < end; i++, slot++) {
+        p = world_state.model_files[slot];
+        if (*flags++) {
+            if (p == NULL)
+                item_model_load(archive, i * 2, (u16)slot, vis_table_c.model_slots[slot - 588]);
+            else if (heap_get_state(p) == ST_BLOCK_RELEASABLE)
+                heap_set_state(p, ST_BLOCK_USED);
+        } else if (p != NULL && heap_get_state(p) != ST_BLOCK_LOADING) {
+            heap_set_state(p, ST_BLOCK_RELEASABLE);
+        }
+    }
+}
+
+ADDRESS(0x80024004, 0x1cc)
+void object_models_sync(int archive, int first, int slot, int count)
+{
+    u8 *flags = SCRATCHPAD->model_needed_cur;
+    int end = count + first;
+    int i;
+    void *p;
+    StVabSlot *vslot;
+    s16 *vab;
+
+    for (i = first; i < end; i++, slot++) {
+        p = world_state.model_files[slot];
+        if (*flags++) {
+            if (p == NULL)
+                object_model_load(archive, i * 3, slot);
+            else if (heap_get_state(p) == ST_BLOCK_RELEASABLE)
+                heap_set_state(p, ST_BLOCK_USED);
+            if (cd_archive_member_size(archive, i * 3 + 1)) {
+                vslot = &sound_state.slots[i + 24];
+                if (vslot->block == NULL) {
+                    sound_bank_load(archive, i * 3 + 1, i + 24);
+                } else {
+                    vab = vslot->block;
+                    if (vab[2] == 2)
+                        vab[2] = 1;
+                }
+            }
+        } else {
+            if (p != NULL && heap_get_state(p) != ST_BLOCK_LOADING)
+                heap_set_state(p, ST_BLOCK_RELEASABLE);
+            vslot = &sound_state.slots[i + 24];
+            if (vslot->block != NULL) {
+                vab = vslot->block;
+                if (vab[2] == 1)
+                    vab[2] = 2;
+            }
+        }
+    }
+}
