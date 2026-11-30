@@ -656,7 +656,7 @@ link = "first"
 [[unit]]
 unit = "vs.main"
 image = "VS.EXE"
-source = "src/vs/main.c"
+source = "src/units/vs/main.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 
@@ -670,7 +670,7 @@ defines = ["VS_EXE"]
 [[unit]]
 unit = "vs.menu"
 image = "VS.EXE"
-source = "src/vs/menu.c"
+source = "src/units/vs/menu.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 
@@ -691,14 +691,14 @@ defines = ["VS_EXE"]
 [[unit]]
 unit = "vs.cd_queue_gfx"
 image = "VS.EXE"
-source = "src/vs/cd_queue_gfx.c"
+source = "src/units/vs/cd_queue_gfx.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 
 [[unit]]
 unit = "vs.ui"
 image = "VS.EXE"
-source = "src/vs/ui.c"
+source = "src/units/vs/ui.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 
@@ -894,7 +894,7 @@ defines = ["VS_EXE"]
 [[unit]]
 unit = "vs.cd_read"
 image = "VS.EXE"
-source = "src/vs/cd_read.c"
+source = "src/units/vs/cd_read.c"
 profile = "probe-gcc272cdk-o2-g0"
 defines = ["VS_EXE"]
 
@@ -915,7 +915,7 @@ defines = ["VS_EXE"]
 [[unit]]
 unit = "vs.fighter_control"
 image = "VS.EXE"
-source = "src/vs/fighter_control.c"
+source = "src/units/vs/fighter_control.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 
@@ -943,7 +943,7 @@ defines = ["VS_EXE"]
 [[unit]]
 unit = "vs.effect_spawn_run"
 image = "VS.EXE"
-source = "src/vs/effect_spawn_run.c"
+source = "src/units/vs/effect_spawn_run.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 

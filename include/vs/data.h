@@ -318,11 +318,11 @@ typedef struct {
 extern VsFighter *current_fighter;
 
 /* Rotation offsets added to the drawn fighter's x and y angles (.sdata,
- * src/vs/main.c; read absolutely elsewhere). */
+ * src/versus/core/main.c; read absolutely elsewhere). */
 extern s32 light_rot_x;
 extern s32 light_rot_y;
 
-/* The model renderers' scale (4096, 4096, 4096; .data, src/vs/main.c). */
+/* The model renderers' scale (4096, 4096, 4096; .data, src/versus/core/main.c). */
 extern VECTOR light_scale;
 
 /* The lineup column hud_draw_fighter_names shows (bss, unowned). */
@@ -335,7 +335,7 @@ extern s32 round_index;
  * flash's mesh model, a centre vertex and three rings of 16 (bss). */
 extern u8 guard_flash_model[5000];
 
-/* Rounds won per fighter (bss, unowned): src/vs/main.c proves the first
+/* Rounds won per fighter (bss, unowned): src/versus/core/main.c proves the first
  * word its own symbol (the second, round_wins_2p, is read absolutely where
  * the first is $gp-relative); hud_draw_round_wins still walks both from it. */
 extern s32 round_wins[1];

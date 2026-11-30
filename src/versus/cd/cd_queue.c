@@ -1,9 +1,8 @@
 /*
- * VS.EXE: the frame wait, the CD read-request ring callbacks, the request
- * queue and archive member lookup, the frame buffer swap and the VRAM
- * clear (WIP module). VS's copies of ST.EXE functions from src/game/cd/cd_request.c,
- * cdpos.c, cd.c, gfx.c and ui.c; VS keeps a second copy of the ring
- * callbacks in src/vs/cd_read.c.
+ * The CD read-request ring: the frame wait, the read, ready and sync
+ * callbacks, waiting for the drive and for a free request, queueing a request
+ * and locating an archive member. Uses STEP_SEEK..STEP_DONE from the wrapper.
+ * Part of VS.EXE object vs.cd_queue_gfx (src/units/vs/cd_queue_gfx.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -16,14 +15,6 @@
 #include <st/cd.h>
 #include <vs/data.h>
 #include <vs/funcs.h>
-
-/* unk1 of the current request: the step its read is at. */
-#define STEP_SEEK 0
-#define STEP_READ 1
-#define STEP_DONE 2
-
-/* The VRAM clear's RECT initializer: an 8-byte constant, so .sdata under -G8. */
-SDATA(0x80063258, 0x8)
 
 /* The frame wait (ST.EXE's cd_wait_frame also steps sound, images and the
  * loading display). */
@@ -229,58 +220,4 @@ int cd_archive_member_locate(int archive, int member, CdlLOC *loc)
     if (loc)
         cd_loc_add_sectors(&a->file.pos, start, loc);
     return (a->sectors[member + 1] - start) << 11;
-}
-
-ADDRESS(0x8001d1b8, 0xe0)
-void gfx_begin_frame(void)
-{
-    vs_gfx_state.frame = !vs_gfx_state.frame;
-    vs_gfx_state.packet = &vs_gfx_state.packets[vs_gfx_state.frame];
-    vs_gfx_state.packet->cur = vs_gfx_state.packet->start;
-    vs_gfx_state.ot_cur = vs_gfx_state.ot[vs_gfx_state.frame];
-    ClearOTagR(vs_gfx_state.ot_cur, VS_OT_LENGTH);
-    vs_gfx_state.ot2_cur = vs_gfx_state.ot2[vs_gfx_state.frame];
-    ClearOTagR(vs_gfx_state.ot2_cur, VS_OT2_LENGTH);
-    vs_gfx_state.vertex_face_counts[0] = vs_gfx_state.vertex_face_counts[1] =
-        vs_gfx_state.prim_count = vs_gfx_state.prim_alloc_count = 0;
-    vs_gfx_state.div_prim_count = 0;
-    vs_gfx_state.unk8330 = 0;
-    vs_gfx_state.unk8338[0] = 0;
-    vs_gfx_state.unk8338[1] = 0;
-    vs_gfx_state.unk8338[2] = 0;
-    vs_gfx_state.unk8338[3] = 0;
-    vs_gfx_state.unk8338[4] = 0;
-}
-
-ADDRESS(0x8001d298, 0x90)
-void gfx_flip(void)
-{
-    DrawSync(0);
-    VSync(3);
-    PutDispEnv(&vs_gfx_state.disp[vs_gfx_state.frame]);
-    PutDrawEnv(&vs_gfx_state.draw[vs_gfx_state.frame]);
-}
-
-ADDRESS(0x8001d328, 0x4c)
-void gfx_draw_ot(void)
-{
-    AddPrims(vs_gfx_state.ot_cur, &vs_gfx_state.ot2_cur[VS_OT2_LENGTH - 1],
-             vs_gfx_state.ot2_cur);
-    DrawOTag(&vs_gfx_state.ot_cur[VS_OT_LENGTH - 1]);
-}
-
-ADDRESS(0x8001d374, 0x28)
-void gfx_end_frame(void)
-{
-    gfx_flip();
-    gfx_draw_ot();
-}
-
-/* Clears the 640x480 VRAM area from the origin to black. */
-ADDRESS(0x8001d39c, 0x54)
-void clear_vram(void)
-{
-    RECT r = {0, 0, 640, 480};
-
-    ClearImage(&r, 0, 0, 0);
 }

@@ -2,7 +2,7 @@
  * VS.EXE fighter states and animation slots (VsFighter.state,
  * VsFighterData.anims and .sounds, vs/data.h).
  *
- * Evidence: fighter_update (src/vs/fighter_control.c) runs the state
+ * Evidence: fighter_update (src/versus/fighter/fighter_control.c) runs the state
  * machine: triangle starts the combo (anims[2]), circle and cross chain it
  * (anims[3], anims[4]); square starts the gauge attack when the gauge is
  * full (anims[5], chained by anims[6], anims[7]); circle held guards;

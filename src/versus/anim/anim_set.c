@@ -262,7 +262,7 @@ void anim_sets_free_all(void)
 }
 
 /* The C library's malloc, or NULL when the result is not in main RAM: a
- * second copy of mem_alloc_checked (src/vs/cd_read.c). */
+ * second copy of mem_alloc_checked (src/versus/core/memory.c). */
 ADDRESS(0x8002398c, 0x44)
 void *mem_alloc_main_ram(u32 size)
 {

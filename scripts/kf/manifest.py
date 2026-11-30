@@ -48,13 +48,6 @@ PENDING_SPLIT_UNITS = frozenset({
     "st.objects_ground_items",
     "st.menu",
     "st.menu_equip_arrange",
-    "vs.main",
-    "vs.menu",
-    "vs.cd_queue_gfx",
-    "vs.ui",
-    "vs.cd_read",
-    "vs.fighter_control",
-    "vs.effect_spawn_run",
 })
 # TODO(layout stage 4): the FDAT overlay units (maps/).
 PENDING_WRAPPER_IMAGE_PREFIX = "FDAT_"
