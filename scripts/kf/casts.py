@@ -23,7 +23,7 @@ from typing import Any, Sequence
 
 from scripts.kf.check_types import select_units
 from scripts.kf.clangd import FLAGS, MODES
-from scripts.kf.fragments import is_header
+from scripts.kf.fragments import is_header, is_transient
 from scripts.kf.manifest import Manifest, Unit, load as load_manifest
 from scripts.kf.paths import REPO
 from scripts.kf.retail import IMAGE_NAMES
@@ -114,6 +114,7 @@ def _source_files(repo: Path) -> tuple[Path, ...]:
         if root.is_dir()
         for path in root.rglob("*")
         if path.is_file() and path.suffix in SOURCE_SUFFIXES
+        and not is_transient(path.relative_to(repo).as_posix())
     ))
 
 

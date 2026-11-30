@@ -45,6 +45,13 @@ def is_header(path: str) -> bool:
     return path.startswith(HEADER_ROOTS)
 
 
+def is_transient(path: str) -> bool:
+    """A dot-file (or dot-directory) path is a tool's transient copy, such as
+    the `.kf-hyp-*` fragment copies kf hypotheses writes beside the originals;
+    it is never project source."""
+    return any(part.startswith(".") for part in path.split("/"))
+
+
 def quoted_includes(text: str) -> list[tuple[int, str]]:
     """``(line, target)`` for every quoted ``#include`` line, in text order."""
     return [(number, match[1])

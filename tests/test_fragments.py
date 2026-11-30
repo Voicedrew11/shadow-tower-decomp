@@ -18,7 +18,7 @@ from unittest import mock
 
 from scripts.kf import booleans, casts, parameters
 from scripts.kf.clangd import commands, generate, prefix_path
-from scripts.kf.fragments import inclusions, is_header, reachable, resolve
+from scripts.kf.fragments import inclusions, is_header, is_transient, reachable, resolve
 from scripts.kf.manifest import Manifest, Profile, Unit
 from scripts.kf.warnings import normalize_location
 
@@ -131,6 +131,8 @@ class FragmentDiscoveryTests(unittest.TestCase):
         self.assertTrue(is_header("include/st/gfx.h"))
         self.assertTrue(is_header("vendor/include/psyq/libc.h"))
         self.assertFalse(is_header("src/game/first.c"))
+        self.assertTrue(is_transient("src/game/.kf-hyp-12-0-first.c"))
+        self.assertFalse(is_transient("src/game/first.c"))
 
 
 class ClangdFragmentTests(unittest.TestCase):
@@ -256,6 +258,16 @@ class AuditCoverageTests(unittest.TestCase):
             self.assertEqual(images, {"GAME.EXE", "OPEN.EXE"})
             first = [row for row in audit["slots"] if row["name"] == "first_step"]
             self.assertEqual({row["location"]["file"] for row in first}, {"src/game/first.c"})
+
+    def test_audits_ignore_transient_fragment_copies(self) -> None:
+        transient = {"src/game/.kf-hyp-7-0-first.c": "int copy;\n"}
+        with TemporaryDirectory() as directory:
+            repo = checkout(directory, transient)
+            audit = booleans.collect(repo=repo, sdk=repo / "sdk", manifest=manifest(), jobs=1)
+            self.assertEqual(audit["coverage"]["missing_sources"], [])
+            casts.collect(repo=repo, sdk=repo / "sdk", manifest=manifest(), jobs=1)
+            report = parameters.collect(manifest().units, "clang", repo / "sdk", root=repo)
+            self.assertEqual(report["coverage"]["unselected_sources"], [])
 
     def test_booleans_reject_an_unincluded_fragment(self) -> None:
         with TemporaryDirectory() as directory:
