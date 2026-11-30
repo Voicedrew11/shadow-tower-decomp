@@ -313,10 +313,9 @@ equals retail. The link confirmed the END.EXE rules above and these:
 
 ## VS.EXE
 
-VS.EXE links natively; 38 bytes differ from retail, all inside the two
-non-exact functions `fighters_load_round` and `match_award_requested_item` (frame size
-only). The read-only data, `.data`, `.sdata` and every `.sbss`/`.bss`
-placement equal retail. The link established:
+VS.EXE links natively, byte-identical to retail. The read-only data,
+`.data`, `.sdata` and every `.sbss`/`.bss` placement equal retail. The link
+established:
 
 - Each object's constants and switch tables stay together in cc1 order
   (`read_only = "together"`, as in the FDAT overlays), so a VS unit claims

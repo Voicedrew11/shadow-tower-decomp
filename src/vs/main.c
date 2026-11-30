@@ -611,18 +611,16 @@ void cd_open_vs_archives(void)
  * character), registers its animations, and resets its state from its
  * character's data block.
  *
- * Not exact: the frame only. Retail's is 80 bytes (ours 64): sp+16..31 is
- * never referenced and the loop's spilled offset sits at sp+32. Sixteen
- * bytes ahead of the spill slot are either a 32-byte outgoing argument
- * area (a call with seven or eight arguments that left no code) or an
- * unused 16-byte local; nothing in the image names either, so none is
- * invented. The code itself is retail's once the fighter is indexed as
+ * The code is retail's once the fighter is indexed as
  * shared_buffer.fighter[i] at every use and the page and palette row are
- * i * 4 and i * 12 at the call.
+ * i * 4 and i * 12 at the call. The two unused RECTs (match_load_resources'
+ * pair for tim_load_images_at) are retail's never-referenced sp+16..31,
+ * which puts the loop's spilled offset at sp+32 in an 80-byte frame.
  */
 ADDRESS(0x800140d8, 0x3a8)
 void fighters_load_round(void)
 {
+    RECT pos, clut; /* unused */
     int member;
     int i;
 

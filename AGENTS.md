@@ -164,8 +164,10 @@
 - Fake locals (extra temporaries introduced to steer allocation or
   scheduling) and dead or repeated statements are accepted matching devices
   once semantics agree; original code produced them through macros and
-  ordinary mistakes. Never add volatile carriers, artificial padding,
-  forced calls, or inline assembly solely to steer code generation.
+  ordinary mistakes. An unused local that reproduces retail's frame (an
+  untouched stack slot) is accepted too: original source often kept them.
+  Never add volatile carriers, forced calls, or inline assembly solely to
+  steer code generation.
 
 ## Relocations, data, and generated inventories
 

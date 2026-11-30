@@ -308,8 +308,10 @@ slots come after them. Two 4-byte structs 4 bytes apart are one array
 (`CVECTOR ring[2]`, VS `0x8002b078`); two shorts 4 bytes apart are the `vx`
 and `vz` of an `SVECTOR` (VS `0x8002f334`); an untouched 8-byte slot is a
 declared, unused aggregate (VS `0x8001fcac`, whose ST copy declares a `RECT
-unused`). Initialised local arrays are copied from `.rodata` at the top of the
-function in declaration order, which gives their types and order.
+unused`; VS `0x8001c5e0`, FDAT_332 `0x801ed9e8`), and an untouched 16 bytes
+ahead of reload's first slot are two of them (VS `0x800140d8`). Initialised
+local arrays are copied from `.rodata` at the top of the function in
+declaration order, which gives their types and order.
 
 **Block structure and frame size.** Each memory-homed local gets a temporary
 slot that is freed at its block's `}`, and adjacent free slots are merged, so
@@ -1152,7 +1154,7 @@ translation unit per overlay.
 
 ## Functions still not exact
 
-Five functions of 1,934 are not exact at this point; the last known condition
+Two functions of 1,934 are not exact at this point; the last known condition
 for each:
 
 - **ST `world_project_parts` (`0x8001cdf8`)**, same size and instructions.
@@ -1176,20 +1178,3 @@ for each:
   variable for the 1 and the index puts the stores above the constants. Open:
   a construct that references both again without leaving an instruction, or a
   block-local 1 with two sets and one death.
-- **VS `0x800140d8`**, frame only: retail's frame is 80 bytes, this build's
-  64. `sp+16..31` is never referenced and the loop's spill sits at `sp+32`:
-  either a 32-byte outgoing argument area of a call with seven or eight
-  arguments that left no code, or an unused 16-byte local. Nothing in the
-  image names either.
-- **VS `0x8001c5e0`**, frame only: 56 bytes against 48, with eight untouched
-  bytes at `sp+24` after `zero`. Allocation matches, HI is not spilled and
-  nothing is caller-saved, so it is a declared, unused local of up to 8 bytes
-  that no twin names.
-- **FDAT_332 `0x801ed9e8`**, frame only: retail reserves 40 bytes and saves
-  the four registers from `sp+24`, this build 32 from `sp+16`. The eight bytes
-  at `sp+16` are never accessed: an unused 8-byte local (sibling scenes keep
-  an `SVECTOR` there) or the third word pair of outgoing arguments of a
-  five-argument call that was optimized away.
-
-The three frame residues need a real cause (a local, an aggregate, an argument
-area); AGENTS.md rules out padding to close them.
