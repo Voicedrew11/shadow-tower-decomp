@@ -125,8 +125,12 @@ def parser() -> argparse.ArgumentParser:
     configure = subs.add_parser("configure", help="generate build/build.ninja")
     configure.add_argument("--retail-dir", type=Path)
 
-    clangd = subs.add_parser("clangd", help="refresh editor commands and select shared-source context")
-    clangd.add_argument("--image", choices=tuple(IMAGE_ALIASES))
+    clangd = subs.add_parser(
+        "clangd", help="refresh editor commands (unit sources and included fragments) "
+        "and select shared-source context")
+    clangd.add_argument("--image", choices=tuple(IMAGE_ALIASES),
+                        help="image whose unit supplies a shared source's or fragment's "
+                        "context (remembered; default st, the largest program)")
     clangd.add_argument("--mode", choices=("modern", "retail"))
 
     types = subs.add_parser("check-types", help="check C sources with modern scoped enum types")
