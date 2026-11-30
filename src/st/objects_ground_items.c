@@ -523,17 +523,6 @@ void object_spawn_side_parts_alt(e, arg)
 DATA(0x800881e0, 0x8, ".sbss")
 static SVECTOR object_sequence_push;
 
-/* The halfwords and bytes other kinds keep from 0x50 (AreaObject.kind_data). */
-#define H50(e) ((e)->kind_data.part.h50)
-#define H52(e) ((e)->kind_data.part.motion[0])
-#define B50(e) ((e)->kind_data.b[0])
-#define B51(e) ((e)->kind_data.sb[1])
-#define B52(e) ((e)->kind_data.sb[2])
-
-/* The three bytes from 0x48 and from 0x50, 0xffffff when unset. */
-#define W48(e) ((e)->params.words[0] & 0xffffff)
-#define W50(e) ((e)->kind_data.words[0] & 0xffffff)
-
 /* Starts the entry's sound n (its record's sounds start at 208). */
 #define SOUND(e, n) object_play_sound(e, (e)->type * 3 + (n))
 
@@ -791,12 +780,12 @@ void objects_update(void)
                     e->anim_frame &= 0xfff;
                 break;
             case 5:
-                if (world_state.tint_level < 54 || H50(e) >= 600) {
+                if (world_state.tint_level < 54 || e->kind_data.part.h50 >= 600) {
                     e->state = 6;
-                    H50(e) = 0;
+                    e->kind_data.part.h50 = 0;
                     SOUND(e, 208);
                 } else {
-                    H50(e)++;
+                    e->kind_data.part.h50++;
                 }
                 break;
             case 6:
@@ -819,14 +808,14 @@ void objects_update(void)
                 break;
             case 9:
                 if ((rand() >> 12) == 0) {
-                    if (H50(e) % 20 == 0) {
+                    if (e->kind_data.part.h50 % 20 == 0) {
                         e->state = 10;
                         e->visibility = 0;
-                        H50(e) = 0;
+                        e->kind_data.part.h50 = 0;
                         SOUND(e, 208);
                     }
                 } else {
-                    H50(e)++;
+                    e->kind_data.part.h50++;
                 }
                 break;
             case 10:
@@ -932,14 +921,14 @@ void objects_update(void)
             u_long a = (u_long)rand() >> 8;
             u_long b = (u_long)rand() >> 6;
             u_long c = (u_long)rand() >> 8;
-            if (B50(e))
-                B50(e)--;
+            if (e->kind_data.b[0])
+                e->kind_data.b[0]--;
             if (e->state == 0) {
-                if (e->player_dist_xz < 1024 && B50(e) == 0) {
+                if (e->player_dist_xz < 1024 && e->kind_data.b[0] == 0) {
                     memset(dmg, 0, 18);
                     dmg[3] = 100;
                     player_hit(dmg, 4096, 0, (long *)&e->position);
-                    B50(e) = 20;
+                    e->kind_data.b[0] = 20;
                 }
                 if (e->scale.vy > 4096) {
                     e->scale.vx = e->scale.vx - 512 - a;
@@ -956,7 +945,7 @@ void objects_update(void)
                 e->scale.vy = 0;
                 e->scale.vz = 0;
                 e->state = 2;
-            } else if (rand() < 2048 && B50(e) == 0) {
+            } else if (rand() < 2048 && e->kind_data.b[0] == 0) {
                 e->state = 0;
             }
             break;
@@ -982,20 +971,20 @@ void objects_update(void)
                 }
             }
             if (e->state >= 5) {
-                e->position = vis_table_b.entries[H50(e)].position;
+                e->position = vis_table_b.entries[e->kind_data.part.h50].position;
                 e->position.vy -= 1280;
                 e->scale.vx = e->scale.vy = e->scale.vz = 0;
-                H52(e) = rcos(e->rotation.vy - 1024) * 384 / 4096;
+                e->kind_data.part.motion[0] = rcos(e->rotation.vy - 1024) * 384 / 4096;
                 e->kind_data.part.motion[1] = 0;
                 e->kind_data.part.motion[2] = rsin(e->rotation.vy - 1024) * 384 / 4096;
-                e->position.vx += H52(e);
+                e->position.vx += e->kind_data.part.motion[0];
                 e->position.vz += e->kind_data.part.motion[2];
                 e->state = 0;
             } else if (e->state >= 3) {
-                H52(e) = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 5;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy - 1024) << 7) / 4096;
-                e->position.vx += H52(e) - rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] - rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] - rand() / 256;
                 e->scale.vx += 1024;
@@ -1003,10 +992,10 @@ void objects_update(void)
                 e->scale.vz += 1024;
                 e->state++;
             } else {
-                H52(e) = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy - 1024) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 6;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy - 1024) << 7) / 4096;
-                e->position.vx += H52(e) + rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] + rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] + rand() / 256;
                 e->scale.vx += 1024;
@@ -1028,22 +1017,22 @@ void objects_update(void)
                 e->params.b[0] = 20;
             }
             if (e->state >= 5) {
-                e->position = vis_table_b.entries[H50(e)].position;
+                e->position = vis_table_b.entries[e->kind_data.part.h50].position;
                 e->position.vx -= rcos(e->rotation.vy) * 1280 / 4096;
                 e->position.vy -= 2000;
                 e->position.vz -= rsin(e->rotation.vy) * 1280 / 4096;
                 e->scale.vx = e->scale.vy = e->scale.vz = 0;
-                H52(e) = rcos(e->rotation.vy) * 384 / 4096;
+                e->kind_data.part.motion[0] = rcos(e->rotation.vy) * 384 / 4096;
                 e->kind_data.part.motion[1] = 128;
                 e->kind_data.part.motion[2] = rsin(e->rotation.vy) * 384 / 4096;
-                e->position.vx += H52(e);
+                e->position.vx += e->kind_data.part.motion[0];
                 e->position.vz += e->kind_data.part.motion[2];
                 e->state = 0;
             } else if (e->state >= 3) {
-                H52(e) = e->state * (rcos(e->rotation.vy) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 6;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy) << 7) / 4096;
-                e->position.vx += H52(e) - rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] - rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] - rand() / 256;
                 e->scale.vx += 1024;
@@ -1051,10 +1040,10 @@ void objects_update(void)
                 e->scale.vz += 1024;
                 e->state++;
             } else {
-                H52(e) = e->state * (rcos(e->rotation.vy) << 7) / 4096;
+                e->kind_data.part.motion[0] = e->state * (rcos(e->rotation.vy) << 7) / 4096;
                 e->kind_data.part.motion[1] = e->state << 7;
                 e->kind_data.part.motion[2] = e->state * (rsin(e->rotation.vy) << 7) / 4096;
-                e->position.vx += H52(e) + rand() / 256;
+                e->position.vx += e->kind_data.part.motion[0] + rand() / 256;
                 e->position.vy += e->kind_data.part.motion[1] + rand() / 2048;
                 e->position.vz += e->kind_data.part.motion[2] + rand() / 256;
                 e->scale.vx += 1024;
@@ -1076,7 +1065,7 @@ void objects_update(void)
                 break;
             if ((pad_state.held & pad_state.buttons[PAD_ACTION_EVENT])
                 && vis_table_a.object_sequence_state == 0
-                && W50(e) != 0xffffff && W48(e) != 0xffffff) {
+                && (e->kind_data.words[0] & 0xffffff) != 0xffffff && (e->params.words[0] & 0xffffff) != 0xffffff) {
                 vis_table_a.object_sequence_state = 1;
                 player_stop_motion();
                 pad_clear_input();
@@ -1115,7 +1104,7 @@ void objects_update(void)
                 break;
             }
             if (vis_table_a.object_sequence_state != 3) {
-                if (W50(e) != 0xffffff)
+                if ((e->kind_data.words[0] & 0xffffff) != 0xffffff)
                     break;
             } else {
                 object_sequence_push.vx = 0;
@@ -1123,9 +1112,9 @@ void objects_update(void)
             }
             vis_table_a.object_sequence_state = 4;
             area_request_load(e->params.b[5], e->params.b[5], e->params.b[5], e->params.b[5],
-                          e->params.b[5], (s8)B50(e), B52(e), B51(e), (s8)e->params.b[3],
+                          e->params.b[5], (s8)e->kind_data.b[0], e->kind_data.sb[2], e->kind_data.sb[1], (s8)e->params.b[3],
                           (s8)e->params.b[7], (s8)e->params.b[4]);
-            if (W48(e) != 0xffffff) {
+            if ((e->params.words[0] & 0xffffff) != 0xffffff) {
                 vis_table_b.push_x = -object_sequence_push.vx * 2;
                 vis_table_b.push_z = -object_sequence_push.vz * 2;
                 viewer.position.vx = e->position.vx - 2048;
@@ -1163,7 +1152,7 @@ void objects_update(void)
             if (!((pad_state.held & pad_state.buttons[PAD_ACTION_EVENT]) && turn > -400 && turn < 400)
                 && e->kind != OBJECT_KIND_WALK_IN_WARP)
                 goto away;
-            if (B50(e))
+            if (e->kind_data.b[0])
                 break;
             viewer.warp_return.x = viewer.position.vx >> 12;
             viewer.warp_return.area = area_state.loaded_area;
@@ -1175,7 +1164,7 @@ void objects_update(void)
             viewer.warp_return.yaw = e->rotation.vy + 2048;
             for (j = 240, o = vis_table_b.entries; j != 0; j--, o++) {
                 if (o->kind == e->kind)
-                    B50(o) = 1;
+                    o->kind_data.b[0] = 1;
             }
             x = e->params.b[1] + 64;
             y = e->params.b[2] + 64;
@@ -1242,7 +1231,7 @@ void objects_update(void)
             lighting_clear_requests();
             break;
         away:
-            B50(e) = 0;
+            e->kind_data.b[0] = 0;
             break;
         }
         default:
