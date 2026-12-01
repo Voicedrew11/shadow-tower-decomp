@@ -2,16 +2,17 @@
 #define KF_PSYQ_LIBC_H
 
 /*
- * Psy-Q 3.0 C runtime interfaces. MEMORY.H and MALLOC.H preserve the
- * declarations supplied with the pinned SDK. RAND.H supplies RAND_MAX but no
- * callable declaration; the remaining LIBAPI entry points used by the game
- * are also absent from this release's headers.
+ * Runtime Library 4.2 C runtime interfaces. MEMORY.H, MALLOC.H and RAND.H
+ * supply their declarations unchanged (RAND.H declares rand and RAND_MAX).
+ * printf, exit, strcpy, strcat and strncmp are declared below with ANSI
+ * signatures: 4.2 declares them in STDIO.H, STDLIB.H and STRINGS.H with
+ * non-const or K&R parameters, and those headers are not included here.
+ * No 4.2 header declares itoa.
  */
 #include <MEMORY.H>
 #include <MALLOC.H>
 #include <RAND.H>
 
-extern int rand(void);
 extern int printf(const char *format, ...);
 extern void exit(int status);
 extern char *strcpy(char *destination, const char *source);
@@ -20,8 +21,8 @@ extern int strncmp(const char *left, const char *right, unsigned long count);
 /* LIBC ITOA: formats value with sprintf into its own static buffer and
  * returns it (ST.EXE 0x80078ae4). */
 extern char *itoa(int value);
-/* LIBC exports abs, but Psy-Q 3.0 comments its CONVERT.H declaration out and
- * ABS.H's macro is unparenthesized. GCC expands this prototype as its builtin. */
+/* LIBC exports abs. Runtime Library 4.2 declares the same prototype in
+ * ABS.H, which is not included here. GCC expands it as its builtin. */
 extern int abs(int value);
 
 #if defined(__cplusplus)

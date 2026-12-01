@@ -13,7 +13,8 @@ def compile_program(units, root, index, *, repo):
     sdk = root / 'sdk'
     sdk.mkdir()
     # Older headers also carry an unprototyped K&R declaration that C++ rejects
-    # beside the prototype. The Psy-Q 3.0 headers no longer do; strip it if present.
+    # beside the prototype (Psy-Q 3.0's LIBCD.H still has StFreeRing()). Runtime
+    # Library 4.2's headers no longer do; strip it if present.
     for filename, symbol in (('LIBGPU.H', 'SetDrawOffset'), ('LIBCD.H', 'StFreeRing')):
         header = sdk / filename
         text = (Path(os.environ['PSYQ_INCLUDE']) / filename).read_text(encoding='latin-1')

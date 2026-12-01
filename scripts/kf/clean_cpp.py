@@ -163,8 +163,10 @@ def modernize(files, output):
     for name in list(output):
         if name.endswith(('.c', '.h', '.inc')):
             text = clean_cpp(prepare(name, files[name].decode()), rules)
-            # Psy-Q 3.0's LIBGPU.H prototypes AddPrim, DrawOTag and SetSemiTrans;
-            # only MEMORY.H and MALLOC.H still carry K&R declarations.
+            # Runtime Library 4.2's LIBGPU.H prototypes AddPrim, DrawOTag and
+            # SetSemiTrans. MEMORY.H still declares memcpy and memset K&R, and
+            # MALLOC.H takes size_t where libc.h's C++ declarations take
+            # unsigned long.
             if name == 'vendor/include/psyq/libc.h':
                 names = ('memcpy', 'memset', 'malloc', 'free')
                 text = text.replace('#include <MEMORY.H>',

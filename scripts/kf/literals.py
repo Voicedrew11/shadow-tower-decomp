@@ -1,6 +1,6 @@
 """Census written integer literals by semantic sink and join them into value domains.
 
-Run in nix develop: kf literals [--image game] [--output build/literals.json]
+Run in nix develop: kf literals [--image st] [--output build/literals.json]
 
 Every manifest C variant is parsed with the retail MIPS flags (pylibclang, as
 pointer_zeros and enums do). Each written integer or character literal, and

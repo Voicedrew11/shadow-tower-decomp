@@ -248,7 +248,7 @@ def compare_program(original: bytes, cleaned: bytes, original_cpe: bytes, cleane
 
 
 def classic_reference(repo: Path) -> Path:
-    """Build unstripped master sources with classic's original compiler headers."""
+    """Build unstripped `main` sources with classic's original compiler headers."""
     from scripts.psxbuild.link import build_image
     from scripts.psxbuild.sdk import compile_classic
 

@@ -37,20 +37,22 @@ derivation, then add its output to the list passed to `ghidra.withExtensions`.
 This keeps plugin versions coupled to the Ghidra version and makes
 `nix flake check` catch API or build incompatibilities.
 
-The bundled signature sets cover Psy-Q 2.60 through 4.70, including the 3.00
-set that corresponds to the SLPS-00069 runtime. Our hash-pinned Psy-Q 3.0
-libraries remain the primary evidence for those bodies.
+The bundled signature sets cover Psy-Q 2.60 through 4.70, including the 4.20
+set that corresponds to the linked Runtime Library 4.2. Our hash-pinned
+Runtime Library 4.2 libraries (plus `NONE3.OBJ` and `MALLOC.OBJ`, see
+[the toolchain page](toolchain.md)) remain the primary evidence for those
+bodies.
 
-`kf-vendored-seed` uses the 3.00 JSON corpus as a secondary byte-signature
+`kf-vendored-seed` uses the 4.20 JSON corpus as a secondary byte-signature
 lane. It requires a unique executable occurrence and a meaningful signature
 label aligned to an admitted function start. Resulting rows retain
-`psyq300-signature*` confidence and never override a Psy-Q 3.0 object claim.
+`psyq420-signature*` confidence and never override a linked-archive object claim.
 These are plugin wildcard signatures, not a Ghidra FID database; the TSV keeps
 the evidence type explicit. `kf-fid-census` separately builds and compares a
-project-owned function-ID corpus directly from the pinned Psy-Q 3.0 OBJ/LIB
-files. That primary path is independent of Ghidra and its `.fidb` format.
+project-owned function-ID corpus directly from the pinned Runtime Library 4.2
+archives and the two startup objects. That primary path is independent of Ghidra and its `.fidb` format.
 
-For game-code identity work, `kf inventory ghidra --image psx|game|open|end`
+For game-code identity work, `kf inventory ghidra --image psx|st|vs|...` (one image key per program or overlay)
 creates persistent ignored projects below `build/ghidra-inventory` and exports
 one JSON dossier per image. Each row includes Ghidra's inferred prototype,
 structured parameter/storage information, decompiled C, and non-flow memory

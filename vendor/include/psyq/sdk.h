@@ -2,10 +2,10 @@
 #define KF_PSYQ_H
 
 /*
- * Single guarded entry point for the Psy-Q SDK headers, which ship without
- * include guards of their own. Include this instead of the raw SDK headers so
- * a TU pulls each in exactly once and gets the real library prototypes and
- * types rather than hand-rolled externs.
+ * Single entry point for the Runtime Library 4.2 graphics and system
+ * headers, in the order their types need (sys/types.h first). Include this
+ * instead of hand-rolled externs to get the real library prototypes and
+ * types.
  *
  * LIBSND and LIBCD stay in psyq/audio.h so their declarations are limited
  * to audio/CD users. KERNEL and the BIOS file interfaces stay in
@@ -19,12 +19,9 @@
 #include <LIBGPU.H>
 #include <LIBETC.H>
 
-/* LIBETC exports VSync, but Psy-Q 3.0's LIBETC.H omits its declaration;
- * later releases declare it with this signature. */
-extern int VSync(int mode);
-
-/* REG.OBJ exports this helper, but Psy-Q 3.0's LIBGTE.H omits it. The second
- * pointer is inherited from the SLPS-00017 callers; review against KF2 calls. */
+/* REG.OBJ exports this helper, but Runtime Library 4.2's LIBGTE.H omits it.
+ * The second pointer is inherited from the King's Field (SLPS-00017)
+ * callers; no Shadow Tower source calls it. */
 extern void ReadSZ2(long *depth, long *unused_depth);
 
 #endif
