@@ -40,7 +40,9 @@ const FdatHeader fdat_header = {
 #include "../common/creature_commands.c"
 #include "../common/creature_scenes.c"
 
-/* Marks table B entry 21 once flag 39 (word 1, bit 7) is set. */
+/* Removes table B entry 21, the warp to the Void, once flag 39 (word 1, bit 7)
+ * is set. FDAT_302.BIN map_update_events sets it with the ending request, so
+ * the flag means the game was cleared. */
 ADDRESS(0x801ed4a0, 0x2c)
 void map_restore_progress(void)
 {

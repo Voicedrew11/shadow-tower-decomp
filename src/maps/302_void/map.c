@@ -199,7 +199,7 @@ void map_update_events(void)
         creature_force_talk(e5, 1, 0);
         fdat_801ee480 = 0xff;
         game_exit_request = 3;
-        game_progress.event_flags2.word |= 0x80;
+        game_progress.event_flags2.word |= 0x80; /* flag 39: game cleared */
     }
     if (fdat_801ee47c == 1 && viewer.position.vz > 0x41000) {
         viewer.state = VIEWER_STATE_SCRIPTED;

@@ -28,8 +28,8 @@ claims, and the code lives here:
 overlay and then makes the requested area current, so `FDAT_nnn.BIN` belongs to area `nnn / 10`.
 `menu_area_info_draw` (`game/menu/menu_draw.c`) shows an area's name as message
 `MSG_AREA_NAMES + area` (700 + area) of STAT.T member 0 (`include/game/menu/menu_ids.h`). The folder
-name is that message, lower-cased, spaces to underscores, prefixed with the overlay number: the
-number keeps the three "shadow tower" areas (0, 40 and 41) apart and sorts like the archive.
+name is that message, lower-cased, spaces to underscores, prefixed with the overlay number so the
+folders sort like the archive.
 STAT.T has an area name for exactly the areas that have an overlay and none for the others,
 which cross-checks the relation. The names were read locally from a retail disc; no game text
 is stored in this repository beyond the folder names.
@@ -41,9 +41,21 @@ what each shop's `map_run_shop_visit` asks `shop_run` for (`menu->mode`, see `ga
 (`472_shop_repair`). These four names are provisional: they describe the shop, not what the
 game calls it.
 
+Areas 0, 40 and 41 share one area name, the tower's own, and are its three stairwell sections:
+they share FDAT.T's stream, image and sound members, have no monsters, items or save point, and
+every exit is a transition door into a world area (none joins the three to each other). Their
+folders add what each section is for. Area 0 (`002_shadow_tower_start`) is where a new game
+starts (`game_load_start_file` reads floor 0, and `player_reset_new_game` puts the default save
+point there); its doors lead to the Human and Earth worlds. Area 40
+(`402_shadow_tower_fire_water`) has the Earth, Fire and Water doors, plus a door to area 39,
+which has no FDAT.T members and no name. Area 41 (`412_shadow_tower_void_gate`) has the doors
+from Water to Death and the warp to the Void (area 30). Its `map_restore_progress` removes that
+warp once event flag 39 is set, which only the Void's `map_update_events` does, together with
+the request for the ending: on a cleared game the warp is gone.
+
 | overlay | area | folder |
 |---|---:|---|
-| 002 | 0 | `002_shadow_tower/` |
+| 002 | 0 | `002_shadow_tower_start/` |
 | 012 | 1 | `012_cursed_region/` + `step_creature.c`, `use_item.c`, `start_creature_fall.c`, `falling_creature.c`, `approach_trigger.c` |
 | 022 | 2 | `022_false_eye_area/` |
 | 032 | 3 | `032_phoenix_cave/` |
@@ -73,8 +85,8 @@ game calls it.
 | 332 | 33 | `332_hostile_rock_cavern/` + `step_creature.c`, `kill_open_warp.c` |
 | 372 | 37 | `372_white_rain_area/` |
 | 382 | 38 | `382_dream_domain/` |
-| 402 | 40 | `402_shadow_tower/` |
-| 412 | 41 | `412_shadow_tower/` |
+| 402 | 40 | `402_shadow_tower_fire_water/` |
+| 412 | 41 | `412_shadow_tower_void_gate/` |
 | 442 | 44 | `442_shop_buy/` |
 | 452 | 45 | `452_shop_healing_potion/` |
 | 462 | 46 | `462_shop_magic_potion/` |
