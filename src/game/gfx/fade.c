@@ -21,6 +21,7 @@
  * not produce; callers outside this object need the promoted prototype.
  */
 ADDRESS(0x80021518, 0x13c)
+#ifndef __cplusplus
 void quad_add_at_depth(x0, y0, x1, y1, u, v, w, h, semi, tpage, clut, r, g, b, depth)
 int x0, y0, x1, y1;
 u8 u, v, w, h;
@@ -28,6 +29,12 @@ u8 semi;
 u16 tpage, clut;
 u8 r, g, b;
 int depth;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void quad_add_at_depth(int x0, int y0, int x1, int y1, int u, int v, int w, int h, int semi,
+                       int tpage, int clut, int r, int g, int b, int depth)
+#endif
 {
     StPacketBuffer *buffer = world_state.packet;
     POLY_FT4 *p = (POLY_FT4 *)buffer->cur;

@@ -101,11 +101,17 @@ void object_model_loaded(StAnimFile *file)
  * Keep these as distinct paths so no second VAB-field cursor spans the loop.
  */
 ADDRESS(0x800237a8, 0x244)
+#ifndef __cplusplus
 void creature_model_load(archive, index, slot, tag)
 int archive;
 int index;
 u16 slot;
 u8 tag;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void creature_model_load(int archive, int index, int slot, int tag)
+#endif
 {
     StVabSlot *self;
     StVabSlot *p;
@@ -158,11 +164,17 @@ u8 tag;
  * world_state.model_files[slot - 16].
  */
 ADDRESS(0x800239ec, 0xd0)
+#ifndef __cplusplus
 void creature_second_model_load(archive, index, slot, tag)
 int archive;
 int index;
 u16 slot;
 u8 tag;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void creature_second_model_load(int archive, int index, int slot, int tag)
+#endif
 {
     int member;
     u32 size;
@@ -183,11 +195,17 @@ u8 tag;
 
 /* Loads members `index` and `index + 1` of `archive` into one heap block (the larger size). */
 ADDRESS(0x80023abc, 0x108)
+#ifndef __cplusplus
 void item_model_load(archive, index, slot, tag)
 int archive;
 int index;
 u16 slot;
 u8 tag;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void item_model_load(int archive, int index, int slot, int tag)
+#endif
 {
     u32 second;
     u32 size;

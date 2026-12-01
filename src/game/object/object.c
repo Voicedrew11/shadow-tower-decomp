@@ -115,10 +115,9 @@ int object_find_usable(int start, CollisionState *req)
 
 /* Starts kind `kind` on an idle entry. */
 ADDRESS(0x8004f974, 0x20)
-void object_start_kind(e, kind)
-    AreaObject *e;
-    u8 kind;
+void object_start_kind(AreaObject *e, int kind_arg)
 {
+    u8 kind = kind_arg;
     if (e->kind == OBJECT_KIND_NONE) {
         e->kind = kind;
         e->state = 0;
@@ -151,8 +150,14 @@ AreaObject *object_alloc(int start, int n, int now)
 
 /* Flips the switches keyed `key`. */
 ADDRESS(0x8004fa38, 0x150)
+#ifndef __cplusplus
 void objects_toggle_by_link_id(key)
     u8 key;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void objects_toggle_by_link_id(int key)
+#endif
 {
     AreaObject *e = vis_table_b.entries;
     u16 i;
@@ -229,8 +234,14 @@ int object_try_key(AreaObject *e, int id)
 
 /* Offers item `key` to every entry. */
 ADDRESS(0x8004fc0c, 0x78)
+#ifndef __cplusplus
 void objects_try_key(key)
     u8 key;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void objects_try_key(int key)
+#endif
 {
     AreaObject *e = vis_table_b.entries;
     u16 i;
@@ -422,6 +433,7 @@ void world_shift_position(int dx, int dy, int dz)
 /* Spawns a debris entry of `kind` beside src, `size` units out along its
  * yaw turned by `angle`. */
 ADDRESS(0x80050288, 0x1e0)
+#ifndef __cplusplus
 AreaObject *object_spawn_part(src, kind, state, arg3, size, angle, ox, oy, oz)
     AreaObject *src;
     u8 kind;
@@ -432,6 +444,12 @@ AreaObject *object_spawn_part(src, kind, state, arg3, size, angle, ox, oy, oz)
     int ox;
     int oy;
     int oz;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+AreaObject *object_spawn_part(AreaObject *src, int kind, int state, int arg3, int size, int angle,
+                              int ox, int oy, int oz)
+#endif
 {
     AreaObject *e = object_alloc(0, 300, -1);
     int c;
@@ -467,9 +485,15 @@ AreaObject *object_spawn_part(src, kind, state, arg3, size, angle, ox, oy, oz)
 
 /* Breaks src into four kind-175 pieces. */
 ADDRESS(0x80050468, 0xfc)
+#ifndef __cplusplus
 void object_spawn_side_parts(e, arg)
     AreaObject *e;
     u16 arg;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void object_spawn_side_parts(AreaObject *e, int arg)
+#endif
 {
     object_spawn_part(e, 175, 4, arg, 4, 0x400, 0, 0x500, 0);
     object_spawn_part(e, 175, 4, arg, 3, 0x400, 0, 0x500, 0);
@@ -480,9 +504,15 @@ void object_spawn_side_parts(e, arg)
 
 /* The same with state 6, offset pieces. */
 ADDRESS(0x80050564, 0x108)
+#ifndef __cplusplus
 void object_spawn_forward_parts(e, arg)
     AreaObject *e;
     u16 arg;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void object_spawn_forward_parts(AreaObject *e, int arg)
+#endif
 {
     object_spawn_part(e, 175, 6, arg, 4, 0x400, 0x500, 2000, 0x500);
     object_spawn_part(e, 175, 6, arg, 3, 0x400, 0x500, 2000, 0x500);
@@ -493,9 +523,15 @@ void object_spawn_forward_parts(e, arg)
 
 /* Four kind-171 pieces with state 8. */
 ADDRESS(0x8005066c, 0xfc)
+#ifndef __cplusplus
 void object_spawn_side_parts_alt(e, arg)
     AreaObject *e;
     u16 arg;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void object_spawn_side_parts_alt(AreaObject *e, int arg)
+#endif
 {
     object_spawn_part(e, 171, 8, arg, 4, 0x400, 0, 0x500, 0);
     object_spawn_part(e, 171, 8, arg, 3, 0x400, 0, 0x500, 0);

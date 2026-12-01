@@ -328,10 +328,9 @@ void vector_scale_xy(short scale, long *v)
 
 /* Scales v by scale / 4096. */
 ADDRESS(0x8004a0f8, 0x50)
-void vector_scale(scale, v)
-short scale;
-SVECTOR *v;
+void vector_scale(int scale_arg, SVECTOR *v)
 {
+    short scale = scale_arg;
     v->vx = v->vx * scale >> 12;
     v->vy = v->vy * scale >> 12;
     v->vz = v->vz * scale >> 12;
@@ -339,11 +338,9 @@ SVECTOR *v;
 
 /* Whether `angle` is within `range` of `heading`. */
 ADDRESS(0x8004a148, 0x3c)
-int angle_within(angle, heading, range)
-int angle;
-int heading;
-short range;
+int angle_within(int angle, int heading, int range_arg)
 {
+    short range = range_arg;
     int d = (angle - heading) & 0xfff;
     int result = 0;
 

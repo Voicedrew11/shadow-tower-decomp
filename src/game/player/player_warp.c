@@ -21,10 +21,9 @@
 /* Fades out, loads `to`'s area and places the viewer there, then fades in;
  * `keep` skips re-collecting the visible sources and the light reset. */
 ADDRESS(0x80052894, 0x390)
-void player_warp(to, keep)
-    StWarp *to;
-    u8 keep;
+void player_warp(StWarp *to, int keep_arg)
 {
+    u8 keep = keep_arg;
     AreaObject *e = vis_table_b.entries;
     StEffect *f;
     int i;

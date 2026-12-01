@@ -108,17 +108,14 @@ void anim_get_file(u16 id, StAnimFile **out)
 /*
  * Vertex `index` of model `id`: of part `part` & 0x7f when `part` is 128
  * or more, else of part 0 posed at `frame` of clip `part`. Returns 1 (and
- * a zero vector) when the model is missing. An old-style definition:
- * callers pass `id` unconverted.
+ * a zero vector) when the model is missing. `id` arrives as the int its
+ * callers pass unconverted and is narrowed on entry, as the old-style
+ * definition retail compiled did.
  */
 ADDRESS(0x80033e30, 0x22c)
-int anim_get_vertex(id, part, frame, index, out)
-    u16 id;
-    int part;
-    int frame;
-    int index;
-    SVECTOR *out;
+int anim_get_vertex(int id_arg, int part, int frame, int index, SVECTOR *out)
 {
+    u16 id = id_arg;
     StAnimFile *found;
     StAnimFile *file;
     u8 *model;

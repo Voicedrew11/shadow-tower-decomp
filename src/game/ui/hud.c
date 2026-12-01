@@ -22,10 +22,16 @@
 
 /* A sprite at its texture size, behind its draw mode. */
 ADDRESS(0x80025c24, 0x1dc)
+#ifndef __cplusplus
 void hud_draw_sprite(rec, abr, color)
 StHudSprite *rec;
 u16 abr;
-u8 *color;
+CVECTOR *color;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void hud_draw_sprite(StHudSprite *rec, int abr, CVECTOR *color)
+#endif
 {
     StPacketBuffer *buf;
     DR_MODE *mode;
@@ -40,9 +46,9 @@ u8 *color;
     p->v0 = rec->v;
     p->w = rec->uw;
     p->h = rec->vh;
-    p->r0 = color[0];
-    p->g0 = color[1];
-    p->b0 = color[2];
+    p->r0 = color->r;
+    p->g0 = color->g;
+    p->b0 = color->b;
     setSprt(p);
     if (abr != HUD_OPAQUE) {
         SetDrawMode(mode, 0, 1, rec->tpage | (abr & 3) << 5, NULL);
@@ -58,10 +64,16 @@ u8 *color;
 
 /* A sprite scaled to its rectangle. */
 ADDRESS(0x80025e00, 0x220)
+#ifndef __cplusplus
 void hud_draw_sprite_scaled(rec, abr, color)
 StHudSprite *rec;
 u16 abr;
-u8 *color;
+CVECTOR *color;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void hud_draw_sprite_scaled(StHudSprite *rec, int abr, CVECTOR *color)
+#endif
 {
     StPacketBuffer *buf;
     POLY_FT4 *p;
@@ -84,9 +96,9 @@ u8 *color;
     p->v2 = rec->v + rec->vh;
     p->u3 = rec->u + rec->uw;
     p->v3 = rec->v + rec->vh;
-    p->r0 = color[0];
-    p->g0 = color[1];
-    p->b0 = color[2];
+    p->r0 = color->r;
+    p->g0 = color->g;
+    p->b0 = color->b;
     setPolyFT4(p);
     if (abr != HUD_OPAQUE) {
         p->tpage = rec->tpage | (abr & 3) << 5;
@@ -101,10 +113,16 @@ u8 *color;
 
 /* An untextured rectangle, behind its draw mode. */
 ADDRESS(0x80026020, 0x208)
+#ifndef __cplusplus
 void hud_draw_rect(rec, abr, color)
 StHudSprite *rec;
 u16 abr;
-u8 *color;
+CVECTOR *color;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void hud_draw_rect(StHudSprite *rec, int abr, CVECTOR *color)
+#endif
 {
     StPacketBuffer *buf;
     DR_MODE *mode;
@@ -120,9 +138,9 @@ u8 *color;
     p->y2 = rec->r.y + rec->r.h;
     p->x3 = rec->r.x + rec->r.w;
     p->y3 = rec->r.y + rec->r.h;
-    p->r0 = color[0];
-    p->g0 = color[1];
-    p->b0 = color[2];
+    p->r0 = color->r;
+    p->g0 = color->g;
+    p->b0 = color->b;
     setPolyF4(p);
     if (abr != HUD_OPAQUE) {
         SetDrawMode(mode, 0, 1, rec->tpage | (abr & 3) << 5, NULL);
