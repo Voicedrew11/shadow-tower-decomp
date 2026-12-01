@@ -7,8 +7,8 @@ whole object. The code lives by program and subsystem, in `.c` fragments the wra
 - `boot/`: PSX.EXE; `frontend/{movie,title,opening,ending}/`: STR.EXE, TITLE.EXE, OPTXT.EXE, END.EXE;
 - `game/<subsystem>/`: ST.EXE (VS.EXE compiles some `anim/` fragments and `gfx/vram.c` too);
 - `versus/<subsystem>/`: VS.EXE;
-- `maps/common/`: the fragments the FDAT overlays share.
+- `maps/NNN_<area>/`: the FDAT overlay NNN of each area, `maps/common/`: the fragments they share
+  ([maps/README.md](maps/README.md)).
 
-Not moved yet: the overlay units in `fdat_002/` ... `fdat_472/` keep their old one-file-per-object sources until the
-next layout stage. A file is a unit source or a fragment, never both; see
+A file is a unit source or a fragment, never both; see
 [the build system](../docs/build-system.md).
