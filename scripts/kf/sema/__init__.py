@@ -1,12 +1,12 @@
 """Read-only semantic navigation over one Shadow Tower retail executable.
 
 Usage:
-    kf sema --image game addr 0x80014fa8
-    kf sema --image game disasm 0x80014fa8 --blocks
-    kf sema --image game cfg 0x80014fa8 --format json
-    kf sema --image game xref 0x80014268 --callees
-    kf sema --image game strings --find "DEBUG STOP"
-    kf sema --image game -
+    kf sema --image st addr 0x8001435c
+    kf sema --image st disasm 0x8001435c --blocks
+    kf sema --image st cfg 0x8001435c --format json
+    kf sema --image st xref 0x80014a30 --callees
+    kf sema --image st strings --find "DiskError"
+    kf sema --image st -
 """
 
 from __future__ import annotations
@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         print(__doc__.strip())
         return 0 if rest else 2
     if args.image is None:
-        print("kf sema: --image psx|game|open|end is required", file=sys.stderr)
+        print(f"kf sema: --image {'|'.join(IMAGE_ALIASES)} is required", file=sys.stderr)
         return 2
     ctx = Context(IMAGE_ALIASES[args.image])
     try:

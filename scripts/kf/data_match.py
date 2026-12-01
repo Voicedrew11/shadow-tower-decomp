@@ -13,7 +13,7 @@ data claims must also admit a single retail base per section satisfying the
 actual ELF alignment, using the same placement rules as the relink verifier.
 
     kf verify data                 # strict gate + per-image summary
-    kf verify data --image game    # one image
+    kf verify data --image st      # one image
     kf verify data --coverage      # claimed ranges vs the loaded data census
     kf verify data --detail        # per-diverging-unit byte/referent detail
 

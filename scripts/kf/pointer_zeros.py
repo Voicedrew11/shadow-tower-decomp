@@ -1,6 +1,6 @@
 """Find written integer-zero literals converted to pointers; never edit sources.
 
-Run in nix develop: python -m scripts.kf.pointer_zeros [--image game] [--json]
+Run in nix develop: python -m scripts.kf.pointer_zeros [--image st] [--json]
 Every manifest C variant is parsed with the retail MIPS flags and again in the
 modern C++ view, so branches selected by either language are covered. This includes
 assignments, scalar/aggregate initializers, casts, arguments, returns and

@@ -373,7 +373,7 @@ class SemanticToolTests(unittest.TestCase):
         output = io.StringIO()
         with redirect_stdout(output):
             self.assertEqual(cli_main(["sema", "--help"]), 0)
-        self.assertIn("kf sema --image game", output.getvalue())
+        self.assertIn("kf sema --image st", output.getvalue())
 
     def test_cli_forwards_inventory_options_without_consuming_them(self) -> None:
         output = io.StringIO()
