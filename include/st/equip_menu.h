@@ -1,6 +1,7 @@
 /*
- * ST.EXE equipment screen (src/st/menu_equip_arrange.c, WIP): its state block
- * and functions. Field names stay address-derived until behaviour is proven.
+ * ST.EXE equipment screen (src/game/menu/equip.c, equip_draw.c, WIP): its
+ * state block and functions. Field names stay address-derived until
+ * behaviour is proven.
  */
 #ifndef ST_EQUIP_MENU_H
 #define ST_EQUIP_MENU_H

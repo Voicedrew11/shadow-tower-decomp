@@ -3,7 +3,7 @@
  * copy (StSaveData.versus.equipment, st/save.h) and VS.EXE's copy of a save.
  *
  * Evidence: the equip screen's slot list (menu_equip_draw_slots,
- * src/st/menu_equip_arrange.c) draws row n with STAT.T member 0 message
+ * src/game/menu/equip_draw.c) draws row n with STAT.T member 0 message
  * 900 + n and reads the slot each row maps to; the quick-item select of
  * player_update (src/game/player/player_update.c) cycles over the five quick slots in the
  * order listed; menu_equip_pick_item copies the gloves slot into

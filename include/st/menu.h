@@ -39,7 +39,7 @@ typedef struct {
     s16 bag_row;         /* 0x02: first row shown of bag_ids */
     s16 *hand_ids;       /* 0x04 */
     s16 *bag_ids;        /* 0x08 */
-    s16 hand_count;      /* 0x0c: ids in hand_ids (src/st/idgrid.c, menu_arrange_icons_run) */
+    s16 hand_count;      /* 0x0c: ids in hand_ids (src/game/menu/arrange_icons.c, menu_arrange_icons_run) */
     s16 bag_count;       /* 0x0e: ids in bag_ids */
     DVECTOR *cell_tex;   /* 0x10: cell images, twenty per block (menu_arrange_icons_draw_hand) */
     MenuMessages *messages; /* 0x14 */
@@ -202,7 +202,7 @@ typedef struct {
     MenuMessages *item_messages; /* 0x2cc */
     u32 *ring_magic_bits; /* 0x2d0: 36 words of grid cell bits (menu_equip_info_run) */
     u32 *ring_magic;     /* 0x2d4: one bit per grid cell */
-    s16 hp_before;       /* 0x2d8: viewer.hp when the equip info page opened (src/st/menu_equip_arrange.c, src/game/menu/equip_info.c) */
+    s16 hp_before;       /* 0x2d8: viewer.hp when the equip info page opened (src/game/menu/equip.c, src/game/menu/equip_info.c) */
     s16 mp_before;       /* 0x2da: viewer.mp */
     u16 mode;            /* 0x2dc */
     u16 main_row;        /* 0x2de: selected row of the pause menu (and the save prompt's choice) */
@@ -212,7 +212,7 @@ typedef struct {
     u8 font_mode;        /* 0x2e5: text font mode (0: 6x12 half-width cells) */
     DVECTOR image_vram[5]; /* 0x2e6: VRAM positions card_screen_open sets (image, CLUT pairs);
                           * [0]/[1] menu_game_over_run's texture and CLUT, [2]/[3] menu_equip_open's;
-                          * src/st/idgrid.c uploads its images to all five */
+                          * src/game/menu/arrange_list.c uploads its images to all five */
     u8 unk2FA[6];        /* 0x2fa */
     CVECTOR style[8];    /* 0x300: text colours; .cd carries the glyph size */
     CVECTOR *value_style; /* 0x320: figure colours of the status pages */

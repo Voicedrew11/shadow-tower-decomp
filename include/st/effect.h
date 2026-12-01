@@ -22,7 +22,7 @@ struct Creature; /* st/vis.h */
 typedef struct StEffectDef {
     u8 unk0;
     u8 unk1;
-    u16 mp_cost;         /* 0x02: shown by the equipment screen (src/st/menu_equip_arrange.c) */
+    u16 mp_cost;         /* 0x02: shown by the equipment screen (src/game/menu/equip_draw.c) */
     u16 physical_damage[3]; /* 0x04 */
     u16 element_damage[6]; /* 0x0a */
     u16 hit_effect;      /* 0x16 */
