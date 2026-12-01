@@ -44,18 +44,16 @@ UNIT_WRAPPER_ROOT = "src/units"
 LEGACY_ORPHANS: frozenset[str] = frozenset()
 
 
-def _max_source_path() -> int | None:
+def _max_source_path() -> int:
     """Longest repo-relative source/fragment path the pinned assembler takes.
 
     cc1 writes each file's (normalized) path into the assembly it hands
     ASPSX; KF2's ASPSX 1.07 hung on long names. The 2.79 probe found the
-    limit scripts.psxbuild.sdk records as ASPSX_MAX_FILE_NAME (None would
-    switch the lint off).
+    limit scripts.psxbuild.sdk records as ASPSX_FILE_NAME_LIMIT.
     """
-    from scripts.psxbuild import sdk
+    from scripts.psxbuild.sdk import ASPSX_FILE_NAME_LIMIT
 
-    limit = getattr(sdk, "ASPSX_MAX_FILE_NAME", None)
-    return int(limit) if limit is not None else None
+    return ASPSX_FILE_NAME_LIMIT
 
 
 @dataclass(frozen=True)
@@ -603,8 +601,6 @@ def _check_wrapper_path(path: Path, name: str, image: str, source: Path, *,
 
 def _check_path_lengths(paths: list[str]) -> None:
     limit = _max_source_path()
-    if limit is None:
-        return
     long = [item for item in paths if len(item) > limit]
     if long:
         raise ValueError(f"source paths longer than the assembler's {limit}-character file "

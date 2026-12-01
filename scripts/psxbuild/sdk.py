@@ -222,8 +222,6 @@ def normalize_line_markers(preprocessed: bytes) -> bytes:
 # `src/game/player/player_status.c`) and a basename at every other file
 # switch, so code files are bounded in full and headers by their basename.
 ASPSX_FILE_NAME_LIMIT = 252
-# The name the manifest path lint reads (normalized checkout-relative paths).
-ASPSX_MAX_FILE_NAME = ASPSX_FILE_NAME_LIMIT
 
 
 def check_file_names(preprocessed: bytes) -> None:

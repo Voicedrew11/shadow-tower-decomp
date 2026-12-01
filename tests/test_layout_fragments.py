@@ -121,8 +121,7 @@ class FragmentRuleTests(unittest.TestCase):
 
     def test_path_length_limit_comes_from_the_assembler_probe(self) -> None:
         paths = ['src/game/a.c', 'src/maps/142_lingering_curse_layer/creature_step.c']
-        with mock.patch.object(manifest_module, "_max_source_path", return_value=None):
-            _check_path_lengths(paths)
+        _check_path_lengths(paths)
         with mock.patch.object(manifest_module, "_max_source_path", return_value=40), \
                 self.assertRaisesRegex(ValueError, "40-character .*lingering"):
             _check_path_lengths(paths)

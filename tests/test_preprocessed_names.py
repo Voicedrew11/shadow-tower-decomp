@@ -6,7 +6,6 @@ from pathlib import Path
 
 from scripts.psxbuild.sdk import (
     ASPSX_FILE_NAME_LIMIT,
-    ASPSX_MAX_FILE_NAME,
     check_file_names,
     compile_c,
     normalize_line_markers,
@@ -43,7 +42,6 @@ class LineMarkerTests(unittest.TestCase):
             check_file_names(f'# 1 "a.c"\n# 1 "{"f/" * 130}x.c" 1\n'.encode())
         with self.assertRaisesRegex(ValueError, 'records at most'):
             check_file_names(f'# 1 "a.c"\n# 1 "d/{"h" * 300}.h" 1\n'.encode())
-        self.assertEqual(ASPSX_MAX_FILE_NAME, ASPSX_FILE_NAME_LIMIT)
 
     def test_preprocessor_command_spells_the_source_relative(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
