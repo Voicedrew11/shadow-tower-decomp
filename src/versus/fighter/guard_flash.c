@@ -7,7 +7,6 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <INLINE_C.H>
-#include <GTEMAC.H>
 #include <game/model/mesh.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>

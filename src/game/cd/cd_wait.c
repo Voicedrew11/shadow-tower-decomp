@@ -3,7 +3,6 @@
  * from src/game/cd/cd_request.c while cd_sector_to_loc there was not exact.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>

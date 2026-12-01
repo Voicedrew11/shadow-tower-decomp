@@ -7,8 +7,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/gfx/gfx.h>
 #include <game/model/mesh.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>

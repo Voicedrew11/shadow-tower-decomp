@@ -9,7 +9,6 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <MALLOC.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
 #include <game/cd/cd.h>

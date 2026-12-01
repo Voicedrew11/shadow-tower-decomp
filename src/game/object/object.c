@@ -8,7 +8,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
@@ -20,9 +19,6 @@
 #include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
-#include <kf/lib/null.h>
-#include <game/menu/menu.h>
-#include <INLINE_C.H>
 
 /* The first entry (other than vis_table_b.current) whose record radius, widened by the
  * request's and shortened along its heading, reaches the request at a

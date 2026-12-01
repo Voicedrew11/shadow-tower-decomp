@@ -18,7 +18,6 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 #include <game/ui/hud.h>
-#include <game/ui/text.h>
 #include <game/core/funcs.h>
 #include <game/input/pad.h>
 #include <game/sound/xa.h>

@@ -6,14 +6,9 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <stdarg.h>
 #include <kf/lib/null.h>
-#include <RAND.H>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <LIBETC.H>
-#include <INLINE_C.H>
 #include <psyq/libc.h>
 #include <game/cd/cd.h>
 #include <game/anim/anim.h>
@@ -25,10 +20,8 @@
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
 #include <game/player/player.h>
-#include <game/core/scratch.h>
 #include <game/sound/sound.h>
 #include <game/world/vis.h>
-#include <game/gfx/tim.h>
 #include <game/save/card.h>
 #include <game/item/item.h>
 #include <game/menu/menu_main.h>

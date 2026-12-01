@@ -5,7 +5,6 @@
  * Part of VS.EXE object vs.ui (src/units/vs/ui.c).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>

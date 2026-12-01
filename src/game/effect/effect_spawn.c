@@ -8,7 +8,6 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
@@ -16,8 +15,6 @@
 #include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <LIBGPU.H>
-#include <game/anim/anim.h>
 #include <game/effect/effect_local.h>
 
 /* A frame 0-2 of the model, at random. */

@@ -16,17 +16,11 @@
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
-#include <game/effect/effect.h>
-#include <game/ui/text.h>
 #include <game/menu/menu.h>
 #include <game/world/vis.h>
-#include <game/menu/equip.h>
-#include <game/save/card.h>
 #include <game/sound/sound.h>
 #include <game/core/funcs.h>
 #include <psyq/kernel.h>
-#include <LIBETC.H>
-#include <LIBSN.H>
 #include <psyq/libc.h>
 #include <game/menu/arrange_list.h>
 #include <game/input/pad.h>

@@ -22,11 +22,6 @@
 #include <versus/sound/sound.h>
 #include <versus/core/funcs.h>
 #include <MALLOC.H>
-#include <MEMORY.H>
-#include <LIBAPI.H>
-#include <psyq/kernel.h>
-#include <psyq/libc.h>
-#include <versus/core/buffer.h>
 #include <versus/menu/menu_local.h>
 
 int cd_read_member(int archive, int member, u_long *buf);

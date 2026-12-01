@@ -5,17 +5,13 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
 #include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <LIBGPU.H>
-#include <game/anim/anim.h>
 
 /*
  * Adds `accel` (scaled by vector_scale) to the current effect's velocity,

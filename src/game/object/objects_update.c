@@ -18,9 +18,6 @@
 #include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
-#include <kf/lib/null.h>
-#include <game/menu/menu.h>
-#include <INLINE_C.H>
 
 /* objects_update's switch table (a door's swing side). */
 

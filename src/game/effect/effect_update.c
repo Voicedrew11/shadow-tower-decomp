@@ -5,9 +5,7 @@
  * Part of ST.EXE object st.effect_spawn (src/units/st/effect_spawn.c).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
