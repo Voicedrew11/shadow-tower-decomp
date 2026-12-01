@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import os
 from pathlib import Path
+import posixpath
 import re
 import shutil
 import struct
@@ -185,21 +186,84 @@ def dos_text(path: Path) -> None:
     path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
 
 
+# A cpp line marker and its file name: `# 12 "src/units/st/../../game/x.c" 2`.
+LINE_MARKER_RE = re.compile(rb'^(#[ \t]*(?:line[ \t]+)?[0-9]+[ \t]+")((?:[^"\\\n]|\\.)*)(")', re.M)
+
+
+def normalize_line_markers(preprocessed: bytes) -> bytes:
+    """Spell the file name of every cpp line marker without `.`/`..` steps.
+
+    cc1 copies these names into the assembly's `.file` directives, which are
+    debug information only: ASPSX writes them to the object's debug records,
+    and PSYLINK sends those to the .SYM file, never into a linked image. A
+    fragment a unit wrapper reaches through `#include "../../game/x.c"` would
+    otherwise be named `src/units/st/../../game/x.c`; the normalized
+    `src/game/x.c` keeps the names short (see ASPSX_FILE_NAME_LIMIT). Every
+    other byte of the preprocessed text stays as cpp wrote it.
+    """
+    def normal(match: re.Match[bytes]) -> bytes:
+        name = match.group(2)
+        if not name:
+            return match.group(0)
+        spelled = posixpath.normpath(name.decode('latin-1')).encode('latin-1')
+        return match.group(1) + spelled + match.group(3)
+
+    return LINE_MARKER_RE.sub(normal, preprocessed)
+
+
+# ASPSX 2.79D copies every `.file` name into the object as `C:\NAME`
+# (upper case, backslashes) behind a one-byte length. A name longer than 252
+# characters wraps that length and leaves a malformed object (lnk.read rejects
+# it). Probed 2026-11-30 with 20..1000-character names: 2.79D never hangs (the
+# KF2 note was about ASPSX 1.07), and up to 252 characters the object's code,
+# data and relocations are identical to a short-name control. cc1psx-272cdk
+# writes the full marker name for the main source and before each function
+# (the file that holds it: a unit source or a fragment, e.g.
+# `src/game/player/player_status.c`) and a basename at every other file
+# switch, so code files are bounded in full and headers by their basename.
+ASPSX_FILE_NAME_LIMIT = 252
+# The name the manifest path lint reads (normalized checkout-relative paths).
+ASPSX_MAX_FILE_NAME = ASPSX_FILE_NAME_LIMIT
+
+
+def check_file_names(preprocessed: bytes) -> None:
+    """Refuse cpp output naming a file ASPSX cannot record (ASPSX_FILE_NAME_LIMIT)."""
+    for match in LINE_MARKER_RE.finditer(preprocessed):
+        name = match.group(2).decode('latin-1')
+        header = name.lower().endswith('.h')
+        recorded = posixpath.basename(name) if header else name
+        if len(recorded) > ASPSX_FILE_NAME_LIMIT:
+            raise ValueError(f'{recorded}: {len(recorded)} characters; ASPSX {ASPSX_VERSION} '
+                             f'records at most {ASPSX_FILE_NAME_LIMIT} per file name (shorten '
+                             'the path or build from a shallower directory)')
+
+
+def preprocessor_command(source: Path, *, compiler: str, include_dirs: tuple[Path, ...],
+                         defines: tuple[str, ...] = (), cwd: Path | None = None) -> list[str]:
+    """The cpp invocation for one C source (`kf layout` preprocesses the same way)."""
+    cpp = C_COMPILERS[compiler][0]
+    includes = [argument for path in include_dirs for argument in ('-I', str(Path(path).resolve()))]
+    # The name becomes the assembly's `.file`; long names are a hazard for
+    # ASPSX, so a checkout-relative spelling keeps deep worktrees buildable.
+    return [cpp, '-lang-c', '-undef', '-nostdinc', *includes,
+            *(f'-D{value}' for value in defines),
+            os.path.relpath(Path(source).resolve(), cwd if cwd is not None else Path.cwd())]
+
+
 def compile_c(source: Path, root: Path, stem: str, *, compiler: str,
               optimization: str, small_data: int, include_dirs: tuple[Path, ...],
               cc1_flags: tuple[str, ...] = (), defines: tuple[str, ...] = (),
               cc1_override: Path | None = None,
               environment: dict[str, str] | None = None, run=run_command,
               read_only: str = 'separate') -> dict:
-    cpp, cc1 = C_COMPILERS[compiler]
+    cc1 = C_COMPILERS[compiler][1]
     section_read_only = READ_ONLY_MODES[read_only]
     preprocessed, assembly = root / (stem + '.I'), root / (stem + '.S')
-    includes = [argument for path in include_dirs for argument in ('-I', str(path.resolve()))]
-    # The name becomes the assembly's `.file`; older ASPSX builds hang on long
-    # ones, so a checkout-relative spelling keeps deep worktrees buildable.
-    cpp_command = [cpp, '-lang-c', '-undef', '-nostdinc', *includes,
-                   *(f'-D{value}' for value in defines), os.path.relpath(source.resolve())]
-    preprocessed.write_bytes(run(cpp_command))
+    cpp_command = preprocessor_command(source, compiler=compiler, include_dirs=include_dirs,
+                                       defines=defines)
+    text = normalize_line_markers(run(cpp_command))
+    check_file_names(text)
+    preprocessed.write_bytes(text)
     cc1_command = [str(cc1_override) if cc1_override else cc1, '-quiet', '-g', f'-{optimization}',
                    f'-G{small_data}', *cc1_flags, str(preprocessed), '-o', str(assembly)]
     probe = {}
