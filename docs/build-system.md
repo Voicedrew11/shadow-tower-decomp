@@ -215,7 +215,13 @@ lines for its code fragments in link order) or a data-only placement unit
 files under `src/boot`, `src/frontend`, `src/game`, `src/versus` and
 `src/maps`, with their own `#include`s of the headers they use (each guarded
 or macro-only, so after the wrapper's list they add no tokens), and no
-include guard of their own.
+include guard of their own. A macro shared by several fragments (of one
+object, or of an ST object and its VS port) lives in a guarded, macro-only private header next to the subsystem's public
+one (`include/game/ui/prim_local.h`; see
+[include/README.md](../include/README.md)). `kf layout trim-includes` drops a
+fragment's header lines that Clang finds unused and whose removal leaves
+every including unit's tokens unchanged; `--effective` (also lines that bring
+declarations) is experimental and not applied.
 cpp resolves a quoted include relative to the including file, and
 `scripts/kf/model.py` follows the same quoted `.c` includes to read claims, so
 a function's claim sits above its definition in the fragment.

@@ -100,6 +100,17 @@
   listed or included (no orphans); a unit includes a fragment once, and an
   image compiles a fragment in at most one unit. `kf configure` enforces all
   three.
+- Keep a fragment's header list to what it uses: `kf layout trim-includes`
+  drops unused lines that add no token (`--effective`, which also drops
+  token-bearing ones, is experimental and not applied). A macro that
+  several fragments share (of one object, or of two objects that each keep
+  a copy of the code, such as an ST object and its VS port) lives in a
+  private header,
+  `include/<area>/<subsystem>/<topic>_local.h` next to the subsystem's
+  public header: guarded, macros only, its head comment lists the objects
+  and fragments allowed to include it, which include it last. A static
+  stays in the fragment that defines it (a global would become COMMON and
+  move).
 - Moving code between fragments or wrappers must not change one token:
   `kf layout snapshot --ref HEAD` before and `kf layout verify` after is the
   fast check, then the full build and image hashes. `kf try --function NAME`
