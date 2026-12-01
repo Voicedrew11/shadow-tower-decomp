@@ -214,7 +214,9 @@ incremental Ninja graph. The normal commands are:
 | --- | --- |
 | `kf analyze [all\|base\|target\|compare\|verify]` | configure if needed, then build all or selected `--image` targets; `--retail-dir` overrides local configuration |
 | `kf build [--image I]` | compile and link the selected source-to-EXE chain with native SDK tools |
-| `kf try --unit ID [--source FILE]` | compile one unit into a scratch object, compare full-extent instruction/relocation listings, and report paired CFG clues for differing functions without updating recorded matches |
+| `kf try --unit ID [--source FILE]`, `kf try --function NAME` | compile one unit (with `--function`, the unit whose wrapper or fragment holds NAME, reporting NAME alone) into a scratch object, compare full-extent instruction/relocation listings, and report paired CFG clues for differing functions without updating recorded matches |
+| `kf layout snapshot [--ref REV]` / `kf layout verify` | store every unit's normalized preprocessed tokens, then report the first token that moving code between fragments changed ([build system](build-system.md#wrappers-and-fragments)) |
+| `kf clangd [--image I]` | write `compile_commands.json` with an entry per unit source and per fragment, each fragment compiled in its unit's context |
 | `kf match [--unit ID]` | build, identify content-changed base objects, and summarize scores |
 | `kf status [--json] [--all]` | report current state without building or writing |
 | [`kf casts [--kind K] [--scope S] [--list\|--json]`](cast-audit.md) | parse every selected target-C unit variant and count written C-style casts once by spelling location, including shared macros and headers |
