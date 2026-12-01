@@ -8,6 +8,7 @@
  * spelled with their FDAT_002.BIN addresses; its own handlers follow.
  */
 #include <kf/lib/types.h>
+#include <kf/lib/bool.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/world/vis.h>
@@ -23,7 +24,7 @@ void player_update_hand_action(u8 hand);
 void player_load_equipment_model(u16 id, u8 slot, u8 reload);
 void player_compute_derived_stats(int arg);
 void player_update_durability_warning(void);
-int player_in_centred_rect(int x, int z, int w, int d, int y);
+KfBool player_in_centred_rect(int x, int z, int w, int d, int y);
 
 /*
  * ST.EXE's positional sound starters and player_hit (src/game/sound/sound.c,

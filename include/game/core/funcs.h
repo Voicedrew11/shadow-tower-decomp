@@ -7,6 +7,7 @@
 #define ST_FUNCS_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/bool.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -67,8 +68,8 @@ struct Creature *creature_find_in_cone(VECTOR *pos, short yaw, short pitch, int 
                    int arg7);
 void creatures_update(void);
 void objects_clear(void);
-int player_in_cell_rect(int x, int z, int w, int d, int arg4);
-int player_in_centred_rect(int x, int z, int w, int d, int arg4);
+KfBool player_in_cell_rect(int x, int z, int w, int d, int arg4);
+KfBool player_in_centred_rect(int x, int z, int w, int d, int arg4);
 void fade_run_frames(int arg0, int arg1, int arg2, int arg3);
 void objects_update(void);
 void ground_items_clear(void);

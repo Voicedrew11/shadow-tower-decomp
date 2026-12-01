@@ -8,6 +8,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/bool.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
@@ -264,40 +265,40 @@ void func_8004fc84(void)
 /* Whether the viewer's cell lies in the w x d cells at (x, z) and, unless
  * y is 0x8000, within 4096 below height y. */
 ADDRESS(0x8004fc94, 0x94)
-int player_in_cell_rect(int x, int z, int w, int d, int y)
+KfBool player_in_cell_rect(int x, int z, int w, int d, int y)
 {
     int cx = (viewer.position.vx + 0x800) >> 12;
     int cz = (viewer.position.vz + 0x800) >> 12;
 
     if (cx < x || cx >= x + w)
-        return 0;
+        return KF_FALSE;
     if (cz < z)
-        return 0;
+        return KF_FALSE;
     if (cz >= z + d)
-        return 0;
+        return KF_FALSE;
     if (y == 0x8000 || (y >= viewer.position.vy && viewer.position.vy >= y - 0x1000))
-        return 1;
-    return 0;
+        return KF_TRUE;
+    return KF_FALSE;
 }
 
 /* The same test for the point half a w x d box past the viewer. */
 ADDRESS(0x8004fd28, 0xa8)
-int player_in_centred_rect(int x, int z, int w, int d, int y)
+KfBool player_in_centred_rect(int x, int z, int w, int d, int y)
 {
     int px = viewer.position.vx + w / 2;
     int pz = viewer.position.vz + d / 2;
 
     if (px < x)
-        return 0;
+        return KF_FALSE;
     if (px >= x + w)
-        return 0;
+        return KF_FALSE;
     if (pz < z)
-        return 0;
+        return KF_FALSE;
     if (pz >= z + d)
-        return 0;
+        return KF_FALSE;
     if (y == 0x8000 || (y >= viewer.position.vy && viewer.position.vy >= y - 0x1000))
-        return 1;
-    return 0;
+        return KF_TRUE;
+    return KF_FALSE;
 }
 
 /* Moves `e` from `from` to `to` (both turned by src's rotation, relative to

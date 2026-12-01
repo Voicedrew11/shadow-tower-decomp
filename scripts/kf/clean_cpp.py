@@ -174,13 +174,6 @@ def modernize(files, output):
                     '\n#include <MEMORY.H>')
                 text = text.replace('#include <MALLOC.H>', '#include <MALLOC.H>\n' +
                     '\n'.join(f'#undef {n}' for n in names))
-            if name == 'vendor/include/psyq/convert.h':
-                text = replace(text, '#include <CONVERT.H>',
-                               '#define atoi atoi_unprototyped\n#include <CONVERT.H>\n#undef atoi')
-            if name == 'vendor/include/psyq/pad.h':
-                text = replace(text, 'extern u32 PadRead();\n', '')
-                text = replace(text, 'PadRead(s32 ignored_identifier)',
-                               'PadRead(s32 ignored_identifier = 0)')
             if name.startswith('vendor/include/psyq/'):
                 text = 'extern "C" {\n' + text + '\n}\n'
             else:

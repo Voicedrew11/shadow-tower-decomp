@@ -16,6 +16,11 @@
 #endif
 #include <ASM.H>
 #include <KERNEL.H>
+#if defined(__cplusplus)
+/* KERNEL.H spells the BIOS file delete as a macro for erase; C++ needs the
+ * keyword back (bios_delete below binds the entry point). */
+#undef delete
+#endif
 #include <SYS/FILE.H>
 /* Its "kernel.h" include resolves to the vendor/include/kernel.h shim. */
 #include <LIBAPI.H>

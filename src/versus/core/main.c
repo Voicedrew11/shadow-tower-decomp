@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <psyq/libc.h>
 #include <LIBGTE.H>
@@ -639,8 +640,8 @@ void round_draw_frame(void)
     vs_gfx_state.drawn_frames++;
 }
 
-/* Top of the heap: main RAM below the 8 KB stack. */
-#define HEAP_TOP ((u8 *)0x801fe000)
+/* Top of the heap: main RAM (KSEG0) below the 8 KB stack (0x801fe000). */
+#define HEAP_TOP ((u8 *)(0x80000000 + KF_MAIN_RAM_BYTES - 0x2000))
 
 /* The heap starts at the first 2 KB boundary past the load image. */
 #define HEAP_ALIGN 2048
