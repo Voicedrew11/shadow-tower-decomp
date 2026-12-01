@@ -20,6 +20,11 @@
 /* Its "kernel.h" include resolves to the vendor/include/kernel.h shim. */
 #include <LIBAPI.H>
 
+/* C linkage, as the SDK headers that also declare some of these give it. */
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
 /* LIBETC.H's spelling. */
 extern int ResetCallback(void);
 extern int StopCallback(void);
@@ -42,6 +47,10 @@ extern long bios_delete(char *name) __asm__("delete");
 #else
 extern long delete(char *name);
 #define bios_delete delete
+#endif
+
+#if defined(__cplusplus)
+}
 #endif
 
 #endif
