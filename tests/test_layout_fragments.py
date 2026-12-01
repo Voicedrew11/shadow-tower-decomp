@@ -105,10 +105,16 @@ class FragmentRuleTests(unittest.TestCase):
                             Path("src/units/fdat_012/map_step_creature.c"))
         with self.assertRaisesRegex(ValueError, "must be src/units/st/sample.c"):
             _check_wrapper_path(Path("u"), "st.sample", "ST.EXE", Path("src/units/vs/sample.c"))
-        # Sources not yet moved pass until stage 2 requires wrappers.
-        _check_wrapper_path(Path("u"), "st.sample", "ST.EXE", Path("src/st/sample.c"))
-        with mock.patch.object(manifest_module, "REQUIRE_UNIT_WRAPPERS", True), \
-                self.assertRaisesRegex(ValueError, "must be src/units/st/sample.c"):
+        # Every unit has a wrapper, except the splits and overlays still
+        # waiting for their stage, which keep their old path until then.
+        with self.assertRaisesRegex(ValueError, "must be src/units/st/sample.c"):
+            _check_wrapper_path(Path("u"), "st.sample", "ST.EXE", Path("src/st/sample.c"))
+        _check_wrapper_path(Path("u"), "st.render", "ST.EXE", Path("src/st/render.c"))
+        _check_wrapper_path(Path("u"), "fdat_012.main", "FDAT_012.BIN",
+                            Path("src/fdat_012/main.c"))
+        with self.assertRaisesRegex(ValueError, "must be src/units/st/render.c"):
+            _check_wrapper_path(Path("u"), "st.render", "ST.EXE", Path("src/game/render.c"))
+        with mock.patch.object(manifest_module, "REQUIRE_UNIT_WRAPPERS", False):
             _check_wrapper_path(Path("u"), "st.sample", "ST.EXE", Path("src/st/sample.c"))
 
     def test_path_length_limit_comes_from_the_assembler_probe(self) -> None:

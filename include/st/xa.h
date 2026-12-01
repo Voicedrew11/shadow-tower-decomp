@@ -1,6 +1,6 @@
 /*
  * ST.EXE XA voice playback for table A entries and still images
- * (src/st/xa.c). Field names stay address-derived.
+ * (src/game/sound/xa.c). Field names stay address-derived.
  */
 #ifndef ST_XA_H
 #define ST_XA_H

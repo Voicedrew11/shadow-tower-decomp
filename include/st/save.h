@@ -1,6 +1,6 @@
 /*
  * ST.EXE progress state: new-game defaults, the per-area snapshots of the
- * entry tables and the save-data image (src/st/save.c). Field names stay
+ * entry tables and the save-data image (src/game/save/save.c). Field names stay
  * address-derived.
  */
 #ifndef ST_SAVE_H

@@ -1,6 +1,6 @@
 /*
  * FDAT_272.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
  * palette blend. One object: the blend reads map_update_events's RECT
  * initializer (cc1 pools one copy of equal constants), the read-only run
@@ -92,9 +92,9 @@ const FdatHeader fdat_header = {
     0x53,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 void map_fade_palette_row(void);
 

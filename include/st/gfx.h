@@ -1,6 +1,6 @@
 /*
  * ST.EXE graphics state at 0x8015d090 (world_state) and the functions of
- * src/st/view.c and src/st/render.c. Unmodeled ranges stay opaque;
+ * src/game/math/view.c and src/st/render.c. Unmodeled ranges stay opaque;
  * address-derived names stay until behaviour is proven.
  */
 #ifndef ST_GFX_H
@@ -114,7 +114,7 @@ typedef struct StAnimSlot {
     struct StAnimSlot **owner; /* 0x14: the owner's slot pointer */
 } StAnimSlot;
 
-/* One skeletal-animation slot (src/st/anim_set.c): its model file, the
+/* One skeletal-animation slot (src/game/anim/anim_set.c): its model file, the
  * clip block it has run up to and the node buffer it allocated (node,
  * record and sub-record arrays and the node list, types in st/anim.h). */
 typedef struct StAnimSet {
@@ -261,7 +261,7 @@ extern PlacementObjects placement_objects;
 /* The CLUT a type-49 texture slot cycles (entries 1-14 rotate). */
 extern u16 texanim_clut_buffer[16];
 
-/* src/st/view.c */
+/* src/game/math/view.c */
 int view_point_in_near_cone(void);
 
 /* src/st/render.c */

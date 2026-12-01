@@ -18,7 +18,7 @@
 /* 0x801b5948: the source id list vis_collect_sources fills and the visible id
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
  * visible list. */
-/* The request fields CollisionState starts with, as a stack request (src/st/item.c,
+/* The request fields CollisionState starts with, as a stack request (src/game/item/item.c,
  * ground_items_update in src/st/objects_ground_items.c); the reach finders
  * (creature_find_in_reach, object_find_in_reach, ground_item_find_in_reach)
  * read only these. */
@@ -67,7 +67,7 @@ typedef struct {
     SVECTOR low_reach_wall_normal;
     VECTOR hit_body_position; /* 0xac: the resolved source's position */
     s32 hit_body_dist;   /* 0xbc: its horizontal distance */
-    VECTOR vertices[272]; /* 0xc0: collision vertices in world space (src/st/collision.c) */
+    VECTOR vertices[272]; /* 0xc0: collision vertices in world space (src/game/collision/collision.c) */
     VECTOR rel_vertices[272]; /* 0x11c0..: the same relative to the three test points */
     VECTOR next_rel_vertices[272];
     VECTOR low_rel_vertices[272];
@@ -152,7 +152,7 @@ typedef struct {
     u16 pad;
 } CollisionQuad;
 
-/* The scratchpad while a request is tested (src/st/collision.c). */
+/* The scratchpad while a request is tested (src/game/collision/collision.c). */
 typedef struct {
     u8 *base;            /* 0x000: the collision file */
     CollisionPart *part; /* 0x004 */
@@ -339,7 +339,7 @@ typedef struct {
     u8 move_mode;
     u8 unk06[2];
     u8 unk08;
-    u8 talk_id;          /* 0x09: its XA stream file (src/st/xa.c) */
+    u8 talk_id;          /* 0x09: its XA stream file (src/game/sound/xa.c) */
     u8 unk0A[4];
     s16 gravity;         /* 0x0e: gravity */
     u16 kind;            /* 0x10: kind id: bit index of the seen and killed kind bits, 0xffff none */
@@ -404,7 +404,7 @@ typedef struct {
     u8 drawn;
     u16 block;
     u16 type;            /* 0x0a: index of its 24-byte AreaObjectType record */
-    u16 state;           /* 0x0c: state of a moving entry (object_move_child); 0xff once opened (src/st/save.c) */
+    u16 state;           /* 0x0c: state of a moving entry (object_move_child); 0xff once opened (src/game/save/save.c) */
     u16 examined;
     u16 anim_frame;      /* 0x10 */
     u16 height;          /* 0x12: height */
@@ -413,7 +413,7 @@ typedef struct {
     u32 player_dist_sq;  /* 0x18: squared distance */
     s32 player_dist_xz;  /* 0x1c: distance (sound type 236) */
     u16 player_heading;  /* 0x20: heading between it and the player */
-    u16 player_bearing;  /* 0x22: |facing - player_heading| (door push side, one-sided locks; src/st/item.c) */
+    u16 player_bearing;  /* 0x22: |facing - player_heading| (door push side, one-sided locks; src/game/item/item.c) */
     VECTOR position;     /* 0x24: position */
     SVECTOR rotation;    /* 0x34: rotation; vy is the yaw */
     SVECTOR scale;       /* 0x3c: scale */
@@ -421,7 +421,7 @@ typedef struct {
     /* 0x48: the record's 8 parameter bytes, copied from the area file in one
      * go (objects_load) and read by kind: a sound source's area and sound
      * (src/st/objects.c), a door's speed, start state, record swap and lock
-     * (src/st/save.c), or the bytes other kinds keep (b, h, words; the
+     * (src/game/save/save.c), or the bytes other kinds keep (b, h, words; the
      * three bytes from 0x48 are 0xffffff when unset) */
     union {
         struct {
@@ -626,10 +626,10 @@ void vis_collect_creatures(void);
 void vis_collect_objects(void);
 void vis_collect_ground_items(void);
 
-/* src/st/collision_query.c */
+/* src/game/collision/collision_query.c */
 void collision_locate_hit_body(VECTOR *pos);
 int collision_query(CollisionState *req);
-/* src/st/collision.c */
+/* src/game/collision/collision.c */
 void collision_transform_vertices(VECTOR *pos);
 void collision_test_triangles(VECTOR *pos, int kind);
 void collision_test_quads(VECTOR *pos, int kind);
@@ -640,7 +640,7 @@ int object_find_in_reach(CollisionRequest *req);
 /* src/st/player.c */
 int player_distance_in_reach(CollisionState *t);
 
-/* src/st/creature.c */
+/* src/game/creature/creature.c */
 void creature_return_home(Creature *e);
 void creature_reset_facing(Creature *e);
 int creature_vertex_offset(Creature *e, int index, VECTOR *out);
@@ -675,7 +675,7 @@ void effect_random_offset(SVECTOR *off, VECTOR *out, VECTOR *base, int arg3, sho
 #endif
 void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base);
 
-/* src/st/creature_damage.c */
+/* src/game/creature/creature_damage.c */
 int creature_sound_note(Creature *e);
 void creature_play_script_sound(Creature *e);
 void func_8004d7fc(void);
@@ -702,17 +702,17 @@ typedef struct {
     s16 home_offset_z;
 } CreatureFileEntry;
 
-/* src/st/creatures.c */
+/* src/game/creature/creatures.c */
 int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit);
 void creatures_bind_previous_zone(void);
 void creature_types_link_scripts(void);
 void creatures_load(CreatureFileEntry *src);
 
-/* src/st/object_init.c (objects_clear: st/funcs.h) */
+/* src/game/object/object_init.c (objects_clear: st/funcs.h) */
 void object_reset(AreaObject *e);
 void ground_item_set_hidden(int index, int mode);
 
-/* src/st/object_load.c */
+/* src/game/object/object_load.c */
 void objects_load(u8 *src);
 
 /* src/st/objects_ground_items.c (player_in_cell_rect, player_in_centred_rect, fade_run_frames: st/funcs.h) */

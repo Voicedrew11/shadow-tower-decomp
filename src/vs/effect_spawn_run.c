@@ -584,7 +584,7 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
 
 /*
  * Moving the current effect and the VRAM block move and roll. VS's copies of ST.EXE's src/st/effect_move.c functions; the
- * VRAM pair is shared (src/lib/vram.inc).
+ * VRAM pair is shared (src/game/gfx/vram.c).
  */
 /* The effect attack, then moves the current effect and turns its roll by
  * `spin`; returns the attack's result. */
@@ -623,7 +623,7 @@ void effect_step_back_half(void)
     e->position.vz -= e->velocity.vz / 2;
 }
 
-#include "../lib/vram.inc"
+#include "../game/gfx/vram.c"
 
 /*
  * The per-kind effect update: one frame of the
@@ -1226,7 +1226,7 @@ void effect_update(void)
 
 /*
  * Clearing and running the effect pool. VS's copies of
- * ST.EXE's src/st/effect_run.c functions.
+ * ST.EXE's src/game/effect/effect_run.c functions.
  */
 ADDRESS(0x800352cc, 0x30)
 void effects_clear(void)

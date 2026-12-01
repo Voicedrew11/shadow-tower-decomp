@@ -741,7 +741,7 @@ long-lived values. Source: give the block-local value its own variable instead
 of reusing a long-lived one (`move = ...; f(a); g(move)`), or one variable per
 copy of repeated code (ST `tim_load_images`, `0x80031efc`: `data` taken
 twice). Example: the shared FDAT handler at `0x801ebec4`
-(`src/lib/fdat_common.inc`).
+(`src/maps/common/creature_commands.c`).
 
 **Copies rewritten by local-alloc.** `optimize_reg_copy_1` (from
 `update_equiv_regs`), given `dest = src` with `src` used again later in the
@@ -1116,7 +1116,7 @@ text, so ASPSX knows every small variable the unit defines and addresses it
 through `$gp`. A small variable the same code reaches with `lui at,hi; sw
 x,lo(at)` or `lui r; lw r,lo(r)` is defined in another object: `extern int
 name;` here, `int name;` there (OPTXT `0x80012d04`, `opening_state` in
-`src/optxt/state.c`). Conversely a `$gp` read of another unit's `.sbss` word
+`src/units/optxt/state.c`). Conversely a `$gp` read of another unit's `.sbss` word
 proves the two share a translation unit, and constant pools that continue each
 other confirm it (ST `0x800456f8`, which merged five units).
 

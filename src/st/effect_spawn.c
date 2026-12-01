@@ -913,7 +913,7 @@ void effect_step_back_half(void)
     e->position.vz -= e->velocity.vz / 2;
 }
 
-#include "../lib/vram.inc"
+#include "../game/gfx/vram.c"
 
 /* Fades the effect in over its last 32 frames. */
 #define FADE_IN(e)                                                             \

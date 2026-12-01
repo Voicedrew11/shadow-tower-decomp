@@ -1,5 +1,5 @@
 /*
- * ST.EXE effects (src/st/effect.c, WIP): a pool of 128 timed objects at
+ * ST.EXE effects (src/game/effect/effect.c, WIP): a pool of 128 timed objects at
  * effects.slots, each spawned with a kind, a definition index, a position
  * and a velocity, and run once per frame by the per-kind effect update
  * (0x800385b0) through effects.cur and effects.def. Address-derived names
@@ -97,7 +97,7 @@ typedef struct {
 
 extern StEffects effects;
 
-/* src/st/effect.c */
+/* src/game/effect/effect.c */
 void effect_play_sound(StEffect *e, int id);
 int effect_attack(int arg0, u_long height, int drop);
 void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos);
@@ -124,7 +124,7 @@ int effect_attack_move(int arg0, u_long height, int spin);
 void effect_step_back(void);
 void effect_step_back_half(void);
 
-/* src/st/effect_run.c */
+/* src/game/effect/effect_run.c */
 void effects_clear(void);
 void effects_run(void);
 

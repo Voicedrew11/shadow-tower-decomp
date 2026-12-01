@@ -1,6 +1,6 @@
 /*
  * FDAT_172.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), then its map handlers through its
  * own move picker. One object, because the picker's switch table is
  * 8-aligned after creature_run_script_command's in the same read-only run.
@@ -59,9 +59,9 @@ const FdatHeader fdat_header = {
     0x49,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 void map_slide_ground_item(void);
 void creatures_restart_fade_in(void);

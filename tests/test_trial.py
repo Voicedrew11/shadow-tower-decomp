@@ -16,8 +16,8 @@ from scripts.kf.paths import REPO
 
 BINDINGS = """# GENERATED
 image\tva\tkind\tname\tunit\tsource\tline\tordinal
-ST.EXE\t0x80038438\tfunction\tvram_move_to\tst.effect_spawn\tsrc/lib/vram.inc\t5\t7
-VS.EXE\t0x80033400\tfunction\tvram_move_to\tvs.effect_spawn_run\tsrc/lib/vram.inc\t6\t4
+ST.EXE\t0x80038438\tfunction\tvram_move_to\tst.effect_spawn\tsrc/game/gfx/vram.c\t5\t7
+VS.EXE\t0x80033400\tfunction\tvram_move_to\tvs.effect_spawn_run\tsrc/game/gfx/vram.c\t6\t4
 ST.EXE\t0x80036484\tfunction\teffect_spawn\tst.effect_spawn\tsrc/st/effect_spawn.c\t40\t0
 ST.EXE\t0x80087ed8\tdata\teffect_spawn_data\tst.effect_spawn\tsrc/st/effect_spawn.c\t30\t0
 """

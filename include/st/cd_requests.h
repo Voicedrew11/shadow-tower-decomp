@@ -1,6 +1,6 @@
 /*
  * StCdRequest.kind (st/cd.h): what cd_request_queue was asked for, as the
- * request ring's callbacks (src/st/cdreq.c, VS.EXE's ports) treat it.
+ * request ring's callbacks (src/game/cd/cd_request.c, VS.EXE's ports) treat it.
  */
 #ifndef ST_CD_REQUESTS_H
 #define ST_CD_REQUESTS_H

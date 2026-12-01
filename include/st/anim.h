@@ -20,7 +20,7 @@ typedef struct StAnimFile {
     u_long model;        /* 0x08: offset of the mesh model */
     u_long frames;       /* 0x0c: offset of the keyframe offset table */
     u_long clips;        /* 0x10: offset of the clip offset table */
-    /* A skeletal file (node_count nonzero; src/st/anim_set.c)
+    /* A skeletal file (node_count nonzero; src/game/anim/anim_set.c)
      * has its node id table at `frames`, 4-byte node records at `clips`
      * and this offset of its clip offset table. */
     u_long skeletal_clips;
@@ -120,7 +120,7 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
 StAnimBlock *anim_block_run(u_long frame, StAnimBlock *block, StAnimList *list, u_long *ids,
                             u8 *table, u_long *set);
 
-/* src/st/anim_set.c */
+/* src/game/anim/anim_set.c */
 void anim_set_register(u16 id, StAnimFile *file);
 void anim_sets_init(void);
 void anim_sets_retire(void);

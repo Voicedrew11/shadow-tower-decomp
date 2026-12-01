@@ -19,7 +19,7 @@
 
 /*
  * Per-image retail claim for a function that one source reconstructs into more
- * than one linked program. A shared source (under src/lib/) precedes each
+ * than one linked program. A shared fragment (src/game/gfx/vram.c) precedes each
  * definition with one ADDRESS_AT() per image it appears in, spelling that
  * image's start address and retail body size:
  *

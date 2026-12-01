@@ -36,13 +36,31 @@ LANGUAGE_SUFFIXES = {
 }
 
 # Unit sources live at src/units/<image key>/<unit suffix>.c, so the path is
-# the unit name. Until every unit has moved there (layout stage 2) the rule is
-# enforced only for sources already under src/units/; stage 2 sets this True.
-REQUIRE_UNIT_WRAPPERS = False
+# the unit name. Layout stage 2 moved every unit there except the ones below,
+# which keep their old src/<image key>/<unit suffix>.c until their stage.
+REQUIRE_UNIT_WRAPPERS = True
 UNIT_WRAPPER_ROOT = "src/units"
+# TODO(layout stage 3): the 13 split units; delete each name as its split lands.
+PENDING_SPLIT_UNITS = frozenset({
+    "st.render",
+    "st.effect_spawn",
+    "st.player",
+    "st.objects_ground_items",
+    "st.menu",
+    "st.menu_equip_arrange",
+    "vs.main",
+    "vs.menu",
+    "vs.cd_queue_gfx",
+    "vs.ui",
+    "vs.cd_read",
+    "vs.fighter_control",
+    "vs.effect_spawn_run",
+})
+# TODO(layout stage 4): the FDAT overlay units (maps/).
+PENDING_WRAPPER_IMAGE_PREFIX = "FDAT_"
 # Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
-# includes. These two predate the rule and are deleted by layout stage 2.
-LEGACY_ORPHANS = frozenset({"src/lib/fdat_common_a.c", "src/lib/fdat_common_b.c"})
+# includes. Stage 2 deleted the two files that predated the rule.
+LEGACY_ORPHANS: frozenset[str] = frozenset()
 
 
 def _max_source_path() -> int | None:
@@ -584,13 +602,24 @@ def _fragment_users(path: Path, rows: list[tuple[str, str, Path]]) -> dict[Path,
     return users
 
 
-def _check_wrapper_path(path: Path, name: str, image: str, source: Path) -> None:
-    """A unit source under src/units/ is named src/units/<image key>/<suffix>.c."""
-    if not (REQUIRE_UNIT_WRAPPERS or source.as_posix().startswith(f"{UNIT_WRAPPER_ROOT}/")):
-        return
+def _check_wrapper_path(path: Path, name: str, image: str, source: Path, *,
+                        require: bool | None = None) -> None:
+    """A unit source is named src/units/<image key>/<suffix>.c; a unit still
+    waiting for its layout stage keeps src/<image key>/<suffix>.c.
+
+    REQUIRE (default REQUIRE_UNIT_WRAPPERS) applies the rule to every unit;
+    otherwise only to sources already under src/units/ (a test manifest
+    with sources elsewhere)."""
+    if require is None:
+        require = REQUIRE_UNIT_WRAPPERS
     key = image_key(image)
     stem = name[len(key) + 1:] if name.startswith(f"{key}.") else name
     expected = f"{UNIT_WRAPPER_ROOT}/{key}/{stem}{source.suffix}"
+    pending = name in PENDING_SPLIT_UNITS or image.startswith(PENDING_WRAPPER_IMAGE_PREFIX)
+    if pending and source.as_posix() == f"src/{key}/{stem}{source.suffix}":
+        return
+    if not (require or source.as_posix().startswith(f"{UNIT_WRAPPER_ROOT}/")):
+        return
     if source.as_posix() != expected:
         raise ValueError(f"{path}: unit {name!r} source {source.as_posix()} must be {expected}")
 
@@ -719,7 +748,9 @@ def load(
             raise ValueError(
                 f"{path}: unit {name!r} source suffix does not match {profile.language}"
             )
-        _check_wrapper_path(path, name, image, source)
+        # The layout rule is the repository's; a test manifest is exempt.
+        _check_wrapper_path(path, name, image, source,
+                            require=REQUIRE_UNIT_WRAPPERS and check_tree)
         if not source_path.is_file():
             if require_sources:
                 raise ValueError(f"{path}: unit {name!r} source is missing: {source}")
@@ -779,7 +810,7 @@ def load(
             # that image's own identity tables, so the addresses stay
             # image-qualified while the C text is written once.
             # A source only this unit lists may also bind by name: an image's
-            # own source that includes a shared fragment (src/lib/*.inc)
+            # own source that includes a shared fragment (src/maps/common/)
             # whose functions sit at other addresses in other images. Its
             # ranges then belong to that one image.
             if (rodata_claims or jumptable_claims or sdata_claims) and source_users[source] > 1:

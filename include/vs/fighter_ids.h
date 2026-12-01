@@ -7,7 +7,7 @@
  * (anims[3], anims[4]); square starts the gauge attack when the gauge is
  * full (anims[5], chained by anims[6], anims[7]); circle held guards;
  * fighter_apply_hit and fighter_apply_attack_hit set HURT, or DOWN at no
- * HP (src/vs/fighter_damage.c). The walking moves use anims[0], [1], [10]
+ * HP (src/versus/fighter/fighter_damage.c). The walking moves use anims[0], [1], [10]
  * [11] and [12] (fighter_walk_*). fighters_play_anim_sounds plays sounds[n]
  * with the animation of slot n.
  */

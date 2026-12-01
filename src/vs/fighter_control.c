@@ -23,11 +23,11 @@ RODATA(0x80011588, 0x33c)
 /*
  * A fighter's attack: the effects each attack kind spawns from
  * the fighter's facing, or the direct hit. VS's form of
- * ST.EXE's effect_spawn_attack (src/st/creature_attack.c).
+ * ST.EXE's effect_spawn_attack (src/game/effect/effect_attack.c).
  */
 void effect_random_offset(SVECTOR *offset, VECTOR *out, VECTOR *pos, short dy, short height);
 void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base);
-/* src/vs/fighter_damage.c's hit, called without a prototype (retail
+/* src/versus/fighter/fighter_damage.c's hit, called without a prototype (retail
  * passes the fighter number unconverted). */
 void fighter_apply_attack_hit();
 
@@ -299,7 +299,7 @@ DATA(0x800633ac, 0x4, ".sbss")
 static s32 fighter_pad_pressed;
 
 /* Called without prototypes (retail passes int arguments unconverted):
- * src/vs/fighter_hit_test.c's reach test, src/vs/fighter_damage.c's hit
+ * src/versus/fighter/fighter_hit_test.c's reach test, src/versus/fighter/fighter_damage.c's hit
  * and the attack effect effect_spawn_attack (not reconstructed). */
 int fighter_hit_test();
 void fighter_apply_hit();

@@ -315,15 +315,15 @@ defines = ["ST_FDAT_012"]
 
 When the shared functions are only part of each image's unit, or sit in a
 different order around image-specific code, the shared run goes into a
-`src/lib/*.inc` fragment instead: its definitions stack one
+shared `.c` fragment instead: its definitions stack one
 `ADDRESS_AT("ST", ...)` / `ADDRESS_AT("VS", ...)` claim per image, and each
-image's unit source includes it (`#include "../lib/name.inc"`) at its place
+image's unit source includes it (`#include "../game/anim/name.c"`) at its place
 in that image's contiguous run. The fragment must be contiguous and in the
 same order in every image; it may not own `RODATA()`, `JUMPTABLES()` or
 `SDATA()` (the including unit claims its image's ranges), and its text is
 shared verbatim, so every name it spells must be the same identity in both
 images. VS.EXE's copies of ST.EXE's animation node-list and VRAM helpers
-are the first users (`src/lib/anim_*.inc`, `src/lib/vram.inc`); VS copies
+are the first users (seven `src/game/anim/` fragments, `src/game/gfx/vram.c`); VS copies
 whose callees or globals carry address-derived (image-specific) names, or
 whose structures have VS layouts, stay separate sources under `src/vs/`.
 
@@ -338,7 +338,7 @@ identity name in all of them. Each overlay has three units: the shared
 source `src/lib/fdat_common_a.c` (the first ten functions), its own
 `src/fdat_nnn/main.c` (the handler table and
 `creature_run_script_command`'s switch table as one `RODATA()` run, and
-the fragment `src/lib/fdat_common.inc` with `creature_run_script_command`
+the fragment `src/maps/common/creature_commands.c` with `creature_run_script_command`
 and `creature_choose_action`), and the shared `src/lib/fdat_common_b.c`
 (the last nine). The boundaries are WIP: they keep the two not-yet-exact
 functions `creature_update_script_sound` and `creature_choose_action` from
@@ -349,12 +349,12 @@ The overlays' own handlers after those 21 functions are units named for
 the handlers they hold, `fdat_nnn.map_<what>` in `src/fdat_nnn/map_<what>.c`
 (for example `fdat_012.map_step_creature`), each a contiguous run of exact
 handlers. Handlers that several overlays share are fragments named after
-the function: `src/lib/fdat_creature_step_script.inc`
+the function: `src/maps/common/creature_step_script.c`
 (`creature_step_script`, 19 overlays) calls the overlay's move picker,
 which is the shared `creature_pick_move` in 14 of them and an
 overlay's own variant in five; a source names the variant by defining
 `FDAT_PICK_MOVE` before the include.
-`src/lib/fdat_creature_pick_move.inc` (21
+`src/maps/common/creature_pick_move.c` (21
 overlays) is not yet exact, and no unit includes it until it is, because
 its switch table sits in the overlay's read-only run and its entries would
 move with the code.

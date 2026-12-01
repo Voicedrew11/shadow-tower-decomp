@@ -23,7 +23,7 @@ typedef struct {
  * viewer.equipment slot being changed, and the slot sub-list (its bit table,
  * entry count and entries). WIP extent: the slot sub-list follows as its
  * own global equip_magic_list (the magic sub-list), whose 144-byte bit
- * table menu_equip_open allocates and loads (src/st/menu_equip_open.c
+ * table menu_equip_open allocates and loads (src/game/menu/equip_open.c
  * addresses it apart from this block).
  */
 typedef struct {
@@ -36,7 +36,7 @@ typedef struct {
 } EquipMenuState;
 
 /* 0x801e0d08: the slot sub-list. menu_equip_open allocates its 144-byte bit
- * table (src/st/menu_equip_open.c) and menu_equip_close frees it. */
+ * table (src/game/menu/equip_open.c) and menu_equip_close frees it. */
 extern EquipMagicList equip_magic_list;
 
 /* The equipment ids menu_equip_open records (viewer.equipment[3], [4], [16],

@@ -874,7 +874,7 @@ void camera_update(void)
     vs_gfx_state.view_matrix.t[2] = 0;
 }
 
-/* Callees in src/vs/round_hud.c. */
+/* Callees in src/versus/ui/round_hud.c. */
 void hud_draw_banner(int kind, int level);
 void hud_draw_dialog_box(int level, int wide);
 void hud_draw_clock(int time);

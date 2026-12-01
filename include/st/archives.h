@@ -1,5 +1,5 @@
 /*
- * ST.EXE archive numbers: the tables game_load_common_data (src/st/area_load.c)
+ * ST.EXE archive numbers: the tables game_load_common_data (src/game/area/area_load.c)
  * opens with cd_archive_open, and the members of STAT.T the menus load.
  */
 #ifndef ST_ARCHIVES_H

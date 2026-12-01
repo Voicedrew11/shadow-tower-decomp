@@ -1,8 +1,8 @@
 /*
  * FDAT_092.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), its area handlers, the shared move
- * picker and entry handler (src/lib/fdat_creature_pick_move.inc,
+ * picker and entry handler (src/maps/common/creature_pick_move.c,
  * fdat_creature_step_script.inc)
  * and the gate scene's two parts. One object, because the picker's switch
  * table is 8-aligned after creature_run_script_command's in the same read-only run and
@@ -78,9 +78,9 @@ const FdatHeader fdat_header = {
     0x41,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 void map_play_creature_script(void);
 void map_offer_item_at_player(void);
@@ -259,8 +259,8 @@ void map_update_events(void)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
-#include "../lib/fdat_creature_step_script.inc"
+#include "../maps/common/creature_pick_move.c"
+#include "../maps/common/creature_step_script.c"
 
 /* Plays script 1 of table A entry 48 to its end. */
 ADDRESS(0x801ede14, 0x90)

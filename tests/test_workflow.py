@@ -103,7 +103,7 @@ class ManifestTests(unittest.TestCase):
         manifest = load_manifest()
         units = [unit for unit in manifest.units if unit.unit == "st.render"]
         self.assertTrue(units)
-        self.assertIn("src/lib/anim_list.inc", graph._fragment_inputs(units))
+        self.assertIn("src/game/anim/anim_list.c", graph._fragment_inputs(units))
 
     def test_repository_manifest_has_valid_reconstruction_units(self) -> None:
         manifest = load_manifest()

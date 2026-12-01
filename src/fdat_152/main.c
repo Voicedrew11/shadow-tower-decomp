@@ -1,6 +1,6 @@
 /*
  * FDAT_152.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/lib/fdat_common_a.inc,
+ * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
  * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
@@ -45,9 +45,9 @@ const FdatHeader fdat_header = {
     0x47,
 };
 
-#include "../lib/fdat_common_a.inc"
-#include "../lib/fdat_common.inc"
-#include "../lib/fdat_common_b.inc"
+#include "../maps/common/creature_actions.c"
+#include "../maps/common/creature_commands.c"
+#include "../maps/common/creature_scenes.c"
 
 /* The scene state: 0 pending, 1 armed, 2 done (flag 15). */
 DATA(0x801edb84, 0x4, ".bss")
@@ -134,4 +134,4 @@ void map_use_item_on_object(short id)
     }
 }
 
-#include "../lib/fdat_creature_pick_move.inc"
+#include "../maps/common/creature_pick_move.c"

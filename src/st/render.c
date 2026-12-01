@@ -9206,9 +9206,9 @@ void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count)
     }
 }
 
-#include "../lib/anim_vertices.inc"
+#include "../game/anim/vertices.c"
 
-#include "../lib/anim_vertex_list.inc"
+#include "../game/anim/vertex_list.c"
 
 /* dst += the list's vertices scaled by p / 4096 (LIBGTE gteMIMefunc). */
 ADDRESS(0x80033cd4, 0x28)
@@ -9220,7 +9220,7 @@ void vertex_list_scale_add(SVECTOR *dst, short *src, long p)
     gteMIMefunc(dst, (SVECTOR *)src, count, p);
 }
 
-#include "../lib/anim_find_key.inc"
+#include "../game/anim/anim_find_key.c"
 
 /* The file registered under `id`; a heap-loaded one (id 112 and up) only
  * while its block is releasable or in use. */
@@ -9520,11 +9520,11 @@ int anim_prepare(StAnimSlot **slotp, int id, int clip, int frame)
     return anim_set_pose((StAnimSet **)slotp, id, clip, frame);
 }
 
-#include "../lib/anim_list_init.inc"
+#include "../game/anim/anim_list_init.c"
 
-#include "../lib/anim_list_find_id.inc"
+#include "../game/anim/anim_list_find_id.c"
 
-#include "../lib/anim_list.inc"
+#include "../game/anim/anim_list.c"
 
 /* Unreferenced: the module's last .sdata word (0x80088014), after the menu
  * text's literals and before the effect module's. */

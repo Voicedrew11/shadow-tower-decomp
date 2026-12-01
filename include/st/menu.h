@@ -295,7 +295,7 @@ typedef union {
 /* The save-game state block at 0x801cba08 (0x1714 bytes). */
 typedef struct {
     /* 0x0..0x1440: per area (48), one bit per table A entry, table C slot 0..31
-     * and three bits per table B entry (src/st/save.c) */
+     * and three bits per table B entry (src/game/save/save.c) */
     u32 creatures_gone[48][2];
     u32 ground_items_gone[48][1];
     u32 objects_removed[48][8];
@@ -314,10 +314,10 @@ typedef struct {
     /* 0x1618: per XA stream file, its position (xa_start_stream); game_load_common_data
      * searches the first 40 */
     CdlLOC xa_positions[48];
-    s32 item_use_result; /* 0x16d8: the examine/item-use result: 0 none, 1 done, 2 nothing to use (src/st/item.c) */
+    s32 item_use_result; /* 0x16d8: the examine/item-use result: 0 none, 1 done, 2 nothing to use (src/game/item/item.c) */
     u8 warp_back_request; /* 0x16dc: nonzero runs player_warp_back after the table A pass (creatures_update); player_warp_back clears it */
     u8 unk16DD[3];
-    s32 save_id;         /* 0x16e0: save id, -1 until the first save (src/st/save.c) */
+    s32 save_id;         /* 0x16e0: save id, -1 until the first save (src/game/save/save.c) */
     u8 area_kills[48];   /* by area */
 } GameProgress;
 extern GameProgress game_progress;

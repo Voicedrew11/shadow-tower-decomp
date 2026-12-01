@@ -30,7 +30,7 @@ struct StEffectDef;
 /*
  * Words at the end of the game .rdata, before LIBCD's: 0x80013974 holds the
  * bss start, 0x80013978..0x80013980 the overlay area 0x801eb560, 0x80013988
- * its end. main stores the heap base at 0x8001398c. src/st/rdata_bss_bounds.c
+ * its end. main stores the heap base at 0x8001398c. src/units/st/rdata_bss_bounds.c
  * defines them (const there); main addresses each with its own lui pair, as
  * separate scalars.
  */
@@ -38,7 +38,7 @@ extern u8 *overlay_area_start;
 extern u8 *overlay_area_end;
 extern u8 *heap_base;
 
-/* src/st/loop.c: the game loop runs while it is 0; 2 leaves for TITLE.EXE,
+/* src/game/core/game_loop.c: the game loop runs while it is 0; 2 leaves for TITLE.EXE,
  * 3 for END.EXE. */
 extern s32 game_exit_request;
 
@@ -206,7 +206,7 @@ typedef struct {
     s16 push_z;
     u8 unk1D2[2];
     u8 slot_sounds[4];   /* 0x1d4: per slot/hand: sound id */
-    CdlLOC xa_start;     /* 0x1d8: XA stream start position (src/st/xa.c) */
+    CdlLOC xa_start;     /* 0x1d8: XA stream start position (src/game/sound/xa.c) */
     /* 0x1dc: its current position. Volatile: the CD ready callback
      * (xa_ready_callback) writes it, and retail keeps its three byte stores in
      * source order where the scheduler would otherwise reorder them. */
@@ -385,17 +385,17 @@ typedef struct {
 typedef struct {
     ItemCount counts[314];
     u16 shop_ids[14];    /* 0x13a: the shop's item ids */
-    u8 shop_stock[14];   /* 0x156: their stock (src/st/save.c) */
+    u8 shop_stock[14];   /* 0x156: their stock (src/game/save/save.c) */
     u8 unk164[4];
 } Inventory;
 extern Inventory inventory;
 
 
 typedef struct {
-    u16 prev_held;       /* 0x00: held of the previous frame (src/st/pad.c) */
+    u16 prev_held;       /* 0x00: held of the previous frame (src/game/input/pad.c) */
     u16 held;            /* 0x02: held bits */
     u16 pressed;         /* 0x04: page bits menu_equip_info_draw consumes; request bits player_start_hand_action clears */
-    u16 repeat_held;     /* 0x06..0x0c: src/st/pad.c's repeat and combination words */
+    u16 repeat_held;     /* 0x06..0x0c: src/game/input/pad.c's repeat and combination words */
     u16 combo_first;
     u16 combo_second;
     u16 pressed_repeat;  /* 0x0c: bits the menu loop menu_main_run consumes; the memory card
@@ -465,7 +465,7 @@ typedef struct {
  * The sound state block at 0x801dd1c0 (bss): the listener's position and
  * rotation, the 322 VAB bank slots, the SPU key status bytes and the sound
  * playing on each voice, the 1232-entry sound table (loaded from an area
- * pack, src/st/area_load.c) and the 16 bank buffers. WIP extent up to
+ * pack, src/game/area/area_load.c) and the 16 bank buffers. WIP extent up to
  * equip_menu_state (band Q).
  */
 typedef struct {

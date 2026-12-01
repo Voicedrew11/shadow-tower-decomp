@@ -232,7 +232,7 @@ typedef struct {
 typedef char VsFighterDataSize[sizeof(VsFighterData) == 0x1ce ? 1 : -1];
 
 /* The fighters' data blocks by character, copied into VsFighter.data
- * when a round loads (.data, src/vs/data_fighters.c). */
+ * when a round loads (.data, src/versus/fighter/fighter_data.c). */
 extern VsFighterData fighter_data[151];
 
 /*
