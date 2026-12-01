@@ -1,6 +1,7 @@
 /*
  * ST.EXE graphics state at 0x8015d090 (world_state) and the functions of
- * src/game/math/view.c and src/st/render.c. Unmodeled ranges stay opaque;
+ * src/game/math/view.c and of st.render's fragments (src/units/st/render.c).
+ * Unmodeled ranges stay opaque;
  * address-derived names stay until behaviour is proven.
  */
 #ifndef ST_GFX_H
@@ -21,7 +22,7 @@ typedef struct {
     short p;
 } MeshVertex;
 
-/* One animated-texture slot (see src/st/render.c). */
+/* One animated-texture slot (see src/game/gfx/texanim.c). */
 typedef struct {
     u8 type;
     u8 period;
@@ -101,7 +102,7 @@ typedef struct {
     ModelPart parts[1];
 } Model;
 
-/* One vertex-animation slot (src/st/anim.c): the clip key it blends and
+/* One vertex-animation slot (src/game/anim/anim.c): the clip key it blends and
  * the per-vertex deltas it allocated. Tagged for its owner back-pointer. */
 typedef struct StAnimSlot {
     s16 state;           /* 0x00: state; bit 2 is set on every slot */
@@ -171,9 +172,9 @@ typedef struct {
     s32 unk8334;
     s32 unk8338[5];
     /* 0x834c: heap block owners and model files by id: creature_model_load's bank
-     * slots (by slot), creature_second_model_load and src/st/slots.c (by slot - 16), the
+     * slots (by slot), creature_second_model_load and src/game/model/model_load.c (by slot - 16), the
      * viewer models at 32.. (player_draw_equipment_model), model_draw's model blocks, the
-     * animation model files (src/st/anim.c); area_load_update frees the creature
+     * animation model files (src/game/anim/anim.c); area_load_update frees the creature
      * models 128..143 and the item models 588..715 on an area change; objects
      * start at 256. */
     void *model_files[716];
@@ -220,7 +221,7 @@ typedef struct {
     u8 next_render_mode; /* 0x1ee14: the light-select flags last requested */
     u8 no_plane_test;
     u8 talk_overlay_state;
-    /* 0x1ee16..0x1ee19 (src/st/render.c): talk picture overlay state, mode, fade length, frame counter */
+    /* 0x1ee16..0x1ee19 (src/game/ui/ui_draw.c): talk picture overlay state, mode, fade length, frame counter */
     u8 talk_overlay_mode;
     u8 talk_fade_length;
     u8 talk_frame;
@@ -264,13 +265,13 @@ extern u16 texanim_clut_buffer[16];
 /* src/game/math/view.c */
 int view_point_in_near_cone(void);
 
-/* src/st/render.c */
+/* src/game/gfx/texanim.c */
 void texanim_clear_all(void);
 StTexAnim *texanim_find_free(void);
 int texanim_start(RECT *rect, int period, int step, int type, short area);
 void texanim_update(void);
 
-/* src/st/render.c: display modes and the frame */
+/* src/game/gfx/display.c: display modes and the frame */
 void gfx_init(void);
 void gfx_setup_640x480(void);
 void gfx_setup_640x240(void);
@@ -281,7 +282,7 @@ void gfx_draw_ot(void);
 void gfx_end_frame(void);
 void gfx_set_camera(VECTOR *pos, SVECTOR *rot);
 
-/* src/st/render.c: model and area geometry helpers (the FT3 tint pair is
+/* src/game/model/mesh.c: model and area geometry helpers (the FT3 tint pair is
  * declared with the other renderers' in st/mesh.h) */
 void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
 void func_80017c5c(u16 index, void *p);
@@ -290,7 +291,8 @@ u_char *func_80017cb0(u16 offset);
 void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2);
 void lighting_load_gte(u32 t, int flags);
 
-/* src/st/render.c: screen quads and the loading screen */
+/* src/game/gfx/quad.c, src/game/ui/loading_screen.c and src/game/gfx/fade.c:
+ * screen quads and the loading screen */
 void quad_draw_now(int x0, int y0, int x1, int y1, u8 u, u8 v, u8 w, u8 h, u8 semi,
                    u16 tpage, u16 clut, u8 r, u8 g, u8 b);
 void quad_add(int x0, int y0, int x1, int y1, int u, int v, int w, int h, u8 semi,
@@ -304,7 +306,7 @@ void quad_add_at_depth(int x0, int y0, int x1, int y1, int u, int v, int w, int 
                    int tpage, int clut, int r, int g, int b, int depth);
 void area_draw_entry_fade(void);
 
-/* src/st/render.c: screen fades */
+/* src/game/gfx/fade.c: screen fades */
 void fade_draw_additive(void);
 void fade_draw_subtractive(void);
 void fade_add_color(int r, int g, int b, int scale, int mode);

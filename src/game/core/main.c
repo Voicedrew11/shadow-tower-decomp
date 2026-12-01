@@ -200,7 +200,7 @@ void game_load_start_file(void)
 
 /*
  * The HUD sprite records, the first game .data (WIP owner, decision D1):
- * 46 records in runs that end with flags 0xff (src/st/hud.c draws them).
+ * 46 records in runs that end with flags 0xff (src/game/ui/hud.c draws them).
  */
 
 /* Unreferenced: sixteen zero bytes between the end of .text and the records. */

@@ -3,7 +3,7 @@
  * set draws VS's untextured flat and Gouraud faces (vs/mesh.h) and ST.EXE's
  * textured ones without a mode argument: depth-cued (NCDS/NCDT) first, then
  * lit without depth cueing (NCCS/NCCT); the last textured four, ST.EXE's
- * src/st/mesh_draw_nccs.c renderers, add VS's semi-transparency, mirroring
+ * src/game/model/mesh_nccs.c renderers, add VS's semi-transparency, mirroring
  * and fixed-depth switches.
  */
 #include <kf/lib/address.h>

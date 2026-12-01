@@ -22,7 +22,7 @@ struct Creature; /* st/vis.h */
 typedef struct StEffectDef {
     u8 unk0;
     u8 unk1;
-    u16 mp_cost;         /* 0x02: shown by the equipment screen (src/st/menu_equip_arrange.c) */
+    u16 mp_cost;         /* 0x02: shown by the equipment screen (src/game/menu/equip_draw.c) */
     u16 physical_damage[3]; /* 0x04 */
     u16 element_damage[6]; /* 0x0a */
     u16 hit_effect;      /* 0x16 */
@@ -106,7 +106,7 @@ void effect_emit_behind(u_long flags);
 void effect_vertex(StEffect *e, int index, VECTOR *out, SVECTOR *scale);
 void effect_vertex_world(StEffect *e, int index, VECTOR *out, SVECTOR *scale);
 StEffect *effect_alloc(void);
-/* The presets are old-style definitions: the spawner (src/st/effect_spawn.c)
+/* The presets are old-style definitions: the spawner (src/game/effect/effect_spawn.c)
  * passes their arguments unconverted. */
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
@@ -115,7 +115,7 @@ void effect_preset_5();
 void effect_preset_14();
 #endif
 
-/* src/st/effect_move.c */
+/* src/game/effect/effect_move.c */
 int effect_accelerate(int scale, int limit, int attack, int height, SVECTOR *accel);
 int effect_home(int limit, int scale, int turn, int attack, int height, int near,
                 int scale_near, int range);

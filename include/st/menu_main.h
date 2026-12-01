@@ -1,7 +1,8 @@
 /*
- * ST.EXE pause menu entry and loop (src/st/menu.c) and the equipment
- * pictures and attribute totals of the status screens (src/st/menu.c),
- * WIP modules. The scratchpad they use is st/menu.h's MenuScratch.
+ * ST.EXE pause menu entry and loop (src/game/menu/menu_main.c) and the
+ * equipment pictures and attribute totals of the status screens
+ * (src/game/menu/equip_pictures.c, src/game/player/player_stats.c), WIP
+ * modules. The scratchpad they use is st/menu.h's MenuScratch.
  */
 #ifndef ST_MENU_MAIN_H
 #define ST_MENU_MAIN_H
@@ -20,7 +21,7 @@ void menu_equip_info_run(void);
 void menu_options_run(void);
 int menu_end_game_run(void);
 
-/* src/st/menu.c */
+/* src/game/menu/menu_main.c */
 void menu_store_screen(void);
 void menu_restore_screen(void);
 void menu_load_main_messages(void);
@@ -28,7 +29,7 @@ void menu_show_loading_screen(void);
 void menu_reload_assets(void);
 void menu_main_run(void);
 
-/* src/st/menu.c */
+/* src/game/menu/equip_pictures.c, src/game/player/player_stats.c */
 void equip_load_slot_picture(int slot);
 void equip_apply_slot_change(int redraw);
 void equip_restore_slots(void);

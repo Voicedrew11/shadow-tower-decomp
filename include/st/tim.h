@@ -1,5 +1,5 @@
 /*
- * ST.EXE placement records and TIM upload (src/st/tim.c).
+ * ST.EXE placement records and TIM upload (src/game/gfx/tim.c).
  */
 #ifndef ST_TIM_H
 #define ST_TIM_H

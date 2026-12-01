@@ -208,7 +208,7 @@ StEffect *effect_alloc(void)
     return NULL;
 }
 
-/* Slot presets, called by the spawner (src/st/effect_spawn.c) without
+/* Slot presets, called by the spawner (src/game/effect/effect_spawn.c) without
  * prototypes. */
 ADDRESS(0x800363b4, 0x38)
 void effect_preset_1(e, a, scale, b)

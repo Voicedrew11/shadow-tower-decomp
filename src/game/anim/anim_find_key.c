@@ -1,6 +1,6 @@
 /*
  * Shared by ST.EXE and VS.EXE: clip key lookup. The two images link byte-
- * identical copies; src/st/render.c and src/versus/anim/anim_slots.c include this
+ * identical copies; src/units/st/render.c and src/versus/anim/anim_slots.c include this
  * fragment at their place in each run.
  */
 

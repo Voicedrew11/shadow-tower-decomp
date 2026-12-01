@@ -1,7 +1,7 @@
 /*
  * VS.EXE: keyframe vertex arithmetic (WIP module). The sum, the vertex
  * list copy and the list additions are ST.EXE's (src/game/anim/vertices.c
- * and anim_vertex_list.inc, shared with src/st/anim.c); the difference is
+ * and anim_vertex_list.inc, shared with src/game/anim/anim.c); the difference is
  * VS's copy of ST's vertices_sub, the indexed list lookup VS's own.
  */
 #include <kf/lib/address.h>

@@ -1,6 +1,6 @@
 /*
  * Shared by ST.EXE and VS.EXE: node list initialisation. The two images link
- * byte-identical copies; src/st/render.c and src/versus/anim/anim_set.c include
+ * byte-identical copies; src/units/st/render.c and src/versus/anim/anim_set.c include
  * this fragment at their place in each run.
  */
 

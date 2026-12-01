@@ -9,6 +9,6 @@ whole object. The code lives by program and subsystem, in `.c` fragments the wra
 - `versus/<subsystem>/`: VS.EXE;
 - `maps/common/`: the fragments the FDAT overlays share.
 
-Not moved yet: the split units in `st/` and `vs/` and the overlay units in `fdat_002/` ... `fdat_472/` keep their
-old one-file-per-object sources until the next layout stages. A file is a unit source or a fragment, never both; see
+Not moved yet: the overlay units in `fdat_002/` ... `fdat_472/` keep their old one-file-per-object sources until the
+next layout stage. A file is a unit source or a fragment, never both; see
 [the build system](../docs/build-system.md).

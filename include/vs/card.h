@@ -58,7 +58,7 @@ extern CardHeader save_headers[2];
  * value in a static buffer. */
 extern char *itoa(int value);
 
-/* src/vs/menu.c */
+/* src/units/vs/menu.c */
 void card_check_player_save(int port);
 int card_write_blocks(int fd, int offset, u8 *buf, int size);
 

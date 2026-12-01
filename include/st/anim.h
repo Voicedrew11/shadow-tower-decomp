@@ -1,5 +1,5 @@
 /*
- * ST.EXE animated model files and their vertex animation (src/st/anim.c).
+ * ST.EXE animated model files and their vertex animation (src/game/anim/anim.c).
  * A file starts with its size; offsets in it are from its start. Its mesh
  * model (st/mesh.h) holds part 0's base vertices; keyframes are vertex
  * arrays the clips' keys index. Address-derived names stay until behaviour
@@ -93,7 +93,7 @@ typedef struct StAnimBlock {
  * (.data; also used by band E's object code). */
 extern MATRIX identity_matrix;
 
-/* src/st/anim.c */
+/* src/game/anim/anim.c */
 void anim_register_pack(u16 id, u8 *pack);
 void anim_register(u16 id, StAnimFile *file);
 void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count);

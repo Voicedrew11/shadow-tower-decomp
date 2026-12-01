@@ -1,5 +1,5 @@
 /*
- * ST.EXE HUD sprite records and the per-frame world update (src/st/hud.c),
+ * ST.EXE HUD sprite records and the per-frame world update (src/game/ui/hud.c),
  * and the world object passes the frame runs.
  */
 #ifndef ST_HUD_H
@@ -34,7 +34,7 @@ extern StHudSprite hud_sprites[];
 
 /* Nonzero while the HUD is shown. */
 
-/* src/st/hud.c */
+/* src/game/ui/hud.c */
 void hud_draw_sprite();
 void hud_draw_sprite_scaled();
 void hud_draw_rect();

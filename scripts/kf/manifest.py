@@ -36,26 +36,11 @@ LANGUAGE_SUFFIXES = {
 }
 
 # Unit sources live at src/units/<image key>/<unit suffix>.c, so the path is
-# the unit name. Layout stage 2 moved every unit there except the ones below,
-# which keep their old src/<image key>/<unit suffix>.c until their stage.
+# the unit name. Layout stages 2 and 3 moved every unit there except the
+# overlay units, which keep their old src/<image key>/<unit suffix>.c until
+# their stage.
 REQUIRE_UNIT_WRAPPERS = True
 UNIT_WRAPPER_ROOT = "src/units"
-# TODO(layout stage 3): the 13 split units; delete each name as its split lands.
-PENDING_SPLIT_UNITS = frozenset({
-    "st.render",
-    "st.effect_spawn",
-    "st.player",
-    "st.objects_ground_items",
-    "st.menu",
-    "st.menu_equip_arrange",
-    "vs.main",
-    "vs.menu",
-    "vs.cd_queue_gfx",
-    "vs.ui",
-    "vs.cd_read",
-    "vs.fighter_control",
-    "vs.effect_spawn_run",
-})
 # TODO(layout stage 4): the FDAT overlay units (maps/).
 PENDING_WRAPPER_IMAGE_PREFIX = "FDAT_"
 # Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
@@ -615,7 +600,7 @@ def _check_wrapper_path(path: Path, name: str, image: str, source: Path, *,
     key = image_key(image)
     stem = name[len(key) + 1:] if name.startswith(f"{key}.") else name
     expected = f"{UNIT_WRAPPER_ROOT}/{key}/{stem}{source.suffix}"
-    pending = name in PENDING_SPLIT_UNITS or image.startswith(PENDING_WRAPPER_IMAGE_PREFIX)
+    pending = image.startswith(PENDING_WRAPPER_IMAGE_PREFIX)
     if pending and source.as_posix() == f"src/{key}/{stem}{source.suffix}":
         return
     if not (require or source.as_posix().startswith(f"{UNIT_WRAPPER_ROOT}/")):

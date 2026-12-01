@@ -25,7 +25,7 @@ int player_distance_in_arc(VECTOR *pos, int yaw, int range, int arg3);
 void tim_load_images_at(u_long *data, DVECTOR *a, DVECTOR *b, int arg3);
 void player_load_magic(u16 id, u8 slot);
 void player_load_equipment_model(u16 id, u8 slot, u8 reload);
-void player_enter_normal_state(void); /* src/st/player.c */
+void player_enter_normal_state(void); /* src/game/player/player_update.c */
 void player_update(void);
 void game_load_common_data(void);
 void area_load_current_blocking(void);
@@ -101,7 +101,7 @@ void play_confirm_sound(void);
 void play_unlock_sound(void);
 void play_locked_sound(void);
 
-/* Called by the band Q screens (src/st/menu_equip_arrange.c, src/st/idgrid.c). */
+/* Called by the band Q screens (src/game/menu/equip.c, src/game/menu/arrange_list.c). */
 
 /* 0x8008809c: the unit z vector vector_from_angles_zyx turns (load data, owner unknown). */
 extern SVECTOR unit_vector_z;

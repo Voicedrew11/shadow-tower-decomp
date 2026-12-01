@@ -19,7 +19,7 @@
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
  * visible list. */
 /* The request fields CollisionState starts with, as a stack request (src/game/item/item.c,
- * ground_items_update in src/st/objects_ground_items.c); the reach finders
+ * ground_items_update in src/game/item/ground_item.c); the reach finders
  * (creature_find_in_reach, object_find_in_reach, ground_item_find_in_reach)
  * read only these. */
 typedef struct {
@@ -81,7 +81,7 @@ typedef struct {
     u16 sources[0x80];   /* 0x44ce */
     u16 visible[0x80];   /* 0x45ce */
     u8 unk46CE[0x47ce - 0x46ce];
-    s16 floor_push_x;    /* 0x47ce..0x47d2: floor push sum (collision_test_*), decayed by src/st/player.c */
+    s16 floor_push_x;    /* 0x47ce..0x47d2: floor push sum (collision_test_*), decayed by src/game/player/player_motion.c */
     s16 floor_push_y;
     s16 floor_push_z;
     u8 unk47D4[0x47d8 - 0x47d4];
@@ -420,7 +420,7 @@ typedef struct {
     StAnimState anim_slot; /* 0x44: its animation state */
     /* 0x48: the record's 8 parameter bytes, copied from the area file in one
      * go (objects_load) and read by kind: a sound source's area and sound
-     * (src/st/objects.c), a door's speed, start state, record swap and lock
+     * (src/game/world/world_objects.c), a door's speed, start state, record swap and lock
      * (src/game/save/save.c), or the bytes other kinds keep (b, h, words; the
      * three bytes from 0x48 are 0xffffff when unset) */
     union {
@@ -505,7 +505,7 @@ typedef struct {
 typedef struct {
     u8 unk0;
     u8 pickup_radius;    /* 0x01: pick-up reach (256 units) (ground_item_find_in_reach) */
-    u8 price;            /* 0x02: buying price (src/st/menu_shop.c) */
+    u8 price;            /* 0x02: buying price (src/game/menu/shop_draw.c) */
     u8 repair_price;     /* 0x03 */
     u8 model;            /* 0xff: none (game_load_start_file); player_load_equipment_model's model */
     u8 icon;             /* 0x05: its picture, ICON archive member (+200/+400/+600 by screen) */
@@ -637,7 +637,7 @@ int collision_test_map(CollisionState *req);
 int creature_find_in_reach(CollisionRequest *req, int arg1);
 int creature_find_touching(CollisionState *req);
 int object_find_in_reach(CollisionRequest *req);
-/* src/st/player.c */
+/* src/game/player/player_status.c */
 int player_distance_in_reach(CollisionState *t);
 
 /* src/game/creature/creature.c */
@@ -715,7 +715,7 @@ void ground_item_set_hidden(int index, int mode);
 /* src/game/object/object_load.c */
 void objects_load(u8 *src);
 
-/* src/st/objects_ground_items.c (player_in_cell_rect, player_in_centred_rect, fade_run_frames: st/funcs.h) */
+/* src/game/object/object.c (player_in_cell_rect, player_in_centred_rect, fade_run_frames: st/funcs.h) */
 int object_find_usable(int i, CollisionState *req);
 void object_start_kind(AreaObject *e, int kind);
 AreaObject *object_alloc(int start, int n, int now);
@@ -749,7 +749,7 @@ typedef struct {
     u16 block;
 } GroundItemFileEntry;
 
-/* src/st/objects_ground_items.c (ground_items_clear: st/funcs.h; item_model_slots_clear: st/area.h) */
+/* src/game/item/ground_item.c (ground_items_clear: st/funcs.h; item_model_slots_clear: st/area.h) */
 void ground_items_load(GroundItemFileEntry *src);
 void player_warp(StWarp *to, int keep);
 void player_warp_to_save_point(void);

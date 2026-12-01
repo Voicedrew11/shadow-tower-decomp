@@ -1,6 +1,6 @@
 /*
  * VS.EXE: fighter model vertices (WIP module). The vertex lookup is ST.EXE's
- * anim_get_vertex (src/st/anim.c) over a fighter's model file.
+ * anim_get_vertex (src/game/anim/anim.c) over a fighter's model file.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

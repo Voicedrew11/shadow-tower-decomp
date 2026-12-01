@@ -31,10 +31,10 @@ StEffect *effect_alloc(void);
 void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos);
 /* VS's effect attack (ST effect_attack's place; src/versus/effect/effect_hit.c) */
 int effect_reaches_opponent(int arg0, u_long height);
-/* src/vs/effect_spawn_run.c: spawns an effect for fighter n's attack
+/* src/units/vs/effect_spawn_run.c: spawns an effect for fighter n's attack
  * (ST.EXE's effect_spawn); the StEffect or NULL */
 StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...);
-/* src/vs/effect_spawn_run.c: the per-kind effect update (ST effect_update's place) */
+/* src/versus/effect/effect_update.c: the per-kind effect update (ST effect_update's place) */
 void effect_update(void);
 
 #endif
