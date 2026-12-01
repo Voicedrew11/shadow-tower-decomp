@@ -430,7 +430,7 @@ extern PadState pad_state;
  * One sound bank slot: the loaded bank's data (its state halfword at +4)
  * and the VAB id SsVabClose takes. creature_model_load uses slots 8..23 as four
  * rows of four; creature_models_sync addresses slots 8.. and object_models_sync slots
- * 24.. (src/st/slots.c). WIP extent.
+ * 24.. (src/game/model/model_load.c). WIP extent.
  */
 typedef struct {
     s16 *block;

@@ -160,7 +160,7 @@ void model_fixup_face_indices(Model *model)
  * animation node lists: initialisation, key lookup, insertion, removal,
  * the node command interpreter and the block runner. The
  * list functions are ST.EXE's (src/game/anim/anim_list*.c, shared with
- * src/st/render.c); the rest are VS's copies of ST.EXE's src/st/render.c
+ * src/units/st/render.c); the rest are VS's copies of ST.EXE's src/game/anim/anim.c
  * and anim_set.c functions. VS keeps anim_list_find_id further on in this
  * file.
  */
@@ -410,7 +410,7 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
 /*
  * Drawing the current fighter's model: its object
  * parts through the model list (VS's copy of ST.EXE's model_draw_list,
- * src/st/model_draw.c) and the fighter itself, lit and posed.
+ * src/game/model/model_draw.c) and the fighter itself, lit and posed.
  */
 u_long fighter_skeletal_rgb = 0x808080;
 
@@ -610,7 +610,7 @@ void fighter_draw_skeletal(void)
 
 /*
  * Node list lookup by id, ST.EXE's (src/game/anim/anim_list_find_id.c,
- * shared with src/st/anim.c), and a fighter's posed node vertex.
+ * shared with src/game/anim/anim.c), and a fighter's posed node vertex.
  */
 
 #include "../../game/anim/anim_list_find_id.c"

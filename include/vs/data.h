@@ -21,7 +21,7 @@
 #include <st/gfx.h>
 #include <st/vis.h>
 
-/* Ordering-table lengths, as in ST.EXE (src/st/gfx.c). */
+/* Ordering-table lengths, as in ST.EXE (src/game/gfx/display.c). */
 #define VS_OT_LENGTH 4096
 #define VS_OT2_LENGTH 64
 

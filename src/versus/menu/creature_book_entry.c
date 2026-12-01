@@ -1,6 +1,6 @@
 /*
  * VS.EXE: the creature entry page (WIP module), VS's copy of ST.EXE's
- * creature book entry page menu_creature_book_draw_entry (src/st/render.c):
+ * creature book entry page menu_creature_book_draw_entry (src/game/menu/creature_book_draw.c):
  * the creature comes from the team slot or the grid under the cursor, and
  * the page toggle is menu_second_page_shown (ST.EXE's menu_second_page).
  */

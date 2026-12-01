@@ -1,6 +1,6 @@
 /*
  * ST.EXE archive member loaders, their completion callbacks and the sound
- * bank slots (src/st/bank.c, src/st/bankload.c).
+ * bank slots (src/game/model/model_load.c).
  */
 #ifndef ST_BANK_H
 #define ST_BANK_H

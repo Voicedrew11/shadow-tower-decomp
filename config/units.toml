@@ -123,7 +123,7 @@ profile = "probe-gcc272cdk-o2-g8"
 [[unit]]
 unit = "st.render"
 image = "ST.EXE"
-source = "src/st/render.c"
+source = "src/units/st/render.c"
 profile = "probe-gcc272cdk-o2-g8"
 
 [[unit]]

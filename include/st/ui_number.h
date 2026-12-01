@@ -1,5 +1,5 @@
 /*
- * Number words for ui_draw_number and ui_draw_number_fixed (src/st/render.c,
+ * Number words for ui_draw_number and ui_draw_number_fixed (src/game/ui/text.c,
  * VS.EXE's ports in src/vs/ui.c): the value in the low halfword (signed),
  * the digit count in bits 24-27 and, in bits 28-31, flags that ask for a
  * plus sign. Leading zeros are blank; a value too wide for the digit count

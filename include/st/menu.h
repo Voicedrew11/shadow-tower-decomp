@@ -1,5 +1,5 @@
 /*
- * ST.EXE menu screens (src/st/render.c): the scratchpad
+ * ST.EXE menu screens (src/game/menu/*_draw.c, src/game/save/card_screen_draw.c): the scratchpad
  * layout they use, the message table they draw from and their functions. The screens share
  * one scratchpad block at 0x1f800000 that differs from the renderer's
  * (st/scratch.h): screen state words at the start, the list fields around
@@ -359,7 +359,7 @@ extern u16 menu_page_arrow_shown;
 extern s32 file_row_clipped[7];
 extern s16 DAT_800881f0[7];
 
-/* src/st/render.c: the pause menu pages */
+/* src/game/menu/menu_draw.c: the pause menu pages */
 void menu_main_draw(void);
 void menu_use_item_draw(void);
 void menu_attribute_points_draw(void);

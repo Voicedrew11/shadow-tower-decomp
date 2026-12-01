@@ -5,7 +5,7 @@ MapBlock	0	1	part	u8	candidate	asm;include/st/vis.h	the model part drawn for thi
 MapBlock	1	1	region	u8	candidate	asm;src/game/creature/creatures.c st.creatures	copied to a table A entry's region (creatures_load)
 MapBlock	2	1	unk02	u8	opaque	include/st/vis.h	no supported meaning yet
 MapBlock	3	1	turn	u8	candidate	asm;include/st/vis.h	bits 0-1: the block's quarter turn about y
-MapBlock	4	1	draw_flags	u8	candidate	asm;src/st/render.c st.vis	bit 1 flagged by vis_cull_by_range
+MapBlock	4	1	draw_flags	u8	candidate	asm;src/game/world/vis.c st.vis	bit 1 flagged by vis_cull_by_range
 MapBlock	5	1	heading_bias_x	s8	candidate	asm;FDAT overlays	x of the offset its entries' headings bend by
 MapBlock	6	1	heading_bias_z	s8	candidate	asm;FDAT overlays	z of the offset its entries' headings bend by
 MapBlock	7	1	zone	u8	candidate	asm;src/game/creature/creatures.c st.creatures	spawn zone; 0xff none (creatures_update, map_set_block_zones)
@@ -13,32 +13,32 @@ MapBlock	8	1	cell_x	u8	candidate	asm;include/st/vis.h	cell x
 MapBlock	9	1	cell_y	u8	candidate	asm;include/st/vis.h	cell y
 MapBlock	10	1	cell_z	u8	candidate	asm;include/st/vis.h	cell z
 MapBlock	11	1	y_offset	u8	candidate	asm;include/st/vis.h	height offset in the cell
-StAnimBlock	0	2	length	u16	candidate	asm;src/st/anim.c st.anim	block length in words (anim_set_pose walks the blocks by it)
-StAnimBlock	2	2	count	u16	candidate	asm;src/st/anim.c st.anim	node commands anim_block_run runs
-StAnimBlock	4	4	frame	u_long	candidate	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	frame from which the block applies
-StAnimBlock	8	4	cmds	u_long[1]	candidate	asm;src/st/anim.c st.anim	the node commands (anim_node_command)
-StAnimFile	0	4	size	u_long	candidate	asm;src/st/anim.c st.anim	bytes, header included
+StAnimBlock	0	2	length	u16	candidate	asm;src/game/anim/anim_set.c st.anim	block length in words (anim_set_pose walks the blocks by it)
+StAnimBlock	2	2	count	u16	candidate	asm;src/game/anim/anim_list.c st.anim	node commands anim_block_run runs
+StAnimBlock	4	4	frame	u_long	candidate	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	frame from which the block applies
+StAnimBlock	8	4	cmds	u_long[1]	candidate	asm;src/game/anim/anim_list.c st.anim	the node commands (anim_node_command)
+StAnimFile	0	4	size	u_long	candidate	asm;src/game/anim/anim.c st.anim	bytes, header included
 StAnimFile	4	2	animated	u16	candidate	asm;src/game/anim/anim_set.c st.anim_set	0 for a model without animation (anim_prepare_any)
-StAnimFile	6	2	node_count	u16	candidate	asm;src/game/anim/anim_set.c st.anim_set;src/st/render.c st.render	skeletal node count; 0 selects anim_prepare (model_draw)
-StAnimFile	8	4	model	u_long	candidate	asm;src/st/anim.c st.anim;src/st/render.c st.render	offset of the mesh model
-StAnimFile	12	4	frames	u_long	candidate	asm;src/st/anim.c st.anim	offset of the keyframe offset table (skeletal: the node id table)
-StAnimFile	16	4	clips	u_long	candidate	asm;src/st/anim.c st.anim	offset of the clip offset table (skeletal: the node records)
+StAnimFile	6	2	node_count	u16	candidate	asm;src/game/anim/anim_set.c st.anim_set;src/game/anim/anim.c st.render	skeletal node count; 0 selects anim_prepare (model_draw)
+StAnimFile	8	4	model	u_long	candidate	asm;src/game/anim/anim.c st.anim;src/units/st/render.c st.render	offset of the mesh model
+StAnimFile	12	4	frames	u_long	candidate	asm;src/game/anim/anim.c st.anim	offset of the keyframe offset table (skeletal: the node id table)
+StAnimFile	16	4	clips	u_long	candidate	asm;src/game/anim/anim.c st.anim	offset of the clip offset table (skeletal: the node records)
 StAnimFile	20	4	skeletal_clips	u_long	candidate	asm;src/game/anim/anim_set.c st.anim_set	skeletal files: offset of the clip offset table
-StAnimList	0	4	nodes	StAnimNode *	candidate	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	node array
-StAnimList	4	4	count	s32	candidate	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	nodes in use (searched and appended to)
-StAnimList	8	4	capacity	s32	candidate	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	node array length
-StAnimNode	0	4	flags	u_long	supported	asm;src/st/anim.c st.anim	flags masked and set by node command 0; 0x80000000 after anim_list_init
-StAnimNode	4	4	record	StAnimRecord *	supported	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	the node record
-StAnimNode	8	2	part	u16	supported	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	part id (anim_list_find_id, node command 2), 0xffff when unset
-StAnimNode	10	1	kind	u8	supported	asm;src/st/anim.c st.anim	byte from the file record table set with the id
-StAnimNode	11	1	unkB	u8	opaque	asm;src/st/anim.c st.anim	cleared with the id
-StAnimNode	12	4	key	s32	supported	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	command key (anim_list_find_key), -1 when free
+StAnimList	0	4	nodes	StAnimNode *	candidate	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	node array
+StAnimList	4	4	count	s32	candidate	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	nodes in use (searched and appended to)
+StAnimList	8	4	capacity	s32	candidate	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	node array length
+StAnimNode	0	4	flags	u_long	supported	asm;src/game/anim/anim_list_init.c st.anim	flags masked and set by node command 0; 0x80000000 after anim_list_init
+StAnimNode	4	4	record	StAnimRecord *	supported	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	the node record
+StAnimNode	8	2	part	u16	supported	asm;src/game/anim/anim_list_find_id.c st.anim;src/game/anim/anim_set.c st.anim_set	part id (anim_list_find_id, node command 2), 0xffff when unset
+StAnimNode	10	1	kind	u8	supported	asm;src/game/anim/anim.c st.anim	byte from the file record table set with the id
+StAnimNode	11	1	unkB	u8	opaque	asm;src/game/anim/anim.c st.anim	cleared with the id
+StAnimNode	12	4	key	s32	supported	asm;src/game/anim/anim_list.c st.anim;src/game/anim/anim_set.c st.anim_set	command key (anim_list_find_key), -1 when free
 StAnimRecord	0	2	composed	u16	supported	asm;src/game/anim/anim_set.c st.anim_set	set once unk24 is composed for the current pose
-StAnimRecord	2	2	relative_set	u16	candidate	asm;src/st/anim.c st.anim	set when a relative transform command changed unk4
-StAnimRecord	4	32	local_matrix	MATRIX	supported	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	the node transform (RotMatrix/ScaleMatrix/TransMatrix)
+StAnimRecord	2	2	relative_set	u16	candidate	asm;src/game/anim/anim.c st.anim	set when a relative transform command changed unk4
+StAnimRecord	4	32	local_matrix	MATRIX	supported	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	the node transform (RotMatrix/ScaleMatrix/TransMatrix)
 StAnimRecord	36	32	composed_matrix	MATRIX	supported	asm;src/game/anim/anim_set.c st.anim_set	unk4 composed with the parents (anim_record_compose)
-StAnimRecord	68	4	transform	StAnimSubRecord *	supported	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	the scale, rotation and translation unk4 is built from
-StAnimRecord	72	4	parent	StAnimRecord *	supported	asm;src/st/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	parent record (node command 3), NULL for a root
+StAnimRecord	68	4	transform	StAnimSubRecord *	supported	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	the scale, rotation and translation unk4 is built from
+StAnimRecord	72	4	parent	StAnimRecord *	supported	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	parent record (node command 3), NULL for a root
 StAnimRecord	76	4	unk4C	u8[4]	opaque	asm;src/game/anim/anim_set.c st.anim_set	not accessed by the reconstructed code
 StAnimSet	0	2	state	s16	supported	asm;src/game/anim/anim_set.c st.anim_set	state: anim_sets_init sets 8, anim_set_pose 10, anim_sets_retire 9; bits other than 8 mean in use
 StAnimSet	2	2	model_id	u16	supported	asm;src/game/anim/anim_set.c st.anim_set	model file id, 0xffff when unset
@@ -57,17 +57,17 @@ StAnimSet	44	4	records	StAnimRecord *	supported	asm;src/game/anim/anim_set.c st.
 StAnimSet	48	4	sub_records	StAnimSubRecord *	supported	asm;src/game/anim/anim_set.c st.anim_set	sub-records in the node buffer
 StAnimSet	52	4	list	StAnimList *	supported	asm;src/game/anim/anim_set.c st.anim_set	node list in the node buffer
 StAnimSet	56	4	owner	StAnimSet **	supported	asm;src/game/anim/anim_set.c st.anim_set	the owner slot pointer, cleared by anim_set_free
-StAnimSlot	0	2	state	s16	supported	asm;src/st/anim.c st.anim	state: anim_slots_init sets 4, anim_pose 6, anim_slots_retire 5; bits other than 4 mean in use
-StAnimSlot	2	2	model_id	u16	supported	asm;src/st/anim.c st.anim	model file id, 0xffff when unset
-StAnimSlot	4	2	clip	u16	supported	asm;src/st/anim.c st.anim	clip, 255 when unset
-StAnimSlot	6	2	key	u16	supported	asm;src/st/anim.c st.anim	key index inside the clip
-StAnimSlot	8	4	from_keyframe	SVECTOR *	supported	asm;src/st/anim.c st.anim	the key's start keyframe
-StAnimSlot	12	4	to_keyframe	SVECTOR *	supported	asm;src/st/anim.c st.anim	the key's end keyframe
-StAnimSlot	16	4	deltas	SVECTOR *	supported	asm;src/st/anim.c st.anim	end minus start per vertex, from mem_alloc, freed by anim_slot_free
-StAnimSlot	20	4	owner	StAnimSlot **	supported	asm;src/st/anim.c st.anim	the owner's slot pointer, cleared by anim_slot_free
-StAnimSubRecord	0	16	scale	VECTOR	candidate	asm;src/st/anim.c st.anim	ScaleMatrix input (4096ths)
-StAnimSubRecord	16	8	rot	SVECTOR	candidate	asm;src/st/anim.c st.anim	RotMatrix input
-StAnimSubRecord	24	16	trans	VECTOR	candidate	asm;src/st/anim.c st.anim	TransMatrix input
+StAnimSlot	0	2	state	s16	supported	asm;src/game/anim/anim.c st.anim	state: anim_slots_init sets 4, anim_pose 6, anim_slots_retire 5; bits other than 4 mean in use
+StAnimSlot	2	2	model_id	u16	supported	asm;src/game/anim/anim.c st.anim	model file id, 0xffff when unset
+StAnimSlot	4	2	clip	u16	supported	asm;src/game/anim/anim.c st.anim	clip, 255 when unset
+StAnimSlot	6	2	key	u16	supported	asm;src/game/anim/anim.c st.anim	key index inside the clip
+StAnimSlot	8	4	from_keyframe	SVECTOR *	supported	asm;src/game/anim/anim.c st.anim	the key's start keyframe
+StAnimSlot	12	4	to_keyframe	SVECTOR *	supported	asm;src/game/anim/anim.c st.anim	the key's end keyframe
+StAnimSlot	16	4	deltas	SVECTOR *	supported	asm;src/game/anim/anim.c st.anim	end minus start per vertex, from mem_alloc, freed by anim_slot_free
+StAnimSlot	20	4	owner	StAnimSlot **	supported	asm;src/game/anim/anim.c st.anim	the owner's slot pointer, cleared by anim_slot_free
+StAnimSubRecord	0	16	scale	VECTOR	candidate	asm;src/game/anim/anim.c st.anim	ScaleMatrix input (4096ths)
+StAnimSubRecord	16	8	rot	SVECTOR	candidate	asm;src/game/anim/anim.c st.anim	RotMatrix input
+StAnimSubRecord	24	16	trans	VECTOR	candidate	asm;src/game/anim/anim.c st.anim	TransMatrix input
 StCdBankPayload	0	2	slot	s16	candidate	asm;ST.EXE 0x80058bc0/0x80058664/0x800586c0	Bank slot stored as a halfword and read with LH at request +4.
 StCdBankPayload	2	2	member	s16	candidate	asm;ST.EXE 0x80058bcc/0x800586bc	Archive member stored as a halfword and read with LH at request +6.
 StCdBankPayload	4	4	buffer	StSoundBuf *	candidate	asm;ST.EXE 0x80058bbc/0x8005873c/0x800588f8	Buffer pointer stored/loaded as one word at request +8; its data/state fields are consumed.
