@@ -1,7 +1,7 @@
 /*
  * ST.EXE animated model files and their vertex animation (src/game/anim/anim.c).
  * A file starts with its size; offsets in it are from its start. Its mesh
- * model (st/mesh.h) holds part 0's base vertices; keyframes are vertex
+ * model (game/model/mesh.h) holds part 0's base vertices; keyframes are vertex
  * arrays the clips' keys index. Address-derived names stay until behaviour
  * is proven.
  */
@@ -11,7 +11,7 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/gfx.h>
+#include <game/gfx/gfx.h>
 
 typedef struct StAnimFile {
     u_long size;         /* 0x00: bytes, header included */

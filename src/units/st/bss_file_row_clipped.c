@@ -11,9 +11,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/menu.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/menu/menu.h>
 
 DATA(0x8017beb0, 0x1c, ".bss")
 s32 file_row_clipped[7];

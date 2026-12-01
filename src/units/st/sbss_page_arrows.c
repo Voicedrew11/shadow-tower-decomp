@@ -15,8 +15,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/menu.h>
-#include <st/text.h>
+#include <game/menu/menu.h>
+#include <game/ui/text.h>
 
 DATA(0x80088190, 0x2, ".sbss")
 u16 talk_stream_file;

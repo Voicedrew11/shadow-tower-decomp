@@ -1,6 +1,6 @@
 /*
  * ST.EXE menu ids: the pause menu's rows, the menu font modes and the
- * message ids the screens draw (MESSAGE(), st/menu.h).
+ * message ids the screens draw (MESSAGE(), game/menu/menu.h).
  *
  * Message ids index the table loaded into menu_messages: STAT.T (archive 3)
  * member 0 for the low-resolution pages (MSG_*), member 1 for the

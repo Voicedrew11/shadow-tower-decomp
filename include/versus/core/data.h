@@ -1,7 +1,7 @@
 /*
  * VS.EXE (versus mode) globals that no reconstructed source owns yet. VS
  * links its own copies of many ST.EXE functions; their record types are
- * ST's (st/cd.h, st/gfx.h, ...), but the blocks holding them have VS sizes
+ * ST's (game/cd/cd.h, game/gfx/gfx.h, ...), but the blocks holding them have VS sizes
  * and addresses, so each is declared here with a VS type and its
  * address-derived VS identity. Only the fields the reconstructed code
  * proves are spelled, at the offsets its instructions use.
@@ -15,11 +15,11 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBCD.H>
-#include <st/cd.h>
-#include <vs/archives.h>
-#include <vs/fighter_ids.h>
-#include <st/gfx.h>
-#include <st/vis.h>
+#include <game/cd/cd.h>
+#include <versus/cd/archives.h>
+#include <versus/fighter/fighter_ids.h>
+#include <game/gfx/gfx.h>
+#include <game/world/vis.h>
 
 /* Ordering-table lengths, as in ST.EXE (src/game/gfx/display.c). */
 #define VS_OT_LENGTH 4096
@@ -28,7 +28,7 @@
 /* The CD request ring holds 4 entries in VS (ST.EXE: 48). */
 #define VS_CD_REQUESTS 4
 /* VS.EXE's archive tables: cd_open_vs_archives opens numbers up to 11
- * (vs/archives.h) and the twelfth 80-byte record ends at the load cursor.
+ * (versus/cd/archives.h) and the twelfth 80-byte record ends at the load cursor.
  * ST.EXE has 12 too (ST_ARCHIVES) and opens nine. */
 #define VS_ARCHIVES 12
 
@@ -238,7 +238,7 @@ extern VsFighterData fighter_data[151];
 /*
  * The two fighters at 0x800633b0 (bss), 0x4e0e8 bytes each (the code
  * indexes them by fighter number and takes the opponent as 1 - number).
- * A fighter's animated model file (st/anim.h StAnimFile) is loaded at its
+ * A fighter's animated model file (game/anim/anim.h StAnimFile) is loaded at its
  * start; only the state fields the code proves are spelled.
  */
 typedef struct {
@@ -271,7 +271,7 @@ typedef struct {
 typedef char VsFighterSize[sizeof(VsFighter) == 0x4e0e8 ? 1 : -1];
 typedef char VsFighterDataAt0x4DF18[offsetof(VsFighter, data) == 0x4df18 ? 1 : -1];
 
-/* The fighters live in shared_buffer (vs/buffer.h VsBuffer.fighter). */
+/* The fighters live in shared_buffer (versus/core/buffer.h VsBuffer.fighter). */
 
 /* The frame's length in fields, which movement and animation multiply by
  * (the debug text's "frm/draw"; .sdata, unowned; read absolutely by the
@@ -329,7 +329,7 @@ extern VECTOR light_scale;
 extern s32 round_index;
 
 /* The ids hud_draw_fighter_names names come from both players' lineups
- * (vs/menu.h VsLineup.slot). */
+ * (versus/menu/menu.h VsLineup.slot). */
 
 /* A 5000-byte file buffer (archive 5 member 3, match_load_resources): the guard
  * flash's mesh model, a centre vertex and three rings of 16 (bss). */
@@ -358,7 +358,7 @@ extern u16 DAT_80117598[7];
  * see two sizes: the team, pick and setup screens read both words
  * $gp-relative through an 8-byte array (define VS_PICKED_PAIR before
  * including this header), while the main module and the card screen see
- * only the first word here and the second as requested_item_2p (vs/main.h). */
+ * only the first word here and the second as requested_item_2p (versus/core/main.h). */
 #ifdef VS_PICKED_PAIR
 extern s32 requested_items[2];
 #else

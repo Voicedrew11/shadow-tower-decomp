@@ -22,7 +22,7 @@
 #include <psyq/libc.h>
 /* opening_state: another object defines it, so the assembler does not know
  * it is small data here and every access is an absolute lui pair. */
-#include <optxt/state.h>
+#include <frontend/opening/state.h>
 
 /* PSX.EXE's next-program byte and the mailbox byte after it (see src/boot/main.c). */
 #define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)

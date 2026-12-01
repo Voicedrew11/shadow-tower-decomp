@@ -13,9 +13,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/area.h>
-#include <st/memory.h>
+#include <game/core/data.h>
+#include <game/area/area.h>
+#include <game/core/memory.h>
 
 DATA(0x8009c888, 0x56400, ".bss")
 StBlock model_heap[0x56400 / sizeof(StBlock)];

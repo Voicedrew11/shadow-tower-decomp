@@ -5,7 +5,7 @@
  * area that starts there: past the overlay header's id and handler table,
  * and the end of the largest overlay (twice). main rounds the heap up from
  * overlay_area_start past overlay_area_end and stores the base into heap_base;
- * st.area_load takes the overlay's handler table from overlay_area_start (st/data.h
+ * st.area_load takes the overlay's handler table from overlay_area_start (game/core/data.h
  * declares those three writable, so this file does not include it).
  *
  * No Psy-Q kit object holds such a table (NONE3 from 4.5, 2MBYTE, 8MBYTE,
@@ -21,8 +21,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
-#include <st/bounds.h>
-#include <st/fdat.h>
+#include <game/core/bounds.h>
+#include <maps/fdat.h>
 
 /* The overlay's id word and 32-entry handler table: 0x84 bytes. */
 #define FDAT_HANDLERS_END offsetof(FdatHeader, unk84)

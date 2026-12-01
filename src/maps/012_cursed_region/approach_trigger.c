@@ -6,9 +6,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/vis.h>
-#include <st/menu.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <game/menu/menu.h>
+#include <maps/fdat.h>
 
 /* Arms the scene when the entry comes within 0xc00, then plays script 8
  * once it is defeated or beyond 0x1000. */

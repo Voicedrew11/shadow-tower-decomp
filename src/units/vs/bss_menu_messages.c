@@ -8,8 +8,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/menu.h>
-#include <vs/card.h>
+#include <versus/menu/menu.h>
+#include <versus/save/card.h>
 
 DATA(0x80196230, 0xa800, ".bss")
 VsMessages vs_menu_messages[2];

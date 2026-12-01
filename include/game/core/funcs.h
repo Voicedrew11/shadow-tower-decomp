@@ -10,9 +10,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/sound_ids.h>
+#include <game/sound/sound_ids.h>
 
-struct Creature; /* st/vis.h */
+struct Creature; /* game/world/vis.h */
 
 void effect_update(void); /* runs effects.cur one frame by its kind (a per-kind switch with a step counter) */
 void player_reload_equipment(void);

@@ -4,13 +4,13 @@
  * the 0x30-byte defaults it is filled from, and the selection and blend
  * functions. Address-derived names stay until behaviour is proven.
  */
-#ifndef ST_LIGHT_H
-#define ST_LIGHT_H
+#ifndef ST_LIGHTING_H
+#define ST_LIGHTING_H
 
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/gfx.h>
+#include <game/gfx/gfx.h>
 
 /* One 0x30-byte default environment (lighting_load_defaults expands it to an
  * StLight); lighting_blend blends the parts its flags select. */

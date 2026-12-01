@@ -11,25 +11,25 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/memory.h>
-#include <st/cd.h>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/effect.h>
-#include <st/text.h>
-#include <st/menu.h>
-#include <st/vis.h>
-#include <st/equip_menu.h>
-#include <st/card.h>
-#include <st/sound.h>
-#include <st/funcs.h>
+#include <game/core/memory.h>
+#include <game/cd/cd.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/effect/effect.h>
+#include <game/ui/text.h>
+#include <game/menu/menu.h>
+#include <game/world/vis.h>
+#include <game/menu/equip.h>
+#include <game/save/card.h>
+#include <game/sound/sound.h>
+#include <game/core/funcs.h>
 #include <psyq/kernel.h>
 #include <LIBETC.H>
 #include <LIBSN.H>
 #include <psyq/libc.h>
-#include <st/idgrid.h>
-#include <st/pad.h>
-#include <st/menu_main.h>
+#include <game/menu/arrange_list.h>
+#include <game/input/pad.h>
+#include <game/menu/menu_main.h>
 
 /* The list's scroll top (sp->scroll) and cursor offset (sp->cursor), saved
  * while the magic sub-list is open. */

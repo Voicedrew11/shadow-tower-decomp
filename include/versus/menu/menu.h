@@ -1,6 +1,6 @@
 /*
  * VS.EXE menu screens: the scratchpad block they share and the message
- * table. The record types are ST.EXE's (st/menu.h); VS's scratchpad block
+ * table. The record types are ST.EXE's (game/menu/menu.h); VS's scratchpad block
  * places the colours and rectangles lower than ST's MenuScratch.
  */
 #ifndef VS_MENU_H
@@ -11,8 +11,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/menu.h>
-#include <vs/card.h>
+#include <game/menu/menu.h>
+#include <versus/save/card.h>
 
 /* A lineup: three creature slots, -1 for an empty one (VS band 6). */
 typedef struct {
@@ -35,7 +35,7 @@ extern VsLineup lineups[2];
 typedef struct {
     union {
         MenuState menu;  /* the menu screens' state */
-        VsCardState card; /* the memory card screens' state (vs/card.h) */
+        VsCardState card; /* the memory card screens' state (versus/save/card.h) */
         struct {
             u8 unk00[4];
             u8 *kinds;   /* 0x04: the item grid, four per row (menu_creature_book_draw_entry) */

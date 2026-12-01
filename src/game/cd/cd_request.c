@@ -11,10 +11,10 @@
 #include <LIBGPU.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
-#include <st/data.h>
-#include <st/cd.h>
-#include <st/gfx.h>
-#include <st/funcs.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/core/funcs.h>
 
 /* unk1 of the current request: the step its read is at. */
 #define STEP_SEEK 0

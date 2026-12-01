@@ -1,6 +1,6 @@
 /*
  * VS.EXE's use of the scratchpad by the renderers: ST.EXE's ScratchPad
- * (st/scratch.h) with the screen-point words and the vertex buffer pointer
+ * (game/core/scratch.h) with the screen-point words and the vertex buffer pointer
  * four bytes higher. Only proven fields are spelled.
  */
 #ifndef VS_SCRATCH_H
@@ -11,7 +11,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/mesh.h>
+#include <game/model/mesh.h>
 
 typedef struct {
     u_long *ot;          /* 0x00 */

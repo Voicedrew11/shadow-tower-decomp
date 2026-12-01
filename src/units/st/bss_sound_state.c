@@ -13,8 +13,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/equip_menu.h>
+#include <game/core/data.h>
+#include <game/menu/equip.h>
 
 DATA(0x801dd1c0, 0x3b28, ".bss")
 SoundState sound_state;

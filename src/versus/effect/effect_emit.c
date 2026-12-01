@@ -9,8 +9,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/effect.h>
-#include <vs/effect.h>
+#include <game/effect/effect.h>
+#include <versus/effect/effect.h>
 
 ADDRESS(0x80032200, 0x8)
 void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)

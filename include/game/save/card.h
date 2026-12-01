@@ -1,6 +1,6 @@
 /*
  * ST.EXE memory card access (src/game/save/card.c). The save screens keep their
- * card state in the menu scratchpad block (MenuCardScratch, st/menu.h).
+ * card state in the menu scratchpad block (MenuCardScratch, game/menu/menu.h).
  */
 #ifndef ST_CARD_H
 #define ST_CARD_H

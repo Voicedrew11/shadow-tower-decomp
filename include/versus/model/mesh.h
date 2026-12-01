@@ -1,6 +1,7 @@
 /*
- * VS.EXE's untextured mesh faces. VS's renderers (src/vs/mesh_*.c) draw
- * flat and Gouraud faces besides ST.EXE's textured ones (st/mesh.h): a face
+ * VS.EXE's untextured mesh faces. VS's renderers (src/versus/model/mesh.c)
+ * draw flat and Gouraud faces besides ST.EXE's textured ones
+ * (game/model/mesh.h): a face
  * carries its colour word (the GPU code in .cd) and byte offsets into the
  * scratchpad's normal (n*) and vertex (i*) arrays.
  */

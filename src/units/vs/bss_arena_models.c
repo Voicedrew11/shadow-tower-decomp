@@ -11,10 +11,10 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/data.h>
-#include <vs/main.h>
-#include <vs/card.h>
-#include <vs/pad.h>
+#include <versus/core/data.h>
+#include <versus/core/main.h>
+#include <versus/save/card.h>
+#include <versus/core/pad.h>
 
 DATA(0x8015c528, 0x1388, ".bss")
 u8 arena_model_1[5000];

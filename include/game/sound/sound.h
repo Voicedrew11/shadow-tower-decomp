@@ -2,8 +2,8 @@
  * ST.EXE sound functions (src/game/sound/sound.c, WIP module): the sound system's
  * start and stop, the one-shot and positional sound players, the listener,
  * and the VAB bank loads through the CD request ring. The sound state block
- * itself is st/data.h's SoundState. The band's functions that other
- * modules already call keep their st/funcs.h and st/player.h prototypes.
+ * itself is game/core/data.h's SoundState. The band's functions that other
+ * modules already call keep their game/core/funcs.h and game/player/player.h prototypes.
  */
 #ifndef ST_SOUND_H
 #define ST_SOUND_H
@@ -11,8 +11,8 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/data.h>
-#include <st/cd.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
 
 /* src/game/sound/sound.c */
 void play_landing_sound(int damage);

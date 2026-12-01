@@ -8,8 +8,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/menu.h>
-#include <vs/funcs.h>
+#include <versus/menu/menu.h>
+#include <versus/core/funcs.h>
 
 ADDRESS(0x800228d8, 0x128)
 void menu_item_request_draw(int page)

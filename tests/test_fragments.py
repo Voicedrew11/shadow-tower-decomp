@@ -137,7 +137,7 @@ class FragmentDiscoveryTests(unittest.TestCase):
         self.assertEqual([item.fragment for item in inclusions("src/a.c", reader(files))],
                          ["src/b.inc"])
         self.assertEqual(resolve("src/units/st/x.c", "../../game/y.c"), "src/game/y.c")
-        self.assertTrue(is_header("include/st/gfx.h"))
+        self.assertTrue(is_header("include/game/gfx/gfx.h"))
         self.assertTrue(is_header("vendor/include/psyq/libc.h"))
         self.assertFalse(is_header("src/game/first.c"))
         self.assertTrue(is_transient("src/game/.kf-hyp-12-0-first.c"))

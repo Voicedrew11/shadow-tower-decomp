@@ -9,7 +9,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/pad.h>
+#include <versus/core/pad.h>
 
 DATA(0x801961e0, 0x44, ".bss")
 VsPadBuffer pad_buffers[2];

@@ -10,11 +10,11 @@
 #include <LIBGTE.H>
 #include <LIBCD.H>
 #include <LIBGTE.H>
-#include <st/cd.h>
-#include <st/mesh.h>
-#include <st/anim.h>
+#include <game/cd/cd.h>
+#include <game/model/mesh.h>
+#include <game/anim/anim.h>
 
-/* src/units/vs/cd_queue_gfx.c */
+/* vs.cd_queue_gfx: src/versus/cd/cd_queue.c (cd_*) and src/versus/gfx/frame.c (gfx_*) */
 void cd_wait_frame(void);                 /* ST cd_wait_frame */
 void gfx_begin_frame(void);                 /* ST gfx_begin_frame */
 void gfx_end_frame(void);                 /* ST gfx_end_frame */
@@ -50,12 +50,14 @@ void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot);
 /* src/versus/effect/sparks_burst.c */
 void sparks_start_burst(int n);
 
-/* src/units/vs/cd_read.c */
+/* src/versus/core/memory.c */
 void loading_screen_step(void);                 /* ST loading_screen_step */
 void *mem_alloc_checked(u32 size);            /* ST mem_alloc_checked */
 u16 *copy_halfwords(u16 *dst, u16 *src, int count); /* ST copy_halfwords */
 void *mem_alloc(u32 size);            /* ST mem_alloc */
 void mem_free(void *p);              /* ST mem_free */
+
+/* src/versus/cd/cd_read.c */
 void cd_request_ready_callback(u_char status, u_char *result); /* ST cd_request_ready_callback */
 void cd_request_sync_callback(u_char status, u_char *result); /* ST cd_request_sync_callback */
 void cd_request_retire(StCdRequest *request); /* ST cd_request_retire */
@@ -78,7 +80,7 @@ void *mem_alloc_main_ram(u32 size);            /* malloc, NULL outside main RAM 
 /* src/versus/gfx/tim_async.c */
 int cd_queue_busy(void);
 
-/* src/units/vs/cd_queue_gfx.c */
+/* src/versus/gfx/frame.c */
 void clear_vram(void);
 
 /* src/versus/cd/cd_archive.c */

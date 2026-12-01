@@ -10,7 +10,7 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/vis.h>
+#include <game/world/vis.h>
 
 /* The table at the overlay's first byte (WIP layout). */
 typedef struct {
@@ -26,7 +26,7 @@ typedef char FdatHeaderUnk84At0x84[offsetof(FdatHeader, unk84) == 0x84 ? 1 : -1]
 void effect_spawn_attack(Creature *e, int arg, VECTOR *pos);
 void object_play_sound(AreaObject *e, int sound);
 
-/* ST.EXE functions declared in st/funcs.h, which the overlay units do not
+/* ST.EXE functions declared in game/core/funcs.h, which the overlay units do not
  * include (see below). */
 void ground_items_update(void);
 void player_update_hand_action(u8 hand);
@@ -38,8 +38,8 @@ void player_update_durability_warning(void);
  * ST.EXE's positional sound starters and player_hit (src/game/sound/sound.c,
  * src/game/player/player_damage.c). The overlays keep the voice the starters return
  * (Creature.voice, stored from $v0 after the call), which ST.EXE's own
- * st/funcs.h declares void; the overlay units therefore declare these here
- * and do not include st/funcs.h.
+ * game/core/funcs.h declares void; the overlay units therefore declare these here
+ * and do not include game/core/funcs.h.
  */
 int sound_play_at_range(int id, VECTOR *pos, short volume, int range, int fade, int note);
 int sound_play_at(int id, VECTOR *pos, short volume, int note);
@@ -76,7 +76,7 @@ void creature_step_script(void);
 /*
  * Overlay words one map unit defines and a later unit of the same overlay
  * reads (each name exists in its own overlay only). A name that is a
- * static in another overlay goes in that overlay's own st/fdat_nnn.h.
+ * static in another overlay goes in that overlay's own maps/fdat_nnn.h.
  */
 extern int fdat_801edfac; /* FDAT_012.BIN: src/maps/012_cursed_region/map.c */
 extern int fdat_801edb3c; /* FDAT_332.BIN: src/maps/332_hostile_rock_cavern/map.c */

@@ -12,7 +12,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/model_slots.h>
+#include <game/model/model_slots.h>
 
 /* A transformed vertex: its screen XY, then the depth and depth-cue values
  * the face loops average. Faces index vertices by byte offset. */
@@ -86,7 +86,7 @@ typedef struct {
 } StFade;
 
 /* One 40-byte model part: its primitive offset and per-kind counts (the
- * records st/mesh.h's MeshHeader views from 12 bytes earlier). */
+ * records game/model/mesh.h's MeshHeader views from 12 bytes earlier). */
 typedef struct {
     u32 unk0;
     u32 offset;
@@ -117,7 +117,7 @@ typedef struct StAnimSlot {
 
 /* One skeletal-animation slot (src/game/anim/anim_set.c): its model file, the
  * clip block it has run up to and the node buffer it allocated (node,
- * record and sub-record arrays and the node list, types in st/anim.h). */
+ * record and sub-record arrays and the node list, types in game/anim/anim.h). */
 typedef struct StAnimSet {
     s16 state;           /* 0x00: state; bit 3 is set on every slot */
     u16 model_id;        /* 0x02: model file id, 0xffff when unset */
@@ -209,7 +209,7 @@ typedef struct {
     s32 unk1EDF0;
     s32 draw_collision;
     int tint_level;      /* 0x1edf8: the mesh renderers' tint strength */
-    u8 render_mode;      /* 0x1edfc: MESH_* bits (st/mesh.h) */
+    u8 render_mode;      /* 0x1edfc: MESH_* bits (game/model/mesh.h) */
     u8 selected_light;
     u8 light_blend;
     u8 unk1EDFF;
@@ -283,7 +283,7 @@ void gfx_end_frame(void);
 void gfx_set_camera(VECTOR *pos, SVECTOR *rot);
 
 /* src/game/model/mesh.c: model and area geometry helpers (the FT3 tint pair is
- * declared with the other renderers' in st/mesh.h) */
+ * declared with the other renderers' in game/model/mesh.h) */
 void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
 void func_80017c5c(u16 index, void *p);
 void world_set_area_geometry(u16 index, void *p);

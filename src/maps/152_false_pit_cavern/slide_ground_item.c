@@ -7,10 +7,10 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/anim.h>
-#include <st/vis.h>
-#include <st/hud.h>
-#include <st/fdat.h>
+#include <game/anim/anim.h>
+#include <game/world/vis.h>
+#include <game/ui/hud.h>
+#include <maps/fdat.h>
 
 /* Slides table C item 11 by 0x1e0 along x, 24 a frame while its model is
  * loaded. */

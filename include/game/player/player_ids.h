@@ -1,6 +1,6 @@
 /*
  * ST.EXE player states and status bits (viewer.state, viewer.status_flags,
- * st/data.h).
+ * game/core/data.h).
  */
 #ifndef ST_PLAYER_IDS_H
 #define ST_PLAYER_IDS_H

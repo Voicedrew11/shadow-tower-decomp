@@ -6,17 +6,17 @@
  *
  * The renderers keep their working state in the scratchpad at 0x1f800000:
  * every access is an absolute `lui $s0, 0x1f80` base with no relocation, so
- * the source spells the fixed address (ScratchPad, st/scratch.h, which
+ * the source spells the fixed address (ScratchPad, game/core/scratch.h, which
  * includes this header for MeshHeader).
  */
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/gfx.h>
-#include <st/anim.h>
+#include <game/gfx/gfx.h>
+#include <game/anim/anim.h>
 
-/* MeshVertex, the transformed vertex: st/gfx.h. */
+/* MeshVertex, the transformed vertex: game/gfx/gfx.h. */
 
 /*
  * Face records. Vertex (i*) and normal (n*) fields are byte offsets into the
@@ -149,7 +149,7 @@ void world_draw(void);
 
 /*
  * The model renderers (src/game/model/model_draw.c). A model block (a
- * world_state.model_files slot) is a StAnimFile (st/anim.h): its part data is
+ * world_state.model_files slot) is a StAnimFile (game/anim/anim.h): its part data is
  * at the offset `model`; node_count selects which of anim_prepare /
  * anim_prepare_any prepares it.
  */

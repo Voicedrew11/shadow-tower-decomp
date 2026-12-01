@@ -12,10 +12,10 @@
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/gfx.h>
-#include <st/effect_kinds.h>
+#include <game/gfx/gfx.h>
+#include <game/effect/effect_kinds.h>
 
-struct Creature; /* st/vis.h */
+struct Creature; /* game/world/vis.h */
 
 /* One 24-byte effect definition (viewer.magic_defs points at the ones the
  * hands cast). */

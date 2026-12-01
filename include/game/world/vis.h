@@ -5,15 +5,15 @@
  * ST.EXE visible-set lists (band 0x8001c100..0x8001cb88, WIP). All objects
  * here are unresolved .bss globals; only the members these functions touch
  * are named, as unkXXX until their meaning is proven. The viewer and the
- * area state are shared with other modules (st/data.h); the scratchpad is
- * st/scratch.h.
+ * area state are shared with other modules (game/core/data.h); the scratchpad is
+ * game/core/scratch.h.
  */
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/data.h>
-#include <st/scratch.h>
-#include <st/world_ids.h>
-#include <st/item_ids.h>
+#include <game/core/data.h>
+#include <game/core/scratch.h>
+#include <game/world/world_ids.h>
+#include <game/item/item_ids.h>
 
 /* 0x801b5948: the source id list vis_collect_sources fills and the visible id
  * list vis_build_visible builds from it; vis_record_is_visible/vis_id_is_visible search the
@@ -708,14 +708,15 @@ void creatures_bind_previous_zone(void);
 void creature_types_link_scripts(void);
 void creatures_load(CreatureFileEntry *src);
 
-/* src/game/object/object_init.c (objects_clear: st/funcs.h) */
+/* src/game/object/object_init.c (objects_clear: game/core/funcs.h) */
 void object_reset(AreaObject *e);
 void ground_item_set_hidden(int index, int mode);
 
 /* src/game/object/object_load.c */
 void objects_load(u8 *src);
 
-/* src/game/object/object.c (player_in_cell_rect, player_in_centred_rect, fade_run_frames: st/funcs.h) */
+/* src/game/object/object.c (player_in_cell_rect, player_in_centred_rect,
+ * fade_run_frames: game/core/funcs.h) */
 int object_find_usable(int i, CollisionState *req);
 void object_start_kind(AreaObject *e, int kind);
 AreaObject *object_alloc(int start, int n, int now);
@@ -749,7 +750,8 @@ typedef struct {
     u16 block;
 } GroundItemFileEntry;
 
-/* src/game/item/ground_item.c (ground_items_clear: st/funcs.h; item_model_slots_clear: st/area.h) */
+/* src/game/item/ground_item.c (ground_items_clear: game/core/funcs.h;
+ * item_model_slots_clear: game/area/area.h) */
 void ground_items_load(GroundItemFileEntry *src);
 void player_warp(StWarp *to, int keep);
 void player_warp_to_save_point(void);

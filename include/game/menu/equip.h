@@ -3,8 +3,8 @@
  * state block and functions. Field names stay address-derived until
  * behaviour is proven.
  */
-#ifndef ST_EQUIP_MENU_H
-#define ST_EQUIP_MENU_H
+#ifndef ST_EQUIP_H
+#define ST_EQUIP_H
 
 #include <kf/lib/types.h>
 #include <sys/types.h>

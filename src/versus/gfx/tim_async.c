@@ -12,9 +12,9 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBCD.H>
-#include <vs/data.h>
-#include <vs/funcs.h>
-#include <vs/buffer.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
+#include <versus/core/buffer.h>
 
 ADDRESS(0x8001ca10, 0x8)
 void func_8001ca10(void)

@@ -9,8 +9,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/menu.h>
-#include <vs/funcs.h>
+#include <versus/menu/menu.h>
+#include <versus/core/funcs.h>
 
 ADDRESS(0x80020384, 0x9c)
 void card_draw_transfer(void)

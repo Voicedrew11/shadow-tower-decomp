@@ -1,6 +1,6 @@
 /*
  * VS.EXE effect pool. The definition and effect records are ST.EXE's
- * (st/effect.h); VS's pool at 0x801ce698 holds 96 definitions (ST: 176)
+ * (game/effect/effect.h); VS's pool at 0x801ce698 holds 96 definitions (ST: 176)
  * before the same 128 effects and the interpreter's current ones.
  */
 #ifndef VS_EFFECT_H
@@ -10,7 +10,7 @@
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/effect.h>
+#include <game/effect/effect.h>
 
 typedef struct {
     StEffectDef defs[96];
@@ -31,7 +31,7 @@ StEffect *effect_alloc(void);
 void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos);
 /* VS's effect attack (ST effect_attack's place; src/versus/effect/effect_hit.c) */
 int effect_reaches_opponent(int arg0, u_long height);
-/* src/units/vs/effect_spawn_run.c: spawns an effect for fighter n's attack
+/* src/versus/effect/effect_spawn.c: spawns an effect for fighter n's attack
  * (ST.EXE's effect_spawn); the StEffect or NULL */
 StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...);
 /* src/versus/effect/effect_update.c: the per-kind effect update (ST effect_update's place) */

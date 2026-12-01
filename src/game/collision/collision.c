@@ -10,9 +10,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <INLINE_C.H>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/world/vis.h>
 
 #define DOT(a, b) ((a).vx * (b).vx + (a).vy * (b).vy + (a).vz * (b).vz)
 /* The edge cross products' sign along the vertical axis. */

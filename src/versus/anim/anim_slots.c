@@ -9,14 +9,14 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/memory.h>
-#include <st/gfx.h>
-#include <st/mesh.h>
-#include <st/scratch.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/scratch.h>
-#include <vs/funcs.h>
+#include <game/core/memory.h>
+#include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
+#include <game/core/scratch.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/scratch.h>
+#include <versus/core/funcs.h>
 #include <MALLOC.H>
 
 /* The file's mesh model and part headers. */

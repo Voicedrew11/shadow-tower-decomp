@@ -14,13 +14,13 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBCD.H>
-#include <st/archives.h>
-#include <st/cd_requests.h>
+#include <game/cd/archives.h>
+#include <game/cd/cd_requests.h>
 
 #define ST_CD_REQUESTS 48
 /* Archive table slots: the 0x24 bytes after the nine tables ST opens are
  * three more 12-byte tables that nothing touches, ending at loading_file,
- * as VS.EXE's port of this block has 12 (VS_ARCHIVES, vs/data.h). */
+ * as VS.EXE's port of this block has 12 (VS_ARCHIVES, versus/core/data.h). */
 #define ST_ARCHIVES 12
 
 /* The request's eight-byte image/bank payload. */

@@ -9,17 +9,17 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/cd.h>
-#include <st/gfx.h>
-#include <st/area.h>
-#include <st/light.h>
-#include <st/player.h>
-#include <st/effect.h>
-#include <st/funcs.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/area/area.h>
+#include <game/world/lighting.h>
+#include <game/player/player.h>
+#include <game/effect/effect.h>
+#include <game/core/funcs.h>
+#include <game/world/vis.h>
 #include <kf/lib/null.h>
-#include <st/menu.h>
+#include <game/menu/menu.h>
 #include <INLINE_C.H>
 
 /* Frees every table C entry and clears the group counts and id bits. */

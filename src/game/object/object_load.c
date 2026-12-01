@@ -6,10 +6,10 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/cd.h>
-#include <st/data.h>
-#include <st/memory.h>
-#include <st/vis.h>
+#include <game/cd/cd.h>
+#include <game/core/data.h>
+#include <game/core/memory.h>
+#include <game/world/vis.h>
 
 /* Each entry takes its record, position and parameters from the file; the
  * record's kind (byte 0) sets its state, unknown kinds go to the area's

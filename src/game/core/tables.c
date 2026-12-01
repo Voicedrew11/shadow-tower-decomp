@@ -11,11 +11,11 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/area.h>
-#include <st/anim.h>
-#include <st/vis.h>
-#include <st/xa.h>
+#include <game/core/data.h>
+#include <game/area/area.h>
+#include <game/anim/anim.h>
+#include <game/world/vis.h>
+#include <game/sound/xa.h>
 
 /* The default area handlers: every slot is the empty handler. */
 DATA(0x8008038c, 0x80, ".data")

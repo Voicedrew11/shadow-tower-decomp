@@ -9,9 +9,9 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #define VS_PICKED_PAIR
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/core/funcs.h>
 
 /*
  * Starts a frame and draws, in 3-set mode (round_count == 3), the six

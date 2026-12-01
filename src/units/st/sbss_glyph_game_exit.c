@@ -15,9 +15,9 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/data.h>
-#include <st/menu.h>
-#include <st/text.h>
+#include <game/core/data.h>
+#include <game/menu/menu.h>
+#include <game/ui/text.h>
 
 DATA(0x800881a0, 0x2, ".sbss")
 u16 text_scroll_list;

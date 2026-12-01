@@ -10,9 +10,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/card.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/save/card.h>
 
 /* card_draw_file_list's fighter picture table (the module's constant pool) and
  * its two RECT initializers (8 bytes each, so .sdata under -G8). */

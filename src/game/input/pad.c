@@ -8,10 +8,10 @@
 #include <sys/types.h>
 #include <LIBETC.H>
 #include <LIBPAD.H>
-#include <st/data.h>
-#include <st/pad.h>
-#include <st/funcs.h>
-#include <st/player.h>
+#include <game/core/data.h>
+#include <game/input/pad.h>
+#include <game/core/funcs.h>
+#include <game/player/player.h>
 
 ADDRESS(0x8005738c, 0x30)
 void pad_update_action_mask(void)

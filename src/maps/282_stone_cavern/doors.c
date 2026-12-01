@@ -7,12 +7,12 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/xa.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 void map_talk_then_open_door(int id);
 void map_open_door_then_play_script(void);

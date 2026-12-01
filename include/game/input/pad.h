@@ -2,7 +2,7 @@
  * ST.EXE controller (LIBPAD direct connection) state and the functions that
  * read it (src/game/input/pad.c). Field names stay address-derived until their
  * behaviour is proven; the state, the vibration bytes and the button masks
- * live in pad_state (st/data.h).
+ * live in pad_state (game/core/data.h).
  */
 #ifndef ST_PAD_H
 #define ST_PAD_H

@@ -8,14 +8,14 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/data.h>
-#include <st/funcs.h>
-#include <st/sound.h>
-#include <st/card.h>
-#include <st/menu.h>
-#include <st/player.h>
-#include <st/item.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/core/funcs.h>
+#include <game/sound/sound.h>
+#include <game/save/card.h>
+#include <game/menu/menu.h>
+#include <game/player/player.h>
+#include <game/item/item.h>
+#include <game/world/vis.h>
 
 /* The use result: whether the item was used (1) or not (2), a member of
  * the save-game state block. */

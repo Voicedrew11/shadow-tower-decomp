@@ -12,16 +12,16 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/effect.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/effect.h>
+#include <game/effect/effect.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
 #include <LIBGPU.H>
-#include <vs/funcs.h>
+#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
-#include <st/mesh.h>
-#include <vs/scratch.h>
+#include <game/model/mesh.h>
+#include <versus/core/scratch.h>
 
 /* The module's constants, then its switch tables. */
 RODATA(0x800118c4, 0x670)

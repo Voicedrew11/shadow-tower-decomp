@@ -23,7 +23,7 @@ typedef struct {
     s16 z;
 } StPlacement;
 
-/* placements_expand fills placement_objects.objects (PlacedObject, st/gfx.h). */
+/* placements_expand fills placement_objects.objects (PlacedObject, game/gfx/gfx.h). */
 
 /* A TIM file header: its id word and its flags (8: a CLUT block follows). */
 typedef struct {

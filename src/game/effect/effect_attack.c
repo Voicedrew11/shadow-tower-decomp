@@ -7,11 +7,11 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/effect.h>
-#include <st/funcs.h>
-#include <st/player.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/effect/effect.h>
+#include <game/core/funcs.h>
+#include <game/player/player.h>
+#include <game/world/vis.h>
 
 /* Entry e attacks with effect kind `kind` from pos. */
 ADDRESS(0x8004cee8, 0x874)

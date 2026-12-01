@@ -13,8 +13,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/gfx.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
 
 /* Unreferenced (layout evidence only): the 0x3e0 bytes before common_anim_pack. */
 DATA(0x8009aca8, 0x3e0, ".bss")

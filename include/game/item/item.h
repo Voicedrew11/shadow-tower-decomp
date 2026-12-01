@@ -8,13 +8,13 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/vis.h>
+#include <game/world/vis.h>
 
 AreaObject *creature_alloc_object(Creature *e, int id);
 int item_is_held(int id);
 int item_take(int id);
 int item_add(int id);
-/* player_examine is declared in st/player.h. */
+/* player_examine is declared in game/player/player.h. */
 /* Uses item `id`, leaving the result in game_progress.item_use_result (src/game/item/item_use.c;
  * src/game/menu/use_item.c's item page calls it). */
 void item_use(int id);

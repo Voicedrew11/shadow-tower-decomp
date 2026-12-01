@@ -13,8 +13,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/gfx.h>
-#include <st/mesh.h>
+#include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
 
 /* A word counter in the mesh phase, or two halfword parameters in the
  * world phase (240 at 0x90 and 320 at 0x92). */
@@ -122,7 +122,8 @@ typedef struct {
     s32 part_shift;      /* 0x20c: halvings part_offset needed to fit 16 bits */
     u8 unk210[0x34];     /* 0x210 */
     u32 unk244[0x26];    /* 0x244: object passes clear 4..75 words (another phase) */
-    u8 unk2DC[0xb8];     /* 0x2dc: the menu screens' fields in their phase (MenuScratch, st/menu.h) */
+    u8 unk2DC[0xb8];     /* 0x2dc: the menu screens' fields in their phase
+                          * (MenuScratch, game/menu/menu.h) */
     StLight *model_light; /* 0x394: lighting environment lighting_load_gte blends toward */
     u8 unk398[0x2c];     /* 0x398 */
     StLight *light;      /* 0x3c4: the world renderers' lighting environment */

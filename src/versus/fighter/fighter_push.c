@@ -5,8 +5,8 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <vs/data.h>
-#include <vs/buffer.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
 
 /* Moves the two fighters apart along the line between them until their hit
  * radii no longer overlap; returns 1 when they did. */

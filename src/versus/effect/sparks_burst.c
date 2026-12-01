@@ -6,8 +6,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
 
 /*
  * Starts up to 200 free particles at fighter n's hit radius on the side

@@ -7,11 +7,11 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/funcs.h>
-#include <st/data.h>
-#include <st/menu.h>
-#include <st/anim.h>
+#include <game/world/vis.h>
+#include <game/core/funcs.h>
+#include <game/core/data.h>
+#include <game/menu/menu.h>
+#include <game/anim/anim.h>
 
 /* Moves the entry to the cell of record home_block, offset by home_offset_x..home_offset_z. */
 ADDRESS(0x8004ac38, 0x64)

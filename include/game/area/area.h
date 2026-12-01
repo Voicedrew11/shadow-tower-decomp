@@ -1,6 +1,6 @@
 /*
  * ST.EXE area loading (src/game/area/area_load.c): the area request in area_state
- * (st/data.h), its load state machine and the CD callbacks it queues.
+ * (game/core/data.h), its load state machine and the CD callbacks it queues.
  * Address-derived names stay until behaviour is proven.
  */
 #ifndef ST_AREA_H
@@ -8,7 +8,7 @@
 
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/cd.h>
+#include <game/cd/cd.h>
 
 /* 0x800881dc: set to the overlay area start next to overlay_area_hooks; the area
  * module addresses it as an extern with lui, not $gp, and as an aggregate:
@@ -56,7 +56,7 @@ void image_stream_update(void);
  * data, WIP owner; src/game/area/area_load.c). */
 extern AreaHooks area_hooks_default;
 
-/* src/game/area/area_load.c (also declared in st/player.h) */
+/* src/game/area/area_load.c (also declared in game/player/player.h) */
 #ifndef ST_AREA_REQUEST_LOAD_OLD_STYLE /* one caller has no prototype in scope */
 KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
                    u8 f5);

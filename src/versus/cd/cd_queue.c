@@ -12,9 +12,9 @@
 #include <LIBGPU.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
-#include <st/cd.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/cd/cd.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 
 /* The frame wait (ST.EXE's cd_wait_frame also steps sound, images and the
  * loading display). */

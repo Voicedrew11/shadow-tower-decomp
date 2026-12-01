@@ -11,9 +11,9 @@
 #include <MALLOC.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
-#include <st/cd.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/cd/cd.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 
 ADDRESS(0x8002e5e4, 0x4c)
 void loading_screen_step(void)

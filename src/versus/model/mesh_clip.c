@@ -7,7 +7,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <INLINE_C.H>
-#include <vs/scratch.h>
+#include <versus/core/scratch.h>
 
 ADDRESS(0x80025878, 0x14)
 u_char *func_80025878(u16 offset)

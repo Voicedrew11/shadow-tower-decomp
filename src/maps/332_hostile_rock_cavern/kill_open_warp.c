@@ -8,14 +8,14 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/anim.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/light.h>
-#include <st/xa.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/anim/anim.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <game/world/lighting.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 /* The unused `rot` (the sibling scenes' SVECTOR for player_glide_to_pose)
  * is retail's never-accessed sp+16..23: a 40-byte frame with the four

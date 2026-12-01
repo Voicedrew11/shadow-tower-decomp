@@ -8,8 +8,8 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/vis.h>
-#include <st/funcs.h>
+#include <game/world/vis.h>
+#include <game/core/funcs.h>
 
 /* Plays sound `sound` at the entry's position when the area has it. */
 ADDRESS(0x8004ed54, 0x54)

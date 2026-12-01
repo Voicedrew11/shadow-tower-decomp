@@ -1,6 +1,6 @@
 /*
  * VS.EXE fighter states and animation slots (VsFighter.state,
- * VsFighterData.anims and .sounds, vs/data.h).
+ * VsFighterData.anims and .sounds, versus/core/data.h).
  *
  * Evidence: fighter_update (src/versus/fighter/fighter_control.c) runs the state
  * machine: triangle starts the combo (anims[2]), circle and cross chain it

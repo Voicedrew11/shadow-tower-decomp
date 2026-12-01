@@ -1,5 +1,5 @@
 /*
- * ST.EXE effect kinds the player casts (StEffect.kind, st/effect.h): an
+ * ST.EXE effect kinds the player casts (StEffect.kind, game/effect/effect.h): an
  * effect kind is also its effects.defs index. A magic slot
  * (EQUIP_SLOT_RIGHT_MAGIC, EQUIP_SLOT_LEFT_MAGIC) holds the kind it casts
  * (player_load_magic, player_cast_magic, player_fire_magic_shot), and the

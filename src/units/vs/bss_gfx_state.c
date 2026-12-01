@@ -9,9 +9,9 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/data.h>
-#include <vs/sound.h>
-#include <vs/menu.h>
+#include <versus/core/data.h>
+#include <versus/sound/sound.h>
+#include <versus/menu/menu.h>
 
 DATA(0x801624b8, 0x18, ".bss")
 VsLineup lineups[2];

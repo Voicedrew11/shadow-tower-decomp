@@ -10,7 +10,7 @@
 #include <LIBGPU.H>
 #include <LIBETC.H>
 #include <INLINE_C.H>
-#include <vs/data.h>
+#include <versus/core/data.h>
 #include <LIBSN.H>
 
 /* Reads `size` bytes of host file `name` into `buf` (PC file server). */

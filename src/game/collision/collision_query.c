@@ -6,9 +6,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/data.h>
-#include <st/vis.h>
-#include <st/funcs.h>
+#include <game/core/data.h>
+#include <game/world/vis.h>
+#include <game/core/funcs.h>
 
 /*
  * Records the source the request resolved to (the viewer, table A entry

@@ -12,8 +12,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/equip_menu.h>
+#include <game/core/data.h>
+#include <game/menu/equip.h>
 
 DATA(0x801d91c0, 0x4000, ".bss")
 u8 sound_buffers_equipment[4][0x1000];

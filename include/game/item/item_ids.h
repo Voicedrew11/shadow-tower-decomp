@@ -1,5 +1,5 @@
 /*
- * ST.EXE item ids (ItemType, GroundItem.item, inventory.counts, st/vis.h)
+ * ST.EXE item ids (ItemType, GroundItem.item, inventory.counts, game/world/vis.h)
  * the code tests by number. Named after STAT.T member 3, the item names;
  * only ids whose own behaviour the code shows are listed.
  */

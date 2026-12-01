@@ -1,6 +1,6 @@
 /*
- * The 21 equipment slots of viewer.equipment (st/data.h), the save image's
- * copy (StSaveData.versus.equipment, st/save.h) and VS.EXE's copy of a save.
+ * The 21 equipment slots of viewer.equipment (game/core/data.h), the save image's
+ * copy (StSaveData.versus.equipment, game/save/save.h) and VS.EXE's copy of a save.
  *
  * Evidence: the equip screen's slot list (menu_equip_draw_slots,
  * src/game/menu/equip_draw.c) draws row n with STAT.T member 0 message

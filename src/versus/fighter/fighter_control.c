@@ -9,12 +9,12 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/effect.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/effect.h>
-#include <vs/pad.h>
-#include <vs/funcs.h>
+#include <game/effect/effect.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
+#include <versus/core/pad.h>
+#include <versus/core/funcs.h>
 
 /* The buttons the moves test (0x10 forward, 0x40 back). */
 DATA(0x800633a8, 0x4, ".sbss")

@@ -1,6 +1,6 @@
 /*
- * Controller buttons as ST.EXE and VS.EXE decode them (pad_state, st/data.h;
- * vs_pad_state, vs/pad.h): the receive buffer's button halfword inverted, one
+ * Controller buttons as ST.EXE and VS.EXE decode them (pad_state, game/core/data.h;
+ * vs_pad_state, versus/core/pad.h): the receive buffer's button halfword inverted, one
  * bit per button in the controller's own order. These are not LIBETC.H's
  * PADLup.. bits, which use PadRead()'s layout.
  *

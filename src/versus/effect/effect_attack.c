@@ -8,12 +8,12 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/effect.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/effect.h>
-#include <vs/pad.h>
-#include <vs/funcs.h>
+#include <game/effect/effect.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
+#include <versus/core/pad.h>
+#include <versus/core/funcs.h>
 
 void effect_random_offset(SVECTOR *offset, VECTOR *out, VECTOR *pos, short dy, short height);
 void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base);

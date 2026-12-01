@@ -5,9 +5,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/core/funcs.h>
 
 /*
  * Fighter n's hit test against the opponent: within reach plus the

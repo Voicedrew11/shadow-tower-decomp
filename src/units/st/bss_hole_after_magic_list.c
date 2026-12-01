@@ -11,10 +11,10 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/equip_menu.h>
-#include <st/idgrid.h>
-#include <st/menu.h>
+#include <game/core/data.h>
+#include <game/menu/equip.h>
+#include <game/menu/arrange_list.h>
+#include <game/menu/menu.h>
 
 /* Unreferenced (layout evidence only). */
 DATA(0x801e0d20, 0x8, ".bss")

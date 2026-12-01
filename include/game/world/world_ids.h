@@ -1,5 +1,5 @@
 /*
- * ST.EXE world entry states and kinds (st/vis.h): creatures (table A),
+ * ST.EXE world entry states and kinds (game/world/vis.h): creatures (table A),
  * area objects (table B) and ground items (table C), as their update
  * functions step them. Values not listed stay numeric where the code does
  * not show their meaning.

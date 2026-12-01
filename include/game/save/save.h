@@ -10,8 +10,8 @@
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/menu.h>
-#include <st/equip_slots.h>
+#include <game/menu/menu.h>
+#include <game/player/equip_slots.h>
 
 /* One table C slot (entries[32..63]) as saved. */
 typedef struct {
@@ -48,7 +48,7 @@ typedef struct {
     u8 items_lost[0x13c];  /* 0x014: game_progress.vs_items_lost: items lost in a versus match */
     u8 inventory_counts[0x13c]; /* 0x150: the Inventory.counts bytes */
     u32 placed_bits[10]; /* 0x28c: vis_table_c.placed_bits */
-    u16 equipment[21];   /* 0x2b4: the 21 equipment slots (st/equip_slots.h) */
+    u16 equipment[21];   /* 0x2b4: the 21 equipment slots (game/player/equip_slots.h) */
     u8 unk2DE[2];
     s32 lineup[3];       /* 0x2e0: game_progress.vs_lineup: the VS team (VsLineup.slot, card_screen_run) */
     u8 item_durability[314]; /* 0x2ec: each ItemType's durability */

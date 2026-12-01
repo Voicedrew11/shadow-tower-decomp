@@ -11,13 +11,14 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBCD.H>
-#include <st/memory.h>
-#include <st/gfx.h>
-#include <st/equip_slots.h>
-#include <st/pad_buttons.h>
-#include <st/player_ids.h>
+#include <game/core/memory.h>
+#include <game/gfx/gfx.h>
+#include <game/player/equip_slots.h>
+#include <game/input/pad_buttons.h>
+#include <game/player/player_ids.h>
 
-/* Tags of objects other headers define (st/vis.h, st/anim.h, st/effect.h). */
+/* Tags of objects other headers define (game/world/vis.h, game/anim/anim.h,
+ * game/effect/effect.h). */
 struct MapBlock;
 struct StAnimFile;
 struct StEffectDef;
@@ -173,7 +174,7 @@ typedef struct {
     u8 unk15F;
     SVECTOR shot_offsets[2]; /* 0x160: player_get_launch_vector's offsets per slot */
     struct MapBlock *prev_block_record; /* 0x170: block_record before the last move (player_update_motion) */
-    struct MapBlock *block_record; /* 0x174: the MapBlock the viewer stands in (st/vis.h) */
+    struct MapBlock *block_record; /* 0x174: the MapBlock the viewer stands in (game/world/vis.h) */
     s16 block;
     s16 death_pitch_step;
     s16 unk17C;
@@ -311,7 +312,7 @@ extern Viewer viewer;
  * compared with.
  */
 /* The current area's handlers (area_state.hooks): 32 slots, the handler
- * table an overlay starts with after its id (FdatHeader.hooks, st/fdat.h);
+ * table an overlay starts with after its id (FdatHeader.hooks, maps/fdat.h);
  * called without arguments unless noted. area_state.hooks is set only by
  * the area loader area_load_update: to area_hooks_default (every slot
  * area_hook_none) while an area loads, then to the loaded overlay's table

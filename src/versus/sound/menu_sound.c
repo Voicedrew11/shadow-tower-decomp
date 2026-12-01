@@ -5,7 +5,7 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBSND.H>
-#include <vs/sound.h>
+#include <versus/sound/sound.h>
 
 ADDRESS(0x8001c8b8, 0x40)
 void play_cursor_sound(void)

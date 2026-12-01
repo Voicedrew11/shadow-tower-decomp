@@ -2,7 +2,7 @@
  * ST.EXE pause menu entry and loop (src/game/menu/menu_main.c) and the
  * equipment pictures and attribute totals of the status screens
  * (src/game/menu/equip_pictures.c, src/game/player/player_stats.c), WIP
- * modules. The scratchpad they use is st/menu.h's MenuScratch.
+ * modules. The scratchpad they use is game/menu/menu.h's MenuScratch.
  */
 #ifndef ST_MENU_MAIN_H
 #define ST_MENU_MAIN_H

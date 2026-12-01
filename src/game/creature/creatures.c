@@ -9,13 +9,13 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/memory.h>
-#include <st/menu.h>
-#include <st/anim.h>
-#include <st/player.h>
-#include <st/funcs.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/core/memory.h>
+#include <game/menu/menu.h>
+#include <game/anim/anim.h>
+#include <game/player/player.h>
+#include <game/core/funcs.h>
+#include <game/world/vis.h>
 
 /* Takes `power` damage (times three for a critical hit), doubled by luck or
  * kind 2; on death starts the record's 'P' script, on a heavy hit its '@'

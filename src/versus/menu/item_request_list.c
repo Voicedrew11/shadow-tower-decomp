@@ -9,10 +9,10 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/card.h>
-#include <vs/menu.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/save/card.h>
+#include <versus/menu/menu.h>
+#include <versus/core/funcs.h>
 
 /*
  * The item list page: the cursor bar, the scroll arrows and thumb, the

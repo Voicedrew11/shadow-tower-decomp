@@ -5,9 +5,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/scratch.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/core/scratch.h>
 
 
 /*

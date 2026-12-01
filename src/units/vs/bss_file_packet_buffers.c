@@ -10,10 +10,10 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/data.h>
-#include <vs/main.h>
-#include <vs/card.h>
-#include <vs/pad.h>
+#include <versus/core/data.h>
+#include <versus/core/main.h>
+#include <versus/save/card.h>
+#include <versus/core/pad.h>
 
 DATA(0x80117708, 0x4e20, ".bss")
 u_long arena_model_0[0x4e20 / 4];

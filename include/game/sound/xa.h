@@ -7,7 +7,7 @@
 
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/vis.h>
+#include <game/world/vis.h>
 
 /*
  * The XA stream lengths in units of two sectors (xa_stream_finished

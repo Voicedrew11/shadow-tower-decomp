@@ -14,9 +14,9 @@
 #include <LIBGPU.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
-#include <st/cd.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/cd/cd.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 
 /* unk1 of the current request: the step its read is at. */
 #define STEP_SEEK 0

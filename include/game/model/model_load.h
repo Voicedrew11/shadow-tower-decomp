@@ -2,13 +2,13 @@
  * ST.EXE archive member loaders, their completion callbacks and the sound
  * bank slots (src/game/model/model_load.c).
  */
-#ifndef ST_BANK_H
-#define ST_BANK_H
+#ifndef ST_MODEL_LOAD_H
+#define ST_MODEL_LOAD_H
 
 #include <kf/lib/types.h>
 #include <sys/types.h>
 
-struct StAnimFile; /* st/anim.h */
+struct StAnimFile; /* game/anim/anim.h */
 
 u16 object_model_slot(u16 id);
 /* CD read callbacks: each gets the heap block the member was read into. */

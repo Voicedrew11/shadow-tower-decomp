@@ -2,7 +2,7 @@
  * ST.EXE menu screens (src/game/menu/*_draw.c, src/game/save/card_screen_draw.c): the scratchpad
  * layout they use, the message table they draw from and their functions. The screens share
  * one scratchpad block at 0x1f800000 that differs from the renderer's
- * (st/scratch.h): screen state words at the start, the list fields around
+ * (game/core/scratch.h): screen state words at the start, the list fields around
  * +0x1f4, the input and layout fields at +0x2dc and the drawing records
  * from +0x300. Field names stay address-derived until behaviour is proven.
  */
@@ -15,8 +15,8 @@
 #include <LIBCD.H>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/text.h>
-#include <st/menu_ids.h>
+#include <game/ui/text.h>
+#include <game/menu/menu_ids.h>
 
 /*
  * The message table: byte offsets of each message from text, then the
@@ -163,7 +163,7 @@ typedef struct {
 
 #define MENU_CARD_SCRATCH ((MenuCardScratch *)0x1f800000)
 
-/* The viewer's 21 equipment slots (viewer.equipment, st/data.h) as one block:
+/* The viewer's 21 equipment slots (viewer.equipment, game/core/data.h) as one block:
  * the status screens copy it whole and index it through this view. */
 typedef struct {
     u16 ids[21];

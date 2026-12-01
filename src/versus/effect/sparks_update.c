@@ -7,7 +7,7 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <INLINE_C.H>
-#include <vs/data.h>
+#include <versus/core/data.h>
 
 /*
  * Moves every live particle (gravity 20 per frame; one reaching the

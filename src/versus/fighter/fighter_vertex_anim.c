@@ -9,12 +9,12 @@
 #include <LIBGPU.H>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
-#include <st/mesh.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/scratch.h>
-#include <vs/funcs.h>
+#include <game/model/mesh.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/core/scratch.h>
+#include <versus/core/funcs.h>
 
 /* The renderers' default NCCS colour (128, 128, 128). */
 u_long fighter_vertex_anim_rgb = 0x808080;

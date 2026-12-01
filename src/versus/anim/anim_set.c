@@ -13,20 +13,20 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/mesh.h>
-#include <vs/mesh.h>
+#include <game/model/mesh.h>
+#include <versus/model/mesh.h>
 #include <kf/lib/null.h>
 #include <MALLOC.H>
-#include <st/memory.h>
-#include <st/gfx.h>
-#include <st/scratch.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/core/memory.h>
+#include <game/gfx/gfx.h>
+#include <game/core/scratch.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 #include <INLINE_C.H>
-#include <vs/scratch.h>
+#include <versus/core/scratch.h>
 #include <GTEMAC.H>
-#include <vs/buffer.h>
+#include <versus/core/buffer.h>
 
 /* The file's mesh model, part headers and part vertex arrays. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)

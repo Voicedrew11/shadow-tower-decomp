@@ -1,8 +1,8 @@
 /*
  * VS.EXE's memory card screens: the card state they keep at the head of
- * the menu scratchpad block (vs/menu.h) and the two players' card file
- * headers and save records, which are ST.EXE's (CardHeader, st/card.h;
- * StSaveData, st/save.h). Only proven fields are spelled.
+ * the menu scratchpad block (versus/menu/menu.h) and the two players' card file
+ * headers and save records, which are ST.EXE's (CardHeader, game/save/card.h;
+ * StSaveData, game/save/save.h). Only proven fields are spelled.
  */
 #ifndef VS_CARD_H
 #define VS_CARD_H
@@ -10,9 +10,9 @@
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
-#include <st/equip_slots.h>
-#include <st/card.h>
-#include <st/save.h>
+#include <game/player/equip_slots.h>
+#include <game/save/card.h>
+#include <game/save/save.h>
 
 /* One save file listed on a card: its name and three header values. */
 typedef struct {
@@ -58,7 +58,7 @@ extern CardHeader save_headers[2];
  * value in a static buffer. */
 extern char *itoa(int value);
 
-/* src/units/vs/menu.c */
+/* src/versus/save/card.c */
 void card_check_player_save(int port);
 int card_write_blocks(int fd, int offset, u8 *buf, int size);
 
