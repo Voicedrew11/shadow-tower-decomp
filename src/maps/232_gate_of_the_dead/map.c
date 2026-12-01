@@ -1,7 +1,7 @@
 /*
  * FDAT_232.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through its
+ * creature_commands.c, creature_scenes.c), then its map handlers through its
  * own move picker. One object, because the picker's switch table is
  * 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -23,8 +23,6 @@
 #include <st/menu.h>
 #include <st/light.h>
 
-RODATA(0x801eb560, 0x24c)
-
 void map_restore_progress();
 void map_update_events();
 void map_pick_creature_move();
@@ -45,9 +43,9 @@ const FdatHeader fdat_header = {
     0x4f,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 /* Table A entry 32 beaten: 0 not yet, 1 this visit, 0xff (flag 28). */
 DATA(0x801edb94, 0x4, ".bss")
@@ -198,7 +196,7 @@ void map_pick_creature_move(void)
 void map_pick_creature_move(void);
 #define FDAT_PICK_MOVE map_pick_creature_move
 
-#include "../maps/common/creature_step_script.c"
+#include "../common/creature_step_script.c"
 
 /* In area 3, while flag 28 is clear, hands table A entry 32 to its exit once
  * its record's stream counter has reached 2. */

@@ -1,7 +1,7 @@
 /*
  * FDAT_272.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * palette blend. One object: the blend reads map_update_events's RECT
  * initializer (cc1 pools one copy of equal constants), the read-only run
  * is one pool, and the scene words are consecutive statics.
@@ -23,8 +23,6 @@
 #include <LIBGPU.H>
 #include <st/menu.h>
 #include <st/light.h>
-
-RODATA(0x801eb560, 0x27c)
 
 /* A palette word: two 15-bit colours and their mask bits. */
 typedef struct {
@@ -92,9 +90,9 @@ const FdatHeader fdat_header = {
     0x53,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 void map_fade_palette_row(void);
 

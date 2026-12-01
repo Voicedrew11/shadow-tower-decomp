@@ -1,7 +1,7 @@
 /*
  * FDAT_282.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -20,8 +20,6 @@
 #include <st/vis.h>
 #include <st/fdat.h>
 #include <st/menu.h>
-
-RODATA(0x801eb560, 0x24c)
 
 void map_update_events();
 void map_restore_progress();
@@ -43,9 +41,9 @@ const FdatHeader fdat_header = {
     0x54,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 void map_open_object_drop_item(void);
 
@@ -81,4 +79,4 @@ void map_restore_progress(void)
     game_progress.talk_counts[r->talk_id] = 3;
 }
 
-#include "../maps/common/creature_pick_move.c"
+#include "../common/creature_pick_move.c"

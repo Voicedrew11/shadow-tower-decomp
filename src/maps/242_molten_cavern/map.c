@@ -1,7 +1,7 @@
 /*
  * FDAT_242.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -22,8 +22,6 @@
 #include <LIBGPU.H>
 #include <st/menu.h>
 #include <st/light.h>
-
-RODATA(0x801eb560, 0x28c)
 
 /* Frames the texture animation has run (map_wind_down_texanims). */
 DATA(0x801ee0b0, 0x4, ".bss")
@@ -62,9 +60,9 @@ const FdatHeader fdat_header = {
     0x50,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 void map_wind_down_texanims(void);
 void map_move_texture_pages(void);
@@ -229,7 +227,7 @@ void map_use_item_advance_scene(short id)
     }
 }
 
-#include "../maps/common/creature_pick_move.c"
+#include "../common/creature_pick_move.c"
 
 /*
  * The step of the overlay's entries, like creature_step_script: entry record 0

@@ -1,7 +1,7 @@
 /*
  * FDAT_202.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -22,8 +22,6 @@
 #include <st/light.h>
 #include <st/menu.h>
 #include <LIBGPU.H>
-
-RODATA(0x801eb560, 0x24c)
 
 /* A word no handler touches; it keeps the scene word four bytes off the code. */
 DATA(0x801eda04, 0x4, ".bss")
@@ -51,9 +49,9 @@ const FdatHeader fdat_header = {
     0x4c,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 /* Sets up the area by door 33: once it is open, retires every table B entry
  * of records 0x29, 0x2b and 0x94; the lighting of area 20 unless flag 18 is
@@ -144,5 +142,5 @@ void map_update_switch_objects(void)
     }
 }
 
-#include "../maps/common/creature_pick_move.c"
-#include "../maps/common/creature_step_script.c"
+#include "../common/creature_pick_move.c"
+#include "../common/creature_step_script.c"

@@ -1,7 +1,7 @@
 /*
  * FDAT_402.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -20,8 +20,6 @@
 #include <st/vis.h>
 #include <st/fdat.h>
 
-RODATA(0x801eb560, 0x24c)
-
 const FdatHeader fdat_header = {
     0x37,
     {
@@ -37,9 +35,9 @@ const FdatHeader fdat_header = {
     0x6a,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
-#include "../maps/common/creature_pick_move.c"
-#include "../maps/common/creature_step_script.c"
+#include "../common/creature_pick_move.c"
+#include "../common/creature_step_script.c"

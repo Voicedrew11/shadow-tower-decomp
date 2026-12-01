@@ -1,7 +1,7 @@
 /*
  * FDAT_262.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through its
+ * creature_commands.c, creature_scenes.c), then its map handlers through its
  * own move picker. One object, because the picker's switch table is
  * 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -22,8 +22,6 @@
 #include <LIBGPU.H>
 #include <st/menu.h>
 #include <st/light.h>
-
-RODATA(0x801eb560, 0x24c)
 
 /* Entry 48: 0 asleep, 0xfd hit, 0xfe awake, 0xff gone (flags 29, 30). */
 DATA(0x801ee370, 0x4, ".bss")
@@ -70,9 +68,9 @@ const FdatHeader fdat_header = {
     0x52,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 void map_hand_over_item(void);
 void map_slide_ground_item(int which);

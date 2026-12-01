@@ -1,7 +1,7 @@
 /*
  * FDAT_382.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through its
+ * creature_commands.c, creature_scenes.c), then its map handlers through its
  * own move picker. One object, because the picker's switch table is
  * 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -22,8 +22,6 @@
 #include <LIBGPU.H>
 #include <st/menu.h>
 #include <st/light.h>
-
-RODATA(0x801eb560, 0x24c)
 
 /* 1 when entries 0..2 and 32 stand (flags 21..23). */
 DATA(0x801edafc, 0x4, ".bss")
@@ -58,9 +56,9 @@ const FdatHeader fdat_header = {
     0x5e,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 /* Sets up the area: with flags 21..23 all set entries 0..2 and 32 stand
  * (scene word 1), else they wait; flag 24 and record 1's stream counter

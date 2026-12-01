@@ -1,7 +1,7 @@
 /*
  * FDAT_302.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -25,8 +25,6 @@
 #include <st/effect.h>
 #include <st/pad.h>
 #include <st/bank.h>
-
-RODATA(0x801eb560, 0x24c)
 
 /* 1 while table B entries 1..6 are all open (flags 16, 18, 20, 24, 27,
  * 28). */
@@ -73,9 +71,9 @@ const FdatHeader fdat_header = {
     0x56,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 void map_shift_player_and_creatures(int which);
 void map_warp_player(void);
@@ -221,7 +219,7 @@ void map_update_events(void)
     }
 }
 
-#include "../maps/common/creature_pick_move.c"
+#include "../common/creature_pick_move.c"
 
 /* The current entry's handler: the animation steps as creature_step_script does;
  * kind 0 at the end of entry 0's dying stage turns to its scripts 7 and 9

@@ -1,7 +1,7 @@
 /*
  * FDAT_212.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -24,8 +24,6 @@
 #include <st/light.h>
 #include <st/bank.h>
 
-RODATA(0x801eb560, 0x24c)
-
 void map_restore_progress();
 void map_update_events();
 void map_use_key_on_object();
@@ -45,9 +43,9 @@ const FdatHeader fdat_header = {
     0x4d,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 /* Set once key item 0x114 unlocks table B entry 46 (0x2e), which carries
  * table C item 28. */
@@ -187,8 +185,8 @@ void map_use_key_on_object(int event)
     }
 }
 
-#include "../maps/common/creature_pick_move.c"
-#include "../maps/common/creature_step_script.c"
+#include "../common/creature_pick_move.c"
+#include "../common/creature_step_script.c"
 
 /* Slides table C item 28 (`which` 0) or 29 0x200 along z (horizontal),
  * 24 a frame while its model is loaded. */

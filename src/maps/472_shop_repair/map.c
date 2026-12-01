@@ -1,7 +1,7 @@
 /*
  * FDAT_472.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), the scene reset it shares with the
+ * creature_commands.c, creature_scenes.c), the scene reset it shares with the
  * other three shop overlays (src/maps/common/map_enter_shop.c) and its
  * shopkeeper handlers. One object, so that its two scene words are consecutive
  * statics after the code.
@@ -23,8 +23,6 @@
 #include <LIBGPU.H>
 #include <st/menu.h>
 #include <st/light.h>
-
-RODATA(0x801eb560, 0x1cc)
 
 /* A word no handler touches; it keeps the scene words four bytes off the code. */
 DATA(0x801ed8c4, 0x4, ".bss")
@@ -57,11 +55,11 @@ const FdatHeader fdat_header = {
     0x67,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
-#include "../maps/common/map_enter_shop.c"
+#include "../common/map_enter_shop.c"
 
 void SsSetSerialVol(short s_num, short voll, short volr);
 void player_enter_frozen_state(void);

@@ -1,7 +1,7 @@
 /*
  * FDAT_332.BIN as one translation unit (WIP module): its handler table,
  * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * fdat_common.inc, fdat_common_b.inc), then its map handlers through the
+ * creature_commands.c, creature_scenes.c), then its map handlers through the
  * shared creature_pick_move. One object, because creature_pick_move's switch table
  * is 8-aligned after creature_run_script_command's in the same read-only run.
  */
@@ -23,8 +23,6 @@
 #include <st/menu.h>
 #include <st/light.h>
 
-RODATA(0x801eb560, 0x24c)
-
 void map_update_events();
 void map_restore_progress();
 void map_step_creature();
@@ -44,9 +42,9 @@ const FdatHeader fdat_header = {
     0x59,
 };
 
-#include "../maps/common/creature_actions.c"
-#include "../maps/common/creature_commands.c"
-#include "../maps/common/creature_scenes.c"
+#include "../common/creature_actions.c"
+#include "../common/creature_commands.c"
+#include "../common/creature_scenes.c"
 
 /* Once table A entry 33 dies (scene word 0): the lighting of six areas
  * changes, the entry comes back (flag 16) and entries 4 and 5, if active,
@@ -124,4 +122,4 @@ void map_restore_progress(void)
     }
 }
 
-#include "../maps/common/creature_pick_move.c"
+#include "../common/creature_pick_move.c"
