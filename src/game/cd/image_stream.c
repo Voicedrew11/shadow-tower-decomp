@@ -22,7 +22,7 @@ DATA(0x8008809c, 0x8, ".sdata")
 SVECTOR unit_vector_z = {0, 0, 4096, 0};
 
 ADDRESS(0x80045f90, 0x28)
-void image_stream_queue(int archive, int member, void (*done)())
+void image_stream_queue(int archive, int member, StCdDone done)
 {
     cd_queue_stream_member(archive, member, (u8 *)cd_file_buffer, done);
 }
@@ -106,7 +106,7 @@ void image_stream_update(void)
             DrawSync(0);
             request->status = 2;
             request->sectors_left = 0;
-            request->done(request);
+            ((void (*)(StCdRequest *))request->done)(request);
             cd_request_retire(request);
             return;
         }

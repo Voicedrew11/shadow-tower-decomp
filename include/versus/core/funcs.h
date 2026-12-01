@@ -18,7 +18,7 @@
 void cd_wait_frame(void);                 /* ST cd_wait_frame */
 void gfx_begin_frame(void);                 /* ST gfx_begin_frame */
 void gfx_end_frame(void);                 /* ST gfx_end_frame */
-StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, void (*done)()); /* ST cd_request_queue */
+StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done); /* ST cd_request_queue */
 int cd_archive_member_locate(int archive, int member, CdlLOC *loc); /* ST cd_archive_member_locate */
 void gfx_flip(void);                 /* ST gfx_flip */
 void gfx_draw_ot(void);                 /* ST gfx_draw_ot */

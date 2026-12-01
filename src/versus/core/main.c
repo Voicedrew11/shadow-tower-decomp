@@ -996,11 +996,11 @@ int main(void)
     CdSetDebug(0);
     InitCARD(1);
     ExitCriticalSection();
-    vs_pad_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, vsync_handler);
+    vs_pad_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, (long (*)(void))vsync_handler);
     EnableEvent(vs_pad_state.vsync_event);
     SetRCnt(RCntCNT3, 60000, RCntMdINTR);
     StartRCnt(RCntCNT3);
-    vs_pad_state.rcnt2_event = OpenEvent(RCntCNT2, EvSpINT, EvMdINTR, rcnt2_handler);
+    vs_pad_state.rcnt2_event = OpenEvent(RCntCNT2, EvSpINT, EvMdINTR, (long (*)(void))rcnt2_handler);
     EnableEvent(vs_pad_state.rcnt2_event);
     SetRCnt(RCntCNT2, 60000, RCntMdINTR);
     StartRCnt(RCntCNT2);

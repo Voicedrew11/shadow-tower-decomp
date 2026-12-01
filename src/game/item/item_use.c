@@ -58,7 +58,7 @@ void item_use(int id)
             viewer.submerged_acid = 0;
             viewer.submerged = 0;
             USE_RESULT = 1;
-            area_state.hooks->item_used(id);
+            ((void (*)(int))area_state.hooks->item_used)(id);
         }
         break;
     case 0x110:
@@ -87,7 +87,7 @@ void item_use(int id)
                 goto done;
             case 1:
                 if (id == 0x114)
-                    area_state.hooks->item_used(i | 0x4000);
+                    ((void (*)(int))area_state.hooks->item_used)(i | 0x4000);
                 else
                     play_unlock_sound();
                 USE_RESULT = 1;
@@ -237,10 +237,10 @@ void item_use(int id)
     case 0x12b:
     case 0x12f:
     case 0x130:
-        area_state.hooks->item_used(id);
+        ((void (*)(int))area_state.hooks->item_used)(id);
         break;
     case 0x131:
-        area_state.hooks->item_used(id);
+        ((void (*)(int))area_state.hooks->item_used)(id);
         goto done;
     case 0x136:
         play_confirm_sound();

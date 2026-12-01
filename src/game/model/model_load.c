@@ -126,8 +126,8 @@ u8 tag;
     heap_set_slot(data, slot);
     heap_set_tag(data, tag);
     if (second != 0)
-        cd_queue_read_member(archive, index + 1, data, creature_tim_loaded);
-    cd_queue_read_member(archive, index, data, creature_model_loaded);
+        cd_queue_read_member(archive, index + 1, data, (StCdDone)creature_tim_loaded);
+    cd_queue_read_member(archive, index, data, (StCdDone)creature_model_loaded);
     if (cd_archive_member_size(archive, index + 2) == 0)
         return;
     bank = index / 5;
@@ -178,7 +178,7 @@ u8 tag;
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot - 16);
     heap_set_tag(data, tag);
-    cd_queue_read_member(archive, member, data, creature_model_loaded);
+    cd_queue_read_member(archive, member, data, (StCdDone)creature_model_loaded);
 }
 
 /* Loads members `index` and `index + 1` of `archive` into one heap block (the larger size). */
@@ -203,8 +203,8 @@ u8 tag;
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot);
     heap_set_tag(data, tag);
-    cd_queue_read_member(archive, index + 1, data, item_tim_loaded);
-    cd_queue_read_member(archive, index, data, item_model_loaded);
+    cd_queue_read_member(archive, index + 1, data, (StCdDone)item_tim_loaded);
+    cd_queue_read_member(archive, index, data, (StCdDone)item_model_loaded);
 }
 
 ADDRESS(0x80023bc4, 0xa8)
@@ -216,7 +216,7 @@ void object_model_load(int archive, int index, int slot)
     if (data != NULL) {
         heap_set_state(data, ST_BLOCK_LOADING);
         heap_set_slot(data, slot);
-        cd_queue_read_member(archive, index, data, object_model_loaded);
+        cd_queue_read_member(archive, index, data, (StCdDone)object_model_loaded);
     }
 }
 

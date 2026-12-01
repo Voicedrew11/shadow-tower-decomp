@@ -64,6 +64,6 @@ KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 
 
 /* WIP prototypes of the rest of the area code */
 void area_load_update(void);
-void image_stream_queue(int archive, int member, void (*done)());
+void image_stream_queue(int archive, int member, StCdDone done);
 
 #endif

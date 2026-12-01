@@ -34,7 +34,7 @@ int cd_checksum_mismatch(u32 *data, int sectors)
 }
 
 ADDRESS(0x80015bcc, 0x104)
-StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, void (*done)())
+StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done)
 {
     StCdRequest *req = cd_state.next_free;
 
@@ -68,7 +68,7 @@ int cd_archive_member_locate(int archive, int member, CdlLOC *loc)
 }
 
 ADDRESS(0x80015d54, 0x54)
-void cd_queue_read_member(int archive, int member, u8 *dest, void (*done)())
+void cd_queue_read_member(int archive, int member, u8 *dest, StCdDone done)
 {
     CdlLOC loc;
     int size = cd_archive_member_locate(archive, member, &loc);
@@ -78,7 +78,7 @@ void cd_queue_read_member(int archive, int member, u8 *dest, void (*done)())
 }
 
 ADDRESS(0x80015da8, 0x54)
-void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, void (*done)())
+void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, StCdDone done)
 {
     CdlLOC loc;
     int size = cd_archive_member_locate(archive, member, &loc);
@@ -88,7 +88,7 @@ void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, void (*do
 }
 
 ADDRESS(0x80015dfc, 0xcc)
-void cd_queue_stream_member(int archive, int member, u8 *dest, void (*done)())
+void cd_queue_stream_member(int archive, int member, u8 *dest, StCdDone done)
 {
     StCdRequest *req = cd_state.next_free;
     CdlLOC loc;
@@ -250,7 +250,7 @@ void cd_init(void)
     StCdRequest *req;
 
     EnterCriticalSection();
-    cd_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, vsync_handler);
+    cd_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, (long (*)(void))vsync_handler);
     EnableEvent(cd_state.vsync_event);
     SetRCnt(RCntCNT3, TICK_TARGET, RCntMdINTR);
     StartRCnt(RCntCNT3);
