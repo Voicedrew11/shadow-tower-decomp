@@ -1,8 +1,8 @@
 # Shared declarations
 
 The reconstructed game's headers. The compiler searches this directory, then `vendor/include/`, then the hash-pinned
-Psy-Q 3.0 include directory. SDK wrappers, missing API declarations and case-sensitive header shims live in
-[`vendor/include/`](../vendor/include/).
+Runtime Library 4.2 `INCLUDE/` directory (`PSYQ_INCLUDE`, see [the toolchain page](../docs/toolchain.md)). SDK wrappers,
+missing API declarations and case-sensitive header shims live in [`vendor/include/`](../vendor/README.md).
 
 The tree mirrors [`src/`](../src/README.md): a header sits under the program and subsystem of the code it declares
 (`include/game/cd/` for `src/game/cd/`). Includes are spelled from here with angle brackets:
