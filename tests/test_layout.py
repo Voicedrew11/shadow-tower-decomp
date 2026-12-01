@@ -442,6 +442,28 @@ class ApplyTests(unittest.TestCase):
         self.assertIn("See `src/units/st/player.c`", notes)
         # Include lines are apply's business, never rewritten here.
         self.assertIn('#include "shared.c"', (self.root / "src/game/math/math.c").read_text())
+        # The headers have not moved in this tree: their include lines stay.
+        self.assertIn("#include <st/player.h>\n", (self.root / "src/game/math/math.c").read_text())
+
+    def test_rewrite_paths_respells_moved_headers(self) -> None:
+        self._apply()
+        (self.root / "include/game/player").mkdir(parents=True)
+        (self.root / "include/st/player.h").rename(self.root / "include/game/player/player.h")
+        notes = self.root / "docs/notes.md"
+        notes.write_text(notes.read_text() + "viewer_hp is in st/player.h (include/st/player.h);"
+                         " st/pad.h has not moved.\n")
+        with mock.patch("builtins.print") as printed:
+            self.assertEqual(rewrite_paths(self.map, self.root), 0)
+            self.assertEqual(rewrite_paths(self.map, self.root, check=True), 0)
+        for source in ("src/game/math/math.c", "src/units/st/player.c"):
+            self.assertIn("#include <game/player/player.h>\n", (self.root / source).read_text())
+        text = notes.read_text()
+        self.assertIn("in game/player/player.h (include/game/player/player.h);", text)
+        self.assertIn("st/pad.h has not moved", text)
+        self.assertIn("include/st/pad.h", " ".join(str(call) for call in printed.call_args_list))
+        self.assertEqual(layout.HEADERS["st/idgrid.h"], "game/menu/arrange_list.h")
+        self.assertEqual(layout.HEADERS["optxt/state.h"], "frontend/opening/state.h")
+        self.assertEqual(len(layout.HEADERS), 60)
 
 
 @unittest.skipUnless(shutil.which("cpppsx-272cdk"), "needs the flake's cpppsx-272cdk")

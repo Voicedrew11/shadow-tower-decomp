@@ -19,7 +19,9 @@ changing a single compiled byte (the plan in shadow-tower-notes/layout):
     can run on a subset of rows.
 ``rewrite-paths UNITS_MAP.tsv``
     Rewrite citations of old source paths in comments, docs and the curated
-    TSV evidence columns to the file that now holds the cited code.
+    TSV evidence columns to the file that now holds the cited code, and
+    respell the moved headers (``st/``, ``vs/``, ``optxt/`` -> ``HEADERS``)
+    everywhere, ``#include`` lines included.
 ``trim-includes``
     Not implemented yet (stage 6); see `trim_includes`.
 
@@ -1132,6 +1134,48 @@ TSV_TEXT_COLUMNS = frozenset({"evidence", "provenance", "note"})
 IMAGE_PREFIXES = {"st": "ST.EXE", "vs": "VS.EXE", "psx": "PSX.EXE", "str": "STR.EXE",
                   "title": "TITLE.EXE", "optxt": "OPTXT.EXE", "end": "END.EXE"}
 
+# Headers folded by subsystem in stage 5 (plan section 7), relative to
+# include/. Five take the name of what they declare (bank.h, light.h,
+# objects.h, equip_menu.h, idgrid.h).
+_HEADER_FOLDERS = {
+    "st": {
+        "game/core": "bounds data funcs main memory scratch",
+        "game/cd": "archives cd cd_requests",
+        "game/gfx": "gfx tim",
+        "game/model": "mesh model_slots bank:model_load",
+        "game/anim": "anim",
+        "game/world": "light:lighting vis world_ids objects:world_objects",
+        "game/area": "area",
+        "game/effect": "effect effect_kinds",
+        "game/player": "player player_ids stats equip_slots",
+        "game/item": "item item_ids",
+        "game/menu": "menu menu_ids menu_main equip_menu:equip idgrid:arrange_list",
+        "game/ui": "hud text ui_number",
+        "game/save": "card save",
+        "game/sound": "sound sound_ids xa",
+        "game/input": "pad pad_buttons",
+        "maps": "fdat fdat_372",
+    },
+    "vs": {
+        "versus/core": "bounds buffer data funcs main pad scratch",
+        "versus/cd": "archives",
+        "versus/effect": "effect",
+        "versus/fighter": "fighter_ids",
+        "versus/menu": "menu",
+        "versus/model": "mesh",
+        "versus/save": "card",
+        "versus/sound": "sound",
+    },
+    "optxt": {"frontend/opening": "state"},
+}
+HEADERS = {
+    f"{old_dir}/{old}.h": f"{folder}/{new or old}.h"
+    for old_dir, folders in _HEADER_FOLDERS.items()
+    for folder, names in folders.items()
+    for old, _, new in (name.partition(":") for name in names.split())
+}
+HEADER_CITATION_RE = re.compile(r"(?<![\w/.\-])(include/)?((?:st|vs|optxt)/[A-Za-z0-9_]+\.h)\b")
+
 
 def _claimed_names(path: Path, token: str) -> list[str]:
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -1148,6 +1192,8 @@ class CitationIndex:
     choices: dict[str, list[str]]  # old path -> candidate files (split/retired)
     names: dict[str, dict[str, str]]  # image -> name -> file claiming it
     image_of: dict[str, str]  # old path -> image
+    # old include-relative header -> new one, for headers already moved
+    headers: dict[str, str] = field(default_factory=dict)
 
     def resolve(self, old: str, context: list[str]) -> tuple[str | None, bool]:
         """(new path, ambiguous) for a cited old path given nearby identifiers."""
@@ -1213,7 +1259,9 @@ def build_citation_index(units_map: UnitsMap, root: Path) -> CitationIndex:
                 include = fragment_include(line)
                 if include is not None:
                     stack.append(path.parent / include)
-    return CitationIndex(direct, choices, names, image_of)
+    headers = {old: new for old, new in HEADERS.items()
+               if not (root / "include" / old).exists() and (root / "include" / new).exists()}
+    return CitationIndex(direct, choices, names, image_of, headers)
 
 
 @dataclass
@@ -1240,7 +1288,24 @@ def rewrite_text(text: str, index: CitationIndex, context: list[str], where: str
     return CITATION_RE.sub(replace, text)
 
 
-def _rewrite_tsv(path: Path, relative: str, index: CitationIndex, report: RewriteReport) -> str:
+def rewrite_header_text(text: str, index: CitationIndex, where: str, root: Path,
+                        report: RewriteReport) -> str:
+    """Respell st/, vs/ and optxt/ header citations (and include lines) after the move."""
+    def replace(match: re.Match[str]) -> str:
+        old = match.group(2)
+        new = index.headers.get(old)
+        if new is None:
+            if not (root / "include" / old).exists():
+                report.unresolved.add(f"include/{old}")
+            return match.group(0)
+        file = where.split(":")[0]
+        report.rewritten[file] = report.rewritten.get(file, 0) + 1
+        return (match.group(1) or "") + new
+    return HEADER_CITATION_RE.sub(replace, text)
+
+
+def _rewrite_tsv(path: Path, relative: str, index: CitationIndex, report: RewriteReport,
+                 root: Path = REPO) -> str:
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     header: list[str] | None = None
     result = []
@@ -1260,21 +1325,29 @@ def _rewrite_tsv(path: Path, relative: str, index: CitationIndex, report: Rewrit
             word for cell in cells for word in IDENTIFIER_WORD_RE.findall(cell)]
         for column, cell in enumerate(cells):
             if column < len(header) and header[column] in TSV_TEXT_COLUMNS:
-                cells[column] = rewrite_text(cell, index, context, f"{relative}:{number}", report)
+                where = f"{relative}:{number}"
+                cell = rewrite_header_text(cell, index, where, root, report)
+                cells[column] = rewrite_text(cell, index, context, where, report)
         result.append("\t".join(cells) + ending)
     return "".join(result)
 
 
 def _rewrite_source(path: Path, relative: str, index: CitationIndex, report: RewriteReport,
-                    *, comments_only_toml: bool = False) -> str:
+                    *, comments_only_toml: bool = False, root: Path = REPO) -> str:
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     result = []
     for number, line in enumerate(lines, 1):
-        if re.match(r"^\s*#\s*include\b", line) or (
-                comments_only_toml and not line.lstrip().startswith("#")):
+        if comments_only_toml and not line.lstrip().startswith("#"):
             result.append(line)
             continue
-        result.append(rewrite_text(line, index, [], f"{relative}:{number}", report))
+        where = f"{relative}:{number}"
+        # Header citations include the #include lines themselves (cpp resolves
+        # either spelling to the same file); source citations skip them.
+        line = rewrite_header_text(line, index, where, root, report)
+        if re.match(r"^\s*#\s*include\b", line):
+            result.append(line)
+            continue
+        result.append(rewrite_text(line, index, [], where, report))
     return "".join(result)
 
 
@@ -1296,10 +1369,10 @@ def rewrite_paths(map_path: Path, root: Path = REPO, *, check: bool = False) -> 
         relative = path.relative_to(root).as_posix()
         before = path.read_text(encoding="utf-8")
         if path.suffix == ".tsv":
-            after = _rewrite_tsv(path, relative, index, report)
+            after = _rewrite_tsv(path, relative, index, report, root)
         else:
             after = _rewrite_source(path, relative, index, report,
-                                    comments_only_toml=path.name == "units.toml")
+                                    comments_only_toml=path.name == "units.toml", root=root)
         if after != before:
             pending += 1
             if not check:
@@ -1311,8 +1384,9 @@ def rewrite_paths(map_path: Path, root: Path = REPO, *, check: bool = False) -> 
     others = []
     for folder in ("scripts", "tests"):
         for path in sorted((root / folder).rglob("*.py")) if (root / folder).is_dir() else ():
-            if path.name != "layout.py" and CITATION_RE.search(
-                    path.read_text(encoding="utf-8", errors="replace")):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if path.name != "layout.py" and (CITATION_RE.search(text) or any(
+                    old in index.headers for _, old in HEADER_CITATION_RE.findall(text))):
                 others.append(path.relative_to(root).as_posix())
     for path in others:
         print(f"[layout] cites old source paths (not rewritten, review): {path}")
@@ -1371,7 +1445,7 @@ def parser() -> argparse.ArgumentParser:
                      help="do not move the shared src/lib fragments or delete the orphans")
     app.add_argument("--no-git", action="store_true", help="plain file operations, no git mv/add")
     app.add_argument("-n", "--dry-run", action="store_true")
-    rew = subs.add_parser("rewrite-paths", help="rewrite citations of moved source paths")
+    rew = subs.add_parser("rewrite-paths", help="rewrite citations of moved sources and headers")
     rew.add_argument("map", type=Path)
     rew.add_argument("--check", action="store_true", help="report only; exit 1 if anything is stale")
     subs.add_parser("trim-includes", help="(not implemented) drop unused fragment headers")
