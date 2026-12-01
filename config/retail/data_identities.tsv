@@ -279,88 +279,88 @@ END.EXE	0x800929d0	0x20000	ring_buffer	global	bss	u_long[0x8000]	strInit	support
 END.EXE	0x800b29d0	0x107ac0	staff_buffer	global	bss	u_long[0x41eb0]	play_staff_roll	supported	asm;src/frontend/ending/main.c end.main	STAFF.MIC load buffer; WIP extent up to display; COMMON in hash-bucket order (WIP spelling fits it)
 END.EXE	0x801ba490	0xe4	display	global	bss	DisplayBuffers	main	supported	asm;src/frontend/ending/main.c end.main	two DISPENVs, two DRAWENVs and an id; COMMON in hash-bucket order (WIP spelling fits it)
 END.EXE	0x801ba584	0x4	StCdIntrFlag	global	bss	int		supported	asm;PSYLINK map of the native END link;LIBCD StCdInterrupt users	LIBCD streaming flag; strCallback clears it after StCdInterrupt
-FDAT_012.BIN	0x801edfac	0x4	fdat_801edfac	global	bss	int	map_trigger_on_approach	candidate	asm;src/fdat_012/main.c	FDAT overlay word after the code: the scene state
-FDAT_022.BIN	0x801edad0	0x4	fdat_801edad0	global	bss	int	map_restore_progress	candidate	asm;src/fdat_022/main.c	FDAT overlay word after the code: the scene state
-FDAT_042.BIN	0x801ed96c	0x4	fdat_801ed96c	global	bss	int	map_restore_progress	candidate	asm;src/fdat_042/main.c	FDAT overlay word after the code: the scene state
-FDAT_042.BIN	0x801ed970	0x4	fdat_801ed970	global	bss	int	map_step_creature	candidate	asm;src/fdat_042/map_rising_creature.c	FDAT overlay word after the code: table A entry 32's setup
-FDAT_082.BIN	0x801ed87c	0x4	fdat_801ed87c	global	bss	int	map_update_events	candidate	asm;src/fdat_082/main.c	FDAT overlay word after the code: the scene state
-FDAT_092.BIN	0x801edf54	0x4	fdat_801edf54	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf58	0x4	fdat_801edf58	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf5c	0x4	fdat_801edf5c	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf60	0x4	fdat_801edf60	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf64	0x4	fdat_801edf64	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf68	0x4	fdat_801edf68	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf6c	0x4	fdat_801edf6c	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_092.BIN	0x801edf70	0x4	fdat_801edf70	static	bss	int	map_restore_progress	candidate	asm;src/fdat_092/main.c	FDAT overlay word after the code: scene state
-FDAT_102.BIN	0x801eda78	0x4	fdat_801eda78	static	bss	int	map_restore_progress	candidate	asm;src/fdat_102/main.c	FDAT overlay word after the code: scene state
-FDAT_102.BIN	0x801eda7c	0x4	fdat_801eda7c	static	bss	int	map_use_item_on_creature	candidate	asm;src/fdat_102/main.c	FDAT overlay word after the code: scene state
-FDAT_122.BIN	0x801ed938	0x4	fdat_801ed938	global	bss	int	map_update_events	candidate	asm;src/fdat_122/main.c	FDAT overlay word after the code: the scene state
-FDAT_132.BIN	0x801eda30	0x4	fdat_801eda30	static	bss	int	map_restore_progress	candidate	asm;src/fdat_132/main.c	FDAT overlay word after the code: scene state
-FDAT_132.BIN	0x801eda34	0x4	fdat_801eda34	static	bss	int	map_restore_progress	candidate	asm;src/fdat_132/main.c	FDAT overlay word after the code: scene state
-FDAT_132.BIN	0x801eda38	0x4	fdat_801eda38	static	bss	int	map_restore_progress	candidate	asm;src/fdat_132/main.c	FDAT overlay word after the code: scene state
-FDAT_132.BIN	0x801eda3c	0x4	fdat_801eda3c	static	bss	int	map_restore_progress	candidate	asm;src/fdat_132/main.c	FDAT overlay word after the code: scene state
-FDAT_142.BIN	0x801edaf4	0x4	fdat_801edaf4	static	bss	int	map_restore_progress	candidate	asm;src/fdat_142/main.c	FDAT overlay word after the code: scene state
-FDAT_142.BIN	0x801edaf8	0x4	fdat_801edaf8	static	bss	int	map_restore_progress	candidate	asm;src/fdat_142/main.c	FDAT overlay word after the code: scene state
-FDAT_142.BIN	0x801edafc	0x4	fdat_801edafc	static	bss	int	map_restore_progress	candidate	asm;src/fdat_142/main.c	FDAT overlay word after the code: scene state
-FDAT_142.BIN	0x801edb00	0x4	fdat_801edb00	static	bss	int	map_restore_progress	candidate	asm;src/fdat_142/main.c	FDAT overlay word after the code: scene state
-FDAT_152.BIN	0x801edb84	0x4	fdat_801edb84	global	bss	int	map_update_events	candidate	asm;src/fdat_152/main.c	FDAT overlay word after the code: the scene state
-FDAT_172.BIN	0x801edfd0	0x4	fdat_801edfd0	static	bss	int	map_use_item_on_object	candidate	asm;src/fdat_172/main.c	FDAT overlay word after the code: item 0x12a scene state
-FDAT_172.BIN	0x801edfd4	0x4	fdat_801edfd4	static	bss	int	map_update_events	candidate	asm;src/fdat_172/main.c	FDAT overlay word after the code: entry 48 state
-FDAT_172.BIN	0x801edfd8	0x4	fdat_801edfd8	static	bss	int	map_update_events	candidate	asm;src/fdat_172/main.c	FDAT overlay word after the code: scene state
-FDAT_182.BIN	0x801edc50	0x4	fdat_801edc50	global	bss	int	map_use_item_request_warp	candidate	asm;src/fdat_182/main.c	FDAT overlay static after the code: the gate event 0x131 opened
-FDAT_182.BIN	0x801edc54	0x4	fdat_801edc54	global	bss	int	map_warp_player	candidate	asm;src/fdat_182/map_warp_player.c	FDAT overlay static after the code: the exit scene state
-FDAT_202.BIN	0x801eda04	0x4	fdat_801eda04	static	bss	int		candidate	asm;src/fdat_202/main.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run
-FDAT_202.BIN	0x801eda08	0x4	fdat_801eda08	static	bss	int	map_restore_progress	candidate	asm;src/fdat_202/main.c	FDAT overlay static after the code: scene state
-FDAT_212.BIN	0x801edcd4	0x4	fdat_801edcd4	static	bss	int	map_use_key_on_object	candidate	asm;src/fdat_212/main.c	FDAT overlay word after the code: set by event 0x2e
-FDAT_212.BIN	0x801edcd8	0x4	fdat_801edcd8	static	bss	int	map_use_key_on_object	candidate	asm;src/fdat_212/main.c	FDAT overlay word after the code: set by event 2
-FDAT_212.BIN	0x801edcdc	0x4	fdat_801edcdc	static	bss	int	map_update_events	candidate	asm;src/fdat_212/main.c	FDAT overlay word after the code: bridge state
-FDAT_212.BIN	0x801edce0	0x4	fdat_801edce0	static	bss	int	map_update_events	candidate	asm;src/fdat_212/main.c	FDAT overlay word after the code: bridge frames
-FDAT_232.BIN	0x801edb94	0x4	fdat_801edb94	static	bss	int	map_update_events	candidate	asm;src/fdat_232/main.c	FDAT overlay word after the code: scene state
-FDAT_232.BIN	0x801edb98	0x4	fdat_801edb98	static	bss	int	map_update_events	candidate	asm;src/fdat_232/main.c	FDAT overlay word after the code: scene state
-FDAT_232.BIN	0x801edb9c	0x4	fdat_801edb9c	static	bss	int	map_update_events	candidate	asm;src/fdat_232/main.c	FDAT overlay word after the code: scene state
-FDAT_242.BIN	0x801ee0b0	0x4	fdat_801ee0b0	static	bss	int	map_wind_down_texanims	candidate	asm;src/fdat_242/main.c	FDAT overlay word after the code: texture animation frames
-FDAT_242.BIN	0x801ee0b4	0x4	fdat_801ee0b4	global	bss	int	map_move_texture_pages	candidate	asm;src/fdat_242/main.c	FDAT overlay word after the code: the exit scene state
-FDAT_242.BIN	0x801ee0b8	0x4	fdat_801ee0b8	global	bss	int	map_use_item_advance_scene	candidate	asm;src/fdat_242/main.c	FDAT overlay word after the code: the gate scene state
-FDAT_242.BIN	0x801ee0bc	0x4	fdat_801ee0bc	global	bss	int	map_update_events	candidate	asm;src/fdat_242/main.c	FDAT overlay word after the code: texture animation state
-FDAT_252.BIN	0x801ed8cc	0x4	fdat_801ed8cc	global	bss	int	map_restore_progress	candidate	asm;src/fdat_252/main.c	FDAT overlay word after the code: the scene state
-FDAT_262.BIN	0x801ee370	0x4	fdat_801ee370	static	bss	int	map_update_events	candidate	asm;src/fdat_262/main.c	FDAT overlay word after the code: scene state
-FDAT_262.BIN	0x801ee374	0x4	fdat_801ee374	static	bss	int	map_update_events	candidate	asm;src/fdat_262/main.c	FDAT overlay word after the code: scene state
-FDAT_262.BIN	0x801ee378	0x4	fdat_801ee378	static	bss	int	map_update_events	candidate	asm;src/fdat_262/main.c	FDAT overlay word after the code: scene state
-FDAT_262.BIN	0x801ee37c	0x4	fdat_801ee37c	static	bss	int	map_update_events	candidate	asm;src/fdat_262/main.c	FDAT overlay word after the code: scene state
-FDAT_262.BIN	0x801ee380	0x4	fdat_801ee380	static	bss	int	map_update_events	candidate	asm;src/fdat_262/main.c	FDAT overlay word after the code: scene state
-FDAT_262.BIN	0x801ee384	0x4	fdat_801ee384	static	bss	int	map_update_events	candidate	asm;src/fdat_262/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef504	0x18	fdat_801ef504	static	load	int[6]	map_update_events	candidate	asm;src/fdat_272/main.c	FDAT overlay initialized static after the code: the six table A entries (16..21) map_update_events needs beaten before flag 13
-FDAT_272.BIN	0x801ef51c	0x4	fdat_801ef51c	static	load	int	map_fade_palette_row	candidate	asm;src/fdat_272/main.c	FDAT overlay initialized static after the code: steps of the palette blend left, 32 at load
-FDAT_272.BIN	0x801ef520	0x200	fdat_801ef520	static	bss	ClutPair[128]	map_fade_palette_row	candidate	asm;src/fdat_272/main.c	FDAT overlay static after the code: palette row 489 as read at the blend start
-FDAT_272.BIN	0x801ef720	0x200	fdat_801ef720	static	bss	ClutPair[128]	map_fade_palette_row	candidate	asm;src/fdat_272/main.c	FDAT overlay static after the code: palette row 487 as read at the blend start
-FDAT_272.BIN	0x801ef920	0x4	fdat_801ef920	static	bss	int	map_start_creature_pair_scene	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef924	0x4	fdat_801ef924	static	bss	int	map_step_creature	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef928	0x4	fdat_801ef928	static	bss	int	map_restore_progress	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef92c	0x4	fdat_801ef92c	static	bss	int	map_object_take_equipment	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef930	0x4	fdat_801ef930	static	bss	int	map_take_equipment_raise_object	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef934	0x4	fdat_801ef934	static	bss	int	map_play_two_creature_scripts	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef938	0x4	fdat_801ef938	static	bss	int	map_talk_then_remove_creatures	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: scene state
-FDAT_272.BIN	0x801ef93c	0x4	fdat_801ef93c	static	bss	int	map_use_item_on_creature	candidate	asm;src/fdat_272/main.c	FDAT overlay word after the code: item 0x12f used
-FDAT_302.BIN	0x801ee46c	0x4	fdat_801ee46c	static	bss	int	map_update_events	candidate	asm;src/fdat_302/main.c	FDAT overlay word after the code: scene state
-FDAT_302.BIN	0x801ee470	0x4	fdat_801ee470	static	bss	int	map_update_events	candidate	asm;src/fdat_302/main.c	FDAT overlay word after the code: scene state
-FDAT_302.BIN	0x801ee474	0x4	fdat_801ee474	static	bss	int	map_transform_creature	candidate	asm;src/fdat_302/main.c	FDAT overlay word after the code: scene state
-FDAT_302.BIN	0x801ee478	0x4	fdat_801ee478	static	bss	int	map_update_events	candidate	asm;src/fdat_302/main.c	FDAT overlay word after the code: scene state
-FDAT_302.BIN	0x801ee47c	0x4	fdat_801ee47c	static	bss	int	map_update_events	candidate	asm;src/fdat_302/main.c	FDAT overlay word after the code: scene state
-FDAT_302.BIN	0x801ee480	0x4	fdat_801ee480	static	bss	int	map_update_events	candidate	asm;src/fdat_302/main.c	FDAT overlay word after the code: scene state
-FDAT_332.BIN	0x801edb3c	0x4	fdat_801edb3c	global	bss	int	map_restore_progress	candidate	asm;src/fdat_332/main.c	FDAT overlay word after the code: scene state
-FDAT_372.BIN	0x801eda3c	0x4	fdat_801eda3c	global	bss	int	map_restore_progress	candidate	asm;src/fdat_372/main.c	FDAT overlay word after the code: the scene state
-FDAT_382.BIN	0x801edafc	0x4	fdat_801edafc	static	bss	int	map_restore_progress	candidate	asm;src/fdat_382/main.c	FDAT overlay word after the code: scene state
-FDAT_382.BIN	0x801edb00	0x4	fdat_801edb00	static	bss	int	map_update_events	candidate	asm;src/fdat_382/main.c	FDAT overlay word after the code: scene state
-FDAT_382.BIN	0x801edb04	0x4	fdat_801edb04	static	bss	int	map_update_events	candidate	asm;src/fdat_382/main.c	FDAT overlay word after the code: scene state
-FDAT_442.BIN	0x801ed8c0	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/fdat_442/main.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
-FDAT_442.BIN	0x801ed8c4	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/fdat_442/main.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
-FDAT_442.BIN	0x801ed8c8	0x4	fdat_801ed8c8	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/fdat_442/main.c	FDAT overlay word after the code: the ending picked
-FDAT_452.BIN	0x801ed980	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/fdat_452/main.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
-FDAT_452.BIN	0x801ed984	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/fdat_452/main.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
-FDAT_452.BIN	0x801ed988	0x4	fdat_801ed988	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/fdat_452/main.c	FDAT overlay word after the code: the ending picked
-FDAT_462.BIN	0x801ed9a0	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/fdat_462/main.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
-FDAT_462.BIN	0x801ed9a4	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/fdat_462/main.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
-FDAT_462.BIN	0x801ed9a8	0x4	fdat_801ed9a8	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/fdat_462/main.c	FDAT overlay word after the code: the ending picked
-FDAT_472.BIN	0x801ed8c4	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/fdat_472/main.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
-FDAT_472.BIN	0x801ed8c8	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/fdat_472/main.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
-FDAT_472.BIN	0x801ed8cc	0x4	fdat_801ed8cc	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/fdat_472/main.c	FDAT overlay word after the code: the ending picked
+FDAT_012.BIN	0x801edfac	0x4	fdat_801edfac	global	bss	int	map_trigger_on_approach	candidate	asm;src/maps/012_cursed_region/map.c	FDAT overlay word after the code: the scene state
+FDAT_022.BIN	0x801edad0	0x4	fdat_801edad0	global	bss	int	map_restore_progress	candidate	asm;src/maps/022_false_eye_area/map.c	FDAT overlay word after the code: the scene state
+FDAT_042.BIN	0x801ed96c	0x4	fdat_801ed96c	global	bss	int	map_restore_progress	candidate	asm;src/maps/042_solitary_region/map.c	FDAT overlay word after the code: the scene state
+FDAT_042.BIN	0x801ed970	0x4	fdat_801ed970	global	bss	int	map_step_creature	candidate	asm;src/maps/042_solitary_region/rising_creature.c	FDAT overlay word after the code: table A entry 32's setup
+FDAT_082.BIN	0x801ed87c	0x4	fdat_801ed87c	global	bss	int	map_update_events	candidate	asm;src/maps/082_bewilderment_domain/map.c	FDAT overlay word after the code: the scene state
+FDAT_092.BIN	0x801edf54	0x4	fdat_801edf54	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf58	0x4	fdat_801edf58	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf5c	0x4	fdat_801edf5c	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf60	0x4	fdat_801edf60	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf64	0x4	fdat_801edf64	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf68	0x4	fdat_801edf68	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf6c	0x4	fdat_801edf6c	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_092.BIN	0x801edf70	0x4	fdat_801edf70	static	bss	int	map_restore_progress	candidate	asm;src/maps/092_gloomy_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_102.BIN	0x801eda78	0x4	fdat_801eda78	static	bss	int	map_restore_progress	candidate	asm;src/maps/102_impure_pool_area/map.c	FDAT overlay word after the code: scene state
+FDAT_102.BIN	0x801eda7c	0x4	fdat_801eda7c	static	bss	int	map_use_item_on_creature	candidate	asm;src/maps/102_impure_pool_area/map.c	FDAT overlay word after the code: scene state
+FDAT_122.BIN	0x801ed938	0x4	fdat_801ed938	global	bss	int	map_update_events	candidate	asm;src/maps/122_quaking_cavern/map.c	FDAT overlay word after the code: the scene state
+FDAT_132.BIN	0x801eda30	0x4	fdat_801eda30	static	bss	int	map_restore_progress	candidate	asm;src/maps/132_worship_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_132.BIN	0x801eda34	0x4	fdat_801eda34	static	bss	int	map_restore_progress	candidate	asm;src/maps/132_worship_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_132.BIN	0x801eda38	0x4	fdat_801eda38	static	bss	int	map_restore_progress	candidate	asm;src/maps/132_worship_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_132.BIN	0x801eda3c	0x4	fdat_801eda3c	static	bss	int	map_restore_progress	candidate	asm;src/maps/132_worship_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_142.BIN	0x801edaf4	0x4	fdat_801edaf4	static	bss	int	map_restore_progress	candidate	asm;src/maps/142_lingering_curse_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_142.BIN	0x801edaf8	0x4	fdat_801edaf8	static	bss	int	map_restore_progress	candidate	asm;src/maps/142_lingering_curse_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_142.BIN	0x801edafc	0x4	fdat_801edafc	static	bss	int	map_restore_progress	candidate	asm;src/maps/142_lingering_curse_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_142.BIN	0x801edb00	0x4	fdat_801edb00	static	bss	int	map_restore_progress	candidate	asm;src/maps/142_lingering_curse_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_152.BIN	0x801edb84	0x4	fdat_801edb84	global	bss	int	map_update_events	candidate	asm;src/maps/152_false_pit_cavern/map.c	FDAT overlay word after the code: the scene state
+FDAT_172.BIN	0x801edfd0	0x4	fdat_801edfd0	static	bss	int	map_use_item_on_object	candidate	asm;src/maps/172_screeching_area/map.c	FDAT overlay word after the code: item 0x12a scene state
+FDAT_172.BIN	0x801edfd4	0x4	fdat_801edfd4	static	bss	int	map_update_events	candidate	asm;src/maps/172_screeching_area/map.c	FDAT overlay word after the code: entry 48 state
+FDAT_172.BIN	0x801edfd8	0x4	fdat_801edfd8	static	bss	int	map_update_events	candidate	asm;src/maps/172_screeching_area/map.c	FDAT overlay word after the code: scene state
+FDAT_182.BIN	0x801edc50	0x4	fdat_801edc50	global	bss	int	map_use_item_request_warp	candidate	asm;src/maps/182_ashen_cavern/map.c	FDAT overlay static after the code: the gate event 0x131 opened
+FDAT_182.BIN	0x801edc54	0x4	fdat_801edc54	global	bss	int	map_warp_player	candidate	asm;src/maps/182_ashen_cavern/warp_player.c	FDAT overlay static after the code: the exit scene state
+FDAT_202.BIN	0x801eda04	0x4	fdat_801eda04	static	bss	int		candidate	asm;src/maps/202_burning_cavern/map.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run
+FDAT_202.BIN	0x801eda08	0x4	fdat_801eda08	static	bss	int	map_restore_progress	candidate	asm;src/maps/202_burning_cavern/map.c	FDAT overlay static after the code: scene state
+FDAT_212.BIN	0x801edcd4	0x4	fdat_801edcd4	static	bss	int	map_use_key_on_object	candidate	asm;src/maps/212_sunken_river_area/map.c	FDAT overlay word after the code: set by event 0x2e
+FDAT_212.BIN	0x801edcd8	0x4	fdat_801edcd8	static	bss	int	map_use_key_on_object	candidate	asm;src/maps/212_sunken_river_area/map.c	FDAT overlay word after the code: set by event 2
+FDAT_212.BIN	0x801edcdc	0x4	fdat_801edcdc	static	bss	int	map_update_events	candidate	asm;src/maps/212_sunken_river_area/map.c	FDAT overlay word after the code: bridge state
+FDAT_212.BIN	0x801edce0	0x4	fdat_801edce0	static	bss	int	map_update_events	candidate	asm;src/maps/212_sunken_river_area/map.c	FDAT overlay word after the code: bridge frames
+FDAT_232.BIN	0x801edb94	0x4	fdat_801edb94	static	bss	int	map_update_events	candidate	asm;src/maps/232_gate_of_the_dead/map.c	FDAT overlay word after the code: scene state
+FDAT_232.BIN	0x801edb98	0x4	fdat_801edb98	static	bss	int	map_update_events	candidate	asm;src/maps/232_gate_of_the_dead/map.c	FDAT overlay word after the code: scene state
+FDAT_232.BIN	0x801edb9c	0x4	fdat_801edb9c	static	bss	int	map_update_events	candidate	asm;src/maps/232_gate_of_the_dead/map.c	FDAT overlay word after the code: scene state
+FDAT_242.BIN	0x801ee0b0	0x4	fdat_801ee0b0	static	bss	int	map_wind_down_texanims	candidate	asm;src/maps/242_molten_cavern/map.c	FDAT overlay word after the code: texture animation frames
+FDAT_242.BIN	0x801ee0b4	0x4	fdat_801ee0b4	global	bss	int	map_move_texture_pages	candidate	asm;src/maps/242_molten_cavern/map.c	FDAT overlay word after the code: the exit scene state
+FDAT_242.BIN	0x801ee0b8	0x4	fdat_801ee0b8	global	bss	int	map_use_item_advance_scene	candidate	asm;src/maps/242_molten_cavern/map.c	FDAT overlay word after the code: the gate scene state
+FDAT_242.BIN	0x801ee0bc	0x4	fdat_801ee0bc	global	bss	int	map_update_events	candidate	asm;src/maps/242_molten_cavern/map.c	FDAT overlay word after the code: texture animation state
+FDAT_252.BIN	0x801ed8cc	0x4	fdat_801ed8cc	global	bss	int	map_restore_progress	candidate	asm;src/maps/252_dark_castle_layer/map.c	FDAT overlay word after the code: the scene state
+FDAT_262.BIN	0x801ee370	0x4	fdat_801ee370	static	bss	int	map_update_events	candidate	asm;src/maps/262_undead_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_262.BIN	0x801ee374	0x4	fdat_801ee374	static	bss	int	map_update_events	candidate	asm;src/maps/262_undead_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_262.BIN	0x801ee378	0x4	fdat_801ee378	static	bss	int	map_update_events	candidate	asm;src/maps/262_undead_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_262.BIN	0x801ee37c	0x4	fdat_801ee37c	static	bss	int	map_update_events	candidate	asm;src/maps/262_undead_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_262.BIN	0x801ee380	0x4	fdat_801ee380	static	bss	int	map_update_events	candidate	asm;src/maps/262_undead_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_262.BIN	0x801ee384	0x4	fdat_801ee384	static	bss	int	map_update_events	candidate	asm;src/maps/262_undead_layer/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef504	0x18	fdat_801ef504	static	load	int[6]	map_update_events	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay initialized static after the code: the six table A entries (16..21) map_update_events needs beaten before flag 13
+FDAT_272.BIN	0x801ef51c	0x4	fdat_801ef51c	static	load	int	map_fade_palette_row	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay initialized static after the code: steps of the palette blend left, 32 at load
+FDAT_272.BIN	0x801ef520	0x200	fdat_801ef520	static	bss	ClutPair[128]	map_fade_palette_row	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay static after the code: palette row 489 as read at the blend start
+FDAT_272.BIN	0x801ef720	0x200	fdat_801ef720	static	bss	ClutPair[128]	map_fade_palette_row	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay static after the code: palette row 487 as read at the blend start
+FDAT_272.BIN	0x801ef920	0x4	fdat_801ef920	static	bss	int	map_start_creature_pair_scene	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef924	0x4	fdat_801ef924	static	bss	int	map_step_creature	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef928	0x4	fdat_801ef928	static	bss	int	map_restore_progress	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef92c	0x4	fdat_801ef92c	static	bss	int	map_object_take_equipment	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef930	0x4	fdat_801ef930	static	bss	int	map_take_equipment_raise_object	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef934	0x4	fdat_801ef934	static	bss	int	map_play_two_creature_scripts	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef938	0x4	fdat_801ef938	static	bss	int	map_talk_then_remove_creatures	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_272.BIN	0x801ef93c	0x4	fdat_801ef93c	static	bss	int	map_use_item_on_creature	candidate	asm;src/maps/272_poisonous_cavern/map.c	FDAT overlay word after the code: item 0x12f used
+FDAT_302.BIN	0x801ee46c	0x4	fdat_801ee46c	static	bss	int	map_update_events	candidate	asm;src/maps/302_void/map.c	FDAT overlay word after the code: scene state
+FDAT_302.BIN	0x801ee470	0x4	fdat_801ee470	static	bss	int	map_update_events	candidate	asm;src/maps/302_void/map.c	FDAT overlay word after the code: scene state
+FDAT_302.BIN	0x801ee474	0x4	fdat_801ee474	static	bss	int	map_transform_creature	candidate	asm;src/maps/302_void/map.c	FDAT overlay word after the code: scene state
+FDAT_302.BIN	0x801ee478	0x4	fdat_801ee478	static	bss	int	map_update_events	candidate	asm;src/maps/302_void/map.c	FDAT overlay word after the code: scene state
+FDAT_302.BIN	0x801ee47c	0x4	fdat_801ee47c	static	bss	int	map_update_events	candidate	asm;src/maps/302_void/map.c	FDAT overlay word after the code: scene state
+FDAT_302.BIN	0x801ee480	0x4	fdat_801ee480	static	bss	int	map_update_events	candidate	asm;src/maps/302_void/map.c	FDAT overlay word after the code: scene state
+FDAT_332.BIN	0x801edb3c	0x4	fdat_801edb3c	global	bss	int	map_restore_progress	candidate	asm;src/maps/332_hostile_rock_cavern/map.c	FDAT overlay word after the code: scene state
+FDAT_372.BIN	0x801eda3c	0x4	fdat_801eda3c	global	bss	int	map_restore_progress	candidate	asm;src/maps/372_white_rain_area/map.c	FDAT overlay word after the code: the scene state
+FDAT_382.BIN	0x801edafc	0x4	fdat_801edafc	static	bss	int	map_restore_progress	candidate	asm;src/maps/382_dream_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_382.BIN	0x801edb00	0x4	fdat_801edb00	static	bss	int	map_update_events	candidate	asm;src/maps/382_dream_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_382.BIN	0x801edb04	0x4	fdat_801edb04	static	bss	int	map_update_events	candidate	asm;src/maps/382_dream_domain/map.c	FDAT overlay word after the code: scene state
+FDAT_442.BIN	0x801ed8c0	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/maps/442_shop_buy/map.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
+FDAT_442.BIN	0x801ed8c4	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/maps/442_shop_buy/map.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
+FDAT_442.BIN	0x801ed8c8	0x4	fdat_801ed8c8	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/maps/442_shop_buy/map.c	FDAT overlay word after the code: the ending picked
+FDAT_452.BIN	0x801ed980	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/maps/452_shop_healing_potion/map.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
+FDAT_452.BIN	0x801ed984	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/maps/452_shop_healing_potion/map.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
+FDAT_452.BIN	0x801ed988	0x4	fdat_801ed988	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/maps/452_shop_healing_potion/map.c	FDAT overlay word after the code: the ending picked
+FDAT_462.BIN	0x801ed9a0	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/maps/462_shop_magic_potion/map.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
+FDAT_462.BIN	0x801ed9a4	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/maps/462_shop_magic_potion/map.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
+FDAT_462.BIN	0x801ed9a8	0x4	fdat_801ed9a8	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/maps/462_shop_magic_potion/map.c	FDAT overlay word after the code: the ending picked
+FDAT_472.BIN	0x801ed8c4	0x4	fdat_801ed8c0	static	bss	int		candidate	asm;src/maps/472_shop_repair/map.c	FDAT overlay static after the code that no handler references: four bytes between the code and the scene state, inside the unit's packed .lcomm run (shared name, FDAT_442.BIN address)
+FDAT_472.BIN	0x801ed8c8	0x4	fdat_801ed8c4	static	bss	int	map_enter_shop	candidate	asm;src/maps/472_shop_repair/map.c	FDAT overlay static after the code: the scene state (shared name, FDAT_442.BIN address)
+FDAT_472.BIN	0x801ed8cc	0x4	fdat_801ed8cc	static	bss	int	map_pick_shopkeeper_line	candidate	asm;src/maps/472_shop_repair/map.c	FDAT overlay word after the code: the ending picked

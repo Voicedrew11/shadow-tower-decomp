@@ -36,13 +36,9 @@ LANGUAGE_SUFFIXES = {
 }
 
 # Unit sources live at src/units/<image key>/<unit suffix>.c, so the path is
-# the unit name. Layout stages 2 and 3 moved every unit there except the
-# overlay units, which keep their old src/<image key>/<unit suffix>.c until
-# their stage.
+# the unit name (layout stages 2-4 moved every unit there).
 REQUIRE_UNIT_WRAPPERS = True
 UNIT_WRAPPER_ROOT = "src/units"
-# TODO(layout stage 4): the FDAT overlay units (maps/).
-PENDING_WRAPPER_IMAGE_PREFIX = "FDAT_"
 # Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
 # includes. Stage 2 deleted the two files that predated the rule.
 LEGACY_ORPHANS: frozenset[str] = frozenset()
@@ -589,8 +585,7 @@ def _fragment_users(path: Path, rows: list[tuple[str, str, Path]]) -> dict[Path,
 
 def _check_wrapper_path(path: Path, name: str, image: str, source: Path, *,
                         require: bool | None = None) -> None:
-    """A unit source is named src/units/<image key>/<suffix>.c; a unit still
-    waiting for its layout stage keeps src/<image key>/<suffix>.c.
+    """A unit source is named src/units/<image key>/<suffix>.c.
 
     REQUIRE (default REQUIRE_UNIT_WRAPPERS) applies the rule to every unit;
     otherwise only to sources already under src/units/ (a test manifest
@@ -600,9 +595,6 @@ def _check_wrapper_path(path: Path, name: str, image: str, source: Path, *,
     key = image_key(image)
     stem = name[len(key) + 1:] if name.startswith(f"{key}.") else name
     expected = f"{UNIT_WRAPPER_ROOT}/{key}/{stem}{source.suffix}"
-    pending = image.startswith(PENDING_WRAPPER_IMAGE_PREFIX)
-    if pending and source.as_posix() == f"src/{key}/{stem}{source.suffix}":
-        return
     if not (require or source.as_posix().startswith(f"{UNIT_WRAPPER_ROOT}/")):
         return
     if source.as_posix() != expected:

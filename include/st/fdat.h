@@ -69,7 +69,7 @@ void creature_spawn_now(Creature *e);
 void map_hook_none(void);
 
 /* The map handlers several overlays share (src/maps/common/creature_pick_move.c
- * and fdat_creature_step_script.inc), claimed at FDAT_002.BIN's addresses. */
+ * and creature_step_script.c), claimed at FDAT_002.BIN's addresses. */
 void creature_pick_move(void);
 void creature_step_script(void);
 
@@ -78,15 +78,15 @@ void creature_step_script(void);
  * reads (each name exists in its own overlay only). A name that is a
  * static in another overlay goes in that overlay's own st/fdat_nnn.h.
  */
-extern int fdat_801edfac; /* FDAT_012.BIN: src/fdat_012/main.c */
-extern int fdat_801edb3c; /* FDAT_332.BIN: src/fdat_332/main.c */
-extern int fdat_801ed96c; /* FDAT_042.BIN: src/fdat_042/main.c */
-extern int fdat_801ed970; /* FDAT_042.BIN: src/fdat_042/map_rising_creature.c */
-extern int fdat_801ed938; /* FDAT_122.BIN: src/fdat_122/main.c */
-extern int fdat_801edc50; /* FDAT_182.BIN: src/fdat_182/main.c */
-extern int fdat_801edc54; /* FDAT_182.BIN: src/fdat_182/map_warp_player.c */
-extern int fdat_801ee0b4; /* FDAT_242.BIN: src/fdat_242/main.c */
-extern int fdat_801ee0b8; /* FDAT_242.BIN: src/fdat_242/main.c */
-extern int fdat_801ee0bc; /* FDAT_242.BIN: src/fdat_242/main.c */
+extern int fdat_801edfac; /* FDAT_012.BIN: src/maps/012_cursed_region/map.c */
+extern int fdat_801edb3c; /* FDAT_332.BIN: src/maps/332_hostile_rock_cavern/map.c */
+extern int fdat_801ed96c; /* FDAT_042.BIN: src/maps/042_solitary_region/map.c */
+extern int fdat_801ed970; /* FDAT_042.BIN: src/maps/042_solitary_region/rising_creature.c */
+extern int fdat_801ed938; /* FDAT_122.BIN: src/maps/122_quaking_cavern/map.c */
+extern int fdat_801edc50; /* FDAT_182.BIN: src/maps/182_ashen_cavern/map.c */
+extern int fdat_801edc54; /* FDAT_182.BIN: src/maps/182_ashen_cavern/warp_player.c */
+extern int fdat_801ee0b4; /* FDAT_242.BIN: src/maps/242_molten_cavern/map.c */
+extern int fdat_801ee0b8; /* FDAT_242.BIN: src/maps/242_molten_cavern/map.c */
+extern int fdat_801ee0bc; /* FDAT_242.BIN: src/maps/242_molten_cavern/map.c */
 
 #endif

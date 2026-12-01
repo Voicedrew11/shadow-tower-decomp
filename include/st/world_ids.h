@@ -16,7 +16,7 @@
 
 /*
  * Creature.action: the action bit its scripts' `actions` masks are matched
- * against (fdat_common.inc). A type whose actions hold DORMANT spawns
+ * against (src/maps/common/creature_commands.c). A type whose actions hold DORMANT spawns
  * dormant (creature_update_spawn); a hit or the player's approach wakes it.
  * 2, 4, 16 and 32 are picked by distance, facing and aggression
  * (creature_pick_move) without a shown behaviour, and stay numeric.
