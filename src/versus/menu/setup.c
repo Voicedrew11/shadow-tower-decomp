@@ -4,8 +4,8 @@
  * memory card and save entries per player) and its confirm and cancel prompts;
  * returns 1 to start the match, 0 to leave. Then the lineup screen and the
  * team (creature select) screen: parked slots, picking up, swapping and
- * removing a slot, its loop and run. item_request.c uses PAD, PRESSED and
- * REPEAT from here.
+ * removing a slot, its loop and run. PAD, PRESSED and REPEAT, which
+ * item_request.c uses too, come from <versus/menu/menu_local.h>.
  * Part of VS.EXE object vs.menu (src/units/vs/menu.c).
  */
 #include <kf/lib/address.h>
@@ -27,6 +27,7 @@
 #include <psyq/kernel.h>
 #include <psyq/libc.h>
 #include <versus/core/buffer.h>
+#include <versus/menu/menu_local.h>
 
 int cd_read_member(int archive, int member, u_long *buf);
 u32 *copy_words(u32 *dst, u32 *src, int count);
@@ -44,10 +45,6 @@ void menu_vs_setup_draw(int page);
 
 /* The CD state's reusable menu-file buffer. */
 #define LOAD_BUFFER (vs_cd_state.load_buffer)
-
-#define PAD(n) (vs_pad_state.pads[(n)])
-#define PRESSED (PAD(0).pressed | PAD(1).pressed)
-#define REPEAT (PAD(0).pressed_repeat | PAD(1).pressed_repeat)
 
 /* Both card entries run the same page transition with a literal port. */
 #define CARD_PAGE(port)                     \

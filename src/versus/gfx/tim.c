@@ -1,7 +1,8 @@
 /*
  * TIM images and fighter textures: uploading TIM runs shifted to other texture
  * pages or at given positions, offsetting a fighter model's texture pages and
- * setting its semi-transparency.
+ * setting its semi-transparency. Uses ANIM_MODEL and MODEL_PARTS from
+ * <versus/core/main_local.h>.
  * Part of VS.EXE object vs.main (src/units/vs/main.c).
  */
 #include <kf/lib/address.h>
@@ -30,6 +31,7 @@
 #include <LIBPAD.H>
 #include <LIBMCRD.H>
 #include <game/core/data.h>
+#include <versus/core/main_local.h>
 
 /* Uploads a run of TIM images, shifting each image `page` texture pages
  * right and each CLUT `clut_y` lines down. */

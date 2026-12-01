@@ -33,6 +33,7 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/menu/menu_local.h>
 
 /*
  * The creature book: lists the kinds set in game_progress.creature_kind_bits[0] five to a row,

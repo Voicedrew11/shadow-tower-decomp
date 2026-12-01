@@ -22,6 +22,7 @@
 #include <GTEMAC.H>
 #include <game/model/mesh.h>
 #include <versus/core/scratch.h>
+#include <game/effect/effect_local.h>
 
 /* Fades the effect in over its last 32 frames. */
 #define FADE_IN(e)                                                             \

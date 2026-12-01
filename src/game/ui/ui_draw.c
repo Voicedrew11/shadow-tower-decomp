@@ -2,7 +2,7 @@
  * 2D menu primitives: rectangle outlines and fills, images, draw modes,
  * gouraud quads and gradients, arrows, the menu backdrop, panels and
  * windows. talk_draw_overlay (the talk picture fade) sits among them. Uses
- * NEW_PRIM from text.c.
+ * NEW_PRIM from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -36,6 +36,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/ui/prim_local.h>
 
 /* The body of a flat rectangle: the code (semi-transparent when `semi` is
  * 1), the tag linked in front of the ordering table's head, the corners

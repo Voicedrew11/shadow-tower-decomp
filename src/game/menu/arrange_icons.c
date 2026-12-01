@@ -33,6 +33,7 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/menu/menu_local.h>
 
 /* The storage page's cursor: eight columns (four per grid) by five rows. */
 #define CURSOR_COL ((s16)(sp->cursor % 8))

@@ -31,6 +31,7 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/menu/menu_local.h>
 
 /*
  * Lets the player spend points on the fourteen attributes (two columns of

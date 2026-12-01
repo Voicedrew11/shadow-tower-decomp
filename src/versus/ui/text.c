@@ -1,7 +1,7 @@
 /*
  * Menu text: the text clip window statics, the glyph and text printers and the
- * number printers. card_list_draw.c reads the clip statics and ui_draw.c uses
- * NEW_PRIM, both defined here.
+ * number printers. card_list_draw.c reads the clip statics defined here;
+ * NEW_PRIM, which ui_draw.c uses too, comes from <versus/ui/prim_local.h>.
  * Part of VS.EXE object vs.ui (src/units/vs/ui.c).
  */
 #include <kf/lib/address.h>
@@ -13,6 +13,7 @@
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
 #include <versus/save/card.h>
+#include <versus/ui/prim_local.h>
 
 /* The text clip window (ST.EXE's text_clip_left..text_clip_dropped). */
 DATA(0x80063390, 0x2, ".sbss")
@@ -28,18 +29,6 @@ DATA(0x8006339c, 0x4, ".sbss")
 static s32 DAT_8006339c;
 DATA(0x800633a0, 0x4, ".sbss")
 static s32 text_clip_dropped;
-
-/*
- * Takes the next primitive from the current packet buffer, or returns once
- * the buffer has overflowed (the cursor is advanced first).
- */
-#define NEW_PRIM(buf, p, type)                                       \
-    (buf) = vs_gfx_state.packet;                                     \
-    (p) = (type *)(buf)->cur;                                        \
-    (buf)->cur = (u_long *)((p) + 1);                                \
-    if (vs_gfx_state.packet->cur > vs_gfx_state.packet->end)         \
-        return;                                                      \
-    vs_gfx_state.prim_alloc_count++
 
 /* Draws glyph `c` at (x, y): half-width codes below the split, full-width
  * codes after it. */

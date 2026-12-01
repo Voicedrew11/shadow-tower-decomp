@@ -2,9 +2,8 @@
  * Font glyphs, text strings, numbers and small arrows. Glyphs are textured
  * quads cut from the font pages in VRAM; the scratchpad's font mode picks the
  * 6x12 or 7x10 half-width cell layout. The text clip window statics are also
- * used by card_draw_file_list (save/card_screen_draw.c), and the NEW_PRIM
- * defined here (identical to hud.c's) by ui_draw.c and
- * menu/equip_info_draw.c.
+ * used by card_draw_file_list (save/card_screen_draw.c). NEW_PRIM and
+ * NEW_PRIM_NEXT come from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -38,6 +37,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/ui/prim_local.h>
 
 /* Unreferenced: the halfword before the text clip window. */
 DATA(0x800881b8, 0x2, ".sbss")
@@ -53,33 +53,6 @@ DATA(0x800881c4, 0x4, ".sbss")
 static s32 text_clip_on;
 DATA(0x800881c8, 0x4, ".sbss")
 static s32 text_clip_dropped;
-
-/*
- * Takes the next primitive from the current packet buffer, or returns.
- * A statement sequence, not a do-while block: the block changes retail's
- * code.
- */
-#define NEW_PRIM(buf, p, type)            \
-    (buf) = world_state.packet;           \
-    (p) = (type *)(buf)->cur;             \
-    if ((buf)->end < (u_long *)((p) + 1)) \
-        return;                           \
-    (buf)->cur = (u_long *)((p) + 1);     \
-    world_state.prim_alloc_count++
-
-/*
- * NEW_PRIM with the end of the new primitive kept in the caller's `next`:
- * a function that takes a primitive in two branches uses one variable for
- * both.
- */
-#define NEW_PRIM_NEXT(buf, p, next, type) \
-    (buf) = world_state.packet;           \
-    (p) = (type *)(buf)->cur;             \
-    (next) = (u_long *)((p) + 1);         \
-    if ((buf)->end < (next))              \
-        return;                           \
-    (buf)->cur = (next);                  \
-    world_state.prim_alloc_count++
 
 /* Draws glyph `c` at (x, y): half-width codes below the split, full-width
  * codes after it. */

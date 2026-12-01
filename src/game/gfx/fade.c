@@ -1,7 +1,8 @@
 /*
  * Screen fades: quad_add_at_depth (a textured quad at a chosen ordering table
  * depth), the area entry fade, and the two fade channels, drawn additive and
- * subtractive and fed by fade_add_color. Uses OPAQUE from quad.c.
+ * subtractive and fed by fade_add_color. Uses OPAQUE from
+ * <game/gfx/quad_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -35,6 +36,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/gfx/quad_local.h>
 
 /*
  * Allocates a textured quad, when the buffer has room, and adds it to OT

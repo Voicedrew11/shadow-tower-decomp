@@ -1,7 +1,7 @@
 /*
  * The per-kind effect update: effect_update runs the current effect for one
  * frame (movement, animation, attacks, the effects a kind turns into). Uses
- * the object's SCALE and REACH macros from the wrapper.
+ * SCALE and REACH from <game/effect/effect_local.h>.
  * Part of ST.EXE object st.effect_spawn (src/units/st/effect_spawn.c).
  */
 #include <kf/lib/address.h>
@@ -17,6 +17,7 @@
 #include <game/effect/effect.h>
 #include <LIBGPU.H>
 #include <game/anim/anim.h>
+#include <game/effect/effect_local.h>
 
 /* Fades the effect in over its last 32 frames. */
 #define FADE_IN(e)                                                             \

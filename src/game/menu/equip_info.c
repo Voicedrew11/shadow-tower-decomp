@@ -33,6 +33,7 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/menu/menu_local.h>
 
 /*
  * Fades the screen to black over sixteen frames: each frame subtracts

@@ -2,7 +2,7 @@
  * The status screens: the two window frames, the equipment slot grid, the
  * attribute table with its bars, the figure page, and the item and magic
  * pages. ui_draw_cell_grid, a general cell grid drawer, sits among them.
- * Uses NEW_PRIM from ui/text.c.
+ * Uses NEW_PRIM from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -36,6 +36,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/ui/prim_local.h>
 
 /* Attribute rows. */
 #define STATUS_ROWS 14

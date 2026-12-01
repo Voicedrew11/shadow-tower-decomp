@@ -1,6 +1,7 @@
 /*
  * Screen-space textured quads: one drawn at once from the frame's work area,
- * one added to the current ordering table. OPAQUE is also used by fade.c.
+ * one added to the current ordering table. OPAQUE, which fade.c uses too,
+ * comes from <game/gfx/quad_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -34,9 +35,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
-
-/* The semi-transparency argument that leaves a quad opaque. */
-#define OPAQUE 255
+#include <game/gfx/quad_local.h>
 
 /* Builds a textured quad in the current frame's work area and draws it at once. */
 ADDRESS(0x80020ea8, 0x124)

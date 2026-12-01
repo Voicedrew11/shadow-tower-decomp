@@ -2,7 +2,7 @@
  * World block drawers, far pass (NCCS lighting, one drawer per face kind),
  * and world_draw, which sets up the scratchpad, builds and culls the visible
  * list, transforms the parts and runs the far and near passes. Uses
- * PART_VERTEX from world_draw_near.c.
+ * PART_VERTEX from <game/world/world_draw_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -36,6 +36,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/world/world_draw_local.h>
 
 ADDRESS(0x8001f954, 0x3ac)
 void world_draw_ft3_far(VECTOR *trans)

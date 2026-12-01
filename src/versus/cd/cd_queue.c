@@ -1,7 +1,8 @@
 /*
  * The CD read-request ring: the frame wait, the read, ready and sync
  * callbacks, waiting for the drive and for a free request, queueing a request
- * and locating an archive member. Uses STEP_SEEK..STEP_DONE from the wrapper.
+ * and locating an archive member. Uses STEP_SEEK..STEP_DONE from
+ * <versus/cd/cd_local.h>.
  * Part of VS.EXE object vs.cd_queue_gfx (src/units/vs/cd_queue_gfx.c).
  */
 #include <kf/lib/address.h>
@@ -15,6 +16,7 @@
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
+#include <versus/cd/cd_local.h>
 
 /* The frame wait (ST.EXE's cd_wait_frame also steps sound, images and the
  * loading display). */

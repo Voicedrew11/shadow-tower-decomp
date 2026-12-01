@@ -2,7 +2,7 @@
  * The equipment screen's logic: recalculating the figures, picking a slot,
  * an item for it and a magic, the screen loop and menu_equip_run; then
  * func_80065020 (unreferenced). Carries equip_saved_list_cursor and the
- * EQ, PAD and SLOT macros; equip_draw.c uses EQ.
+ * SLOT macro; EQ and PAD come from <game/menu/equip_arrange_local.h>.
  * Part of ST.EXE object st.menu_equip_arrange (src/units/st/menu_equip_arrange.c).
  */
 #include <kf/lib/address.h>
@@ -30,14 +30,13 @@
 #include <game/menu/arrange_list.h>
 #include <game/input/pad.h>
 #include <game/menu/menu_main.h>
+#include <game/menu/equip_arrange_local.h>
 
 /* The list's scroll top (sp->scroll) and cursor offset (sp->cursor), saved
  * while the magic sub-list is open. */
 DATA(0x800881e8, 0x4, ".sbss")
 static s16 equip_saved_list_cursor[2];
 
-#define EQ equip_menu_state
-#define PAD pad_state
 #define SLOT(k) (&viewer.equipment[k])
 
 /* Runs player_compute_derived_stats(0) with the list state kept, then clamps

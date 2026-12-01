@@ -1,7 +1,7 @@
 /*
  * The HUD: sprite and rectangle records drawn through their draw modes, the
  * four-digit number displays, the per-frame HUD update and the damage number
- * queue. NEW_PRIM is defined here and again, identically, in text.c.
+ * queue. NEW_PRIM comes from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -35,23 +35,12 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/ui/prim_local.h>
 
 #define HUD_END 0xff
 /* A record whose width is HUD_SPRITE_SIZE is drawn at its texture size. */
 #define HUD_SPRITE_SIZE 0xff
 #define HUD_OPAQUE 0xff
-
-/*
- * Takes the next primitive from the current packet buffer, or returns.
- * A statement sequence, not a do-while block.
- */
-#define NEW_PRIM(buf, p, type)            \
-    (buf) = world_state.packet;           \
-    (p) = (type *)(buf)->cur;             \
-    if ((buf)->end < (u_long *)((p) + 1)) \
-        return;                           \
-    (buf)->cur = (u_long *)((p) + 1);     \
-    world_state.prim_alloc_count++
 
 /* A sprite at its texture size, behind its draw mode. */
 ADDRESS(0x80025c24, 0x1dc)

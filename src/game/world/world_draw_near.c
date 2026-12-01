@@ -2,7 +2,8 @@
  * World block drawers, near pass: transforms and projects the parts of the
  * visible blocks, then draws each face kind lit and depth-cued, with its two
  * tint callbacks. world_project_parts is one of the decomp's two non-exact
- * functions. PART_VERTEX is also used by world_draw_far.c.
+ * functions. PART_VERTEX, which world_draw_far.c uses too, comes from
+ * <game/world/world_draw_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -36,6 +37,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/world/world_draw_local.h>
 
 /*
  * Transforms each visible record's position into camera space for its
@@ -84,9 +86,6 @@ void world_transform_parts(VECTOR *trans)
         trans[i].vz = sp->part_pos.vz;
     }
 }
-
-/* A transformed vertex of the current record's part. */
-#define PART_VERTEX(sp, i) ((MeshVertex *)((u8 *)(sp)->vertex_out + (i)))
 
 /*
  * Projects each visible record's part vertices (RTPT in threes, then RTPS)
