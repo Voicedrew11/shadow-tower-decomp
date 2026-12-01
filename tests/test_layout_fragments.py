@@ -105,14 +105,15 @@ class FragmentRuleTests(unittest.TestCase):
                             Path("src/units/fdat_012/map_step_creature.c"))
         with self.assertRaisesRegex(ValueError, "must be src/units/st/sample.c"):
             _check_wrapper_path(Path("u"), "st.sample", "ST.EXE", Path("src/units/vs/sample.c"))
-        # Every unit has a wrapper, except the overlays still waiting for
-        # their stage, which keep their old path until then.
+        # Every unit has a wrapper: old-style src/<image key>/<suffix>.c
+        # sources are rejected.
         with self.assertRaisesRegex(ValueError, "must be src/units/st/sample.c"):
             _check_wrapper_path(Path("u"), "st.sample", "ST.EXE", Path("src/st/sample.c"))
         with self.assertRaisesRegex(ValueError, "must be src/units/st/render.c"):
             _check_wrapper_path(Path("u"), "st.render", "ST.EXE", Path("src/st/render.c"))
-        _check_wrapper_path(Path("u"), "fdat_012.main", "FDAT_012.BIN",
-                            Path("src/fdat_012/main.c"))
+        with self.assertRaisesRegex(ValueError, "must be src/units/fdat_012/main.c"):
+            _check_wrapper_path(Path("u"), "fdat_012.main", "FDAT_012.BIN",
+                                Path("src/fdat_012/main.c"))
         with self.assertRaisesRegex(ValueError, "must be src/units/st/render.c"):
             _check_wrapper_path(Path("u"), "st.render", "ST.EXE", Path("src/game/render.c"))
         with mock.patch.object(manifest_module, "REQUIRE_UNIT_WRAPPERS", False):
