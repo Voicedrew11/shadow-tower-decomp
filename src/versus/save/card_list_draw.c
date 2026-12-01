@@ -97,8 +97,8 @@ void card_draw_format_prompt(void)
  * goes to file_row_clipped.
  *
  * The three RECT locals are never used. The first is the one ST.EXE's copy
- * (card_draw_file_list, src/st/render.c) also keeps right after its table; VS added
- * the two arrow rectangles behind it.
+ * (card_draw_file_list, src/game/save/card_screen_draw.c) also keeps right
+ * after its table; VS added the two arrow rectangles behind it.
  */
 ADDRESS(0x8001fcac, 0x6d8)
 void card_draw_file_list(void)

@@ -765,8 +765,8 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
 }
 
 /* Draws every live effect with a model (VS's copy of ST.EXE's
- * world_draw_effects_placements, src/st/objects2.c): kind 0 through the camera, kind 4
- * without a view. */
+ * world_draw_effects_placements, src/game/world/world_objects.c): kind 0
+ * through the camera, kind 4 without a view. */
 ADDRESS(0x80035b68, 0x204)
 void effects_draw(void)
 {

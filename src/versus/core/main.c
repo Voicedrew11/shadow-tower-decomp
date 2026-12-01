@@ -120,8 +120,8 @@ void fighters_load_round(void)
 #define CAMERA_FAR 8000
 
 /* The graphics start-up, VS's version of ST.EXE's gfx_init
- * (src/st/gfx.c): the 320x240 double buffer, the GTE offset, screen, back
- * and far colours, and the two packet buffers. */
+ * (src/game/gfx/display.c): the 320x240 double buffer, the GTE offset,
+ * screen, back and far colours, and the two packet buffers. */
 ADDRESS(0x80014480, 0x1b4)
 void gfx_init(void)
 {
