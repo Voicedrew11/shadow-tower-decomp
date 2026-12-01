@@ -15,7 +15,7 @@ The generator and its tests live here; the generated branch contains only
 source, build/run support, licensing and a fresh README.
 
 ```text
-              master (you are here)
+               main (you are here)
                  |
      +-----------+-----------+
      |                       |
@@ -28,7 +28,7 @@ source, build/run support, licensing and a fresh README.
 
 | Branch | Purpose |
 | --- | --- |
-| `master` | Reconstruction and matching |
+| `main` | Reconstruction and matching |
 | `source` | C++ PS1 build, codecs, and base for porting |
 | `classic` | C PS1 build |
 | `port` | Crossplatform port |
@@ -89,9 +89,9 @@ Counted export transformations leave the reconstruction source untouched.
 Classic gets GCC 2.5.7's original `stdarg.h` and `va-mips.h` from Nix;
 the exported tree has no project copy of `stdarg.h`. Its compiler invocation
 supplies the GCC version and little-endian MIPS definitions normally supplied
-by the driver. The matching build on master retains its existing varargs header.
+by the driver. The matching build on the `main` branch retains its existing varargs header.
 
-For classic, verification independently builds the unstripped master sources
+For classic, verification independently builds the unstripped `main` sources
 with the same original compiler headers, under `build/clean-reference/`,
 and requires byte-identical native CPE linker outputs and byte-identical
 executables, header included. The pinned CPE2X writer leaves its reserved
@@ -101,9 +101,9 @@ runner pins the emulated CPU rate, which makes them repeat across builds and
 machines (`tests/executable_determinism_smoke.py`, flake check
 `executable-determinism`). No bytes are patched and this check does not bank or
 declare a retail match. The original varargs implementation can change
-generated instructions relative to master's matching header; that comparison
+generated instructions relative to `main`'s matching header; that comparison
 is not a cleanup identity check. GAME's four `va_arg` units are the only such
-difference today: built with master's `vendor/include/stdarg.h`, the exported
+difference today: built with `main`'s `vendor/include/stdarg.h`, the exported
 classic sources reproduce all four `kf build` executables byte for byte. `tests/test_classic_varargs.py` executes the
 original headers across O32 register, stack, promotion and alignment boundaries.
 C++ output is not expected to match the classic
@@ -118,7 +118,7 @@ nix run . -- --disc "/path/to/ShadowTower.cue"
 nix run . -- --retail --disc "/path/to/ShadowTower.cue"
 ```
 
-Both generated branches also retain master's retail-run command:
+Both generated branches also retain `main`'s retail-run command:
 
 ```sh
 export KF_RETAIL_DISC="/path/to/ShadowTower.cue"

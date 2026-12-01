@@ -5,7 +5,7 @@ This branch is the base for the crossplatform port. It builds for the PlayStatio
 the game can be exercised before changing platforms.
 
 ```text
-              master
+               main
                  |
      +-----------+-----------+
      |                       |
@@ -18,7 +18,7 @@ the game can be exercised before changing platforms.
 
 | Branch | Purpose |
 | --- | --- |
-| `master` | Reconstruction and matching |
+| `main` | Reconstruction and matching |
 | `source` | C++ PS1 build, codecs, and base for porting |
 | `classic` | C PS1 build |
 | `port` | Crossplatform port |
@@ -55,4 +55,4 @@ nix develop .#codecs -c cargo build --offline --manifest-path codecs/Cargo.toml
 
 The reconstruction branch generates this tree. Matching annotations, inventories,
 analysis tooling and tests are absent. Keep platform-port changes on `port` so
-this base can be regenerated from `master`.
+this base can be regenerated from `main`.

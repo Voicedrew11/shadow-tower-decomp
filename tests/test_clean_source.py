@@ -165,7 +165,7 @@ class ExportControls(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary) / 'repo'
             repo.mkdir()
-            git(repo, 'init', '-b', 'master')
+            git(repo, 'init', '-b', 'main')
             git(repo, 'config', 'user.name', 'Export Control')
             git(repo, 'config', 'user.email', 'export@example.invalid')
             (repo / 'tracked').write_text('input')

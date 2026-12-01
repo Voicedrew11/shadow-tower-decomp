@@ -4,7 +4,7 @@ Source for the PlayStation game, SLUS-00863.
 The game builds as four C programs: the loader, main game, opening and ending.
 
 ```text
-              master
+               main
                  |
      +-----------+-----------+
      |                       |
@@ -17,7 +17,7 @@ The game builds as four C programs: the loader, main game, opening and ending.
 
 | Branch | Purpose |
 | --- | --- |
-| `master` | Reconstruction and matching |
+| `main` | Reconstruction and matching |
 | `source` | C++ PS1 build, codecs, and base for porting |
 | `classic` | C PS1 build |
 | `port` | Crossplatform port |
@@ -55,7 +55,7 @@ are forwarded to PCSX-Redux.
 
 ## Regeneration
 
-This `classic` branch is generated from `master`. Make upstream
+This `classic` branch is generated from `main`. Make upstream
 source changes there and regenerate with:
 
 ```sh
