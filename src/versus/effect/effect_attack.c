@@ -14,9 +14,10 @@
 
 void effect_random_offset(SVECTOR *offset, VECTOR *out, VECTOR *pos, short dy, short height);
 void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base);
-/* src/versus/fighter/fighter_damage.c's hit, called without a prototype (retail
- * passes the fighter number unconverted). */
-void fighter_apply_attack_hit();
+/* src/versus/fighter/fighter_damage.c's hit (defined with u8 id and attack), as
+ * retail calls it here: the fighter number unconverted. versus/core/funcs.h
+ * leaves its u8 prototype out under VS_APPLY_ATTACK_HIT_PROMOTED. */
+void fighter_apply_attack_hit(int id, int attack);
 
 /* The attack's origin: its offset turned by the fighter's facing. */
 #define ORIGIN(o)                                                              \

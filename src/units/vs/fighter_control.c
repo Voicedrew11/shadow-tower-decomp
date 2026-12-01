@@ -6,6 +6,8 @@
  * next object's constants (0x800118c4) need no such alignment. -G8: the
  * walking moves' pad words are $gp-relative statics.
  */
+/* effect_attack.c declares fighter_apply_attack_hit as retail calls it here. */
+#define VS_APPLY_ATTACK_HIT_PROMOTED
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>

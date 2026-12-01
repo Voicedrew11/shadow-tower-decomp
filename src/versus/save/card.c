@@ -23,7 +23,8 @@
 #include <psyq/libc.h>
 #include <versus/core/buffer.h>
 
-int cd_read_member();
+/* src/versus/cd/cd_read.c, as retail's calls pass the numbers (unmasked ints). */
+int cd_read_member(int archive, int member, u_long *buf);
 
 /* Clears the four software card events. */
 ADDRESS(0x8001a124, 0x54)

@@ -1019,8 +1019,8 @@ int main(void)
     DrawSync(0);
     sound_init();
     cd_open_vs_archives();
-    cd_read_member(VS_ARCHIVE_VS_ETC, 4, menu_vab_head);
-    cd_read_member(VS_ARCHIVE_VS_ETC, 5, menu_vab_body);
+    cd_read_member(VS_ARCHIVE_VS_ETC, 4, (u_long *)menu_vab_head);
+    cd_read_member(VS_ARCHIVE_VS_ETC, 5, (u_long *)menu_vab_body);
     load_menu_sound_bank();
     cd_read_member(VS_ARCHIVE_VS_ETC, 20, (u_long *)vis_table_c.types);
     lineups[0].slot[0] = -1;

@@ -117,7 +117,7 @@ void creature_model_load(int archive, int index, int slot, int tag)
     StVabSlot *p;
     u32 second;
     u32 size;
-    void *data;
+    u8 *data;
     int bank;
     int i;
 
@@ -125,7 +125,7 @@ void creature_model_load(int archive, int index, int slot, int tag)
     size = cd_archive_member_size(archive, index);
     if (size < second)
         size = second;
-    data = heap_alloc(model_heap, size, &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot]);
     if (data == NULL)
         return;
     heap_set_state(data, ST_BLOCK_LOADING);
@@ -178,13 +178,13 @@ void creature_second_model_load(int archive, int index, int slot, int tag)
 {
     int member;
     u32 size;
-    void *data;
+    u8 *data;
 
     member = index + 4;
     size = cd_archive_member_size(archive, member);
     if (size == 0)
         return;
-    data = heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
     if (data == NULL)
         return;
     heap_set_state(data, ST_BLOCK_LOADING);
@@ -209,13 +209,13 @@ void item_model_load(int archive, int index, int slot, int tag)
 {
     u32 second;
     u32 size;
-    void *data;
+    u8 *data;
 
     second = cd_archive_member_size(archive, index + 1);
     size = cd_archive_member_size(archive, index);
     if (size < second)
         size = second;
-    data = heap_alloc(model_heap, size, &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot]);
     if (data == NULL)
         return;
     heap_set_state(data, ST_BLOCK_LOADING);
@@ -228,9 +228,9 @@ void item_model_load(int archive, int index, int slot, int tag)
 ADDRESS(0x80023bc4, 0xa8)
 void object_model_load(int archive, int index, int slot)
 {
-    void *data;
+    u8 *data;
 
-    data = heap_alloc(model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
     if (data != NULL) {
         heap_set_state(data, ST_BLOCK_LOADING);
         heap_set_slot(data, slot);

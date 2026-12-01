@@ -112,7 +112,7 @@ int menu_game_over_run(void)
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, (u_long *)p);
     copy_words((u32 *)&menu_messages, (u32 *)(p + 4), 5376);
     p += *(u32 *)p + 4;
-    tim_load_images_at(p + 4, &sp->image_vram[0], &sp->image_vram[1], 1);
+    tim_load_images_at((u_long *)(p + 4), &sp->image_vram[0], &sp->image_vram[1], 1);
     sp->state.word = 0;
     sp->blink_phase = 0;
     pad_clear_input();

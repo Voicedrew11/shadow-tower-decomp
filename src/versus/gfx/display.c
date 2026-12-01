@@ -19,7 +19,7 @@ void pc_read_file(char *name, void *buf, int size)
 {
     int fd = PCopen(name, 0, 0);
 
-    PCread(fd, buf, size);
+    PCread(fd, (char *)buf, size);
     PCclose(fd);
 }
 

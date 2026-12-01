@@ -127,7 +127,9 @@ void effects_clear(void);                                /* src/versus/effect/ef
 void effects_run(void);                                /* src/versus/effect/effect_update.c */
 void fighter_update(int id);                              /* not reconstructed */
 int effect_attack_move(int arg0, u_long height, int spin);    /* src/versus/effect/effect_move.c */
+#ifndef VS_APPLY_ATTACK_HIT_PROMOTED /* vs.fighter_control declares its own (int, int) view */
 void fighter_apply_attack_hit(u8 id, u8 attack);                    /* src/versus/fighter/fighter_damage.c */
+#endif
 void anim_set_node_vertex(int id, int node, int index, VECTOR *out); /* src/versus/anim/anim_set.c */
 int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out); /* src/versus/anim/anim_get_vertex.c */
 

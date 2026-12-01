@@ -308,7 +308,7 @@ void ground_item_pick_up(GroundItem *c, int forced)
         *c = save;
         c->state = c->prev_state;
     } else {
-        item_record_pickup(c);
+        item_record_pickup(&c->item);
         ground_item_remove(c);
     }
 }
