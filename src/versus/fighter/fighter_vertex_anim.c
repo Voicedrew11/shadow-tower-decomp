@@ -6,9 +6,7 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <INLINE_C.H>
-#include <GTEMAC.H>
 #include <game/model/mesh.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>

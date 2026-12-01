@@ -1,7 +1,7 @@
 /*
  * The item request screen: whether a player's save lacks an item the other
  * save has, and the request list the player picks it from. Uses PAD, PRESSED
- * and REPEAT from setup.c.
+ * and REPEAT from <versus/menu/menu_local.h>.
  * Part of VS.EXE object vs.menu (src/units/vs/menu.c).
  */
 #include <kf/lib/address.h>
@@ -19,10 +19,8 @@
 #include <versus/core/funcs.h>
 #include <MALLOC.H>
 #include <MEMORY.H>
-#include <LIBAPI.H>
-#include <psyq/kernel.h>
 #include <psyq/libc.h>
-#include <versus/core/buffer.h>
+#include <versus/menu/menu_local.h>
 
 /*
  * Whether `player`'s save lacks an item the other save has: an item id

@@ -17,10 +17,5 @@
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
 
-/* unk1 of the current request: the step its read is at. */
-#define STEP_SEEK 0
-#define STEP_READ 1
-#define STEP_DONE 2
-
 #include "../../versus/core/memory.c"
 #include "../../versus/cd/cd_read.c"

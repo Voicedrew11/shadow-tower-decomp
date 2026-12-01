@@ -1,7 +1,7 @@
 /*
  * Drawing the equipment screen: the frame, the cursor, the item panel,
  * the slot list, the magic list, the backdrop and menu_equip_draw. Uses
- * EQ from equip.c.
+ * EQ from <game/menu/equip_arrange_local.h>.
  * Part of ST.EXE object st.menu_equip_arrange (src/units/st/menu_equip_arrange.c).
  */
 #include <kf/lib/address.h>
@@ -10,8 +10,6 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <game/core/memory.h>
-#include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/effect/effect.h>
@@ -19,16 +17,8 @@
 #include <game/menu/menu.h>
 #include <game/world/vis.h>
 #include <game/menu/equip.h>
-#include <game/save/card.h>
-#include <game/sound/sound.h>
-#include <game/core/funcs.h>
 #include <psyq/kernel.h>
-#include <LIBETC.H>
-#include <LIBSN.H>
-#include <psyq/libc.h>
-#include <game/menu/arrange_list.h>
-#include <game/input/pad.h>
-#include <game/menu/menu_main.h>
+#include <game/menu/equip_arrange_local.h>
 
 /* The title image and frame; the screen is dimmed while unk2DC bit 0x1
  * is set (the slot list, and the item list over it). */

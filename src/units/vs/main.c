@@ -102,13 +102,6 @@ s32 choice_slider;
  * the numbers as unmasked ints. */
 int cd_read_member();
 
-/* The packet buffers' size in words. */
-#define PACKET_WORDS (0x20000 / 4)
-
-/* The file's mesh model and its part headers. */
-#define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
-#define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
-
 #include "../../versus/sound/xa.c"
 #include "../../versus/gfx/tim.c"
 #include "../../versus/core/system.c"

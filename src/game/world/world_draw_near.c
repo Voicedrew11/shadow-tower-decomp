@@ -2,7 +2,8 @@
  * World block drawers, near pass: transforms and projects the parts of the
  * visible blocks, then draws each face kind lit and depth-cued, with its two
  * tint callbacks. world_project_parts is one of the decomp's two non-exact
- * functions. PART_VERTEX is also used by world_draw_far.c.
+ * functions. PART_VERTEX, which world_draw_far.c uses too, comes from
+ * <game/world/world_draw_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -10,32 +11,13 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
-#include <LIBETC.H>
 #include <INLINE_C.H>
-#include <game/core/memory.h>
-#include <game/cd/cd.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
-#include <game/anim/anim.h>
 #include <game/model/mesh.h>
-#include <game/world/lighting.h>
 #include <game/world/vis.h>
-#include <RAND.H>
-#include <kf/lib/null.h>
-#include <LIBCD.H>
-#include <game/gfx/tim.h>
-#include <GTEMAC.H>
-#include <LIBSND.H>
-#include <game/model/model_load.h>
-#include <LIBSPU.H>
-#include <game/menu/menu.h>
-#include <game/world/world_objects.h>
-#include <game/effect/effect.h>
-#include <game/ui/hud.h>
-#include <game/ui/text.h>
+#include <game/world/world_draw_local.h>
 
 /*
  * Transforms each visible record's position into camera space for its
@@ -84,9 +66,6 @@ void world_transform_parts(VECTOR *trans)
         trans[i].vz = sp->part_pos.vz;
     }
 }
-
-/* A transformed vertex of the current record's part. */
-#define PART_VERTEX(sp, i) ((MeshVertex *)((u8 *)(sp)->vertex_out + (i)))
 
 /*
  * Projects each visible record's part vertices (RTPT in threes, then RTPS)

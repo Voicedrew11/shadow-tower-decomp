@@ -2,7 +2,7 @@
  * The status screens: the two window frames, the equipment slot grid, the
  * attribute table with its bars, the figure page, and the item and magic
  * pages. ui_draw_cell_grid, a general cell grid drawer, sits among them.
- * Uses NEW_PRIM from ui/text.c.
+ * Uses NEW_PRIM from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -10,32 +10,12 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
-#include <LIBETC.H>
-#include <INLINE_C.H>
-#include <game/core/memory.h>
-#include <game/cd/cd.h>
-#include <game/core/scratch.h>
-#include <game/core/funcs.h>
-#include <game/anim/anim.h>
-#include <game/model/mesh.h>
-#include <game/world/lighting.h>
 #include <game/world/vis.h>
-#include <RAND.H>
-#include <kf/lib/null.h>
-#include <LIBCD.H>
-#include <game/gfx/tim.h>
-#include <GTEMAC.H>
-#include <LIBSND.H>
-#include <game/model/model_load.h>
-#include <LIBSPU.H>
 #include <game/menu/menu.h>
-#include <game/world/world_objects.h>
-#include <game/effect/effect.h>
-#include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/ui/prim_local.h>
 
 /* Attribute rows. */
 #define STATUS_ROWS 14

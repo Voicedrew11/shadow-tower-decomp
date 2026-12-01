@@ -12,7 +12,6 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
-#include <game/gfx/gfx.h>
 #include <game/world/lighting.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>

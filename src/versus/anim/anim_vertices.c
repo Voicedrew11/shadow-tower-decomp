@@ -11,8 +11,6 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <game/core/memory.h>
-#include <game/gfx/gfx.h>
-#include <game/model/mesh.h>
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>

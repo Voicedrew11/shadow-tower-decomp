@@ -6,7 +6,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/effect/effect.h>
 #include <versus/core/data.h>
 #include <versus/effect/effect.h>

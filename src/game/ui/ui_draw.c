@@ -2,7 +2,7 @@
  * 2D menu primitives: rectangle outlines and fills, images, draw modes,
  * gouraud quads and gradients, arrows, the menu backdrop, panels and
  * windows. talk_draw_overlay (the talk picture fade) sits among them. Uses
- * NEW_PRIM from text.c.
+ * NEW_PRIM from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (src/units/st/render.c).
  */
 #include <kf/lib/address.h>
@@ -13,29 +13,9 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
-#include <LIBETC.H>
-#include <INLINE_C.H>
-#include <game/core/memory.h>
-#include <game/cd/cd.h>
-#include <game/core/scratch.h>
-#include <game/core/funcs.h>
-#include <game/anim/anim.h>
-#include <game/model/mesh.h>
-#include <game/world/lighting.h>
-#include <game/world/vis.h>
-#include <RAND.H>
-#include <kf/lib/null.h>
-#include <LIBCD.H>
-#include <game/gfx/tim.h>
-#include <GTEMAC.H>
-#include <LIBSND.H>
-#include <game/model/model_load.h>
-#include <LIBSPU.H>
 #include <game/menu/menu.h>
-#include <game/world/world_objects.h>
-#include <game/effect/effect.h>
-#include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/ui/prim_local.h>
 
 /* The body of a flat rectangle: the code (semi-transparent when `semi` is
  * 1), the tag linked in front of the ordering table's head, the corners

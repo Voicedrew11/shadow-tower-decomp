@@ -38,9 +38,11 @@ title screen times out. `OPTXT.EXE` hands over to `ST.EXE`, `ST.EXE` to
 (entries 2, 12, ..., 472; the other entries are data) at `0x801EB560`, the
 end of its own `.bss`. The overlays share `ST.EXE`'s address space and call
 straight into its code, and each starts with an id word and 32 handler
-pointers. They are named by archive entry (`--image fdat_012`) because the
-map each one belongs to is not yet proven; entries 2, 322 and 402 are
-byte-identical. `config/images.toml` records every hash and layout.
+pointers. Overlay `FDAT_nnn.BIN` belongs to area `nnn / 10`: the images
+keep their archive-entry names (`--image fdat_012`) and the source folders
+add the area's name ([src/maps/README.md](src/maps/README.md)). Entries 2,
+322 and 402 are byte-identical. `config/images.toml` records every hash and
+layout.
 
 ## Getting started
 
@@ -65,6 +67,41 @@ PSYLINK 2.73D and CPE2X 1.5, and Runtime Library 4.2, which rebuild `PSX.EXE`
 byte-identical. See [AGENTS.md](AGENTS.md) for the reconstruction rules.
 [The compiler notes](docs/compiler-notes.md) explain how the compiler's passes
 decide the code that byte-matching depends on.
+
+## Layout
+
+```
+config/          images.toml (hashes, layouts), units.toml (the 219 retail objects in
+                 link order), match_baseline.tsv; retail/ holds the curated function,
+                 data, identity and relocation inventories
+src/             the reconstructed C, by program and subsystem (src/README.md)
+  boot/          PSX.EXE, the program sequencer
+  frontend/      STR.EXE movie/, TITLE.EXE title/, OPTXT.EXE opening/, END.EXE ending/
+  game/          ST.EXE, the game, a folder per subsystem:
+                   core/ cd/ gfx/ model/ anim/ world/ area/ collision/ math/
+                   creature/ object/ item/ effect/ player/ menu/ ui/ save/
+                   sound/ input/
+  versus/        VS.EXE, versus mode: core/ cd/ gfx/ model/ anim/ fighter/ effect/
+                 menu/ ui/ save/ sound/
+  maps/          the FDAT overlays, NNN_<area>/ each, common/ for the code they
+                 share (src/maps/README.md)
+  units/         one file per retail object, <image key>/<unit>.c: a wrapper with
+                 the object's claims that includes its code in link order, or a
+                 data-only placement unit (src/units/README.md)
+include/         headers, mirroring src/: kf/lib/ (claims, types), game/<subsystem>/,
+                 versus/<subsystem>/, maps/, frontend/ (include/README.md)
+vendor/include/  SDK wrappers and declaration shims for Runtime Library 4.2
+docs/            toolchain, build, linking, matching and inventory guides
+scripts/         kf (the build, analysis and matching CLI) and psxbuild (native SDK
+                 chain); tests/ covers both
+nix/  tools/  patches/   toolchain derivations, GCC trace hooks, tool patches
+retail/  build/  generated or local, gitignored
+```
+
+The folder guides: [src/](src/README.md), [src/units/](src/units/README.md)
+(what a wrapper is, and why the retail objects keep their own files),
+[src/maps/](src/maps/README.md) (which overlay is which area) and
+[include/](include/README.md).
 
 <!-- match-score:start -->
 ## Match status

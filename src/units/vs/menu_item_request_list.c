@@ -1,4 +1,5 @@
-/* VS.EXE object vs.menu_item_request_list (WIP module boundary): versus/menu/item_request_list.c. */
+/* VS.EXE object vs.menu_item_request_list (WIP module boundary):
+ * versus/menu/item_request_list.c. */
 #include <kf/lib/address.h>
 
 /* The module's initializers (the light grey shared by menu_item_request_draw_list and

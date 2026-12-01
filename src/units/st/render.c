@@ -13,12 +13,11 @@
  * fixed by its data.
  *
  * The code is in the fragments included below, in link order, one per
- * subsystem piece under src/game/. Statics and macros a later fragment
- * uses from an earlier one: OPAQUE (gfx/quad.c -> gfx/fade.c), PART_VERTEX
- * (world/world_draw_near.c -> world/world_draw_far.c), NEW_PRIM (ui/hud.c,
- * redefined identically in ui/text.c -> ui/ui_draw.c,
- * menu/equip_info_draw.c) and the text clip window statics (ui/text.c ->
- * save/card_screen_draw.c).
+ * subsystem piece under src/game/. Macros several fragments use live in
+ * private headers: OPAQUE in <game/gfx/quad_local.h>, PART_VERTEX in
+ * <game/world/world_draw_local.h>, NEW_PRIM and NEW_PRIM_NEXT in
+ * <game/ui/prim_local.h>. A later fragment uses an earlier one's statics:
+ * the text clip window (ui/text.c -> save/card_screen_draw.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

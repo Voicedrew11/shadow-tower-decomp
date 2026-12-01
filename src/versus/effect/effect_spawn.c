@@ -1,26 +1,25 @@
 /*
  * Spawning an effect. VS's form of ST.EXE's effect_spawn
  * (game/effect/effect_spawn.c): the same kinds from 0x30 up, owned by a
- * fighter and one of its attacks. SCALE, REACH and RANDOM_FRAME come from the
- * wrapper (effect_update.c uses SCALE and REACH too).
+ * fighter and one of its attacks. SCALE and REACH, which effect_update.c uses
+ * too, come from <game/effect/effect_local.h>.
  * Part of VS.EXE object vs.effect_spawn_run (src/units/vs/effect_spawn_run.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/effect/effect.h>
-#include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
-#include <LIBGPU.H>
-#include <versus/core/funcs.h>
-#include <INLINE_C.H>
-#include <GTEMAC.H>
-#include <game/model/mesh.h>
-#include <versus/core/scratch.h>
+#include <game/effect/effect_local.h>
+
+/* A frame 0-2 of the model, at random. */
+#define RANDOM_FRAME(frame)                                                    \
+    frame = rand() * 3 / 32768;                                                \
+    if (frame > 2)                                                             \
+        frame = 2
 
 /*
  * Spawns an effect of kind `kind` for attack `attack` of fighter `n` at

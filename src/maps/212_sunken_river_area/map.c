@@ -19,7 +19,6 @@
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
-#include <LIBGPU.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 #include <game/model/model_load.h>

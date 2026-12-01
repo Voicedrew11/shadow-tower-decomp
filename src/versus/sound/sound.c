@@ -7,28 +7,13 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <psyq/libc.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <LIBETC.H>
-#include <LIBCD.H>
 #include <LIBSPU.H>
 #include <LIBSND.H>
-#include <LIBSN.H>
-#include <game/model/mesh.h>
-#include <game/anim/anim.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/core/pad.h>
-#include <versus/core/scratch.h>
 #include <versus/sound/sound.h>
 #include <versus/core/funcs.h>
-#include <INLINE_C.H>
-#include <versus/menu/menu.h>
-#include <versus/core/main.h>
-#include <psyq/kernel.h>
-#include <LIBPAD.H>
-#include <LIBMCRD.H>
-#include <game/core/data.h>
 
 /* Starts libsnd: the SEQ attribute table, 60 Hz ticks, studio reverb at
  * depth 40, CD audio mixed in, full master volume. */

@@ -2,7 +2,7 @@
  * Versus mode's main: opening the archives, loading the round's fighters,
  * graphics start-up, the round camera, the round's frame and loop, loading the
  * match resources, the end-of-match screens and main. Uses PACKET_WORDS,
- * ANIM_MODEL and MODEL_PARTS from the wrapper.
+ * ANIM_MODEL and MODEL_PARTS from <versus/core/main_local.h>.
  * Part of VS.EXE object vs.main (src/units/vs/main.c).
  */
 #include <kf/lib/address.h>
@@ -13,24 +13,21 @@
 #include <LIBGPU.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
-#include <LIBSPU.H>
 #include <LIBSND.H>
-#include <LIBSN.H>
 #include <game/model/mesh.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/core/pad.h>
-#include <versus/core/scratch.h>
 #include <versus/sound/sound.h>
 #include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <versus/menu/menu.h>
 #include <versus/core/main.h>
 #include <psyq/kernel.h>
-#include <LIBPAD.H>
 #include <LIBMCRD.H>
 #include <game/core/data.h>
+#include <versus/core/main_local.h>
 
 /* Opens the five archives versus mode reads. */
 ADDRESS(0x80014070, 0x68)

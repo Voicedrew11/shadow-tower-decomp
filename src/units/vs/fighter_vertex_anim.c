@@ -1,4 +1,5 @@
-/* VS.EXE object vs.fighter_vertex_anim (WIP module boundary): versus/fighter/fighter_vertex_anim.c. */
+/* VS.EXE object vs.fighter_vertex_anim (WIP module boundary):
+ * versus/fighter/fighter_vertex_anim.c. */
 #include <kf/lib/address.h>
 
 RODATA(0x800113dc, 0x50)
