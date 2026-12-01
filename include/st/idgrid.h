@@ -1,5 +1,5 @@
 /*
- * ST.EXE id grid screen (src/st/idgrid.c, WIP): its state block and
+ * ST.EXE id grid screen (src/game/menu/arrange_list.c, WIP): its state block and
  * functions. Field names stay address-derived until behaviour is proven.
  */
 #ifndef ST_IDGRID_H

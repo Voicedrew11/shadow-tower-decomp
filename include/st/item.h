@@ -16,7 +16,7 @@ int item_take(int id);
 int item_add(int id);
 /* player_examine is declared in st/player.h. */
 /* Uses item `id`, leaving the result in game_progress.item_use_result (src/game/item/item_use.c;
- * src/st/menu.c's item page calls it). */
+ * src/game/menu/use_item.c's item page calls it). */
 void item_use(int id);
 
 #endif

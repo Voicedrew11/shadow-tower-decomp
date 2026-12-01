@@ -127,7 +127,7 @@ typedef struct {
     u16 items_found;
     u8 card_screen_done;
     u8 save_warp_request; /* 0x2b: cleared after the warp player_warp_to_save_point runs */
-    u32 status_flags;    /* 0x2c: flag bits the HUD shows (hud_update); status flags (src/st/player.c) */
+    u32 status_flags;    /* 0x2c: flag bits the HUD shows (hud_update); status flags (src/units/st/player.c) */
     u16 creatures_killed; /* 0x30 */
     u8 unk32;
     u8 play_frames; /* incremented every vsync, wraps at 60 */
@@ -399,8 +399,8 @@ typedef struct {
     u16 combo_first;
     u16 combo_second;
     u16 pressed_repeat;  /* 0x0c: bits the menu loop menu_main_run consumes; the memory card
-                          * screens' port-select bits (src/st/menu.c); the id grid screen's
-                          * pressed bits (src/st/idgrid.c) */
+                          * screens' port-select bits (src/game/save/card.c); the id grid screen's
+                          * pressed bits (src/game/menu/arrange_list.c) */
     u8 no_input;         /* 0x0e: 1 while the controller is disconnected */
     u8 unkF;
     u8 disabled;

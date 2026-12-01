@@ -1,5 +1,5 @@
 /*
- * ST.EXE memory card access (src/st/menu.c). The save screens keep their
+ * ST.EXE memory card access (src/game/save/card.c). The save screens keep their
  * card state in the menu scratchpad block (MenuCardScratch, st/menu.h).
  */
 #ifndef ST_CARD_H
@@ -67,14 +67,14 @@ int menu_end_game_run(void);
 void pause_screen_run(void);
 int menu_game_over_run(void);
 
-/* src/st/menu.c */
+/* src/game/menu/use_item.c */
 int menu_attribute_points_run(int points);
 
-/* src/st/menu.c */
+/* src/game/menu/shop.c */
 void shop_open(void);
 void shop_restore_texture_page(void);
 
-/* src/st/menu.c */
+/* src/game/menu/options.c */
 void menu_options_run(void);
 
 /* src/game/menu/equip_open.c */

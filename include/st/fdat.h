@@ -36,7 +36,7 @@ void player_update_durability_warning(void);
 
 /*
  * ST.EXE's positional sound starters and player_hit (src/game/sound/sound.c,
- * src/st/player_damage.c). The overlays keep the voice the starters return
+ * src/game/player/player_damage.c). The overlays keep the voice the starters return
  * (Creature.voice, stored from $v0 after the call), which ST.EXE's own
  * st/funcs.h declares void; the overlay units therefore declare these here
  * and do not include st/funcs.h.

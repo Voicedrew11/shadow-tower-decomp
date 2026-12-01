@@ -42,11 +42,6 @@ REQUIRE_UNIT_WRAPPERS = True
 UNIT_WRAPPER_ROOT = "src/units"
 # TODO(layout stage 3): the 13 split units; delete each name as its split lands.
 PENDING_SPLIT_UNITS = frozenset({
-    "st.effect_spawn",
-    "st.player",
-    "st.objects_ground_items",
-    "st.menu",
-    "st.menu_equip_arrange",
     "vs.main",
     "vs.menu",
     "vs.cd_queue_gfx",

@@ -1,6 +1,6 @@
 /*
  * Shared by ST.EXE and VS.EXE: VRAM block move and roll. The two images link
- * byte-identical copies; src/st/effect_spawn.c and
+ * byte-identical copies; src/units/st/effect_spawn.c and
  * src/vs/effect_spawn_run.c include this fragment at their place in each
  * run.
  */

@@ -12,5 +12,5 @@ StAnimSlot	0x18	candidate	asm;src/game/anim/anim.c st.anim	vertex-animation slot
 StAnimSubRecord	0x28	candidate	asm;src/game/anim/anim.c st.anim	skeletal node scale, rotation and translation
 StCdBankPayload	0x8	supported	asm;ST.EXE 0x80058bbc/0x80058bc0/0x80058bcc;src/game/sound/sound_bank.c st.sound_bank;target layout guards	Current eight-byte bank payload: signed slot/member and buffer pointer; original typedef spelling unknown.
 StCdPayload	0x8	supported	asm;ST.EXE 0x800460c0/0x800460e4/0x80058bbc;src/game/cd/image_stream.c st.image_stream;src/game/sound/sound_bank.c st.sound_bank;target layout guards	Shared request bytes +4..+0xb: SDK image RECT or bank payload; no additional storage.
-StEffectDef	0x18	candidate	asm;src/game/effect/effect.c st.effect;src/st/player.c st.player	24-byte effect definition (effects.defs, viewer.magic_defs); tagged for st/data.h
+StEffectDef	0x18	candidate	asm;src/game/effect/effect.c st.effect;src/units/st/player.c st.player	24-byte effect definition (effects.defs, viewer.magic_defs); tagged for st/data.h
 StSoundBuf	0x8	supported	asm;ST.EXE 0x8005873c/0x80058744/0x80058bd0;src/game/sound/sound_bank.c st.sound_bank;include/st/data.h;target layout guards	Existing eight-byte sound bank buffer record; adding a tag preserves its layout and visibility.
