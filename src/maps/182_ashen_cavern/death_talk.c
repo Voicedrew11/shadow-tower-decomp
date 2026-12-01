@@ -7,12 +7,12 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/anim.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/fdat.h>
+#include <game/anim/anim.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <maps/fdat.h>
 
 /* In area 3, while flag 18 is clear, hands table A entry 32 to its exit. */
 ADDRESS(0x801ed950, 0x7c)

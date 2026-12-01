@@ -16,12 +16,12 @@
 #include <LIBGPU.H>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
-#include <st/mesh.h>
-#include <vs/data.h>
-#include <vs/scratch.h>
-#include <vs/buffer.h>
-#include <vs/menu.h>
-#include <vs/pad.h>
+#include <game/model/mesh.h>
+#include <versus/core/data.h>
+#include <versus/core/scratch.h>
+#include <versus/core/buffer.h>
+#include <versus/menu/menu.h>
+#include <versus/core/pad.h>
 
 /*
  * A full-screen semi-transparent overlay.

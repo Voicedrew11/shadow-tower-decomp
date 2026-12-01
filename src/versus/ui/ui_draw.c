@@ -10,9 +10,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/card.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/save/card.h>
 
 /* The body of a flat rectangle: the code (semi-transparent when `semi` is
  * 1), the tag linked in front of the ordering table's head, the corners

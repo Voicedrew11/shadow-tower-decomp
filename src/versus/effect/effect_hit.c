@@ -7,10 +7,10 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/effect.h>
-#include <vs/data.h>
-#include <vs/effect.h>
-#include <vs/buffer.h>
+#include <game/effect/effect.h>
+#include <versus/core/data.h>
+#include <versus/effect/effect.h>
+#include <versus/core/buffer.h>
 
 ADDRESS(0x80032108, 0x8)
 void func_80032108(void)

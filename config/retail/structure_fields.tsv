@@ -1,18 +1,18 @@
 # MANUALLY MANAGED - exact target offsets/extents for every field in structures.tsv.
 # opaque means the byte range is modeled for layout but has no supported semantic meaning yet.
 structure	offset	size	name	datatype	meaning_confidence	evidence	note
-MapBlock	0	1	part	u8	candidate	asm;include/st/vis.h	the model part drawn for this record
+MapBlock	0	1	part	u8	candidate	asm;include/game/world/vis.h	the model part drawn for this record
 MapBlock	1	1	region	u8	candidate	asm;src/game/creature/creatures.c st.creatures	copied to a table A entry's region (creatures_load)
-MapBlock	2	1	unk02	u8	opaque	include/st/vis.h	no supported meaning yet
-MapBlock	3	1	turn	u8	candidate	asm;include/st/vis.h	bits 0-1: the block's quarter turn about y
+MapBlock	2	1	unk02	u8	opaque	include/game/world/vis.h	no supported meaning yet
+MapBlock	3	1	turn	u8	candidate	asm;include/game/world/vis.h	bits 0-1: the block's quarter turn about y
 MapBlock	4	1	draw_flags	u8	candidate	asm;src/game/world/vis.c st.vis	bit 1 flagged by vis_cull_by_range
 MapBlock	5	1	heading_bias_x	s8	candidate	asm;FDAT overlays	x of the offset its entries' headings bend by
 MapBlock	6	1	heading_bias_z	s8	candidate	asm;FDAT overlays	z of the offset its entries' headings bend by
 MapBlock	7	1	zone	u8	candidate	asm;src/game/creature/creatures.c st.creatures	spawn zone; 0xff none (creatures_update, map_set_block_zones)
-MapBlock	8	1	cell_x	u8	candidate	asm;include/st/vis.h	cell x
-MapBlock	9	1	cell_y	u8	candidate	asm;include/st/vis.h	cell y
-MapBlock	10	1	cell_z	u8	candidate	asm;include/st/vis.h	cell z
-MapBlock	11	1	y_offset	u8	candidate	asm;include/st/vis.h	height offset in the cell
+MapBlock	8	1	cell_x	u8	candidate	asm;include/game/world/vis.h	cell x
+MapBlock	9	1	cell_y	u8	candidate	asm;include/game/world/vis.h	cell y
+MapBlock	10	1	cell_z	u8	candidate	asm;include/game/world/vis.h	cell z
+MapBlock	11	1	y_offset	u8	candidate	asm;include/game/world/vis.h	height offset in the cell
 StAnimBlock	0	2	length	u16	candidate	asm;src/game/anim/anim_set.c st.anim	block length in words (anim_set_pose walks the blocks by it)
 StAnimBlock	2	2	count	u16	candidate	asm;src/game/anim/anim_list.c st.anim	node commands anim_block_run runs
 StAnimBlock	4	4	frame	u_long	candidate	asm;src/game/anim/anim.c st.anim;src/game/anim/anim_set.c st.anim_set	frame from which the block applies
@@ -73,12 +73,12 @@ StCdBankPayload	2	2	member	s16	candidate	asm;ST.EXE 0x80058bcc/0x800586bc	Archiv
 StCdBankPayload	4	4	buffer	StSoundBuf *	candidate	asm;ST.EXE 0x80058bbc/0x8005873c/0x800588f8	Buffer pointer stored/loaded as one word at request +8; its data/state fields are consumed.
 StCdPayload	0	8	image	RECT	candidate	asm;ST.EXE 0x800460c0/0x800460e4/0x800461e0/0x80046208	Image stream interpretation passed to SDK LoadImage; x/y/w/h occupy request +4/+6/+8/+0xa.
 StCdPayload	0	8	bank	StCdBankPayload	candidate	asm;ST.EXE 0x80058bbc/0x80058bc0/0x80058bcc	Bank interpretation of the same eight bytes; signed slot/member then buffer pointer.
-StEffectDef	0	1	unk0	u8	opaque	include/st/effect.h	no supported meaning yet
-StEffectDef	1	1	unk1	u8	opaque	include/st/effect.h	no supported meaning yet
+StEffectDef	0	1	unk0	u8	opaque	include/game/effect/effect.h	no supported meaning yet
+StEffectDef	1	1	unk1	u8	opaque	include/game/effect/effect.h	no supported meaning yet
 StEffectDef	2	2	mp_cost	u16	candidate	asm;src/units/st/menu_equip_arrange.c st.menu_equip_arrange;src/units/st/player.c st.player	magic point cost, shown by the equipment screen and taken by the cast
-StEffectDef	4	6	physical_damage	u16[3]	candidate	asm;include/st/effect.h	physical damage terms
-StEffectDef	10	12	element_damage	u16[6]	candidate	asm;include/st/effect.h	element damage terms
-StEffectDef	22	2	hit_effect	u16	candidate	asm;include/st/effect.h	effect on hit
+StEffectDef	4	6	physical_damage	u16[3]	candidate	asm;include/game/effect/effect.h	physical damage terms
+StEffectDef	10	12	element_damage	u16[6]	candidate	asm;include/game/effect/effect.h	element damage terms
+StEffectDef	22	2	hit_effect	u16	candidate	asm;include/game/effect/effect.h	effect on hit
 StSoundBuf	0	4	data	u8 *	candidate	asm;ST.EXE 0x80058bd0/0x800588f8;src/game/sound/sound_bank.c st.sound_bank	Bank buffer data pointer at +0, passed to the CD/bank transfer paths.
 StSoundBuf	4	2	state	s16	candidate	asm;ST.EXE 0x80058744;src/game/sound/sound_bank.c st.sound_bank	Buffer state halfword written by the load/transfer paths.
-StSoundBuf	6	2	unk6	s16	opaque	include/st/data.h;src/game/sound/sound_bank.c st.sound_bank;target size/offset guards	Unmodeled trailing halfword retained from the existing record; no semantic interpretation.
+StSoundBuf	6	2	unk6	s16	opaque	include/game/core/data.h;src/game/sound/sound_bank.c st.sound_bank;target size/offset guards	Unmodeled trailing halfword retained from the existing record; no semantic interpretation.

@@ -8,10 +8,10 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/data.h>
-#include <st/vis.h>
-#include <st/light.h>
-#include <st/funcs.h>
+#include <game/core/data.h>
+#include <game/world/vis.h>
+#include <game/world/lighting.h>
+#include <game/core/funcs.h>
 
 ADDRESS(0x80053d38, 0x8)
 void func_80053d38(void)

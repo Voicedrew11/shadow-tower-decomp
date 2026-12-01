@@ -12,16 +12,16 @@
 #include <LIBCD.H>
 #include <LIBSND.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/cd.h>
-#include <st/gfx.h>
-#include <st/vis.h>
-#include <st/menu.h>
-#include <st/hud.h>
-#include <st/text.h>
-#include <st/funcs.h>
-#include <st/pad.h>
-#include <st/xa.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/world/vis.h>
+#include <game/menu/menu.h>
+#include <game/ui/hud.h>
+#include <game/ui/text.h>
+#include <game/core/funcs.h>
+#include <game/input/pad.h>
+#include <game/sound/xa.h>
 
 /* LIBC memcpy as the game declared it: retail calls it even for 4 bytes, so
  * this prototype is not GCC's builtin one. */

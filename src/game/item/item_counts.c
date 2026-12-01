@@ -8,13 +8,13 @@
 #include <LIBGTE.H>
 #include <LIBETC.H>
 #include <psyq/libc.h>
-#include <st/memory.h>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/light.h>
-#include <st/vis.h>
-#include <st/menu.h>
-#include <st/save.h>
+#include <game/core/memory.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/world/lighting.h>
+#include <game/world/vis.h>
+#include <game/menu/menu.h>
+#include <game/save/save.h>
 
 
 /* Clears the counts: each byte (count and flag) whole, which lets the

@@ -12,9 +12,9 @@
 #include <MALLOC.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
-#include <st/cd.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/cd/cd.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 
 /*
  * CdReadyCallback of a read: copies each sector's data into the request.

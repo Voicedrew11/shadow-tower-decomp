@@ -8,10 +8,10 @@
 #include <LIBGPU.H>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
-#include <st/mesh.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/scratch.h>
+#include <game/model/mesh.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/core/scratch.h>
 
 /* Projects the current part's vertices: RTPT in threes, the first group
  * ahead of the loop so each pass stores one group and starts the next, then

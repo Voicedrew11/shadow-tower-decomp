@@ -8,10 +8,10 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <MALLOC.H>
-#include <st/memory.h>
-#include <st/cd.h>
-#include <st/funcs.h>
-#include <st/anim.h>
+#include <game/core/memory.h>
+#include <game/cd/cd.h>
+#include <game/core/funcs.h>
+#include <game/anim/anim.h>
 
 ADDRESS(0x80014f90, 0x94)
 void heap_wait_loading(StBlock *heap)

@@ -10,8 +10,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/equip_menu.h>
+#include <game/core/data.h>
+#include <game/menu/equip.h>
 
 DATA(0x8008092c, 0x12, ".data")
 u8 magic_name_messages[18] = {0, 1, 255, 2, 3, 255, 4, 5, 255,

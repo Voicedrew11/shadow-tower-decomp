@@ -8,14 +8,14 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/anim.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/light.h>
-#include <st/xa.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/anim/anim.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <game/world/lighting.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 /* Not exact (size-exact; the first block's registers and, from them, its
  * order): retail keeps the 1 of the two bytes[] stores and then the record

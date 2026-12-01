@@ -11,8 +11,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/pad.h>
+#include <game/core/data.h>
+#include <game/input/pad.h>
 
 DATA(0x801cf1c0, 0x1000, ".bss")
 u8 sound_buffer_area[0x1000];

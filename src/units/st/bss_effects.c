@@ -11,8 +11,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/effect.h>
+#include <game/core/data.h>
+#include <game/effect/effect.h>
 
 DATA(0x8018d298, 0x3c8c, ".bss")
 StEffects effects;

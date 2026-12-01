@@ -13,26 +13,26 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBETC.H>
-#include <st/memory.h>
-#include <st/cd.h>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/mesh.h>
-#include <st/scratch.h>
-#include <st/vis.h>
-#include <st/effect.h>
-#include <st/menu.h>
-#include <st/hud.h>
-#include <st/area.h>
-#include <st/funcs.h>
-#include <st/player.h>
-#include <st/sound.h>
-#include <st/menu_main.h>
-#include <st/stats.h>
-#include <st/card.h>
-#include <st/pad.h>
-#include <st/save.h>
-#include <st/item.h>
+#include <game/core/memory.h>
+#include <game/cd/cd.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
+#include <game/core/scratch.h>
+#include <game/world/vis.h>
+#include <game/effect/effect.h>
+#include <game/menu/menu.h>
+#include <game/ui/hud.h>
+#include <game/area/area.h>
+#include <game/core/funcs.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
+#include <game/menu/menu_main.h>
+#include <game/player/stats.h>
+#include <game/save/card.h>
+#include <game/input/pad.h>
+#include <game/save/save.h>
+#include <game/item/item.h>
 
 /* The storage page's cursor: eight columns (four per grid) by five rows. */
 #define CURSOR_COL ((s16)(sp->cursor % 8))

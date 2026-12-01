@@ -8,9 +8,9 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/memory.h>
-#include <st/cd.h>
-#include <st/funcs.h>
+#include <game/core/memory.h>
+#include <game/cd/cd.h>
+#include <game/core/funcs.h>
 
 /* Returns the end of the source. */
 ADDRESS(0x80014cfc, 0x30)

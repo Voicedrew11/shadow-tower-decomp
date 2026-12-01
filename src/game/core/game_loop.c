@@ -13,15 +13,15 @@
 #include <LIBETC.H>
 #include <LIBSND.H>
 #include <LIBPAD.H>
-#include <st/memory.h>
-#include <st/data.h>
-#include <st/main.h>
-#include <st/gfx.h>
-#include <st/funcs.h>
-#include <st/cd.h>
-#include <st/hud.h>
-#include <st/light.h>
-#include <st/effect.h>
+#include <game/core/memory.h>
+#include <game/core/data.h>
+#include <game/core/main.h>
+#include <game/gfx/gfx.h>
+#include <game/core/funcs.h>
+#include <game/cd/cd.h>
+#include <game/ui/hud.h>
+#include <game/world/lighting.h>
+#include <game/effect/effect.h>
 
 /* PSX.EXE program table indices. */
 #define PROGRAM_TITLE 1

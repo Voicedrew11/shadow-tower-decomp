@@ -1,0 +1,69 @@
+/*
+ * ST.EXE area loading (src/game/area/area_load.c): the area request in area_state
+ * (game/core/data.h), its load state machine and the CD callbacks it queues.
+ * Address-derived names stay until behaviour is proven.
+ */
+#ifndef ST_AREA_H
+#define ST_AREA_H
+
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <game/cd/cd.h>
+
+/* 0x800881dc: set to the overlay area start next to overlay_area_hooks; the area
+ * module addresses it as an extern with lui, not $gp, and as an aggregate:
+ * retail keeps its load in front of a store through a pointer, which the
+ * scheduler only does for an in-struct read. */
+extern u8 *overlay_load_target[1];
+/* Tables game_load_common_data fills from its pack; WIP extents. */
+extern u8 common_anim_pack[];
+
+/* src/game/area/area_load.c */
+extern u8 *overlay_area_hooks;
+void area_hook_none(void);
+void image_stream_set_ready(StCdRequest *request);
+void area_reload_images(void);
+void game_load_common_data(void);
+void player_init(void);
+void item_model_slots_clear(void);
+
+/* 0x800f2c88 (after the block heap) and 0x800fc488: the buffers
+ * area_load_current_blocking puts in world_state.area_geometry[1] and [0]; WIP extents. */
+extern u_long area_collision_buffer[];
+extern u_long area_world_buffer[];
+
+/* src/game/area/area_load.c: the blocking load */
+void area_load_current_blocking(void);
+void player_shift_position(int dx, int dy, int dz);
+
+/* src/game/area/area_load.c: the load steps and their CD callbacks */
+void area_load_reset_step(void);
+void area_load_records_done(void);
+void area_load_overlay_done(void);
+void area_load_tables_done(void);
+void area_load_world_done(void);
+void area_load_collision_done(void);
+void area_load_images_done(StCdRequest *request);
+void area_stream_set_ready(StCdRequest *request);
+void area_load_skip_to_commit(void);
+void area_request_commit(void);
+
+/* src/game/cd/image_stream.c */
+void image_stream_next_run(StCdRequest *request);
+void image_stream_update(void);
+
+/* 0x8008038c: the handlers an area uses until its own are loaded (load
+ * data, WIP owner; src/game/area/area_load.c). */
+extern AreaHooks area_hooks_default;
+
+/* src/game/area/area_load.c (also declared in game/player/player.h) */
+#ifndef ST_AREA_REQUEST_LOAD_OLD_STYLE /* one caller has no prototype in scope */
+KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
+                   u8 f5);
+#endif
+
+/* WIP prototypes of the rest of the area code */
+void area_load_update(void);
+void image_stream_queue(int archive, int member, void (*done)());
+
+#endif

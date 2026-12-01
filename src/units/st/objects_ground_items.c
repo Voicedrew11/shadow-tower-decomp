@@ -17,7 +17,7 @@
  * sign-extended bytes, as calls through an implicit declaration do (the
  * headers leave it out under this define; it is declared at the top of
  * game/player/player_warp.c). Likewise the HUD drawer world_render_frame
- * (st/hud.h is not included): every call here sees it as a function
+ * (game/ui/hud.h is not included): every call here sees it as a function
  * returning int, implicitly at first and then through the declaration in
  * game/item/ground_item.c, before ground_item_pick_up. */
 #define ST_AREA_REQUEST_LOAD_OLD_STYLE
@@ -26,17 +26,17 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/cd.h>
-#include <st/gfx.h>
-#include <st/area.h>
-#include <st/light.h>
-#include <st/player.h>
-#include <st/effect.h>
-#include <st/funcs.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/area/area.h>
+#include <game/world/lighting.h>
+#include <game/player/player.h>
+#include <game/effect/effect.h>
+#include <game/core/funcs.h>
+#include <game/world/vis.h>
 #include <kf/lib/null.h>
-#include <st/menu.h>
+#include <game/menu/menu.h>
 #include <INLINE_C.H>
 
 RODATA(0x800125d0, 0x17c)

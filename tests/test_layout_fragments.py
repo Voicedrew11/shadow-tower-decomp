@@ -200,7 +200,7 @@ small_data = 8
 aspsx_version = "2.79"
 cc1_flags = []
 """
-    FRAGMENT = '#include <optxt/state.h>\n\nDATA(0x8001f7ec, 0x4, ".sbss")\nint opening_state;\n'
+    FRAGMENT = '#include <frontend/opening/state.h>\n\nDATA(0x8001f7ec, 0x4, ".sbss")\nint opening_state;\n'
 
     def setUp(self) -> None:
         self.root = BUILD / "test-layout-fragments"

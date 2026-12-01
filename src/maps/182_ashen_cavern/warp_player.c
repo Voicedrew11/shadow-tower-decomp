@@ -8,20 +8,20 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/anim.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/light.h>
-#include <st/xa.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/anim/anim.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <game/world/lighting.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
-#include <st/gfx.h>
-#include <st/sound.h>
-#include <st/pad.h>
-#include <st/bank.h>
-#include <st/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/sound/sound.h>
+#include <game/input/pad.h>
+#include <game/model/model_load.h>
+#include <game/cd/cd.h>
 
 /* 1 while the area 3 exit scene is armed, 0xff once played; defined here
  * only because each map unit places one COMMON word (src/maps/182_ashen_cavern/

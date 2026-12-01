@@ -11,16 +11,16 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/effect.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/effect.h>
+#include <game/effect/effect.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
 #include <LIBGPU.H>
-#include <vs/funcs.h>
+#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
-#include <st/mesh.h>
-#include <vs/scratch.h>
+#include <game/model/mesh.h>
+#include <versus/core/scratch.h>
 
 /*
  * Spawns an effect of kind `kind` for attack `attack` of fighter `n` at

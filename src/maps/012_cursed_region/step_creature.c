@@ -8,14 +8,14 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/anim.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/light.h>
-#include <st/xa.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/anim/anim.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <game/world/lighting.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 void map_start_creature_fall(Creature *e);
 void map_step_falling_creature(Creature *e);

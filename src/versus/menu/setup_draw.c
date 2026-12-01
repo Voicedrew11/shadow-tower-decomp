@@ -9,9 +9,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/core/funcs.h>
 
 /* A two-choice dialog: its caption and the two choices, the chosen one red
  * (page 5, or page 1 when round_count is 1). */

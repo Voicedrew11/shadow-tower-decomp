@@ -11,9 +11,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/light.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/world/lighting.h>
+#include <game/world/vis.h>
 
 DATA(0x8017bed0, 0x1800, ".bss")
 MapBlock vis_records[512];

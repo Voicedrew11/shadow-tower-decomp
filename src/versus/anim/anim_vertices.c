@@ -10,13 +10,13 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/memory.h>
-#include <st/gfx.h>
-#include <st/mesh.h>
-#include <st/scratch.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/core/memory.h>
+#include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
+#include <game/core/scratch.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 
 /* dst = to - from, per vertex. */
 ADDRESS(0x80027c64, 0x7c)

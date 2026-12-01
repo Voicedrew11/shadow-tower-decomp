@@ -2,7 +2,7 @@
  * VS.EXE: a data-only module (WIP) holding seven read-only words between the
  * last code unit's switch tables and LIBCD's .rdata: the start of the bss
  * group (.sbss), then its end six times. main reads heap_align_base and
- * heap_floor and stores the heap base into heap_base (vs/data.h
+ * heap_floor and stores the heap base into heap_base (versus/core/data.h
  * declares those three writable, so this file does not include it).
  *
  * No Psy-Q kit object holds such a table (NONE3 from 4.5; the Psy-Q 3.0
@@ -14,7 +14,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <vs/bounds.h>
+#include <versus/core/bounds.h>
 
 DATA(0x80011f34, 0x4, ".rodata")
 u8 *const bss_start = _bss_org;

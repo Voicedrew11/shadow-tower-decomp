@@ -7,9 +7,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/gfx.h>
-#include <st/light.h>
-#include <st/funcs.h>
+#include <game/gfx/gfx.h>
+#include <game/world/lighting.h>
+#include <game/core/funcs.h>
 
 /* Turns `angle` toward `to` the shorter way round by `step`, stopping at
  * `to`. */

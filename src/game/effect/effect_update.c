@@ -10,13 +10,13 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/vis.h>
-#include <st/funcs.h>
-#include <st/player.h>
-#include <st/effect.h>
+#include <game/core/data.h>
+#include <game/world/vis.h>
+#include <game/core/funcs.h>
+#include <game/player/player.h>
+#include <game/effect/effect.h>
 #include <LIBGPU.H>
-#include <st/anim.h>
+#include <game/anim/anim.h>
 
 /* Fades the effect in over its last 32 frames. */
 #define FADE_IN(e)                                                             \

@@ -9,12 +9,12 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/vis.h>
-#include <st/hud.h>
-#include <st/funcs.h>
-#include <st/anim.h>
-#include <st/effect.h>
+#include <game/core/data.h>
+#include <game/world/vis.h>
+#include <game/ui/hud.h>
+#include <game/core/funcs.h>
+#include <game/anim/anim.h>
+#include <game/effect/effect.h>
 
 /* Plays sound `id` at the effect's position. */
 ADDRESS(0x80035cc8, 0x3c)

@@ -5,8 +5,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <st/funcs.h>
-#include <st/effect.h>
+#include <game/core/funcs.h>
+#include <game/effect/effect.h>
 
 ADDRESS(0x8003bc10, 0x30)
 void effects_clear(void)

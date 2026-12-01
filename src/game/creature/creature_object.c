@@ -7,9 +7,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/vis.h>
-#include <st/funcs.h>
-#include <st/item.h>
+#include <game/world/vis.h>
+#include <game/core/funcs.h>
+#include <game/item/item.h>
 
 /* Spawns table B kind 150 for entry e and returns it; e->spawned_object remembers it
  * as 106 + its index. */

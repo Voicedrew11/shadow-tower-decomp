@@ -9,8 +9,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/pad.h>
+#include <game/core/data.h>
+#include <game/input/pad.h>
 
 DATA(0x801cd120, 0x9, ".bss")
 GameSettings game_settings;

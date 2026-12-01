@@ -10,10 +10,10 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/pad.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/core/pad.h>
+#include <versus/core/funcs.h>
 
 /*
  * The cell grid (src/versus/ui/cell_grid.c) has no prototype in a header, and

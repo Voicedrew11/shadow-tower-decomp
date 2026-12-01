@@ -12,7 +12,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
+#include <game/core/data.h>
 
 DATA(0x801b5220, 0x700, ".bss")
 EquipmentModel equipment_model_placements[64];

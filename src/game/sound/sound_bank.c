@@ -13,12 +13,12 @@
 #include <LIBCD.H>
 #include <LIBSPU.H>
 #include <LIBSND.H>
-#include <st/cd.h>
-#include <st/data.h>
-#include <st/vis.h>
-#include <st/funcs.h>
-#include <st/player.h>
-#include <st/sound.h>
+#include <game/cd/cd.h>
+#include <game/core/data.h>
+#include <game/world/vis.h>
+#include <game/core/funcs.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
 
 ADDRESS(0x8005850c, 0x28)
 void sound_stop(s16 voice, int sound)

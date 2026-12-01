@@ -1,6 +1,6 @@
 /*
  * VS.EXE: a data-only module (WIP) defining the fighters' data blocks, one
- * VsFighterData record (include/vs/data.h) per character, which
+ * VsFighterData record (include/versus/core/data.h) per character, which
  * fighters_load_round copies into VsFighter.data when a round loads. It links
  * before the code (link = "first"): retail's .data opens with this table
  * (0x8004a224), and the start-up module's light-scale VECTOR follows it
@@ -10,7 +10,7 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <vs/data.h>
+#include <versus/core/data.h>
 
 DATA(0x8004a224, 0x11082, ".data")
 VsFighterData fighter_data[151] = {

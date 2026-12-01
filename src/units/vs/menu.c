@@ -24,19 +24,19 @@ u8 save_loaded_2p;
 
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/main.h>
-#include <vs/card.h>
-#include <vs/pad.h>
-#include <vs/sound.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/core/main.h>
+#include <versus/save/card.h>
+#include <versus/core/pad.h>
+#include <versus/sound/sound.h>
+#include <versus/core/funcs.h>
 #include <MALLOC.H>
 #include <MEMORY.H>
 #include <LIBAPI.H>
 #include <psyq/kernel.h>
 #include <psyq/libc.h>
-#include <vs/buffer.h>
+#include <versus/core/buffer.h>
 
 /* The module's constants, then its switch table. */
 RODATA(0x80011110, 0x6c)

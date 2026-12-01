@@ -10,9 +10,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/card.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/save/card.h>
 
 /* The text clip window (ST.EXE's text_clip_left..text_clip_dropped). */
 DATA(0x80063390, 0x2, ".sbss")

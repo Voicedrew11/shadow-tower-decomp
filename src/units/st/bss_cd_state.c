@@ -11,9 +11,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/cd.h>
-#include <st/menu.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/menu/menu.h>
 
 DATA(0x800881f0, 0xe, ".bss")
 s16 DAT_800881f0[7];

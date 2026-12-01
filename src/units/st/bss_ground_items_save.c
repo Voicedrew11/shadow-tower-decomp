@@ -11,9 +11,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/menu.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/menu/menu.h>
+#include <game/world/vis.h>
 
 DATA(0x801c76f8, 0x4310, ".bss")
 ItemTable vis_table_c;

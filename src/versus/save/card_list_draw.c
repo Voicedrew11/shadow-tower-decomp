@@ -9,9 +9,9 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/card.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/save/card.h>
 
 ADDRESS(0x8001f960, 0x40)
 void card_draw_checking(void)

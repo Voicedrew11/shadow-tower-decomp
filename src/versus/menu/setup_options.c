@@ -9,10 +9,10 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #define VS_PICKED_PAIR
-#include <vs/data.h>
-#include <vs/menu.h>
-#include <vs/main.h>
-#include <vs/funcs.h>
+#include <versus/core/data.h>
+#include <versus/menu/menu.h>
+#include <versus/core/main.h>
+#include <versus/core/funcs.h>
 
 CVECTOR DAT_800632c4 = {48, 48, 48, 73};
 

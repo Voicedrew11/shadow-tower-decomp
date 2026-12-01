@@ -9,8 +9,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/buffer.h>
-#include <vs/sound.h>
+#include <versus/core/buffer.h>
+#include <versus/sound/sound.h>
 
 DATA(0x800633b0, 0x9c1d0, ".bss")
 VsBuffer shared_buffer;

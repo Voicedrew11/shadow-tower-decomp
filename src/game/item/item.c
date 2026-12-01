@@ -10,18 +10,18 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/data.h>
-#include <st/cd.h>
-#include <st/gfx.h>
-#include <st/light.h>
-#include <st/vis.h>
-#include <st/menu.h>
-#include <st/funcs.h>
-#include <st/player.h>
-#include <st/pad.h>
-#include <st/xa.h>
-#include <st/save.h>
-#include <st/item.h>
+#include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/world/lighting.h>
+#include <game/world/vis.h>
+#include <game/menu/menu.h>
+#include <game/core/funcs.h>
+#include <game/player/player.h>
+#include <game/input/pad.h>
+#include <game/sound/xa.h>
+#include <game/save/save.h>
+#include <game/item/item.h>
 
 ADDRESS(0x8005529c, 0x20)
 int item_is_held(int id)

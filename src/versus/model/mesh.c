@@ -1,6 +1,6 @@
 /*
  * VS.EXE: the mesh renderers and drawing one model part (WIP module). Each
- * set draws VS's untextured flat and Gouraud faces (vs/mesh.h) and ST.EXE's
+ * set draws VS's untextured flat and Gouraud faces (versus/model/mesh.h) and ST.EXE's
  * textured ones without a mode argument: depth-cued (NCDS/NCDT) first, then
  * lit without depth cueing (NCCS/NCCT); the last textured four, ST.EXE's
  * src/game/model/mesh_nccs.c renderers, add VS's semi-transparency, mirroring
@@ -12,11 +12,11 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <INLINE_C.H>
-#include <st/mesh.h>
-#include <vs/data.h>
-#include <vs/mesh.h>
-#include <vs/scratch.h>
-#include <vs/funcs.h>
+#include <game/model/mesh.h>
+#include <versus/core/data.h>
+#include <versus/model/mesh.h>
+#include <versus/core/scratch.h>
+#include <versus/core/funcs.h>
 
 ADDRESS(0x800258f0, 0x1f0)
 void mesh_draw_f3(int count, VsFaceF3 *face, u_long *ot)

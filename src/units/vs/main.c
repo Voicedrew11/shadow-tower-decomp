@@ -13,7 +13,7 @@
 #include <sys/types.h>
 
 /* The first side's requested item and rounds won: one-word tentative
- * definitions ahead of vs/data.h, whose shared declarations leave the
+ * definitions ahead of versus/core/data.h, whose shared declarations leave the
  * extent open (lineup_screen_draw and hud_draw_round_wins index both sides from
  * them), so that ASPSX addresses them $gp-relative. */
 s32 requested_items[1];
@@ -27,21 +27,21 @@ s32 round_wins[1];
 #include <LIBSPU.H>
 #include <LIBSND.H>
 #include <LIBSN.H>
-#include <st/mesh.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/pad.h>
-#include <vs/scratch.h>
-#include <vs/sound.h>
-#include <vs/funcs.h>
+#include <game/model/mesh.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/core/pad.h>
+#include <versus/core/scratch.h>
+#include <versus/sound/sound.h>
+#include <versus/core/funcs.h>
 #include <INLINE_C.H>
-#include <vs/menu.h>
-#include <vs/main.h>
+#include <versus/menu/menu.h>
+#include <versus/core/main.h>
 #include <psyq/kernel.h>
 #include <LIBPAD.H>
 #include <LIBMCRD.H>
-#include <st/data.h>
+#include <game/core/data.h>
 
 /* The module's constants (the archive and music file names, the frame
  * statistics' format strings and main's file name), then its switch tables

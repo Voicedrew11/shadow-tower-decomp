@@ -10,12 +10,12 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/effect.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/effect.h>
-#include <vs/pad.h>
-#include <vs/funcs.h>
+#include <game/effect/effect.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
+#include <versus/core/pad.h>
+#include <versus/core/funcs.h>
 
 /* The module's switch tables. */
 RODATA(0x80011588, 0x33c)

@@ -9,8 +9,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/data.h>
-#include <vs/effect.h>
+#include <versus/core/data.h>
+#include <versus/effect/effect.h>
 
 DATA(0x801ce698, 0x350c, ".bss")
 VsEffects vs_effects;

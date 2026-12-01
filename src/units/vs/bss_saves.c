@@ -9,8 +9,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/menu.h>
-#include <vs/card.h>
+#include <versus/menu/menu.h>
+#include <versus/save/card.h>
 
 DATA(0x801a0a80, 0x3b10, ".bss")
 StSaveData saves[2];

@@ -3,7 +3,7 @@
 ST.EXE keeps the code that only one area needs out of the resident program. Each area's code is
 a small overlay, `FDAT_nnn.BIN`, an entry of the archive `FDAT.T` that ST.EXE reads to
 `0x801eb560` (the end of its bss) when the player enters the area. The overlay starts with a
-handler table (`FdatHeader`, `include/st/fdat.h`): ST.EXE calls the area's hooks and the
+handler table (`FdatHeader`, `include/maps/fdat.h`): ST.EXE calls the area's hooks and the
 creatures' and objects' handlers through it, so the overlay never needs symbols from the
 resident program's side beyond the ones it calls.
 
@@ -27,7 +27,7 @@ claims, and the code lives here:
 `area_load_update` (`game/area/area_load.c`) loads FDAT.T member `request_area * 10 + 2` as the
 overlay and then makes the requested area current, so `FDAT_nnn.BIN` belongs to area `nnn / 10`.
 `menu_area_info_draw` (`game/menu/menu_draw.c`) shows an area's name as message
-`MSG_AREA_NAMES + area` (700 + area) of STAT.T member 0 (`include/st/menu_ids.h`). The folder
+`MSG_AREA_NAMES + area` (700 + area) of STAT.T member 0 (`include/game/menu/menu_ids.h`). The folder
 name is that message, lower-cased, spaces to underscores, prefixed with the overlay number: the
 number keeps the three "shadow tower" areas (0, 40 and 41) apart and sorts like the archive.
 STAT.T has an area name for exactly the areas that have an overlay and none for the others,

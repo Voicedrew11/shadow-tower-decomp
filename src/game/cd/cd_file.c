@@ -11,11 +11,11 @@
 #include <LIBETC.H>
 #include <LIBCD.H>
 #include <psyq/libc.h>
-#include <st/memory.h>
-#include <st/cd.h>
-#include <st/gfx.h>
-#include <st/scratch.h>
-#include <st/funcs.h>
+#include <game/core/memory.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
+#include <game/core/scratch.h>
+#include <game/core/funcs.h>
 
 /* Root counter 3 interval: 60000 vertical-sync ticks with target 1. */
 #define TICK_TARGET 60000

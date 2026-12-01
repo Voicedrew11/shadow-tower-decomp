@@ -7,8 +7,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/vis.h>
-#include <st/fdat.h>
+#include <game/world/vis.h>
+#include <maps/fdat.h>
 
 void map_kill_creature_open_warp(void);
 

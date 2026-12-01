@@ -15,15 +15,15 @@
 #include <LIBETC.H>
 #include <LIBCD.H>
 #include <LIBPAD.H>
-#include <st/memory.h>
-#include <st/data.h>
-#include <st/menu.h>
-#include <st/main.h>
-#include <st/funcs.h>
-#include <st/cd.h>
-#include <st/vis.h>
-#include <st/hud.h>
-#include <st/light.h>
+#include <game/core/memory.h>
+#include <game/core/data.h>
+#include <game/menu/menu.h>
+#include <game/core/main.h>
+#include <game/core/funcs.h>
+#include <game/cd/cd.h>
+#include <game/world/vis.h>
+#include <game/ui/hud.h>
+#include <game/world/lighting.h>
 
 /* Top of the heap: main RAM below the 8 KB stack. */
 #define HEAP_TOP ((u8 *)0x801fdff8)

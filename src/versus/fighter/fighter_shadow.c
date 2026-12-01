@@ -7,8 +7,8 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <INLINE_C.H>
-#include <vs/data.h>
-#include <vs/buffer.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
 
 /*
  * Draws fighter n's shadow: a semi-transparent textured square of its hit

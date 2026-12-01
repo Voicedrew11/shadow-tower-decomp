@@ -6,8 +6,8 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <vs/data.h>
-#include <vs/buffer.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
 
 /*
  * Damages the opponent of fighter `id` by `hit`: its three base amounts

@@ -15,21 +15,21 @@
 #include <LIBSPU.H>
 #include <LIBSND.H>
 #include <LIBSN.H>
-#include <st/mesh.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
-#include <vs/pad.h>
-#include <vs/scratch.h>
-#include <vs/sound.h>
-#include <vs/funcs.h>
+#include <game/model/mesh.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
+#include <versus/core/pad.h>
+#include <versus/core/scratch.h>
+#include <versus/sound/sound.h>
+#include <versus/core/funcs.h>
 #include <INLINE_C.H>
-#include <vs/menu.h>
-#include <vs/main.h>
+#include <versus/menu/menu.h>
+#include <versus/core/main.h>
 #include <psyq/kernel.h>
 #include <LIBPAD.H>
 #include <LIBMCRD.H>
-#include <st/data.h>
+#include <game/core/data.h>
 
 /* Decodes both pad buffers: held buttons, newly pressed ones, and a
  * repeat after 30 frames, then every 5. */

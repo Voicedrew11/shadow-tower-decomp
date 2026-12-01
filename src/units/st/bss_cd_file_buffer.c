@@ -11,8 +11,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/data.h>
-#include <st/gfx.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
 
 DATA(0x80088c88, 0x12000, ".bss")
 u_long cd_file_buffer[0x12000 / 4];

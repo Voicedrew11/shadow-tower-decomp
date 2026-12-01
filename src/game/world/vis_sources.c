@@ -7,9 +7,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <st/data.h>
-#include <st/gfx.h>
-#include <st/vis.h>
+#include <game/core/data.h>
+#include <game/gfx/gfx.h>
+#include <game/world/vis.h>
 
 /* Adds every source whose x, y and z cell masks all hold a position. */
 ADDRESS(0x80046270, 0x2fc)

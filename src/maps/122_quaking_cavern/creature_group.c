@@ -6,12 +6,12 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
-#include <st/anim.h>
-#include <st/vis.h>
-#include <st/data.h>
-#include <st/hud.h>
-#include <st/menu.h>
-#include <st/fdat.h>
+#include <game/anim/anim.h>
+#include <game/world/vis.h>
+#include <game/core/data.h>
+#include <game/ui/hud.h>
+#include <game/menu/menu.h>
+#include <maps/fdat.h>
 
 /* Arms table A entries 32..34 and resets those that are not active. */
 ADDRESS(0x801ed880, 0x78)

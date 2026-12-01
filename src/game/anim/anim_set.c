@@ -11,11 +11,11 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <INLINE_C.H>
-#include <st/memory.h>
-#include <st/gfx.h>
-#include <st/mesh.h>
-#include <st/scratch.h>
-#include <st/anim.h>
+#include <game/core/memory.h>
+#include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
+#include <game/core/scratch.h>
+#include <game/anim/anim.h>
 
 /* The file's mesh model, part headers and part vertex arrays. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)

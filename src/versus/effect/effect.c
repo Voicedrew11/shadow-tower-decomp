@@ -8,8 +8,8 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/effect.h>
-#include <vs/effect.h>
+#include <game/effect/effect.h>
+#include <versus/effect/effect.h>
 
 /* effect_emit for the current effect. */
 ADDRESS(0x80032228, 0x3c)

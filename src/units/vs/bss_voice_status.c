@@ -9,8 +9,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/data.h>
-#include <vs/sound.h>
+#include <versus/core/data.h>
+#include <versus/sound/sound.h>
 
 DATA(0x80117580, 0x18, ".bss")
 char voice_status[24];

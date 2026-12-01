@@ -10,24 +10,24 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/cd.h>
-#include <st/data.h>
-#include <st/effect.h>
-#include <st/vis.h>
-#include <st/menu.h>
+#include <game/cd/cd.h>
+#include <game/core/data.h>
+#include <game/effect/effect.h>
+#include <game/world/vis.h>
+#include <game/menu/menu.h>
 #include <LIBCD.H>
-#include <st/memory.h>
-#include <st/anim.h>
-#include <st/light.h>
-#include <st/funcs.h>
-#include <st/area.h>
-#include <st/gfx.h>
+#include <game/core/memory.h>
+#include <game/anim/anim.h>
+#include <game/world/lighting.h>
+#include <game/core/funcs.h>
+#include <game/area/area.h>
+#include <game/gfx/gfx.h>
 #include <psyq/kernel.h>
-#include <st/save.h>
+#include <game/save/save.h>
 #include <kf/lib/null.h>
 #include <LIBSND.H>
-#include <st/tim.h>
-#include <st/model_slots.h>
+#include <game/gfx/tim.h>
+#include <game/model/model_slots.h>
 
 /* A tentative definition, so that ASPSX reaches it through $gp; st.player
  * allocates it. */

@@ -11,9 +11,9 @@
 #include <LIBGTE.H>
 #include <LIBCD.H>
 #include <psyq/libc.h>
-#include <st/cd.h>
-#include <vs/data.h>
-#include <vs/funcs.h>
+#include <game/cd/cd.h>
+#include <versus/core/data.h>
+#include <versus/core/funcs.h>
 
 ADDRESS(0x8002efcc, 0x48)
 void cd_stop_drive(void)

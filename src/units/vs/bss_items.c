@@ -9,7 +9,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <vs/data.h>
+#include <versus/core/data.h>
 
 DATA(0x80191d00, 0x4310, ".bss")
 ItemTable vis_table_c;

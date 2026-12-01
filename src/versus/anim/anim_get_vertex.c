@@ -8,11 +8,11 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <st/gfx.h>
-#include <st/mesh.h>
-#include <st/anim.h>
-#include <vs/data.h>
-#include <vs/buffer.h>
+#include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
+#include <game/anim/anim.h>
+#include <versus/core/data.h>
+#include <versus/core/buffer.h>
 
 /* The file's mesh model, part headers and part vertex arrays. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
