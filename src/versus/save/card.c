@@ -23,7 +23,8 @@
 #include <psyq/libc.h>
 #include <versus/core/buffer.h>
 
-int cd_read_member();
+/* src/versus/cd/cd_read.c, as retail's calls pass the numbers (unmasked ints). */
+int cd_read_member(int archive, int member, u_long *buf);
 
 /* Clears the four software card events. */
 ADDRESS(0x8001a124, 0x54)
@@ -106,20 +107,20 @@ ADDRESS(0x8001a44c, 0xb4)
 int card_wait_sw_event(void)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
-    long ioe, error, timeout, new;
+    long ioe, error, timeout, new_card;
 
     for (;;) {
         ioe = TestEvent(sp->state.card.sw_events[0]);
         error = TestEvent(sp->state.card.sw_events[1]);
         timeout = TestEvent(sp->state.card.sw_events[2]);
-        new = TestEvent(sp->state.card.sw_events[3]);
+        new_card = TestEvent(sp->state.card.sw_events[3]);
         if (ioe == 1)
             return 0;
         if (error == 1)
             return 1;
         if (timeout == 1)
             return 2;
-        if (new == 1)
+        if (new_card == 1)
             return 3;
     }
 }
@@ -129,20 +130,20 @@ ADDRESS(0x8001a500, 0xb4)
 int card_wait_hw_event(void)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
-    long ioe, error, timeout, new;
+    long ioe, error, timeout, new_card;
 
     for (;;) {
         ioe = TestEvent(sp->state.card.hw_events[0]);
         error = TestEvent(sp->state.card.hw_events[1]);
         timeout = TestEvent(sp->state.card.hw_events[2]);
-        new = TestEvent(sp->state.card.hw_events[3]);
+        new_card = TestEvent(sp->state.card.hw_events[3]);
         if (ioe == 1)
             return 0;
         if (error == 1)
             return 1;
         if (timeout == 1)
             return 2;
-        if (new == 1)
+        if (new_card == 1)
             return 3;
     }
 }
@@ -620,7 +621,7 @@ open:
         tries--;
         goto open;
     }
-    header = mem_alloc_main_ram(512);
+    header = (CardHeader *)mem_alloc_main_ram(512);
 read:
     lseek(fd, 0, SEEK_SET);
     if (read(fd, header, 512) == -1) {
@@ -656,7 +657,12 @@ read:
     *save = *loaded;
     count = 0;
     {
+#ifndef __cplusplus
         char zero[2] = "\x82\x4f";
+#else
+        /* C++ rejects a string that fills its array without the terminator. */
+        char zero[2] = {'\x82', '\x4f'};
+#endif
 
         for (i = 0; i < 266; i++) {
             if (save->collected_bits[i / 32] & (1 << (i % 32)))
@@ -1101,7 +1107,12 @@ int match_award_requested_item(int side, int again)
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     int failed = 0;
     u16 id = requested_items[side];
+#ifndef __cplusplus
     char zero[2] = "\x82\x4f";
+#else
+    /* C++ rejects a string that fills its array without the terminator. */
+    char zero[2] = {'\x82', '\x4f'};
+#endif
     char number[3]; /* unused */
     StSaveVersus *win = &saves[side].versus;
     StSaveVersus *lose = &saves[1 - side].versus;

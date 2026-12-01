@@ -34,6 +34,8 @@
 
 /* An archive table: its start-sector table and file extent like ST.EXE's
  * StArchive, in an 80-byte record (the rest is unmodeled). */
+struct StAnimFile; /* game/anim/anim.h */
+
 typedef struct {
     u16 *sectors;
     StFileExtent file;
@@ -94,7 +96,7 @@ typedef struct {
     s32 unk8330;
     s32 unk8334;
     s32 unk8338[5];
-    void *model_files[144]; /* 0x834c: model files by id, as in ST.EXE */
+    struct StAnimFile *model_files[144]; /* 0x834c: model files by id, as in ST.EXE */
     u8 unk858C[0xa3fc - 0x858c];
     StAnimSlot anim_slots[12]; /* 0xa3fc: 12 vertex-animation slots (ST: 16 at 0xa5fc) */
     StAnimSet anim_sets[12]; /* 0xa51c: 12 skeletal-animation slots (ST: 16 at 0xa77c) */

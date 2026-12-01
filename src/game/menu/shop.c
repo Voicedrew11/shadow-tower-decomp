@@ -42,19 +42,19 @@ void shop_open(void)
     sp->image_vram[2].vy = 256;
     sp->image_vram[3].vx = 560;
     sp->image_vram[3].vy = 497;
-    sp->state.block = mem_alloc(21504);
+    sp->state.block = (u32 *)mem_alloc(21504);
     MoveImage(&page, 896, 0);
     cd_wait_idle();
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, (u_long *)p);
     copy_words((u32 *)&menu_messages, (u32 *)(p + 4), 5376);
     p += *(u32 *)p + 4;
-    tim_load_images_at(p + 4, &sp->image_vram[0], &sp->image_vram[1], 1);
+    tim_load_images_at((u_long *)(p + 4), &sp->image_vram[0], &sp->image_vram[1], 1);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)p);
     copy_words(sp->state.block, (u32 *)(p + 4), 5376);
     p += *(u32 *)p + 4;
-    tim_load_images_at(p + 4, &sp->image_vram[2], &sp->image_vram[3], 1);
+    tim_load_images_at((u_long *)(p + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     menu_store_screen();
     pad_clear_input();
 }
@@ -96,14 +96,14 @@ void shop_run(void)
     sp->scroll = 0;
     sp->cursor = 0;
     if (sp->mode & 1) {
-        sp->state.list.ids = mem_alloc(28);
+        sp->state.list.ids = (s16 *)mem_alloc(28);
         sp->state.list.count = 0;
         for (i = 0; i < 14; i++) {
             if (inventory.shop_stock[i] != 0 && item_is_uncollected(inventory.shop_ids[i]) != 0)
                 sp->state.list.ids[sp->state.list.count++] = i;
         }
     } else if ((sp->mode & 2) || (sp->mode & 4)) {
-        sp->state.list.ids = mem_alloc(530);
+        sp->state.list.ids = (s16 *)mem_alloc(530);
         sp->state.list.count = 0;
         for (i = 0; i < 266; i++) {
             if (inventory.counts[i].count != 0 && i != viewer.equipment[EQUIP_SLOT_RIGHT_RING]
@@ -123,7 +123,7 @@ void shop_run(void)
                 sp->state.list.ids[sp->state.list.count++] = i;
         }
     } else {
-        sp->state.list.ids = mem_alloc(530);
+        sp->state.list.ids = (s16 *)mem_alloc(530);
         sp->state.list.count = 0;
         for (i = 0; i < 266; i++) {
             if (inventory.counts[i].count != 0

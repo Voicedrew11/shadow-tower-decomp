@@ -13,8 +13,11 @@ typedef unsigned long u32;
 
 /* Old C word result that no path assigns: retail schedules the epilogue for
  * a live v0, while every caller discards it. C++ rejects a valueless return
- * from a non-void function, so the modern view checks it as void. */
-#ifdef __cplusplus
+ * from a non-void function, so the modern view checks it as void, and so
+ * does a newer C compiler (Clang and current GCC reject the valueless
+ * return too). The retail build and the target-C audits preprocess with
+ * -undef, and GCC 2.x would report __GNUC__ 2, so they keep the word. */
+#if defined(__cplusplus) || (defined(__GNUC__) && __GNUC__ > 2)
 #define KF_VALUELESS_S32 void
 #else
 #define KF_VALUELESS_S32 s32

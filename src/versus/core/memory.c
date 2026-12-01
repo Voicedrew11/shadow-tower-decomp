@@ -46,7 +46,7 @@ u16 *copy_halfwords(u16 *dst, u16 *src, int count)
 ADDRESS(0x8002e690, 0x44)
 void *mem_alloc_checked(u32 size)
 {
-    u8 *p = malloc(size);
+    u8 *p = (u8 *)malloc(size);
 
     if ((u32)(p - (u8 *)0x80000000) > 0x1fffff)
         return NULL;

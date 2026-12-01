@@ -22,12 +22,11 @@ static s32 fighter_pad_held;
 DATA(0x800633ac, 0x4, ".sbss")
 static s32 fighter_pad_pressed;
 
-/* Called without prototypes (retail passes int arguments unconverted):
- * src/versus/fighter/fighter_hit_test.c's reach test, src/versus/fighter/fighter_damage.c's hit
- * and the attack effect effect_spawn_attack (not reconstructed). */
-int fighter_hit_test();
-void fighter_apply_hit();
-void effect_spawn_attack();
+/* src/versus/fighter/fighter_hit_test.c's reach test (defined with s16 reach
+ * and arc) and src/versus/fighter/fighter_damage.c's hit, as retail calls them:
+ * with int arguments, unconverted. */
+int fighter_hit_test(int n, int reach, int arc);
+void fighter_apply_hit(int id, VsHit *hit);
 
 /* Moves the fighter a step along its facing, forward or back. */
 #define VS_WALK_ANGLE(f, d, op, angle)                                         \

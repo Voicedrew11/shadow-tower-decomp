@@ -7,6 +7,8 @@
 
 #include <kf/lib/types.h>
 
+struct StAnimFile; /* game/anim/anim.h */
+
 /*
  * Block heap header; the block's data follows it. A run of blocks ends at
  * a header whose state is ST_BLOCK_END.
@@ -16,7 +18,9 @@ typedef struct {
     u8 tag;
     u16 slot;
     s32 size; /* data bytes after this header */
-    void **owner; /* pointer to the data, cleared when the block is released */
+    /* the model file slot (world_state.model_files) pointing at the data, cleared
+     * when the block is released; model_heap holds the area's model files */
+    struct StAnimFile **owner;
 } StBlock;
 
 /* The header after a block, and the header of a block's data. */
@@ -41,7 +45,7 @@ StBlock *heap_find_free(StBlock *heap, u32 size);
 void heap_wait_loading(StBlock *heap);
 void heap_compact(StBlock *heap);
 void heap_init(StBlock *heap, int size);
-void *heap_alloc(StBlock *heap, int size, void **owner);
+void *heap_alloc(StBlock *heap, int size, struct StAnimFile **owner);
 void heap_free(void *data);
 void heap_set_state(void *data, u8 state);
 u8 heap_get_state(void *data);

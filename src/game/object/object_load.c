@@ -193,7 +193,7 @@ void objects_load(u8 *src)
             case OBJECT_KIND_NONE:
                 break;
             default:
-                area_state.hooks->load_object(e, rec);
+                ((void (*)(AreaObject *, AreaObjectType *))area_state.hooks->load_object)(e, rec);
                 break;
             }
         }

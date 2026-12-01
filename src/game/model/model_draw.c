@@ -307,7 +307,7 @@ void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scal
     }
     gte_SetRotMatrix(SCRATCH_MATRIX(sp));
     gte_SetTransMatrix(SCRATCH_MATRIX(sp));
-    if (((StAnimFile *)world_state.model_files[model])->node_count == 0) {
+    if (world_state.model_files[model]->node_count == 0) {
         sp->model = MODEL_DATA(world_state.model_files[model]);
         if (part < 128) {
             i = 0;

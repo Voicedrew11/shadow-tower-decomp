@@ -16,9 +16,19 @@
 #endif
 #include <ASM.H>
 #include <KERNEL.H>
+#if defined(__cplusplus)
+/* KERNEL.H spells the BIOS file delete as a macro for erase; C++ needs the
+ * keyword back (bios_delete below binds the entry point). */
+#undef delete
+#endif
 #include <SYS/FILE.H>
 /* Its "kernel.h" include resolves to the vendor/include/kernel.h shim. */
 #include <LIBAPI.H>
+
+/* C linkage, as the SDK headers that also declare some of these give it. */
+#if defined(__cplusplus)
+extern "C" {
+#endif
 
 /* LIBETC.H's spelling. */
 extern int ResetCallback(void);
@@ -42,6 +52,10 @@ extern long bios_delete(char *name) __asm__("delete");
 #else
 extern long delete(char *name);
 #define bios_delete delete
+#endif
+
+#if defined(__cplusplus)
+}
 #endif
 
 #endif

@@ -269,5 +269,5 @@ void sound_bank_load(int archive, int index, int slot)
     *(u32 *)&request->stream_sectors = spu;
     request->status = archive;
     request->payload.bank.member = index;
-    cd_queue_read_member_unchecked(archive, index, buf->data, sound_bank_read_done);
+    cd_queue_read_member_unchecked(archive, index, buf->data, (StCdDone)sound_bank_read_done);
 }

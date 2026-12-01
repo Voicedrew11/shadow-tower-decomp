@@ -151,7 +151,7 @@ int anim_pose(StAnimSlot **slotp, int id, int clip, int frame)
         slot->model_id = id;
         slot->owner = slotp;
     retry:
-        slot->deltas = mem_alloc_checked(sp->header->n_vertices * sizeof(SVECTOR));
+        slot->deltas = (SVECTOR *)mem_alloc_checked(sp->header->n_vertices * sizeof(SVECTOR));
         if (slot->deltas == NULL) {
             anim_slots_free_all();
             goto retry;

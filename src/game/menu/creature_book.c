@@ -53,8 +53,8 @@ void menu_creature_book_run(void)
     int i;
 
     menu_show_loading_screen();
-    sp->state.book.names = mem_alloc(21504);
-    sp->state.book.entries = mem_alloc(6644);
+    sp->state.book.names = (MenuMessages *)mem_alloc(21504);
+    sp->state.book.entries = (CreatureBookEntry *)mem_alloc(6644);
     sp->state.book.cell_tex[0].vx = 640;
     sp->state.book.cell_tex[0].vy = 144;
     sp->state.book.cell_tex[1].vx = 640;
@@ -87,7 +87,7 @@ void menu_creature_book_run(void)
     sp->state.book.cell_tex[14].vy = 448;
     sp->state.book.image.vx = 640;
     sp->state.book.image.vy = 0;
-    sp->state.book.kinds = mem_alloc(151);
+    sp->state.book.kinds = (u8 *)mem_alloc(151);
     sp->state.book.count = 0;
     n = 0;
     bits = game_progress.creature_kind_bits[0];

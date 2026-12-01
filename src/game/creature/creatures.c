@@ -21,12 +21,18 @@
  * kind 2; on death starts the record's 'P' script, on a heavy hit its '@'
  * script. Returns the damage dealt, or -1 for an entry in state 2. */
 ADDRESS(0x8004def8, 0x3e0)
+#ifndef __cplusplus
 int creature_take_damage(e, kind, power, levels, crit)
     Creature *e;
     int kind;
     short power;
     u16 *levels;
     u8 crit;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit)
+#endif
 {
     CreatureType *t;
     CreatureScript **p;

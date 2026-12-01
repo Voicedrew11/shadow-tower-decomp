@@ -106,13 +106,14 @@ void effect_emit_behind(u_long flags);
 void effect_vertex(StEffect *e, int index, VECTOR *out, SVECTOR *scale);
 void effect_vertex_world(StEffect *e, int index, VECTOR *out, SVECTOR *scale);
 StEffect *effect_alloc(void);
-/* The presets are old-style definitions: the spawner (src/game/effect/effect_spawn.c)
- * passes their arguments unconverted. */
+/* The spawner (src/game/effect/effect_spawn.c) passes the presets' arguments
+ * unconverted: they take ints and narrow them on entry, as their old-style
+ * definitions did. */
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
-void effect_preset_1();
-void effect_preset_5();
-void effect_preset_14();
+void effect_preset_1(StEffect *e, int a, int scale, int b);
+void effect_preset_5(StEffect *e, int a, int scale, int b);
+void effect_preset_14(StEffect *e, int a, int yaw, int height);
 #endif
 
 /* src/game/effect/effect_move.c */

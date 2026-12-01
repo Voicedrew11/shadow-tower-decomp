@@ -100,7 +100,7 @@ void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count);
 void vertices_add(SVECTOR *dst, SVECTOR *a, SVECTOR *b, int count);
 StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *frac);
 void anim_get_file(u16 id, StAnimFile **out);
-/* An old-style definition; this is its promoted prototype. */
+/* `id` is passed as an int and narrowed on entry (its old-style definition's promotion). */
 int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out);
 void anim_slots_init(void);
 void anim_slots_retire(void);

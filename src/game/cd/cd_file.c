@@ -34,7 +34,7 @@ int cd_checksum_mismatch(u32 *data, int sectors)
 }
 
 ADDRESS(0x80015bcc, 0x104)
-StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, void (*done)())
+StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done)
 {
     StCdRequest *req = cd_state.next_free;
 
@@ -68,7 +68,7 @@ int cd_archive_member_locate(int archive, int member, CdlLOC *loc)
 }
 
 ADDRESS(0x80015d54, 0x54)
-void cd_queue_read_member(int archive, int member, u8 *dest, void (*done)())
+void cd_queue_read_member(int archive, int member, u8 *dest, StCdDone done)
 {
     CdlLOC loc;
     int size = cd_archive_member_locate(archive, member, &loc);
@@ -78,7 +78,7 @@ void cd_queue_read_member(int archive, int member, u8 *dest, void (*done)())
 }
 
 ADDRESS(0x80015da8, 0x54)
-void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, void (*done)())
+void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, StCdDone done)
 {
     CdlLOC loc;
     int size = cd_archive_member_locate(archive, member, &loc);
@@ -88,7 +88,7 @@ void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, void (*do
 }
 
 ADDRESS(0x80015dfc, 0xcc)
-void cd_queue_stream_member(int archive, int member, u8 *dest, void (*done)())
+void cd_queue_stream_member(int archive, int member, u8 *dest, StCdDone done)
 {
     StCdRequest *req = cd_state.next_free;
     CdlLOC loc;
@@ -179,7 +179,7 @@ u_long *load_st_file_alloc(char *name)
     while (!CdSearchFile(&file, path))
         CdControl(CdlPause, 0, 0);
     size = (file.size + 2047) & ~2047;
-    buf = mem_alloc(size);
+    buf = (u_long *)mem_alloc(size);
     cd_read_sectors(&file.pos, buf, size >> 11);
     return buf;
 }
@@ -236,7 +236,7 @@ void cd_archive_open(u16 archive, char *name)
     a->file.pos = file.pos;
     a->file.size = file.size;
     cd_read_file_extent((u_long *)&header, &a->file, 2048);
-    sectors = mem_alloc((header.count + 1) * 2);
+    sectors = (u16 *)mem_alloc((header.count + 1) * 2);
     count = header.count + 1;
     source = header.sectors;
     a->sectors = sectors;
@@ -250,7 +250,7 @@ void cd_init(void)
     StCdRequest *req;
 
     EnterCriticalSection();
-    cd_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, vsync_handler);
+    cd_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, (long (*)(void))vsync_handler);
     EnableEvent(cd_state.vsync_event);
     SetRCnt(RCntCNT3, TICK_TARGET, RCntMdINTR);
     StartRCnt(RCntCNT3);

@@ -32,7 +32,7 @@ const FdatHeader fdat_header = {
         map_hook_none, map_update_events, map_hook_none, map_hook_none,
         map_hook_none, map_reset_scene_state, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_use_item_request_warp, map_talk_on_player_death, map_hook_none, map_hook_none,
+        (AreaHook)map_use_item_request_warp, map_talk_on_player_death, map_hook_none, map_hook_none,
         creature_pick_move, creature_step_script, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,

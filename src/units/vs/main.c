@@ -98,9 +98,9 @@ u32 round_timer;
 s32 choice_slider;
 
 /* Loads archive member `member` into `buf`, nonzero on success
- * (src/units/vs/cd_read.c). Declared without a prototype: the callers pass
- * the numbers as unmasked ints. */
-int cd_read_member();
+ * (src/units/vs/cd_read.c). The definition takes u16 numbers, but retail's
+ * callers pass them as unmasked ints: this is the callers' declaration. */
+int cd_read_member(int archive, int member, u_long *buf);
 
 #include "../../versus/sound/xa.c"
 #include "../../versus/gfx/tim.c"

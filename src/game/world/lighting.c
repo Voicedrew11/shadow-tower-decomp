@@ -142,6 +142,7 @@ void lighting_blend(int flags, StLightInit *init, short t)
 /* Blends a back colour (no part when any component is 255) and the two
  * depth-cue depths (none when 0xffff) into the environments. */
 ADDRESS(0x80032530, 0x94)
+#ifndef __cplusplus
 void lighting_blend_back_ranges(r, g, b, depth_cue_near, depth_cue_far, t)
 u8 r;
 u8 g;
@@ -149,6 +150,11 @@ u8 b;
 int depth_cue_near;
 int depth_cue_far;
 short t;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void lighting_blend_back_ranges(int r, int g, int b, int depth_cue_near, int depth_cue_far, int t)
+#endif
 {
     StLightInit init;
     int flags = 0;
@@ -212,8 +218,14 @@ void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t)
 /* The grid environment of the lowest row flag (0x10..0x80) and the lowest
  * column flag (1..4). */
 ADDRESS(0x80032774, 0x8c)
+#ifndef __cplusplus
 int lighting_grid_index(flags)
 u8 flags;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+int lighting_grid_index(int flags)
+#endif
 {
     int row = 0;
     int column = 0;
@@ -241,10 +253,16 @@ u8 flags;
  * blend start and lighting_update blends toward the selection.
  */
 ADDRESS(0x80032800, 0x86c)
+#ifndef __cplusplus
 void lighting_select(rows, columns, blend)
 u8 rows;
 u8 columns;
 int blend;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void lighting_select(int rows, int columns, int blend)
+#endif
 {
     int row;
     int column;

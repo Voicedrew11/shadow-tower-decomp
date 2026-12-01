@@ -12,14 +12,14 @@
  * pass (objects_update.c), the warps (game/player/player_warp.c), table C
  * (game/item/ground_item.c).
  */
-/* The area request's prototype is not in scope before this object's code:
- * the calls in objects_update pass its last three arguments as
- * sign-extended bytes, as calls through an implicit declaration do (the
- * headers leave it out under this define; it is declared at the top of
- * game/player/player_warp.c). Likewise the HUD drawer world_render_frame
- * (game/ui/hud.h is not included): every call here sees it as a function
- * returning int, implicitly at first and then through the declaration in
- * game/item/ground_item.c, before ground_item_pick_up. */
+/* Retail compiled this object without the area request's prototype in
+ * scope: the calls in objects_update pass its last three arguments as
+ * sign-extended bytes, as calls through an implicit declaration do, so the
+ * headers leave the u8/s8 prototype out under this define and the object
+ * declares the parameters with the promoted types its calls pass (below).
+ * Likewise the HUD drawer world_render_frame (game/ui/hud.h is not
+ * included): every call here sees it as a function returning int, see
+ * game/object/object.c. */
 #define ST_AREA_REQUEST_LOAD_OLD_STYLE
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -38,6 +38,11 @@
 #include <kf/lib/null.h>
 #include <game/menu/menu.h>
 #include <INLINE_C.H>
+
+/* src/game/area/area_load.c, as this object's calls pass the arguments
+ * (promoted; the definition takes u8 a0..a4, s8 f0..f2 and u8 f3..f5). */
+KF_VALUELESS_S32 area_request_load(int a0, int a1, int a2, int a3, int a4, int f0, int f1, int f2,
+                                   int f3, int f4, int f5);
 
 RODATA(0x800125d0, 0x17c)
 

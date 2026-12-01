@@ -877,6 +877,7 @@ void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base)
  * the aim point by the player's motion (viewer.velocity). Stores the final
  * rotation (facing the other way) in out and returns its yaw. */
 ADDRESS(0x8004cc70, 0x278)
+#ifndef __cplusplus
 int creature_aim_shot(e, pos, speed, target, dir, out, pitch, turn, n)
 Creature *e;
 VECTOR *pos;
@@ -887,6 +888,12 @@ SVECTOR *out;
 short pitch;
 short turn;
 int n;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+int creature_aim_shot(Creature *e, VECTOR *pos, int speed, VECTOR *target, SVECTOR *dir,
+                      SVECTOR *out, int pitch, int turn, int n)
+#endif
 {
     VECTOR p;
     SVECTOR rot;

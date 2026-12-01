@@ -266,7 +266,7 @@ void anim_sets_free_all(void)
 ADDRESS(0x8002398c, 0x44)
 void *mem_alloc_main_ram(u32 size)
 {
-    u8 *p = malloc(size);
+    u8 *p = (u8 *)malloc(size);
 
     if ((u32)(p - (u8 *)0x80000000) > 0x1fffff)
         return NULL;
@@ -351,10 +351,11 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
         set->model_id = id;
         set->owner = setp;
     retry:
-        set->nodes = mem_alloc_main_ram(file->node_count * sizeof(StAnimNode));
-        set->records = mem_alloc_main_ram(file->node_count * sizeof(StAnimRecord));
-        set->sub_records = mem_alloc_main_ram(file->node_count * sizeof(StAnimSubRecord));
-        set->list = mem_alloc_main_ram(file->node_count * sizeof(StAnimList));
+        set->nodes = (StAnimNode *)mem_alloc_main_ram(file->node_count * sizeof(StAnimNode));
+        set->records = (StAnimRecord *)mem_alloc_main_ram(file->node_count * sizeof(StAnimRecord));
+        set->sub_records =
+            (StAnimSubRecord *)mem_alloc_main_ram(file->node_count * sizeof(StAnimSubRecord));
+        set->list = (StAnimList *)mem_alloc_main_ram(file->node_count * sizeof(StAnimList));
         if (set->nodes == NULL || set->records == NULL || set->sub_records == NULL ||
             set->list == NULL) {
             anim_sets_free_all();
@@ -575,7 +576,7 @@ void fighter_draw_skeletal(void)
     RotMatrix((SVECTOR *)&current_fighter->rot_x, &sp->matrix);
     CompMatrix(&vs_gfx_state.view_matrix, &sp->matrix, &sp->matrix);
     n = current_fighter - shared_buffer.fighter;
-    sp->model = (u8 *)vs_gfx_state.model_files[n] + ((StAnimFile *)vs_gfx_state.model_files[n])->model;
+    sp->model = (u8 *)vs_gfx_state.model_files[n] + vs_gfx_state.model_files[n]->model;
     if (anim_set_pose(&current_fighter->anim_set, n, current_fighter->anim,
                       current_fighter->anim_frame) == 0)
         return;

@@ -35,9 +35,10 @@ extern StHudSprite hud_sprites[];
 /* Nonzero while the HUD is shown. */
 
 /* src/game/ui/hud.c */
-void hud_draw_sprite();
-void hud_draw_sprite_scaled();
-void hud_draw_rect();
+/* Old-style definitions (retail passes `abr` unconverted); their promoted prototypes. */
+void hud_draw_sprite(StHudSprite *rec, int abr, CVECTOR *color);
+void hud_draw_sprite_scaled(StHudSprite *rec, int abr, CVECTOR *color);
+void hud_draw_rect(StHudSprite *rec, int abr, CVECTOR *color);
 void hud_set_number(int value, int first, u8 width);
 void hud_update(void);
 void hud_draw_records(u8 first);

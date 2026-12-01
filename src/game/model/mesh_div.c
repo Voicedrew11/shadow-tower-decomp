@@ -9,6 +9,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <psyq/divpoly.h>
 #include <game/gfx/gfx.h>
 #include <INLINE_C.H>
 #include <game/core/scratch.h>
@@ -454,14 +455,14 @@ void mesh_div_gt4_tint_b(CVECTOR *rgb)
 }
 
 /* The tint callbacks take only the colour; this renderer also passes each
- * vertex's depth, through an unprototyped pointer. */
+ * vertex's depth, through a pointer typed for the call it makes. */
 ADDRESS(0x8001b5dc, 0x934)
 void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
 {
     ScratchPad *sp = SCRATCHPAD;
     MeshDiv div;
     u_long *start;
-    void (*tint)();
+    void (*tint)(CVECTOR *rgb, int depth);
     MeshVertex *v0;
     MeshVertex *v1;
     MeshVertex *v2;
@@ -475,9 +476,9 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
     start = sp->prim;
     sp->face_count += count;
     if (MESH_MODE & MESH_TINT_A) {
-        tint = mesh_div_gt4_tint_a;
+        tint = (void (*)(CVECTOR *, int))mesh_div_gt4_tint_a;
     } else if (MESH_MODE & MESH_TINT_B) {
-        tint = mesh_div_gt4_tint_b;
+        tint = (void (*)(CVECTOR *, int))mesh_div_gt4_tint_b;
     }
     while ((t = count, count = count - 1, t)) {
         v0 = (MeshVertex *)(sp->vertices + face->i0);
@@ -580,10 +581,10 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
                         mesh_add_prim(ot + z, p, 12);
                         gte_strgb(&p->r3);
                         if (MESH_MODE & (MESH_TINT_A | MESH_TINT_B)) {
-                            tint(&p->r0, v0->z);
-                            tint(&p->r1, v1->z);
-                            tint(&p->r2, v2->z);
-                            tint(&p->r3, v3->z);
+                            tint((CVECTOR *)&p->r0, v0->z);
+                            tint((CVECTOR *)&p->r1, v1->z);
+                            tint((CVECTOR *)&p->r2, v2->z);
+                            tint((CVECTOR *)&p->r3, v3->z);
                         }
                     } else {
                         gte_ncct();

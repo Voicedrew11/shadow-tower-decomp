@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <psyq/libc.h>
 #include <LIBGTE.H>
@@ -639,8 +640,8 @@ void round_draw_frame(void)
     vs_gfx_state.drawn_frames++;
 }
 
-/* Top of the heap: main RAM below the 8 KB stack. */
-#define HEAP_TOP ((u8 *)0x801fe000)
+/* Top of the heap: main RAM (KSEG0) below the 8 KB stack (0x801fe000). */
+#define HEAP_TOP ((u8 *)(0x80000000 + KF_MAIN_RAM_BYTES - 0x2000))
 
 /* The heap starts at the first 2 KB boundary past the load image. */
 #define HEAP_ALIGN 2048
@@ -996,11 +997,11 @@ int main(void)
     CdSetDebug(0);
     InitCARD(1);
     ExitCriticalSection();
-    vs_pad_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, vsync_handler);
+    vs_pad_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, (long (*)(void))vsync_handler);
     EnableEvent(vs_pad_state.vsync_event);
     SetRCnt(RCntCNT3, 60000, RCntMdINTR);
     StartRCnt(RCntCNT3);
-    vs_pad_state.rcnt2_event = OpenEvent(RCntCNT2, EvSpINT, EvMdINTR, rcnt2_handler);
+    vs_pad_state.rcnt2_event = OpenEvent(RCntCNT2, EvSpINT, EvMdINTR, (long (*)(void))rcnt2_handler);
     EnableEvent(vs_pad_state.rcnt2_event);
     SetRCnt(RCntCNT2, 60000, RCntMdINTR);
     StartRCnt(RCntCNT2);
@@ -1019,8 +1020,8 @@ int main(void)
     DrawSync(0);
     sound_init();
     cd_open_vs_archives();
-    cd_read_member(VS_ARCHIVE_VS_ETC, 4, menu_vab_head);
-    cd_read_member(VS_ARCHIVE_VS_ETC, 5, menu_vab_body);
+    cd_read_member(VS_ARCHIVE_VS_ETC, 4, (u_long *)menu_vab_head);
+    cd_read_member(VS_ARCHIVE_VS_ETC, 5, (u_long *)menu_vab_body);
     load_menu_sound_bank();
     cd_read_member(VS_ARCHIVE_VS_ETC, 20, (u_long *)vis_table_c.types);
     lineups[0].slot[0] = -1;

@@ -52,7 +52,7 @@ void cd_archive_open(u16 archive, char *name)
     a->file.pos = file.pos;
     a->file.size = file.size;
     cd_read_file_extent((u_long *)&header, &a->file, 2048);
-    sectors = mem_alloc((header.count + 1) * 2);
+    sectors = (u16 *)mem_alloc((header.count + 1) * 2);
     count = header.count + 1;
     source = header.sectors;
     a->sectors = sectors;

@@ -23,6 +23,12 @@
  * as VS.EXE's port of this block has 12 (VS_ARCHIVES, versus/core/data.h). */
 #define ST_ARCHIVES 12
 
+/* A request's completion callback. The request calls it with the
+ * destination buffer when a checked read (kind 2) completes, else with the
+ * request itself, and many callbacks take nothing, so the request stores it
+ * as this code pointer and each call casts it to the shape it makes. */
+typedef void (*StCdDone)(void);
+
 /* The request's eight-byte image/bank payload. */
 struct StSoundBuf;
 typedef struct StCdBankPayload {
@@ -70,7 +76,7 @@ typedef struct {
      * destination (dest) when a checked read (kind 2) completes, else
      * with the request. Its value sources: config/retail/indirect_pointers.tsv
      * (StCdRequest.done). */
-    void (*done)();
+    StCdDone done;
     s32 unk30;
 } StCdRequest;
 
@@ -163,11 +169,11 @@ void cd_request_wait_free(StCdRequest *request);
 
 /* src/game/cd/cd_file.c */
 int cd_checksum_mismatch(u32 *data, int sectors);
-StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, void (*done)());
+StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done);
 int cd_archive_member_locate(int archive, int member, CdlLOC *loc);
-void cd_queue_read_member(int archive, int member, u8 *dest, void (*done)());
-void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, void (*done)());
-void cd_queue_stream_member(int archive, int member, u8 *dest, void (*done)());
+void cd_queue_read_member(int archive, int member, u8 *dest, StCdDone done);
+void cd_queue_read_member_unchecked(int archive, int member, u8 *dest, StCdDone done);
+void cd_queue_stream_member(int archive, int member, u8 *dest, StCdDone done);
 int cd_archive_member_size(u16 archive, u16 member);
 void cd_read_sectors(CdlLOC *loc, u_long *buf, int sectors);
 void cd_read_file_extent(u_long *buf, StFileExtent *file, u32 size);

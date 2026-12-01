@@ -113,9 +113,11 @@ Example: VS `0x80021140`.
 **Calls without a prototype.** Symptom: a `u8` or `s16` argument passed raw
 (`move a0,sN`, a stack argument loaded with `lw` or `lb`) where the prototype
 would mask or extend it. Cause: with no prototype in scope the default
-promotions apply. Source: an old-style declaration in the caller (`void
-fighter_apply_attack_hit();`) or an old-style definition earlier in the file, with
-explicit casts where retail does narrow. Examples: VS `0x8002f334`; ST
+promotions apply. Source: a declaration in the caller whose parameters take
+the promoted types (`void fighter_apply_attack_hit(int id, int attack);`, the
+form of an old-style `void fighter_apply_attack_hit();` that C++ and modern C
+accept), or an old-style definition earlier in the file, with explicit casts
+where retail does narrow. Examples: VS `0x8002f334`; ST
 `0x80036484` (the effect presets above it are old-style definitions); ST
 `0x80050768` (a stack argument loaded with `lb`).
 
@@ -137,6 +139,19 @@ a `u16` field). A same-width use or an `int` parameter keeps the copy early.
 Source: try each parameter as `u8`, `s16` or `int` until the order matches.
 Example: ST `0x80050288`. Related: a K&R `short` parameter passed on the stack
 is loaded once with `lhu` and extended at each use (ST `0x8004cc70`).
+
+**Old-style definitions and their prototyped form.** An old-style definition
+with a narrow parameter receives the promoted value and converts it on entry.
+The prototyped form with the same meaning takes the promoted type and narrows
+into a local of the parameter's name (`void effect_preset_1(StEffect *e, int
+a_arg, ...) { s16 a = a_arg; ...`); callers then pass the value unconverted, as
+before. It gives the same code when the allocation does not depend on pseudo
+order (ST `0x800363b4`, `0x8004a0f8`, `0x80052894`), but the old-style
+parameter's pseudo is created before the copy of the incoming register and the
+local's after it, so where priorities tie the hard registers swap (ST
+`0x8004fc0c`: `s0`/`s1`). Such a definition stays old-style for C under
+`#ifndef __cplusplus`, and the C++ view (`#else`) takes the promoted
+prototype; kf's claim scanner skips the guard line.
 
 **A local initialised from a parameter.** Symptom: the `move sN,aN` of some
 parameters come after the others. Cause: a parameter used directly keeps its
@@ -883,7 +898,7 @@ a callee declared `int` in that file (an old-style `int f();`, no prototype,
 or a real `int` result that is ignored). A `return x;` in the function also
 makes `v0` explicit; a valueless `int` return type does not. Check with
 `.greg`: "Spilling reg 64. Register N now in R" with `R` = 2 means `v0` was
-not forbidden. Examples: VS `0x80021140` (`int ui_draw_cell_grid();`), FDAT_272
+not forbidden. Examples: VS `0x80021140` (`int ui_draw_cell_grid(...);`), FDAT_272
 `0x801eec74`, ST `0x8005335c`. Changing a callee's type changes only
 reload-register choices, but in every caller.
 

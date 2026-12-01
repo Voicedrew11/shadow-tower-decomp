@@ -60,10 +60,10 @@ void object_reset(AreaObject *e)
 /* Mode 0 parks table C entry `index` (state 4) unless it is free; mode 1
  * wakes a parked one (state 2). */
 ADDRESS(0x8004ee48, 0x74)
-void ground_item_set_hidden(index, mode)
-    u8 index;
-    u8 mode;
+void ground_item_set_hidden(int index_arg, int mode_arg)
 {
+    u8 index = index_arg;
+    u8 mode = mode_arg;
     GroundItem *c;
 
     if (index == 0xff)

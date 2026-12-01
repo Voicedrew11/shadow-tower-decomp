@@ -1,8 +1,7 @@
 /*
  * Warps: player_warp fades out, loads the target area and places the
- * viewer there; the warp to the save point and the warp back. Starts with
- * area_request_load's prototype: the calls before it (objects_update) see
- * the function only implicitly, see the wrapper.
+ * viewer there; the warp to the save point and the warp back. Its calls
+ * of area_request_load use the wrapper's promoted declaration.
  * Part of ST.EXE object st.objects_ground_items (src/units/st/objects_ground_items.c).
  */
 #include <kf/lib/address.h>
@@ -19,17 +18,12 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 
-/* src/game/area/area_load.c: from here on its calls see the prototype. */
-KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
-                   u8 f5);
-
 /* Fades out, loads `to`'s area and places the viewer there, then fades in;
  * `keep` skips re-collecting the visible sources and the light reset. */
 ADDRESS(0x80052894, 0x390)
-void player_warp(to, keep)
-    StWarp *to;
-    u8 keep;
+void player_warp(StWarp *to, int keep_arg)
 {
+    u8 keep = keep_arg;
     AreaObject *e = vis_table_b.entries;
     StEffect *f;
     int i;

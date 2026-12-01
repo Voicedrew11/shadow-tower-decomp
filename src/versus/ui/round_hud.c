@@ -25,9 +25,9 @@
 /*
  * A full-screen semi-transparent overlay.
  */
-/* src/versus/model/mesh.c's part renderer, called here without a
- * prototype: retail passes the int part number unconverted. */
-void mesh_draw_part_nccs();
+/* src/versus/model/mesh.c's part renderer (defined with a u_short part), as
+ * retail calls it here: the int part number unconverted. */
+void mesh_draw_part_nccs(int part);
 
 u_long model_part_rgb = 0x808080;
 

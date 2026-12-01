@@ -105,11 +105,11 @@ void cd_request_sync_callback(u_char status, u_char *result)
                             ;
                     } else {
                         if (request->done != NULL)
-                            request->done(request->dest);
+                            ((void (*)(u8 *))request->done)(request->dest);
                         cd_request_retire(request);
                     }
                 } else if (request->done != NULL) {
-                    request->done(request);
+                    ((void (*)(StCdRequest *))request->done)(request);
                 }
                 break;
             }

@@ -101,17 +101,23 @@ void object_model_loaded(StAnimFile *file)
  * Keep these as distinct paths so no second VAB-field cursor spans the loop.
  */
 ADDRESS(0x800237a8, 0x244)
+#ifndef __cplusplus
 void creature_model_load(archive, index, slot, tag)
 int archive;
 int index;
 u16 slot;
 u8 tag;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void creature_model_load(int archive, int index, int slot, int tag)
+#endif
 {
     StVabSlot *self;
     StVabSlot *p;
     u32 second;
     u32 size;
-    void *data;
+    u8 *data;
     int bank;
     int i;
 
@@ -119,15 +125,15 @@ u8 tag;
     size = cd_archive_member_size(archive, index);
     if (size < second)
         size = second;
-    data = heap_alloc(model_heap, size, &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot]);
     if (data == NULL)
         return;
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot);
     heap_set_tag(data, tag);
     if (second != 0)
-        cd_queue_read_member(archive, index + 1, data, creature_tim_loaded);
-    cd_queue_read_member(archive, index, data, creature_model_loaded);
+        cd_queue_read_member(archive, index + 1, data, (StCdDone)creature_tim_loaded);
+    cd_queue_read_member(archive, index, data, (StCdDone)creature_model_loaded);
     if (cd_archive_member_size(archive, index + 2) == 0)
         return;
     bank = index / 5;
@@ -158,65 +164,77 @@ u8 tag;
  * world_state.model_files[slot - 16].
  */
 ADDRESS(0x800239ec, 0xd0)
+#ifndef __cplusplus
 void creature_second_model_load(archive, index, slot, tag)
 int archive;
 int index;
 u16 slot;
 u8 tag;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void creature_second_model_load(int archive, int index, int slot, int tag)
+#endif
 {
     int member;
     u32 size;
-    void *data;
+    u8 *data;
 
     member = index + 4;
     size = cd_archive_member_size(archive, member);
     if (size == 0)
         return;
-    data = heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
     if (data == NULL)
         return;
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot - 16);
     heap_set_tag(data, tag);
-    cd_queue_read_member(archive, member, data, creature_model_loaded);
+    cd_queue_read_member(archive, member, data, (StCdDone)creature_model_loaded);
 }
 
 /* Loads members `index` and `index + 1` of `archive` into one heap block (the larger size). */
 ADDRESS(0x80023abc, 0x108)
+#ifndef __cplusplus
 void item_model_load(archive, index, slot, tag)
 int archive;
 int index;
 u16 slot;
 u8 tag;
+#else
+/* C++ has no old-style definitions: its view takes the promoted types
+ * (C keeps the old-style form, which retail's register allocation needs). */
+void item_model_load(int archive, int index, int slot, int tag)
+#endif
 {
     u32 second;
     u32 size;
-    void *data;
+    u8 *data;
 
     second = cd_archive_member_size(archive, index + 1);
     size = cd_archive_member_size(archive, index);
     if (size < second)
         size = second;
-    data = heap_alloc(model_heap, size, &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot]);
     if (data == NULL)
         return;
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot);
     heap_set_tag(data, tag);
-    cd_queue_read_member(archive, index + 1, data, item_tim_loaded);
-    cd_queue_read_member(archive, index, data, item_model_loaded);
+    cd_queue_read_member(archive, index + 1, data, (StCdDone)item_tim_loaded);
+    cd_queue_read_member(archive, index, data, (StCdDone)item_model_loaded);
 }
 
 ADDRESS(0x80023bc4, 0xa8)
 void object_model_load(int archive, int index, int slot)
 {
-    void *data;
+    u8 *data;
 
-    data = heap_alloc(model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
     if (data != NULL) {
         heap_set_state(data, ST_BLOCK_LOADING);
         heap_set_slot(data, slot);
-        cd_queue_read_member(archive, index, data, object_model_loaded);
+        cd_queue_read_member(archive, index, data, (StCdDone)object_model_loaded);
     }
 }
 

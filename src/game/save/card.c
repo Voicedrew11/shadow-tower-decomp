@@ -97,20 +97,20 @@ ADDRESS(0x80060ed4, 0xb4)
 int card_wait_sw_event(void)
 {
     MenuCardScratch *sp = MENU_CARD_SCRATCH;
-    long ioe, error, timeout, new;
+    long ioe, error, timeout, new_card;
 
     while (1) {
         ioe = TestEvent(sp->sw_events[0]);
         error = TestEvent(sp->sw_events[1]);
         timeout = TestEvent(sp->sw_events[2]);
-        new = TestEvent(sp->sw_events[3]);
+        new_card = TestEvent(sp->sw_events[3]);
         if (ioe == 1)
             return 0;
         if (error == 1)
             return 1;
         if (timeout == 1)
             return 2;
-        if (new == 1)
+        if (new_card == 1)
             return 3;
     }
 }
@@ -120,20 +120,20 @@ ADDRESS(0x80060f88, 0xb4)
 int card_wait_hw_event(void)
 {
     MenuCardScratch *sp = MENU_CARD_SCRATCH;
-    long ioe, error, timeout, new;
+    long ioe, error, timeout, new_card;
 
     while (1) {
         ioe = TestEvent(sp->hw_events[0]);
         error = TestEvent(sp->hw_events[1]);
         timeout = TestEvent(sp->hw_events[2]);
-        new = TestEvent(sp->hw_events[3]);
+        new_card = TestEvent(sp->hw_events[3]);
         if (ioe == 1)
             return 0;
         if (error == 1)
             return 1;
         if (timeout == 1)
             return 2;
-        if (new == 1)
+        if (new_card == 1)
             return 3;
     }
 }
@@ -875,8 +875,25 @@ int card_save_game(u8 *data)
         0xff, 0xff, 0xff, 0xcf, 0xf0, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
     },
     };
+#ifndef __cplusplus
     char title[64] = "\x82\x72\x82\x73\x81\x40\x82\x4f\x82\x4f\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x81\x40\x82\x72\x82\x6f\x81\x40\x81\x40\x81\x40\x82\x4f\0\0\0\0\0\0\0\0\0\0";
+#else
+    /* C++ rejects a string that fills its array without the terminator. */
+    char title[64] = {
+        '\x82', '\x72', '\x82', '\x73', '\x81', '\x40', '\x82', '\x4f', '\x82', '\x4f', '\x81', '\x40',
+        '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x81', '\x40',
+        '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x81', '\x40',
+        '\x81', '\x40', '\x81', '\x40', '\x81', '\x40', '\x82', '\x72', '\x82', '\x6f', '\x81', '\x40',
+        '\x81', '\x40', '\x81', '\x40', '\x82', '\x4f', 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0,
+    };
+#endif
+#ifndef __cplusplus
     char zero[2] = "\x82\x4f";
+#else
+    /* C++ rejects a string that fills its array without the terminator. */
+    char zero[2] = {'\x82', '\x4f'};
+#endif
     u16 areas[42][14] = {
     {
         0x7282, 0x6782, 0x6082, 0x6382, 0x6e82, 0x7682, 0x4081, 0x7382,

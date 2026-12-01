@@ -145,11 +145,11 @@ void cd_queue_sync_callback(u_char status, u_char *result)
                             ;
                     } else {
                         if (request->done != NULL)
-                            request->done(request->dest);
+                            ((void (*)(u8 *))request->done)(request->dest);
                         cd_request_retire(request);
                     }
                 } else if (request->done != NULL) {
-                    request->done(request);
+                    ((void (*)(StCdRequest *))request->done)(request);
                 }
                 break;
             }
@@ -190,7 +190,7 @@ void cd_request_wait_free(StCdRequest *request)
 }
 
 ADDRESS(0x8001d030, 0x104)
-StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, void (*done)())
+StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done)
 {
     StCdRequest *req = vs_cd_state.next_free;
 

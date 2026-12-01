@@ -60,7 +60,7 @@ void menu_arrange_icons_run(void)
     int empty;
 
     menu_show_loading_screen();
-    sp->state.grid.messages = mem_alloc(21504);
+    sp->state.grid.messages = (MenuMessages *)mem_alloc(21504);
     p = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
     copy_words((u32 *)&menu_messages, (p + 1), 5376);
@@ -79,8 +79,8 @@ void menu_arrange_icons_run(void)
     DrawSync(0);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    sp->state.grid.hand_ids = mem_alloc(628);
-    sp->state.grid.bag_ids = mem_alloc(628);
+    sp->state.grid.hand_ids = (s16 *)mem_alloc(628);
+    sp->state.grid.bag_ids = (s16 *)mem_alloc(628);
     if (sp->state.grid.hand_ids == NULL || sp->state.grid.bag_ids == NULL)
         exit(1);
     fill_words((u32 *)sp->state.grid.hand_ids, -1, 157);
@@ -109,7 +109,7 @@ void menu_arrange_icons_run(void)
                 sp->state.grid.bag_ids[sp->state.grid.bag_count++] = i;
         }
     }
-    sp->state.grid.cell_tex = mem_alloc(160);
+    sp->state.grid.cell_tex = (DVECTOR *)mem_alloc(160);
     if (sp->state.grid.cell_tex == NULL)
         exit(1);
     for (i = 0; i < 20; i++) {

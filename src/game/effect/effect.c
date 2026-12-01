@@ -208,15 +208,14 @@ StEffect *effect_alloc(void)
     return NULL;
 }
 
-/* Slot presets, called by the spawner (src/game/effect/effect_spawn.c) without
- * prototypes. */
+/* Slot presets. The spawner (src/game/effect/effect_spawn.c) passes their
+ * arguments unconverted, so they take ints and narrow them on entry. */
 ADDRESS(0x800363b4, 0x38)
-void effect_preset_1(e, a, scale, b)
-    StEffect *e;
-    s16 a;
-    s16 scale;
-    u8 b;
+void effect_preset_1(StEffect *e, int a_arg, int scale_arg, int b_arg)
 {
+    s16 a = a_arg;
+    s16 scale = scale_arg;
+    u8 b = b_arg;
     e->draw_mode = 1;
     e->part = 128;
     e->unk9 = 52;
@@ -227,12 +226,11 @@ void effect_preset_1(e, a, scale, b)
 }
 
 ADDRESS(0x800363ec, 0x38)
-void effect_preset_5(e, a, scale, b)
-    StEffect *e;
-    s16 a;
-    s16 scale;
-    u8 b;
+void effect_preset_5(StEffect *e, int a_arg, int scale_arg, int b_arg)
 {
+    s16 a = a_arg;
+    s16 scale = scale_arg;
+    u8 b = b_arg;
     e->draw_mode = 5;
     e->part = 128;
     e->unk9 = 51;
@@ -243,12 +241,10 @@ void effect_preset_5(e, a, scale, b)
 }
 
 ADDRESS(0x80036424, 0x60)
-void effect_preset_14(e, a, yaw, height)
-    StEffect *e;
-    s16 a;
-    s16 yaw;
-    int height;
+void effect_preset_14(StEffect *e, int a_arg, int yaw_arg, int height)
 {
+    s16 a = a_arg;
+    s16 yaw = yaw_arg;
     e->draw_mode = 14;
     e->part = 128;
     e->draw_flags = 5;

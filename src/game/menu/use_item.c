@@ -139,15 +139,15 @@ int menu_use_item_run(void)
     sp->state.page_list.icons[3].vy = 464;
     sp->state.page_list.icons[4].vx = 896;
     sp->state.page_list.icons[4].vy = 488;
-    sp->state.block = mem_alloc(21504);
+    sp->state.block = (u32 *)mem_alloc(21504);
     image = (u8 *)CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)image);
     copy_words(sp->state.block, (u32 *)(image + 4), 5376);
     image += *(u32 *)image + 4;
-    tim_load_images_at(image + 4, &sp->image_vram[2], &sp->image_vram[3], 1);
+    tim_load_images_at((u_long *)(image + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_state.load_cursor = CD_BUFFER;
     cd_read_member(ARCHIVE_ICON, 800, cd_state.load_cursor);
-    sp->state.page_list.entries = mem_alloc(92);
+    sp->state.page_list.entries = (s16 *)mem_alloc(92);
     sp->state.page_list.count = 0;
     for (i = 268; i < 314; i++) {
         if ((vis_table_c.types[i].category == 20 || vis_table_c.types[i].category == 30)
@@ -273,9 +273,9 @@ int menu_use_item_run(void)
     {
         u8 *restore = (u8 *)CD_BUFFER;
         cd_read_member(ARCHIVE_STAT, 9, (u_long *)restore);
-        tim_load_images_at(restore + 4, NULL, NULL, 0);
+        tim_load_images_at((u_long *)(restore + 4), NULL, NULL, 0);
         restore += *(u32 *)restore + 4;
-        tim_load_images_at(restore + 4, NULL, NULL, 0);
+        tim_load_images_at((u_long *)(restore + 4), NULL, NULL, 0);
     }
     return result;
 }

@@ -55,7 +55,7 @@ void area_reload_images(void)
 {
     u32 flag;
 
-    image_stream_queue(ARCHIVE_FDAT, 481, image_stream_set_ready);
+    image_stream_queue(ARCHIVE_FDAT, 481, (StCdDone)image_stream_set_ready);
     area_state.loading = 1;
     area_state.load_step = 5;
     area_state.request_sound_bank = 0xff;
@@ -213,7 +213,7 @@ void game_load_common_data(void)
     CdSearchFile(&file, "\\ST\\XA1\\30600.XA;1");
     game_progress.xa_positions[39] = file.pos;
     cd_read_member(ARCHIVE_FDAT, 0x1e0, (u_long *)model_heap);
-    image_stream_queue(ARCHIVE_FDAT, 0x1e1, image_stream_set_ready);
+    image_stream_queue(ARCHIVE_FDAT, 0x1e1, (StCdDone)image_stream_set_ready);
     sound_bank_load(ARCHIVE_FDAT, 0x1e2, 0);
     copy_words((u32 *)&vis_table_b, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
@@ -523,7 +523,7 @@ void area_load_update(void)
         if (area_state.request_area == 0xff)
             goto phase3;
         if (cd_archive_member_size(ARCHIVE_FDAT, area_state.request_area * 10))
-            image_stream_queue(ARCHIVE_FDAT, area_state.request_area * 10, area_stream_set_ready);
+            image_stream_queue(ARCHIVE_FDAT, area_state.request_area * 10, (StCdDone)area_stream_set_ready);
         area_state.load_step = 240;
         b = vis_table_b.entries;
         for (i = 239; i != -1; i--) {
@@ -663,7 +663,7 @@ void area_load_update(void)
     phase5:
         if (area_state.request_images != 0xff) {
             area_state.load_step = 240;
-            image_stream_queue(ARCHIVE_FDAT, area_state.request_images * 10 + 6, area_load_images_done);
+            image_stream_queue(ARCHIVE_FDAT, area_state.request_images * 10 + 6, (StCdDone)area_load_images_done);
         }
         cd_wait_idle();
         area_state.loading_world = 0;

@@ -19,7 +19,7 @@ include/
     model/       mesh faces, model slot bases, model_load.h (archive member loaders, sound bank slots)
     anim/        animated model files and vertex animation
     world/       vis.h (visibility lists, the three world tables), world_ids.h, world_objects.h, lighting.h
-    area/        area loading
+    area/        area loading, hooks.h (the area handler table)
     effect/      effect pool, definitions and kinds
     player/      player state, ids, stats, equipment slots
     item/        item counts and use, item ids
@@ -28,8 +28,8 @@ include/
     save/        memory card access, save data and snapshots
     sound/       sound functions, sound ids, XA playback
     input/       controller state and buttons
-  maps/          the FDAT_nnn.BIN overlays: fdat.h (the hook table every overlay exports), fdat_372.h
-                 (FDAT_372's word a later unit reads)
+  maps/          the FDAT_nnn.BIN overlays: fdat_header.h (the header and hook table every overlay
+                 exports), fdat.h (what the overlays share), fdat_372.h (FDAT_372's word a later unit reads)
   versus/        VS.EXE, versus mode: core/ cd/ effect/ fighter/ menu/ model/ save/ sound/
   frontend/
     opening/     OPTXT.EXE's state word

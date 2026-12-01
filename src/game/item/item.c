@@ -45,7 +45,7 @@ int item_add(int id)
 {
     if (inventory.counts[id].count < 99) {
         inventory.counts[id].count++;
-        area_state.hooks->item_added(id);
+        ((void (*)(int))area_state.hooks->item_added)(id);
         return 0;
     }
     return 1;
@@ -211,5 +211,5 @@ void player_examine(long *pos, SVECTOR *rot)
             break;
         }
     }
-    area_state.hooks->examine(&p, rot);
+    ((void (*)(VECTOR *, SVECTOR *))area_state.hooks->examine)(&p, rot);
 }
