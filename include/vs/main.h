@@ -1,6 +1,6 @@
 /*
  * VS.EXE: globals of the start-up, round loop and main module
- * (fighters_load_round..main, src/vs/main.c).
+ * (fighters_load_round..main, src/versus/core/main.c).
  */
 #ifndef VS_MAIN_H
 #define VS_MAIN_H

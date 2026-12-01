@@ -1,0 +1,24 @@
+/*
+ * A fighter's attacks and walking moves. One
+ * translation unit: retail keeps fighter_update's switch table (0x800118a8)
+ * eight-byte aligned after effect_spawn_attack's (0x80011588, 0x31c bytes), as
+ * cc1 aligns each table within one object's read-only data, while the
+ * next object's constants (0x800118c4) need no such alignment. -G8: the
+ * walking moves' pad words are $gp-relative statics.
+ */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <st/effect.h>
+#include <vs/data.h>
+#include <vs/buffer.h>
+#include <vs/effect.h>
+#include <vs/pad.h>
+#include <vs/funcs.h>
+
+/* The module's switch tables. */
+RODATA(0x80011588, 0x33c)
+
+#include "../../versus/effect/effect_attack.c"
+#include "../../versus/fighter/fighter_control.c"

@@ -1,6 +1,6 @@
 /*
  * VS.EXE archive numbers: the tables main opens with cd_archive_open
- * (src/vs/main.c). VS numbers its own; COM\STAT.T, COM\CRT.T and COM\ICON.T
+ * (src/versus/core/main.c). VS numbers its own; COM\STAT.T, COM\CRT.T and COM\ICON.T
  * are ST.EXE's files under other numbers.
  */
 #ifndef VS_ARCHIVES_H

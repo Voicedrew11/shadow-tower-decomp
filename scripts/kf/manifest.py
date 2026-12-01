@@ -41,15 +41,7 @@ LANGUAGE_SUFFIXES = {
 REQUIRE_UNIT_WRAPPERS = True
 UNIT_WRAPPER_ROOT = "src/units"
 # TODO(layout stage 3): the 13 split units; delete each name as its split lands.
-PENDING_SPLIT_UNITS = frozenset({
-    "vs.main",
-    "vs.menu",
-    "vs.cd_queue_gfx",
-    "vs.ui",
-    "vs.cd_read",
-    "vs.fighter_control",
-    "vs.effect_spawn_run",
-})
+PENDING_SPLIT_UNITS: frozenset[str] = frozenset()
 # TODO(layout stage 4): the FDAT overlay units (maps/).
 PENDING_WRAPPER_IMAGE_PREFIX = "FDAT_"
 # Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
