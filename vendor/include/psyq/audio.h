@@ -1,7 +1,7 @@
 #ifndef KF_PSYQ_AUDIO_H
 #define KF_PSYQ_AUDIO_H
-/* Sound / CD-ROM SDK headers, guarded (they ship without guards). Kept out of
-   psyq/sdk.h so their symbols are not pulled into every translation unit. */
+/* Sound / CD-ROM SDK headers. Kept out of psyq/sdk.h so their symbols are
+   not pulled into every translation unit. */
 #include <psyq/cd.h>
 #include <LIBSND.H>
 

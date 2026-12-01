@@ -2,15 +2,16 @@
 #define KF_STDARG_H
 
 /*
- * Variable-argument access for the pinned GCC 2.5.7 probe, inherited from
- * the SLPS-00017 project. Psy-Q 3.0 ships a STDARG.H whose va_arg advances
- * the cursor before reading back; which form SLPS-00069 used is unverified.
- * The GCC 2.5.8 va-mips.h macros add alignment arithmetic that KF1 retail lacks. These are the classic Unix
- * varargs macros: va_start addresses the word after the last named
- * argument and va_arg loads through the cursor before advancing it, which
- * matches the reviewed retail readers (home-slot reads
- * in menu_enter_mode and notify_enqueue, the cursor walk in
- * format_vsprintf). The header spelling the original used is unresolved.
+ * Variable-argument access, inherited from the King's Field (SLPS-00017)
+ * project, where va_arg's read-then-advance form matched that game's retail
+ * readers. These are the classic Unix varargs macros: va_start addresses
+ * the word after the last named argument and va_arg loads through the
+ * cursor before advancing it. This header shadows Runtime Library 4.2's
+ * STDARG.H (vendor/include is searched first), whose va_arg advances the
+ * cursor before reading back and whose va_list is void *. In Shadow Tower
+ * only player_fire_magic_shot uses it, and only va_start (it puts `kind`
+ * in its home slot); no source calls va_arg, so retail does not decide
+ * between the two forms. The header spelling the original used is unknown.
  * Modern checking compilers use their own builtins so the ABI stays correct
  * off-target and the lvalue cast never reaches them.
  */

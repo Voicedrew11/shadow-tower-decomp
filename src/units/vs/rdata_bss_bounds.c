@@ -5,8 +5,9 @@
  * heap_floor and stores the heap base into heap_base (versus/core/data.h
  * declares those three writable, so this file does not include it).
  *
- * No Psy-Q kit object holds such a table (NONE3 from 4.5; the Psy-Q 3.0
- * NONE, NONE2, 2MBYTE, 8MBYTE and POWERON objects; the LIBSN members). The
+ * No SDK startup object holds such a table: neither the linked NONE3 (Psy-Q
+ * 4.5 kit) nor the Runtime Library 4.2 LIBSN members, nor the NONE, NONE2,
+ * 2MBYTE, 8MBYTE and POWERON objects of the Psy-Q 3.0 analysis kit. The
  * source form is inferred from the values, not recovered: PSYLINK defines
  * the group bounds _bss_org and _bss_orgend, and const pointers initialized
  * with them are what places link-time addresses in a read-only section.

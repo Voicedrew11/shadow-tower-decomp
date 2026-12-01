@@ -4,7 +4,7 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 
-/* ANSI C's offsetof, which Psy-Q 3.0 STDDEF.H omits. The pinned GCC folds a
+/* ANSI C's offsetof, which Runtime Library 4.2 STDDEF.H omits. The pinned GCC folds a
  * member address of the null object; C++ needs the builtin constant form. */
 #ifndef offsetof
 #ifdef __cplusplus
