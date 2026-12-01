@@ -16,6 +16,8 @@
 
 /* A transformed vertex: its screen XY, then the depth and depth-cue values
  * the face loops average. Faces index vertices by byte offset. */
+struct StAnimFile; /* game/anim/anim.h */
+
 typedef struct {
     DVECTOR sxy;
     short z;
@@ -177,7 +179,7 @@ typedef struct {
      * model_draw's model blocks, the animation model files (src/game/anim/anim.c);
      * area_load_update frees the creature models 128..143 and the item models
      * 588..715 on an area change; objects start at 256. */
-    void *model_files[716];
+    struct StAnimFile *model_files[716];
     u8 unk8E7C[0xa5fc - 0x8e7c];
     StAnimSlot anim_slots[16]; /* 0xa5fc */
     StAnimSet anim_sets[16]; /* 0xa77c */

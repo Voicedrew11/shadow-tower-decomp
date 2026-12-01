@@ -54,7 +54,7 @@ void heap_compact(StBlock *heap)
                 anim_sets_free_idle();
                 anim_slots_free_all();
                 anim_sets_free_all();
-                *dst->owner = dst + 1;
+                *dst->owner = (struct StAnimFile *)(dst + 1);
                 dst = (StBlock *)to;
             } else {
                 dst = next;
@@ -84,7 +84,7 @@ void heap_init(StBlock *heap, int size)
 
 /* Allocates `size` bytes, compacting the heap if needed; NULL when full. */
 ADDRESS(0x80015164, 0xcc)
-void *heap_alloc(StBlock *heap, int size, void **owner)
+void *heap_alloc(StBlock *heap, int size, struct StAnimFile **owner)
 {
     StBlock *block;
     StBlock *rest;
@@ -118,7 +118,7 @@ void *heap_alloc(StBlock *heap, int size, void **owner)
     block->owner = owner;
     data = block + 1;
     if (owner != NULL)
-        *owner = data;
+        *owner = (struct StAnimFile *)data;
     return data;
 }
 
@@ -168,7 +168,7 @@ u16 heap_get_slot(void *data)
 ADDRESS(0x8001528c, 0x44)
 void *mem_alloc_checked(u32 size)
 {
-    u8 *p = malloc3(size);
+    u8 *p = (u8 *)malloc3(size);
 
     if ((u32)(p - (u8 *)0x80000000) > 0x1fffff)
         return NULL;

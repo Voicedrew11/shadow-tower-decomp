@@ -344,7 +344,7 @@ int menu_equip_pick_slot(int *sel)
             return 0;
         }
         play_confirm_sound();
-        sp->state.list.ids = mem_alloc(532);
+        sp->state.list.ids = (s16 *)mem_alloc(532);
         sp->state.list.count = 0;
         table = &vis_table_c;
         for (i = 0; i < 266; i++) {

@@ -119,7 +119,7 @@ void game_load_start_file(void)
     int x;
     int y;
 
-    buf = mem_alloc(0x4000);
+    buf = (u8 *)mem_alloc(0x4000);
     load_st_file((u_long *)buf, "FN.", 0x4000);
     cursor = buf;
     area_state.loaded_area = area_state.loaded_world = area_state.loaded_images = area_state.loaded_sound_bank =

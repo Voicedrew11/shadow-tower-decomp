@@ -621,7 +621,7 @@ open:
         tries--;
         goto open;
     }
-    header = mem_alloc_main_ram(512);
+    header = (CardHeader *)mem_alloc_main_ram(512);
 read:
     lseek(fd, 0, SEEK_SET);
     if (read(fd, header, 512) == -1) {

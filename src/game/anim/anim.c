@@ -312,7 +312,7 @@ int anim_pose(StAnimSlot **slotp, int id, int clip, int frame)
             mem_free(slot->deltas);
             slot->deltas = NULL;
         }
-        slot->deltas = mem_alloc(sp->header->n_vertices * sizeof(SVECTOR));
+        slot->deltas = (SVECTOR *)mem_alloc(sp->header->n_vertices * sizeof(SVECTOR));
         if (slot->deltas == NULL) {
             anim_slots_free_idle();
             anim_sets_free_idle();
@@ -363,7 +363,7 @@ int anim_prepare(StAnimSlot **slotp, int id, int clip, int frame)
     StAnimFile *file;
     u8 *model;
 
-    if (((StAnimFile *)world_state.model_files[id])->animated == 0) {
+    if (world_state.model_files[id]->animated == 0) {
         if (slot != NULL) {
             anim_slot_free(slot);
             anim_set_free((StAnimSet *)slot);
@@ -375,7 +375,7 @@ int anim_prepare(StAnimSlot **slotp, int id, int clip, int frame)
         sp->local_vertices = model + (MODEL_PARTS(model)->vertices + 12);
         return 1;
     }
-    if (((StAnimFile *)world_state.model_files[id])->node_count == 0)
+    if (world_state.model_files[id]->node_count == 0)
         return anim_pose(slotp, id, clip, frame);
     return anim_set_pose((StAnimSet **)slotp, id, clip, frame);
 }

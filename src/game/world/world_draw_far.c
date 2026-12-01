@@ -402,9 +402,9 @@ void world_draw(void)
     VECTOR trans[256];
 
     if (world_state.draw_collision) {
-        sp->model = world_state.area_geometry[1];
+        sp->model = (u8 *)world_state.area_geometry[1];
     } else {
-        sp->model = world_state.area_geometry[0];
+        sp->model = (u8 *)world_state.area_geometry[0];
     }
     sp->face_count = 4;
     sp->far_z = 4096;

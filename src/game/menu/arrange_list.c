@@ -80,7 +80,7 @@ void menu_arrange_list_open(void)
     arrange_list_state.range_held = 0;
     arrange_list_state.range_anchor = arrange_list_state.range_end = arrange_list_state.range_start = -1;
     menu_show_loading_screen();
-    MENU_SCRATCH->state.grid.messages = mem_alloc(21504);
+    MENU_SCRATCH->state.grid.messages = (MenuMessages *)mem_alloc(21504);
     tim = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, tim);
     copy_words((u32 *)&menu_messages, (tim + 1), 5376);
@@ -100,8 +100,8 @@ void menu_arrange_list_open(void)
     DrawSync(0);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    sp->state.grid.hand_ids = mem_alloc(628);
-    sp->state.grid.bag_ids = mem_alloc(628);
+    sp->state.grid.hand_ids = (s16 *)mem_alloc(628);
+    sp->state.grid.bag_ids = (s16 *)mem_alloc(628);
     if (sp->state.grid.hand_ids == NULL || sp->state.grid.bag_ids == NULL)
         exit(1);
     fill_words((u32 *)sp->state.grid.hand_ids, -1, 157);

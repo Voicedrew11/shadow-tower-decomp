@@ -105,13 +105,13 @@ void menu_item_request_run(int player)
     int i;
     int j;
 
-    buf = mem_alloc_main_ram(0x1000);
+    buf = (u_long *)mem_alloc_main_ram(0x1000);
     cd_read_member(VS_ARCHIVE_VS_ETC, 6, buf);
     tim_load_images_shifted(buf, 0, 0);
     DrawSync(0);
     free(buf);
     COUNT = 0;
-    IDS = mem_alloc_main_ram(0x276);
+    IDS = (s16 *)mem_alloc_main_ram(0x276);
     if (IDS == NULL)
         exit(1);
     memset((u8 *)IDS, 0xff, 0x276);

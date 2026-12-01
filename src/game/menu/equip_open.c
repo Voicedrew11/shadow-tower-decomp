@@ -72,8 +72,8 @@ void menu_equip_open(void)
     sp->image_vram[2].vy = 256;
     sp->image_vram[3].vx = 560;
     sp->image_vram[3].vy = 497;
-    sp->state.block = mem_alloc(21504);
-    equip_magic_list.bits = mem_alloc(144);
+    sp->state.block = (u32 *)mem_alloc(21504);
+    equip_magic_list.bits = (u32 *)mem_alloc(144);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, (u_long *)p);
     p += *(u32 *)p + 4;

@@ -119,7 +119,7 @@ select:
         sp->mode <<= 2;
         goto done;
     }
-    buf = mem_alloc(7686);
+    buf = (u8 *)mem_alloc(7686);
     if (buf == NULL) {
         sp->mode <<= 2;
         goto done;

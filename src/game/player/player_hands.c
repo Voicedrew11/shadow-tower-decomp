@@ -74,7 +74,7 @@ void player_load_magic(u16 id, u8 slot)
         while (n--) {
             size = *(u_long *)p;
             if (size >= 5) {
-                world_state.model_files[part] = p;
+                world_state.model_files[part] = (StAnimFile *)p;
                 model_offset_textures((Model *)(p + ((u_long *)p)[2]), &pix[slot], &clut[slot], 0);
             }
             p += size;

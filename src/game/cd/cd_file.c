@@ -179,7 +179,7 @@ u_long *load_st_file_alloc(char *name)
     while (!CdSearchFile(&file, path))
         CdControl(CdlPause, 0, 0);
     size = (file.size + 2047) & ~2047;
-    buf = mem_alloc(size);
+    buf = (u_long *)mem_alloc(size);
     cd_read_sectors(&file.pos, buf, size >> 11);
     return buf;
 }
@@ -236,7 +236,7 @@ void cd_archive_open(u16 archive, char *name)
     a->file.pos = file.pos;
     a->file.size = file.size;
     cd_read_file_extent((u_long *)&header, &a->file, 2048);
-    sectors = mem_alloc((header.count + 1) * 2);
+    sectors = (u16 *)mem_alloc((header.count + 1) * 2);
     count = header.count + 1;
     source = header.sectors;
     a->sectors = sectors;

@@ -124,8 +124,8 @@ void menu_equip_info_run(void)
     CdControl(CdlSetloc, (u_char *)&loc, NULL);
     ResetGraph(1);
     fade_screen_to_black();
-    sp->item_messages = mem_alloc(21504);
-    sp->ring_magic_bits = mem_alloc(144);
+    sp->item_messages = (MenuMessages *)mem_alloc(21504);
+    sp->ring_magic_bits = (u32 *)mem_alloc(144);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
     copy_words((u32 *)&menu_messages, (p + 1), 5376);
@@ -148,17 +148,17 @@ void menu_equip_info_run(void)
     sp->state.vram[0].vy = 256;
     sp->state.vram[1].vx = 560;
     sp->state.vram[1].vy = 498;
-    sp->category_lists[0] = mem_alloc(40);
-    sp->category_lists[1] = mem_alloc(60);
-    sp->category_lists[2] = mem_alloc(40);
-    sp->category_lists[3] = mem_alloc(40);
-    sp->category_lists[4] = mem_alloc(70);
-    sp->category_lists[5] = mem_alloc(30);
-    sp->category_lists[6] = mem_alloc(140);
-    sp->category_lists[7] = mem_alloc(70);
-    sp->category_lists[8] = mem_alloc(40);
-    sp->category_lists[9] = mem_alloc(92);
-    sp->choices = mem_alloc(140);
+    sp->category_lists[0] = (s16 *)mem_alloc(40);
+    sp->category_lists[1] = (s16 *)mem_alloc(60);
+    sp->category_lists[2] = (s16 *)mem_alloc(40);
+    sp->category_lists[3] = (s16 *)mem_alloc(40);
+    sp->category_lists[4] = (s16 *)mem_alloc(70);
+    sp->category_lists[5] = (s16 *)mem_alloc(30);
+    sp->category_lists[6] = (s16 *)mem_alloc(140);
+    sp->category_lists[7] = (s16 *)mem_alloc(70);
+    sp->category_lists[8] = (s16 *)mem_alloc(40);
+    sp->category_lists[9] = (s16 *)mem_alloc(92);
+    sp->choices = (s16 *)mem_alloc(140);
     sp->category_counts[0] = sp->category_counts[1] = sp->category_counts[2] = sp->category_counts[3] = sp->category_counts[4]
         = sp->category_counts[5] = sp->category_counts[6] = sp->category_counts[7] = sp->category_counts[8] = sp->category_counts[9] = 0;
     for (i = 0; i < 314; i++) {
