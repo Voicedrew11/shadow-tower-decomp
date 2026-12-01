@@ -1457,8 +1457,8 @@ def parser() -> argparse.ArgumentParser:
     trim.add_argument("--fragment", action="append", dest="fragments",
                       help="only this fragment, checkout-relative (repeatable)")
     trim.add_argument("--effective", action="store_true",
-                      help="also drop unused lines that enter their header (changes tokens: "
-                      "needs the build gate)")
+                      help="also drop unused lines that bring tokens (experimental: "
+                      "breaks compiles today, needs the build gate)")
     trim.add_argument("--check", action="store_true", help="report only; exit 1 if any would go")
     trim.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 1)
     return root

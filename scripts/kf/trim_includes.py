@@ -27,7 +27,11 @@ By default only unused neutral lines go, so ``kf layout verify`` still holds
 afterwards. ``--effective`` also drops unused lines that do bring tokens (the
 fragment's real includes, as in a moved-whole unit); that changes the
 declarations cc1 sees and needs the full build gate (image hashes,
-per-function scores, no new cc1 warnings).
+per-function scores, no new cc1 warnings). It is a lead, not a result: the
+usage test sees neither the names a nested fragment (``maps/common/*.c``)
+needs from its includer's headers nor the types a kept header needs from a
+dropped one; on the stage 6 tree it left 73 of the 219 units failing to
+compile, so it was not applied.
 """
 
 from __future__ import annotations
