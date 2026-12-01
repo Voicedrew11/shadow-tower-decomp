@@ -4,8 +4,8 @@
  * memory card and save entries per player) and its confirm and cancel prompts;
  * returns 1 to start the match, 0 to leave. Then the lineup screen and the
  * team (creature select) screen: parked slots, picking up, swapping and
- * removing a slot, its loop and run. item_request.c uses PAD, PRESSED and
- * REPEAT from here.
+ * removing a slot, its loop and run. PAD, PRESSED and REPEAT, which
+ * item_request.c uses too, come from <versus/menu/menu_local.h>.
  * Part of VS.EXE object vs.menu (src/units/vs/menu.c).
  */
 #include <kf/lib/address.h>
@@ -22,11 +22,7 @@
 #include <versus/sound/sound.h>
 #include <versus/core/funcs.h>
 #include <MALLOC.H>
-#include <MEMORY.H>
-#include <LIBAPI.H>
-#include <psyq/kernel.h>
-#include <psyq/libc.h>
-#include <versus/core/buffer.h>
+#include <versus/menu/menu_local.h>
 
 int cd_read_member(int archive, int member, u_long *buf);
 u32 *copy_words(u32 *dst, u32 *src, int count);
@@ -45,10 +41,6 @@ void menu_vs_setup_draw(int page);
 /* The CD state's reusable menu-file buffer. */
 #define LOAD_BUFFER (vs_cd_state.load_buffer)
 
-#define PAD(n) (vs_pad_state.pads[(n)])
-#define PRESSED (PAD(0).pressed | PAD(1).pressed)
-#define REPEAT (PAD(0).pressed_repeat | PAD(1).pressed_repeat)
-
 /* Both card entries run the same page transition with a literal port. */
 #define CARD_PAGE(port)                     \
     sp->mode = 2;                        \
@@ -59,9 +51,21 @@ void menu_vs_setup_draw(int page);
     sp->mode = 0
 
 /* Likewise the team page and the save page of each player. */
-#define TEAM_PAGE(player)                       sp->font_mode = MENU_FONT_HIGH_RES;                            menu_creature_select_run(player);                      sp->mode = 0
+#define TEAM_PAGE(player)                                   \
+    sp->font_mode = MENU_FONT_HIGH_RES;                     \
+    menu_creature_select_run(player);                       \
+    sp->mode = 0
 
-#define SAVE_PAGE(player)                                          if (saves[0].save_id == saves[1].save_id) {                sp->mode = 9;                                           } else if (item_request_any_available(player) == 0) {                           sp->mode = 99;                                          } else {                                                           sp->font_mode = MENU_FONT_HIGH_RES;                                               menu_item_request_run(player);                                         sp->mode = 0;                                           }
+#define SAVE_PAGE(player)                                   \
+    if (saves[0].save_id == saves[1].save_id) {             \
+        sp->mode = 9;                                       \
+    } else if (item_request_any_available(player) == 0) {   \
+        sp->mode = 99;                                      \
+    } else {                                                \
+        sp->font_mode = MENU_FONT_HIGH_RES;                 \
+        menu_item_request_run(player);                      \
+        sp->mode = 0;                                       \
+    }
 
 ADDRESS(0x80016f10, 0x98c)
 int menu_vs_setup_run(void)

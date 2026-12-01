@@ -7,21 +7,19 @@
  * Part of VS.EXE object vs.effect_spawn_run (src/units/vs/effect_spawn_run.c).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/effect/effect.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
-#include <LIBGPU.H>
 #include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
 #include <game/model/mesh.h>
 #include <versus/core/scratch.h>
+#include <game/effect/effect_local.h>
 
 /* Fades the effect in over its last 32 frames. */
 #define FADE_IN(e)                                                             \

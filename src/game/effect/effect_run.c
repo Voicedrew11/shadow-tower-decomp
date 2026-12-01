@@ -4,7 +4,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <game/core/funcs.h>
 #include <game/effect/effect.h>
 

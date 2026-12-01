@@ -1,13 +1,13 @@
 /*
  * Effect spawning: effect_spawn takes a free slot from the effect pool and
- * sets it up for its kind (model, scale, reach, life, sound). Uses the
- * object's SCALE and REACH macros from the wrapper.
+ * sets it up for its kind (model, scale, reach, life, sound). SCALE and
+ * REACH, which effect_update.c uses too, come from
+ * <game/effect/effect_local.h>.
  * Part of ST.EXE object st.effect_spawn (src/units/st/effect_spawn.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
@@ -15,8 +15,7 @@
 #include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <LIBGPU.H>
-#include <game/anim/anim.h>
+#include <game/effect/effect_local.h>
 
 /* A frame 0-2 of the model, at random. */
 #define RANDOM_FRAME(frame)                                                    \

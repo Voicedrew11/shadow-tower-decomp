@@ -4,9 +4,6 @@
  * switch, is not claimed).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <game/world/vis.h>
 #include <game/core/funcs.h>
 #include <game/item/item.h>

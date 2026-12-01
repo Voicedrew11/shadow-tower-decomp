@@ -18,9 +18,6 @@
 #include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
-#include <kf/lib/null.h>
-#include <game/menu/menu.h>
-#include <INLINE_C.H>
 
 /* objects_update's switch table (a door's swing side). */
 
@@ -39,7 +36,14 @@ static SVECTOR object_sequence_push;
         SOUND(e, 208)
 
 /* Swaps the first bytes of the entry's two record ranges. */
-#define SWAP_RECORDS(e)                                                            n = (e)->params.door.n_blocks;                                                     while (n--) {                                                                      u8 t = vis_records[(e)->params.door.block_b + n].part;                                                                                                          vis_records[(e)->params.door.block_b + n].part =                                     vis_records[(e)->params.door.block_a + n].part;                              vis_records[(e)->params.door.block_a + n].part = t;                          }
+#define SWAP_RECORDS(e)                                                        \
+    n = (e)->params.door.n_blocks;                                             \
+    while (n--) {                                                              \
+        u8 t = vis_records[(e)->params.door.block_b + n].part;                 \
+        vis_records[(e)->params.door.block_b + n].part =                       \
+            vis_records[(e)->params.door.block_a + n].part;                    \
+        vis_records[(e)->params.door.block_a + n].part = t;                    \
+    }
 
 /*
  * Updates every table B entry by its kind.

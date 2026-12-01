@@ -1,4 +1,5 @@
-/* VS.EXE object vs.menu_creature_book_entry (WIP module boundary): versus/menu/creature_book_entry.c. */
+/* VS.EXE object vs.menu_creature_book_entry (WIP module boundary):
+ * versus/menu/creature_book_entry.c. */
 #include <kf/lib/address.h>
 
 /* The kind names' widths. */

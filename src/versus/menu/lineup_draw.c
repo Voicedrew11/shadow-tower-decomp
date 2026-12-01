@@ -7,7 +7,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 #define VS_PICKED_PAIR
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>

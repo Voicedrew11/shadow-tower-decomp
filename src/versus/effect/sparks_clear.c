@@ -4,8 +4,6 @@
  * animated-texture slots.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
 #include <versus/core/data.h>
 
 ADDRESS(0x8002d710, 0x28)

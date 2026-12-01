@@ -305,6 +305,24 @@ class ScannerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             set_unit_source(UNITS_TOML, "st.nope", "x")
 
+    def test_thin_wrapper_head_stays_within_100_columns(self) -> None:
+        def row(unit: str, target: str) -> layout.MapRow:
+            return layout.MapRow(unit, "FDAT_012.BIN", "src/fdat/x.c",
+                                 f"src/units/fdat_012/{unit.split('.')[1]}.c", "moved",
+                                 target=target)
+
+        short = layout.thin_wrapper(row("fdat_012.map_a", "src/maps/012_a/a.c"), [])
+        self.assertEqual(short[0], "/* FDAT_012.BIN object fdat_012.map_a (WIP module boundary): "
+                                   "maps/012_a/a.c. */")
+        long = layout.thin_wrapper(
+            row("fdat_012.map_start_creature_fall",
+                "src/maps/012_cursed_region/start_creature_fall.c"), [])
+        self.assertEqual(long[:3], [
+            "/* FDAT_012.BIN object fdat_012.map_start_creature_fall (WIP module boundary):",
+            " * maps/012_cursed_region/start_creature_fall.c. */",
+            "#include <kf/lib/address.h>"])
+        self.assertTrue(all(len(line) <= 100 for line in long))
+
     def test_header_safety(self) -> None:
         fixture = Fixture()
         try:

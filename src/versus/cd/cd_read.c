@@ -2,19 +2,19 @@
  * CD reads: VS's second copy of the request ring callbacks (a 4-entry ring),
  * BCD and CD position helpers, the sector checksum test, the sector reader,
  * the file-extent and archive-member readers and load_file. Uses
- * STEP_SEEK..STEP_DONE from the wrapper.
+ * STEP_SEEK..STEP_DONE from <versus/cd/cd_local.h>.
  * Part of VS.EXE object vs.cd_read (src/units/vs/cd_read.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <MALLOC.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
+#include <versus/cd/cd_local.h>
 
 /*
  * CdReadyCallback of a read: copies each sector's data into the request.

@@ -4,14 +4,8 @@
  * Part of VS.EXE object vs.cd_queue_gfx (src/units/vs/cd_queue_gfx.c).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBETC.H>
-#include <LIBCD.H>
-#include <game/cd/cd.h>
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
 

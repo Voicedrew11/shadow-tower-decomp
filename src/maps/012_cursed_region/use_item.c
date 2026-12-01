@@ -5,7 +5,6 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
-#include <LIBGTE.H>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 

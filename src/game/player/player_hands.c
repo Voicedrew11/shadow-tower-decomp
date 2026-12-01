@@ -12,7 +12,6 @@
 #include <RAND.H>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <LIBETC.H>
 #include <INLINE_C.H>
 #include <psyq/libc.h>
 #include <game/cd/cd.h>
@@ -22,16 +21,9 @@
 #include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/hud.h>
-#include <game/world/lighting.h>
-#include <game/menu/menu.h>
 #include <game/player/player.h>
 #include <game/core/scratch.h>
-#include <game/sound/sound.h>
 #include <game/world/vis.h>
-#include <game/gfx/tim.h>
-#include <game/save/card.h>
-#include <game/item/item.h>
-#include <game/menu/menu_main.h>
 
 /* Loads item `id`'s parts and textures into item slot `slot` (0xffff:
  * empty), freeing the slot's old effects. */

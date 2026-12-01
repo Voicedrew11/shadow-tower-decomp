@@ -2,8 +2,8 @@
  * The arrange items screen in its list view (two four-column grids of
  * table C ids the player moves ids between): its CD image loads, opening,
  * the loop, closing and menu_arrange_list_run. Starts with cd_queue_busy,
- * a CD ring query retail links here. Defines GRID, ST, PAD (as equip.c
- * does) and RANGE_CLEAR; arrange_list_draw.c uses ST.
+ * a CD ring query retail links here. Defines GRID and RANGE_CLEAR; ST and
+ * PAD come from <game/menu/equip_arrange_local.h>.
  * Part of ST.EXE object st.menu_equip_arrange (src/units/st/menu_equip_arrange.c).
  */
 #include <kf/lib/address.h>
@@ -16,21 +16,16 @@
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
-#include <game/effect/effect.h>
-#include <game/ui/text.h>
 #include <game/menu/menu.h>
 #include <game/world/vis.h>
-#include <game/menu/equip.h>
-#include <game/save/card.h>
 #include <game/sound/sound.h>
 #include <game/core/funcs.h>
 #include <psyq/kernel.h>
-#include <LIBETC.H>
-#include <LIBSN.H>
 #include <psyq/libc.h>
 #include <game/menu/arrange_list.h>
 #include <game/input/pad.h>
 #include <game/menu/menu_main.h>
+#include <game/menu/equip_arrange_local.h>
 
 /* Nonzero while the CD request ring still holds a request. */
 ADDRESS(0x8006616c, 0x5c)
@@ -145,8 +140,6 @@ void menu_arrange_list_open(void)
 }
 
 #define GRID (&sp->state.grid)
-#define ST arrange_list_state
-#define PAD pad_state
 
 /* Resets the held range. */
 #define RANGE_CLEAR() \

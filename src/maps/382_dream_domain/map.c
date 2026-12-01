@@ -11,7 +11,6 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/cd/cd.h>
-#include <game/gfx/gfx.h>
 #include <game/anim/anim.h>
 #include <game/sound/sound.h>
 #include <game/core/data.h>
@@ -19,7 +18,6 @@
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
-#include <LIBGPU.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 

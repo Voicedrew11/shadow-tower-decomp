@@ -6,8 +6,6 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>

@@ -7,21 +7,17 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
-#include <game/gfx/gfx.h>
 #include <game/area/area.h>
 #include <game/world/lighting.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
-#include <kf/lib/null.h>
 #include <game/menu/menu.h>
-#include <INLINE_C.H>
 
 /* src/game/area/area_load.c: from here on its calls see the prototype. */
 KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,

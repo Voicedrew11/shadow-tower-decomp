@@ -18,11 +18,6 @@
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
 
-/* unk1 of the current request: the step its read is at. */
-#define STEP_SEEK 0
-#define STEP_READ 1
-#define STEP_DONE 2
-
 /* The VRAM clear's RECT initializer: an 8-byte constant, so .sdata under -G8. */
 SDATA(0x80063258, 0x8)
 

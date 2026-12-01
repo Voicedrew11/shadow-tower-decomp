@@ -18,7 +18,6 @@
 #include <versus/sound/sound.h>
 #include <versus/core/funcs.h>
 #include <MALLOC.H>
-#include <MEMORY.H>
 #include <LIBAPI.H>
 #include <psyq/kernel.h>
 #include <psyq/libc.h>

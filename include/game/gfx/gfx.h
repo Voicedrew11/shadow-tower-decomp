@@ -172,11 +172,11 @@ typedef struct {
     s32 unk8334;
     s32 unk8338[5];
     /* 0x834c: heap block owners and model files by id: creature_model_load's bank
-     * slots (by slot), creature_second_model_load and src/game/model/model_load.c (by slot - 16), the
-     * viewer models at 32.. (player_draw_equipment_model), model_draw's model blocks, the
-     * animation model files (src/game/anim/anim.c); area_load_update frees the creature
-     * models 128..143 and the item models 588..715 on an area change; objects
-     * start at 256. */
+     * slots (by slot), creature_second_model_load and src/game/model/model_load.c
+     * (by slot - 16), the viewer models at 32.. (player_draw_equipment_model),
+     * model_draw's model blocks, the animation model files (src/game/anim/anim.c);
+     * area_load_update frees the creature models 128..143 and the item models
+     * 588..715 on an area change; objects start at 256. */
     void *model_files[716];
     u8 unk8E7C[0xa5fc - 0x8e7c];
     StAnimSlot anim_slots[16]; /* 0xa5fc */
@@ -221,7 +221,8 @@ typedef struct {
     u8 next_render_mode; /* 0x1ee14: the light-select flags last requested */
     u8 no_plane_test;
     u8 talk_overlay_state;
-    /* 0x1ee16..0x1ee19 (src/game/ui/ui_draw.c): talk picture overlay state, mode, fade length, frame counter */
+    /* 0x1ee16..0x1ee19 (src/game/ui/ui_draw.c): talk picture overlay state,
+     * mode, fade length, frame counter */
     u8 talk_overlay_mode;
     u8 talk_fade_length;
     u8 talk_frame;

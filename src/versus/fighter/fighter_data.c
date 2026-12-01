@@ -7,9 +7,6 @@
  * (0x8005b2a8, after two bytes of alignment).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <versus/core/data.h>
 
 DATA(0x8004a224, 0x11082, ".data")

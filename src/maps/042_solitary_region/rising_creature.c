@@ -9,8 +9,6 @@
 #include <LIBGPU.H>
 #include <psyq/libc.h>
 #include <game/world/vis.h>
-#include <game/core/data.h>
-#include <game/anim/anim.h>
 #include <game/ui/hud.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>

@@ -16,8 +16,8 @@
  * the attribute totals (game/player/player_stats.c), equip info, creature
  * book, arrange icons, item use, shops, area list and options, the memory
  * card access and screen (game/save/card.c, card_screen.c), the dialogs.
- * CD_BUFFER stays here: equip_info.c, creature_book.c, arrange_icons.c
- * and use_item.c use it.
+ * equip_info.c, creature_book.c, arrange_icons.c and use_item.c share
+ * CD_BUFFER (<game/menu/menu_local.h>).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -51,10 +51,6 @@
 
 RODATA(0x800128d0, 0xfb0)
 SDATA(0x800880a4, 0x3f)
-
-/* The CD file buffer (cd_file_buffer) follows cd_state; these screens spell
- * it from cd_state's base, which GCC then shares with cd_state.load_cursor. */
-#define CD_BUFFER ((u_long *)(&cd_state + 1))
 
 #include "../../game/menu/menu_main.c"
 #include "../../game/menu/equip_pictures.c"

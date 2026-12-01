@@ -6,8 +6,8 @@
  * they open a new object; effect_update's switch tables at 0x800118a4
  * are 8-aligned relative to that start: one object's read-only data.
  * Fragments in link order: the spawner, the movement helpers, the VRAM
- * moves ST.EXE and VS.EXE share, the per-kind update. SCALE and REACH are
- * used by both the spawner and the update, so they stay here.
+ * moves ST.EXE and VS.EXE share, the per-kind update. The spawner and the
+ * update share SCALE and REACH (<game/effect/effect_local.h>).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -26,14 +26,6 @@
 RODATA(0x800114cc, 0x7b0)
 /* The script's flame frames, smoke strip VRAM source and spark frames. */
 SDATA(0x80088018, 0x14)
-
-/* The same scale on the three axes. */
-#define SCALE(e, s) (e)->scale.vx = (e)->scale.vy = (e)->scale.vz = (s)
-
-/* The attack's reach, and the same as its height. */
-#define REACH(e, r)                                                            \
-    (e)->reach = (r);                                                           \
-    (e)->attack_height = (r) | 0x80000000
 
 #include "../../game/effect/effect_spawn.c"
 #include "../../game/effect/effect_move.c"
