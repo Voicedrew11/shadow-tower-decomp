@@ -1,6 +1,50 @@
 # Shared declarations
 
-Place reconstructed game declarations here. The compiler searches this
-directory, then `vendor/include/`, then the hash-pinned Psy-Q 3.0
-include directory. SDK wrappers, missing API declarations and case-sensitive
-header shims live in [`vendor/include/`](../vendor/include/).
+The reconstructed game's headers. The compiler searches this directory, then `vendor/include/`, then the hash-pinned
+Psy-Q 3.0 include directory. SDK wrappers, missing API declarations and case-sensitive header shims live in
+[`vendor/include/`](../vendor/include/).
+
+The tree mirrors [`src/`](../src/README.md): a header sits under the program and subsystem of the code it declares
+(`include/game/cd/` for `src/game/cd/`). Includes are spelled from here with angle brackets:
+`#include <game/cd/cd.h>`, `#include <versus/menu/menu.h>`.
+
+```
+include/
+  kf/lib/        support shared by every program: address.h (ADDRESS/DATA/RODATA claims), types.h, bool.h,
+                 enum.h, null.h, offsetof.h, memory_layout.h
+  game/          ST.EXE, the game (the FDAT overlays and VS.EXE read these too)
+    core/        main and game loop, memory helpers, scratchpad, heap bounds; data.h and funcs.h
+    cd/          CD state and request ring, request kinds, archive numbers
+    gfx/         graphics state, TIM placement and upload
+    model/       mesh faces, model slot bases, model_load.h (archive member loaders, sound bank slots)
+    anim/        animated model files and vertex animation
+    world/       vis.h (visibility lists, the three world tables), world_ids.h, world_objects.h, lighting.h
+    area/        area loading
+    effect/      effect pool, definitions and kinds
+    player/      player state, ids, stats, equipment slots
+    item/        item counts and use, item ids
+    menu/        menu screens and ids, the pause menu, equip.h (equipment screen), arrange_list.h (id grid)
+    ui/          HUD, glyphs and text, number words
+    save/        memory card access, save data and snapshots
+    sound/       sound functions, sound ids, XA playback
+    input/       controller state and buttons
+  maps/          the FDAT_nnn.BIN overlays: fdat.h (the hook table every overlay exports), fdat_372.h
+                 (FDAT_372's word a later unit reads)
+  versus/        VS.EXE, versus mode: core/ cd/ effect/ fighter/ menu/ model/ save/ sound/
+  frontend/
+    opening/     OPTXT.EXE's state word
+```
+
+- **ST headers are shared.** The overlays and VS.EXE use the `game/` headers for ST's record types; the `versus/`
+  headers include them and add what VS does differently. Where a VS port of an ST function has another signature,
+  the ST prototype sits under `#ifndef VS_EXE`, and every VS unit defines `VS_EXE` (`config/units.toml`).
+- **Every header is guarded**, so including it again adds no tokens; split units' fragments rely on that. Guards
+  are `<IMAGE>_<FILE NAME>_H`: `ST_` under `game/` and `maps/`, `VS_` under `versus/`, `OPTXT_` under
+  `frontend/`, `KF_` under `kf/lib/`.
+- **Head comments and prototype groups cite the code** they declare: the fragment (`src/game/cd/cd_file.c`), or the
+  unit's wrapper (`src/units/st/render.c`) when a statement covers the whole object. `kf layout rewrite-paths`
+  respells moved sources and headers in comments, docs and the curated TSV evidence.
+- `game/core/data.h`, `game/core/funcs.h`, `versus/core/data.h` and `versus/core/funcs.h` hold the globals and
+  prototypes no module header owns yet; folding them into module headers is separate work.
+- The tooling treats all of `include/` as headers (Boolean, cast and parameter audits, the cleanliness board,
+  inventories); none of it depends on the folder names below `include/`.
