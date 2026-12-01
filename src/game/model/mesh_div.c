@@ -9,6 +9,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <psyq/divpoly.h>
 #include <game/gfx/gfx.h>
 #include <INLINE_C.H>
 #include <game/core/scratch.h>

@@ -715,6 +715,9 @@ void ground_item_set_hidden(int index, int mode);
 /* src/game/object/object_load.c */
 void objects_load(u8 *src);
 
+/* src/game/object/object_init.c */
+void object_play_sound(AreaObject *e, int sound);
+
 /* src/game/object/object.c (player_in_cell_rect, player_in_centred_rect,
  * fade_run_frames: game/core/funcs.h) */
 int object_find_usable(int i, CollisionState *req);

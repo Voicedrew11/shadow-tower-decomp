@@ -188,11 +188,6 @@ int ground_item_find_in_reach(CollisionRequest *req, int unused)
     return best;
 }
 
-/* Draws the HUD (src/game/world/world_frame.c). Retail's caller saw it
- * without a declaration, as a function returning a word: nothing reads the
- * result, but v0 counts as used, which keeps it out of reach of reload. */
-int world_render_frame();
-
 /* Shows entry c in front of the viewer until a button takes it (bit 10)
  * or puts it back (bit 11, unless forced). */
 ADDRESS(0x8005335c, 0x748)

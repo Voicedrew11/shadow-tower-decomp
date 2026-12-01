@@ -20,6 +20,12 @@
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
 
+/* Draws the HUD (src/game/world/world_frame.c, declared void in game/ui/hud.h,
+ * which this object does not include). Retail's calls here saw it without a
+ * declaration, as a function returning a word: nothing reads the result,
+ * but v0 counts as used, which keeps it out of reach of reload. */
+int world_render_frame(VECTOR *pos, SVECTOR *rot);
+
 /* The first entry (other than vis_table_b.current) whose record radius, widened by the
  * request's and shortened along its heading, reaches the request at a
  * matching height; -1 when none. */

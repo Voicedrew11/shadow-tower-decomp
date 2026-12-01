@@ -15,7 +15,6 @@
 
 /* ST.EXE, no source yet. */
 void effect_spawn_attack(Creature *e, int arg, VECTOR *pos);
-void object_play_sound(AreaObject *e, int sound);
 
 /* ST.EXE functions declared in game/core/funcs.h, which the overlay units do not
  * include (see below). */
@@ -24,6 +23,7 @@ void player_update_hand_action(u8 hand);
 void player_load_equipment_model(u16 id, u8 slot, u8 reload);
 void player_compute_derived_stats(int arg);
 void player_update_durability_warning(void);
+int player_in_centred_rect(int x, int z, int w, int d, int y);
 
 /*
  * ST.EXE's positional sound starters and player_hit (src/game/sound/sound.c,
