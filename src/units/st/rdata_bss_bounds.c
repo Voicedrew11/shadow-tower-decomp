@@ -22,7 +22,7 @@
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
 #include <game/core/bounds.h>
-#include <maps/fdat.h>
+#include <maps/fdat_header.h>
 
 /* The overlay's id word and 32-entry handler table: 0x84 bytes. */
 #define FDAT_HANDLERS_END offsetof(FdatHeader, unk84)

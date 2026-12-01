@@ -3,7 +3,7 @@
 ST.EXE keeps the code that only one area needs out of the resident program. Each area's code is
 a small overlay, `FDAT_nnn.BIN`, an entry of the archive `FDAT.T` that ST.EXE reads to
 `0x801eb560` (the end of its bss) when the player enters the area. The overlay starts with a
-handler table (`FdatHeader`, `include/maps/fdat.h`): ST.EXE calls the area's hooks and the
+handler table (`FdatHeader`, `include/maps/fdat_header.h`): ST.EXE calls the area's hooks and the
 creatures' and objects' handlers through it, so the overlay never needs symbols from the
 resident program's side beyond the ones it calls.
 
