@@ -149,7 +149,7 @@ typedef union {
     StAnimSet *set;
 } StAnimState;
 
-typedef char StAnimStateSize[sizeof(StAnimState) == 4 ? 1 : -1];
+KF_RETAIL_LAYOUT(StAnimStateSize, sizeof(StAnimState) == 4);
 
 typedef struct {
     DRAWENV draw[2];
@@ -230,12 +230,12 @@ typedef struct {
     u8 talk_frame;
 } WorldState;
 
-typedef char WorldStateModelFilesAt0x834C[offsetof(WorldState, model_files) == 0x834c ? 1 : -1];
-typedef char WorldStateUnk8E7CAt0x8E7C[offsetof(WorldState, unk8E7C) == 0x8e7c ? 1 : -1];
-typedef char WorldStateAnimSlotsAt0xA5FC[offsetof(WorldState, anim_slots) == 0xa5fc ? 1 : -1];
-typedef char WorldStateWorldVerticesAt0xAB3C[offsetof(WorldState, world_vertices) == 0xab3c ? 1 : -1];
-typedef char WorldStatePosedVerticesAt0xEB40[offsetof(WorldState, posed_vertices) == 0xeb40 ? 1 : -1];
-typedef char MeshVertexSize[sizeof(MeshVertex) == 8 ? 1 : -1];
+KF_RETAIL_LAYOUT(WorldStateModelFilesAt0x834C, offsetof(WorldState, model_files) == 0x834c);
+KF_RETAIL_LAYOUT(WorldStateUnk8E7CAt0x8E7C, offsetof(WorldState, unk8E7C) == 0x8e7c);
+KF_RETAIL_LAYOUT(WorldStateAnimSlotsAt0xA5FC, offsetof(WorldState, anim_slots) == 0xa5fc);
+KF_RETAIL_LAYOUT(WorldStateWorldVerticesAt0xAB3C, offsetof(WorldState, world_vertices) == 0xab3c);
+KF_RETAIL_LAYOUT(WorldStatePosedVerticesAt0xEB40, offsetof(WorldState, posed_vertices) == 0xeb40);
+KF_LAYOUT(MeshVertexSize, sizeof(MeshVertex) == 8);
 
 extern WorldState world_state;
 

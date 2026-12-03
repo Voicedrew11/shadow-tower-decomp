@@ -55,8 +55,8 @@ typedef struct {
 } VsScratchPad;
 
 /* Layout check: the offset the code proves. */
-typedef char VsScratchPadOpzAt0x70[offsetof(VsScratchPad, opz) == 0x70 ? 1 : -1];
-typedef char VsScratchPadAnimsAt0xA4[offsetof(VsScratchPad, anims) == 0xa4 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsScratchPadOpzAt0x70, offsetof(VsScratchPad, opz) == 0x70);
+KF_RETAIL_LAYOUT(VsScratchPadAnimsAt0xA4, offsetof(VsScratchPad, anims) == 0xa4);
 
 #define VS_SCRATCHPAD ((VsScratchPad *)0x1f800000)
 

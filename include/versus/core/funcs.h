@@ -63,7 +63,7 @@ void cd_request_sync_callback(u_char status, u_char *result); /* ST cd_request_s
 void cd_request_retire(StCdRequest *request); /* ST cd_request_retire */
 u32 cd_loc_to_sector(CdlLOC *pos);           /* ST cd_loc_to_sector */
 void cd_loc_add_sectors(CdlLOC *pos, int offset, CdlLOC *out); /* ST cd_loc_add_sectors */
-int cd_checksum_mismatch(u32 *data, int sectors); /* ST cd_checksum_mismatch */
+int cd_checksum_mismatch(void *data, int sectors); /* ST cd_checksum_mismatch */
 void cd_read_sectors(CdlLOC *loc, u_long *buf, int sectors); /* ST cd_read_sectors */
 void cd_read_file_extent(u_long *buf, StFileExtent *file, u32 size); /* ST cd_read_file_extent */
 
@@ -90,7 +90,7 @@ void cd_init(void);
 void mesh_draw_part_nccs(u_short part);
 
 /* VS main module callees (src/versus/core/main.c). */
-u32 *copy_words(u32 *dst, u32 *src, int count);       /* src/versus/core/memory.c */
+void *copy_words(void *dst, void *src, int count);     /* src/versus/core/memory.c */
 void sound_bank_open(int bank);                            /* src/versus/sound/xa.c */
 void tim_load_images_shifted(u_long *data, int page, int clut_y);  /* src/versus/gfx/tim.c */
 void fighter_offset_textures(int id);                              /* src/versus/gfx/tim.c */

@@ -17,7 +17,7 @@ typedef struct {
     s32 unk84;           /* 0x84: id + 0x33 in every overlay */
 } FdatHeader;
 
-typedef char FdatHeaderHooksAt4[offsetof(FdatHeader, hooks) == 4 ? 1 : -1];
-typedef char FdatHeaderUnk84At0x84[offsetof(FdatHeader, unk84) == 0x84 ? 1 : -1];
+KF_RETAIL_LAYOUT(FdatHeaderHooksAt4, offsetof(FdatHeader, hooks) == 4);
+KF_RETAIL_LAYOUT(FdatHeaderUnk84At0x84, offsetof(FdatHeader, unk84) == 0x84);
 
 #endif

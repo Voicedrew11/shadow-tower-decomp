@@ -57,18 +57,18 @@ typedef struct {
     u_long load_buffer[0x8000]; /* 0x4a4: the 0x20000-byte load buffer */
 } VsCdState;
 
-typedef char VsCdRequestRingStride[(sizeof(((VsCdState *)0)->requests[0]) == 0x34) ? 1 : -1];
-typedef char VsCdRequestRingCount[(sizeof(((VsCdState *)0)->requests) == 4 * 0x34) ? 1 : -1];
-typedef char VsCdRequestRingAt8[(offsetof(VsCdState, requests) == 8) ? 1 : -1];
-typedef char VsCdFreeAt0xd8[(offsetof(VsCdState, next_free) == 0xd8) ? 1 : -1];
-typedef char VsCdCurrentAt0xdc[(offsetof(VsCdState, current) == 0xdc) ? 1 : -1];
+KF_RETAIL_LAYOUT(VsCdRequestRingStride, sizeof(((VsCdState *)0)->requests[0]) == 0x34);
+KF_RETAIL_LAYOUT(VsCdRequestRingCount, sizeof(((VsCdState *)0)->requests) == 4 * 0x34);
+KF_LAYOUT(VsCdRequestRingAt8, offsetof(VsCdState, requests) == 8);
+KF_RETAIL_LAYOUT(VsCdFreeAt0xd8, offsetof(VsCdState, next_free) == 0xd8);
+KF_RETAIL_LAYOUT(VsCdCurrentAt0xdc, offsetof(VsCdState, current) == 0xdc);
 
 
 /* Layout check: the offset the code proves. */
-typedef char VsCdStateArchivesAt0xE0[offsetof(VsCdState, archives) == 0xe0 ? 1 : -1];
-typedef char VsArchiveSize[sizeof(VsArchive) == 0x50 ? 1 : -1];
-typedef char VsCdStateLoadCursorAt0x4A0[offsetof(VsCdState, load_cursor) == 0x4a0 ? 1 : -1];
-typedef char VsCdStateUnk4A4At0x4A4[offsetof(VsCdState, load_buffer) == 0x4a4 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsCdStateArchivesAt0xE0, offsetof(VsCdState, archives) == 0xe0);
+KF_RETAIL_LAYOUT(VsArchiveSize, sizeof(VsArchive) == 0x50);
+KF_RETAIL_LAYOUT(VsCdStateLoadCursorAt0x4A0, offsetof(VsCdState, load_cursor) == 0x4a0);
+KF_RETAIL_LAYOUT(VsCdStateUnk4A4At0x4A4, offsetof(VsCdState, load_buffer) == 0x4a4);
 
 extern VsCdState vs_cd_state;
 
@@ -117,11 +117,11 @@ typedef struct {
 } VsWorldState;
 
 /* Layout checks: the offsets the code proves. */
-typedef char VsWorldStateAnimSlotsAt0xA3FC[offsetof(VsWorldState, anim_slots) == 0xa3fc ? 1 : -1];
-typedef char VsWorldStateVerticesAt0xA7EC[offsetof(VsWorldState, projected_vertices) == 0xa7ec ? 1 : -1];
-typedef char VsWorldStatePosedAt0xC7F0[offsetof(VsWorldState, posed_vertices) == 0xc7f0 ? 1 : -1];
-typedef char VsWorldStateFrameAt0x2C972[offsetof(VsWorldState, frame) == 0x2c972 ? 1 : -1];
-typedef char VsWorldStateCameraAt0x2CA78[offsetof(VsWorldState, camera_pos) == 0x2ca78 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsWorldStateAnimSlotsAt0xA3FC, offsetof(VsWorldState, anim_slots) == 0xa3fc);
+KF_RETAIL_LAYOUT(VsWorldStateVerticesAt0xA7EC, offsetof(VsWorldState, projected_vertices) == 0xa7ec);
+KF_RETAIL_LAYOUT(VsWorldStatePosedAt0xC7F0, offsetof(VsWorldState, posed_vertices) == 0xc7f0);
+KF_RETAIL_LAYOUT(VsWorldStateFrameAt0x2C972, offsetof(VsWorldState, frame) == 0x2c972);
+KF_RETAIL_LAYOUT(VsWorldStateCameraAt0x2CA78, offsetof(VsWorldState, camera_pos) == 0x2ca78);
 
 extern VsWorldState vs_gfx_state;
 
@@ -188,7 +188,7 @@ typedef struct {
     } moves[3];              /* 0x34 */
 } VsHitRecord;
 
-typedef char VsHitRecordSize[sizeof(VsHitRecord) == 70 ? 1 : -1];
+KF_LAYOUT(VsHitRecordSize, sizeof(VsHitRecord) == 70);
 
 /* An animation a fighter plays: its id and its frame step (negated to
  * play it backwards). */
@@ -231,7 +231,7 @@ typedef struct {
 } VsFighterData;
 
 /* fighters_load_round copies a whole record (0x1ce bytes, halfword aligned). */
-typedef char VsFighterDataSize[sizeof(VsFighterData) == 0x1ce ? 1 : -1];
+KF_LAYOUT(VsFighterDataSize, sizeof(VsFighterData) == 0x1ce);
 
 /* The fighters' data blocks by character, copied into VsFighter.data
  * when a round loads (.data, src/versus/fighter/fighter_data.c). */
@@ -270,8 +270,8 @@ typedef struct {
 } VsFighter;
 
 /* Layout check: the record size the index arithmetic proves. */
-typedef char VsFighterSize[sizeof(VsFighter) == 0x4e0e8 ? 1 : -1];
-typedef char VsFighterDataAt0x4DF18[offsetof(VsFighter, data) == 0x4df18 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsFighterSize, sizeof(VsFighter) == 0x4e0e8);
+KF_RETAIL_LAYOUT(VsFighterDataAt0x4DF18, offsetof(VsFighter, data) == 0x4df18);
 
 /* The fighters live in shared_buffer (versus/core/buffer.h VsBuffer.fighter). */
 

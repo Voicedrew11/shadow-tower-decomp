@@ -9,6 +9,7 @@
 #define ST_ANIM_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/gfx/gfx.h>
@@ -72,7 +73,7 @@ typedef struct StAnimNode {
     s32 key;             /* 0x0c: key anim_list_find_key searches, -1 when free (not drawn) */
 } StAnimNode;
 
-typedef char StAnimNodeSize[sizeof(StAnimNode) == 16 ? 1 : -1];
+KF_RETAIL_LAYOUT(StAnimNodeSize, sizeof(StAnimNode) == 16);
 
 typedef struct StAnimList {
     StAnimNode *nodes;

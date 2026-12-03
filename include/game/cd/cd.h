@@ -42,17 +42,17 @@ typedef union StCdPayload {
     StCdBankPayload bank;
 } StCdPayload;
 
-typedef char StCdRectSize[(sizeof(RECT) == 8) ? 1 : -1];
-typedef char StCdBankPayloadSize[(sizeof(StCdBankPayload) == 8) ? 1 : -1];
-typedef char StCdPayloadSize[(sizeof(StCdPayload) == 8) ? 1 : -1];
-typedef char StCdPayloadImageAt0[(offsetof(StCdPayload, image) == 0) ? 1 : -1];
-typedef char StCdPayloadBankAt0[(offsetof(StCdPayload, bank) == 0) ? 1 : -1];
-typedef char StCdBankSlotAt0[(offsetof(StCdBankPayload, slot) == 0) ? 1 : -1];
-typedef char StCdBankMemberAt2[(offsetof(StCdBankPayload, member) == 2) ? 1 : -1];
-typedef char StCdBankBufferAt4[(offsetof(StCdBankPayload, buffer) == 4) ? 1 : -1];
-typedef char StCdBankSlotWidth[(sizeof(((StCdBankPayload *)0)->slot) == 2) ? 1 : -1];
-typedef char StCdBankMemberWidth[(sizeof(((StCdBankPayload *)0)->member) == 2) ? 1 : -1];
-typedef char StCdBankBufferWidth[(sizeof(((StCdBankPayload *)0)->buffer) == 4) ? 1 : -1];
+KF_LAYOUT(StCdRectSize, sizeof(RECT) == 8);
+KF_RETAIL_LAYOUT(StCdBankPayloadSize, sizeof(StCdBankPayload) == 8);
+KF_RETAIL_LAYOUT(StCdPayloadSize, sizeof(StCdPayload) == 8);
+KF_LAYOUT(StCdPayloadImageAt0, offsetof(StCdPayload, image) == 0);
+KF_LAYOUT(StCdPayloadBankAt0, offsetof(StCdPayload, bank) == 0);
+KF_LAYOUT(StCdBankSlotAt0, offsetof(StCdBankPayload, slot) == 0);
+KF_LAYOUT(StCdBankMemberAt2, offsetof(StCdBankPayload, member) == 2);
+KF_RETAIL_LAYOUT(StCdBankBufferAt4, offsetof(StCdBankPayload, buffer) == 4);
+KF_LAYOUT(StCdBankSlotWidth, sizeof(((StCdBankPayload *)0)->slot) == 2);
+KF_LAYOUT(StCdBankMemberWidth, sizeof(((StCdBankPayload *)0)->member) == 2);
+KF_RETAIL_LAYOUT(StCdBankBufferWidth, sizeof(((StCdBankPayload *)0)->buffer) == 4);
 
 /* One 0x34-byte entry of the CD read-request ring. */
 typedef struct {
@@ -80,24 +80,24 @@ typedef struct {
     s32 unk30;
 } StCdRequest;
 
-typedef char StCdRequestSize[(sizeof(StCdRequest) == 0x34) ? 1 : -1];
-typedef char StCdRequestunk0Offset[(offsetof(StCdRequest, kind) == 0x0) ? 1 : -1];
-typedef char StCdRequestunk1Offset[(offsetof(StCdRequest, step) == 0x1) ? 1 : -1];
-typedef char StCdRequestunk2Offset[(offsetof(StCdRequest, unk2) == 0x2) ? 1 : -1];
-typedef char StCdRequestunk4Offset[(offsetof(StCdRequest, payload) == 0x4) ? 1 : -1];
-typedef char StCdRequestunkCOffset[(offsetof(StCdRequest, stream_sectors) == 0xc) ? 1 : -1];
-typedef char StCdRequestunkEOffset[(offsetof(StCdRequest, stream_left) == 0xe) ? 1 : -1];
-typedef char StCdRequestunk10Offset[(offsetof(StCdRequest, status) == 0x10) ? 1 : -1];
-typedef char StCdRequestunk11Offset[(offsetof(StCdRequest, bank_step) == 0x11) ? 1 : -1];
-typedef char StCdRequestunk12Offset[(offsetof(StCdRequest, unk12) == 0x12) ? 1 : -1];
-typedef char StCdRequestunk14Offset[(offsetof(StCdRequest, read_loc) == 0x14) ? 1 : -1];
-typedef char StCdRequestunk18Offset[(offsetof(StCdRequest, loc) == 0x18) ? 1 : -1];
-typedef char StCdRequestunk1COffset[(offsetof(StCdRequest, read_cursor) == 0x1c) ? 1 : -1];
-typedef char StCdRequestunk20Offset[(offsetof(StCdRequest, dest) == 0x20) ? 1 : -1];
-typedef char StCdRequestunk24Offset[(offsetof(StCdRequest, sectors_left) == 0x24) ? 1 : -1];
-typedef char StCdRequestunk28Offset[(offsetof(StCdRequest, sectors) == 0x28) ? 1 : -1];
-typedef char StCdRequestDoneOffset[(offsetof(StCdRequest, done) == 0x2c) ? 1 : -1];
-typedef char StCdRequestunk30Offset[(offsetof(StCdRequest, unk30) == 0x30) ? 1 : -1];
+KF_RETAIL_LAYOUT(StCdRequestSize, sizeof(StCdRequest) == 0x34);
+KF_LAYOUT(StCdRequestunk0Offset, offsetof(StCdRequest, kind) == 0x0);
+KF_LAYOUT(StCdRequestunk1Offset, offsetof(StCdRequest, step) == 0x1);
+KF_LAYOUT(StCdRequestunk2Offset, offsetof(StCdRequest, unk2) == 0x2);
+KF_RETAIL_LAYOUT(StCdRequestunk4Offset, offsetof(StCdRequest, payload) == 0x4);
+KF_RETAIL_LAYOUT(StCdRequestunkCOffset, offsetof(StCdRequest, stream_sectors) == 0xc);
+KF_RETAIL_LAYOUT(StCdRequestunkEOffset, offsetof(StCdRequest, stream_left) == 0xe);
+KF_RETAIL_LAYOUT(StCdRequestunk10Offset, offsetof(StCdRequest, status) == 0x10);
+KF_RETAIL_LAYOUT(StCdRequestunk11Offset, offsetof(StCdRequest, bank_step) == 0x11);
+KF_RETAIL_LAYOUT(StCdRequestunk12Offset, offsetof(StCdRequest, unk12) == 0x12);
+KF_RETAIL_LAYOUT(StCdRequestunk14Offset, offsetof(StCdRequest, read_loc) == 0x14);
+KF_RETAIL_LAYOUT(StCdRequestunk18Offset, offsetof(StCdRequest, loc) == 0x18);
+KF_RETAIL_LAYOUT(StCdRequestunk1COffset, offsetof(StCdRequest, read_cursor) == 0x1c);
+KF_RETAIL_LAYOUT(StCdRequestunk20Offset, offsetof(StCdRequest, dest) == 0x20);
+KF_RETAIL_LAYOUT(StCdRequestunk24Offset, offsetof(StCdRequest, sectors_left) == 0x24);
+KF_RETAIL_LAYOUT(StCdRequestunk28Offset, offsetof(StCdRequest, sectors) == 0x28);
+KF_RETAIL_LAYOUT(StCdRequestDoneOffset, offsetof(StCdRequest, done) == 0x2c);
+KF_RETAIL_LAYOUT(StCdRequestunk30Offset, offsetof(StCdRequest, unk30) == 0x30);
 
 
 /* A file's CD position and byte size (CdlFILE's first two fields). */
@@ -137,14 +137,14 @@ typedef struct {
     u_long *load_cursor; /* 0xa84: load cursor into cd_file_buffer, which follows this block (src/units/st/menu.c) */
 } StCdState;
 
-typedef char StCdRequestRingStride[(sizeof(((StCdState *)0)->requests[0]) == 0x34) ? 1 : -1];
-typedef char StCdRequestRingCount[(sizeof(((StCdState *)0)->requests) == 48 * 0x34) ? 1 : -1];
-typedef char StCdRequestRingAt0x14[(offsetof(StCdState, requests) == 0x14) ? 1 : -1];
-typedef char StCdFreeAt0x9d4[(offsetof(StCdState, next_free) == 0x9d4) ? 1 : -1];
-typedef char StCdCurrentAt0x9d8[(offsetof(StCdState, current) == 0x9d8) ? 1 : -1];
-typedef char StCdArchivesAt0x9dc[(offsetof(StCdState, archives) == 0x9dc) ? 1 : -1];
-typedef char StCdArchivesSize[(sizeof(((StCdState *)0)->archives) == 12 * 12) ? 1 : -1];
-typedef char StCdLoadingFileAt0xa6c[(offsetof(StCdState, loading_file) == 0xa6c) ? 1 : -1];
+KF_RETAIL_LAYOUT(StCdRequestRingStride, sizeof(((StCdState *)0)->requests[0]) == 0x34);
+KF_RETAIL_LAYOUT(StCdRequestRingCount, sizeof(((StCdState *)0)->requests) == 48 * 0x34);
+KF_RETAIL_LAYOUT(StCdRequestRingAt0x14, offsetof(StCdState, requests) == 0x14);
+KF_RETAIL_LAYOUT(StCdFreeAt0x9d4, offsetof(StCdState, next_free) == 0x9d4);
+KF_RETAIL_LAYOUT(StCdCurrentAt0x9d8, offsetof(StCdState, current) == 0x9d8);
+KF_RETAIL_LAYOUT(StCdArchivesAt0x9dc, offsetof(StCdState, archives) == 0x9dc);
+KF_RETAIL_LAYOUT(StCdArchivesSize, sizeof(((StCdState *)0)->archives) == 12 * 12);
+KF_RETAIL_LAYOUT(StCdLoadingFileAt0xa6c, offsetof(StCdState, loading_file) == 0xa6c);
 
 
 extern StCdState cd_state;
@@ -168,7 +168,7 @@ void cd_wait_idle(void);
 void cd_request_wait_free(StCdRequest *request);
 
 /* src/game/cd/cd_file.c */
-int cd_checksum_mismatch(u32 *data, int sectors);
+int cd_checksum_mismatch(void *data, int sectors);
 StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done);
 int cd_archive_member_locate(int archive, int member, CdlLOC *loc);
 void cd_queue_read_member(int archive, int member, u8 *dest, StCdDone done);

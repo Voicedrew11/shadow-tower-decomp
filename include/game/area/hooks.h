@@ -1,6 +1,8 @@
 #ifndef ST_AREA_HOOKS_H
 #define ST_AREA_HOOKS_H
 
+#include <kf/lib/offsetof.h>
+
 /* One handler slot. The slots have their own signatures (noted per slot
  * below; most take nothing), and one empty handler (area_hook_none,
  * map_hook_none) fills slots of every signature, so the table stores each
@@ -38,6 +40,6 @@ typedef struct {
     AreaHook unk48[14];
 } AreaHooks;
 
-typedef char AreaHooksSize[sizeof(AreaHooks) == 0x80 ? 1 : -1];
+KF_RETAIL_LAYOUT(AreaHooksSize, sizeof(AreaHooks) == 0x80);
 
 #endif

@@ -85,9 +85,9 @@ typedef struct {
 } VsMenuScratch;
 
 /* Layout check: the offset the code proves. */
-typedef char VsMenuScratchUnk1B8At0x1B8[offsetof(VsMenuScratch, card) == 0x1b8 ? 1 : -1];
-typedef char VsMenuScratchStyleAt0x1F0[offsetof(VsMenuScratch, style) == 0x1f0 ? 1 : -1];
-typedef char VsMenuScratchUnk244At0x244[offsetof(VsMenuScratch, clut_pos) == 0x244 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsMenuScratchUnk1B8At0x1B8, offsetof(VsMenuScratch, card) == 0x1b8);
+KF_RETAIL_LAYOUT(VsMenuScratchStyleAt0x1F0, offsetof(VsMenuScratch, style) == 0x1f0);
+KF_RETAIL_LAYOUT(VsMenuScratchUnk244At0x244, offsetof(VsMenuScratch, clut_pos) == 0x244);
 
 #define VS_MENU_SCRATCH ((VsMenuScratch *)0x1f800000)
 
@@ -98,7 +98,7 @@ typedef struct {
     u8 text[0x5400 - 0xc00];
 } VsMessages;
 
-typedef char VsMessagesSize[sizeof(VsMessages) == 0x5400 ? 1 : -1];
+KF_LAYOUT(VsMessagesSize, sizeof(VsMessages) == 0x5400);
 
 /* The two message tables at 0x80196230 (bss): the menus' and the item
  * names'. */

@@ -21,7 +21,7 @@ typedef struct {
 } VsEffects;
 
 /* Layout check: the offset the code proves. */
-typedef char VsEffectsCurAt0x3504[offsetof(VsEffects, cur) == 0x3504 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsEffectsCurAt0x3504, offsetof(VsEffects, cur) == 0x3504);
 
 extern VsEffects vs_effects;
 

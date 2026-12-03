@@ -55,10 +55,10 @@ typedef struct {
     u8 unk426[2];
 } StSaveVersus;
 
-typedef char StSaveVersusInventoryAt0x150[offsetof(StSaveVersus, inventory_counts) == 0x150 ? 1 : -1];
-typedef char StSaveVersusEquipmentAt0x2B4[offsetof(StSaveVersus, equipment) == 0x2b4 ? 1 : -1];
-typedef char StSaveVersusDurabilityAt0x2EC[offsetof(StSaveVersus, item_durability) == 0x2ec ? 1 : -1];
-typedef char StSaveVersusSize[sizeof(StSaveVersus) == 0x428 ? 1 : -1];
+KF_LAYOUT(StSaveVersusInventoryAt0x150, offsetof(StSaveVersus, inventory_counts) == 0x150);
+KF_LAYOUT(StSaveVersusEquipmentAt0x2B4, offsetof(StSaveVersus, equipment) == 0x2b4);
+KF_LAYOUT(StSaveVersusDurabilityAt0x2EC, offsetof(StSaveVersus, item_durability) == 0x2ec);
+KF_LAYOUT(StSaveVersusSize, sizeof(StSaveVersus) == 0x428);
 
 /* The save-data image save_pack_data fills and save_unpack_data reads. */
 typedef struct {
@@ -105,15 +105,15 @@ typedef struct {
     u16 buttons[12];     /* 0x1d6e: the button masks (pad_state.buttons) */
 } StSaveData;
 
-typedef char StSaveDataEventFlagsAt0x144C[offsetof(StSaveData, event_flags) == 0x144c ? 1 : -1];
-typedef char StSaveDataSeenBitsAt0x14B4[offsetof(StSaveData, creature_seen_bits) == 0x14b4 ? 1 : -1];
-typedef char StSaveDataGroundItemCountsAt0x14C8[offsetof(StSaveData, ground_item_counts) == 0x14c8 ? 1 : -1];
-typedef char StSaveDataItemsFoundAt0x1802[offsetof(StSaveData, items_found) == 0x1802 ? 1 : -1];
-typedef char StSaveDataVersusAt0x18BC[offsetof(StSaveData, versus) == 0x18bc ? 1 : -1];
-typedef char StSaveDataDurabilityAt0x1BA8[offsetof(StSaveData, versus.item_durability) == 0x1ba8 ? 1 : -1];
-typedef char StSaveDataLightModesAt0x1CE4[offsetof(StSaveData, area_light_modes) == 0x1ce4 ? 1 : -1];
-typedef char StSaveDataSize[sizeof(StSaveData) == 0x1d88 ? 1 : -1];
-typedef char StSaveDataPairSize[sizeof(StSaveData[2]) == 0x3b10 ? 1 : -1];
+KF_LAYOUT(StSaveDataEventFlagsAt0x144C, offsetof(StSaveData, event_flags) == 0x144c);
+KF_LAYOUT(StSaveDataSeenBitsAt0x14B4, offsetof(StSaveData, creature_seen_bits) == 0x14b4);
+KF_LAYOUT(StSaveDataGroundItemCountsAt0x14C8, offsetof(StSaveData, ground_item_counts) == 0x14c8);
+KF_LAYOUT(StSaveDataItemsFoundAt0x1802, offsetof(StSaveData, items_found) == 0x1802);
+KF_RETAIL_LAYOUT(StSaveDataVersusAt0x18BC, offsetof(StSaveData, versus) == 0x18bc);
+KF_RETAIL_LAYOUT(StSaveDataDurabilityAt0x1BA8, offsetof(StSaveData, versus.item_durability) == 0x1ba8);
+KF_RETAIL_LAYOUT(StSaveDataLightModesAt0x1CE4, offsetof(StSaveData, area_light_modes) == 0x1ce4);
+KF_RETAIL_LAYOUT(StSaveDataSize, sizeof(StSaveData) == 0x1d88);
+KF_RETAIL_LAYOUT(StSaveDataPairSize, sizeof(StSaveData[2]) == 0x3b10);
 
 void item_counts_clear(void);
 void save_reset_new_game(void);

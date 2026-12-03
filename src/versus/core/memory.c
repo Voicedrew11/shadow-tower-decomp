@@ -22,13 +22,15 @@ void loading_screen_step(void)
 
 /* Returns the end of the source. */
 ADDRESS(0x8002e630, 0x30)
-u32 *copy_words(u32 *dst, u32 *src, int count)
+void *copy_words(void *dst, void *src, int count)
 {
+    u32 *to = dst;
+    u32 *from = src;
     int left;
 
     while ((left = count, count = count - 1, left))
-        *dst++ = *src++;
-    return src;
+        *to++ = *from++;
+    return from;
 }
 
 ADDRESS(0x8002e660, 0x30)

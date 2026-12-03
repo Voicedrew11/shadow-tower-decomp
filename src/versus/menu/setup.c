@@ -25,7 +25,7 @@
 #include <versus/menu/menu_local.h>
 
 int cd_read_member(int archive, int member, u_long *buf);
-u32 *copy_words(u32 *dst, u32 *src, int count);
+void *copy_words(void *dst, void *src, int count);
 void clear_vram(void);
 void gfx_setup_640x240(void);
 void gfx_setup_320x240(void);
@@ -901,7 +901,7 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
  */
 
 int cd_read_member(int archive, int member, u_long *buf);
-u32 *copy_words(u32 *dst, u32 *src, int count);
+void *copy_words(void *dst, void *src, int count);
 void clear_vram(void);
 void menu_creature_select_loop(VsMenuScratch *sp, int player);
 

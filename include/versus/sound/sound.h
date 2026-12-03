@@ -6,6 +6,7 @@
 #define VS_SOUND_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 
 /* The menu sound bank's VAB id (0x8006335a, bss). */
@@ -22,7 +23,7 @@ typedef struct {
     s16 trans_result;    /* 0x1002: SsVabTransBodyPartly's result */
 } VsSoundBank;
 
-typedef char VsSoundBankSize[sizeof(VsSoundBank) == 0x1004 ? 1 : -1];
+KF_LAYOUT(VsSoundBankSize, sizeof(VsSoundBank) == 0x1004);
 
 /* The two sound banks (0x801604b0, bss). */
 extern VsSoundBank sound_banks[2];

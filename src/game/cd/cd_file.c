@@ -21,16 +21,17 @@
 #define TICK_TARGET 60000
 
 ADDRESS(0x80015b78, 0x54)
-int cd_checksum_mismatch(u32 *data, int sectors)
+int cd_checksum_mismatch(void *data, int sectors)
 {
+    u32 *words = data;
     u32 sum = 0x12345678;
     int last = (sectors << 9) - 1;
     int count = last;
-    u32 *p = data;
+    u32 *p = words;
 
     while (count--)
         sum += *p++;
-    return sum != data[last];
+    return sum != words[last];
 }
 
 ADDRESS(0x80015bcc, 0x104)

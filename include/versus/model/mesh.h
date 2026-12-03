@@ -9,6 +9,7 @@
 #define VS_MESH_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -51,7 +52,7 @@ typedef struct {
     u8 unk18[0x10];
 } VsModelPart;
 
-typedef char VsModelPartSize[sizeof(VsModelPart) == 0x28 ? 1 : -1];
+KF_RETAIL_LAYOUT(VsModelPartSize, sizeof(VsModelPart) == 0x28);
 
 /* The tag word before each face record: the record's length in words
  * and its GPU code. */

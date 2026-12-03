@@ -14,13 +14,15 @@
 
 /* Returns the end of the source. */
 ADDRESS(0x80014cfc, 0x30)
-u32 *copy_words(u32 *dst, u32 *src, int count)
+void *copy_words(void *dst, void *src, int count)
 {
+    u32 *to = dst;
+    u32 *from = src;
     int left;
 
     while ((left = count, count = count - 1, left))
-        *dst++ = *src++;
-    return src;
+        *to++ = *from++;
+    return from;
 }
 
 ADDRESS(0x80014d2c, 0x30)
@@ -34,13 +36,14 @@ u16 *copy_halfwords(u16 *dst, u16 *src, int count)
 }
 
 ADDRESS(0x80014d5c, 0x24)
-u32 *fill_words(u32 *dst, u32 value, int count)
+void *fill_words(void *dst, u32 value, int count)
 {
+    u32 *to = dst;
     int left;
 
     while ((left = count, count = count - 1, left))
-        *dst++ = value;
-    return dst;
+        *to++ = value;
+    return to;
 }
 
 ADDRESS(0x80014d80, 0x24)

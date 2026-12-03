@@ -9,6 +9,7 @@
  * game/core/scratch.h.
  */
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <game/core/data.h>
 #include <game/core/scratch.h>
@@ -561,54 +562,54 @@ typedef struct {
     GroundItem entries[64]; /* 0x3710 */
 } ItemTable;
 
-typedef char CollisionStateWallNormalAt0x8C[offsetof(CollisionState, wall_normal) == 0x8c ? 1 : -1];
-typedef char CollisionStateLowWallNormalAt0x9C[offsetof(CollisionState, low_wall_normal) == 0x9c ? 1 : -1];
-typedef char CollisionStateHitBodyAt0xAC[offsetof(CollisionState, hit_body_position) == 0xac ? 1 : -1];
-typedef char CollisionStateSize[sizeof(CollisionState) == 0x47f0 ? 1 : -1];
-typedef char CreatureScriptAnimStepAt0xC[offsetof(CreatureScript, anim_step) == 0xc ? 1 : -1];
-typedef char CreatureScriptHitReachAt0x10[offsetof(CreatureScript, arg.hit.reach) == 0x10 ? 1 : -1];
-typedef char CreatureScriptHitBearingAt0x12[offsetof(CreatureScript, arg.hit.bearing_limit) == 0x12 ? 1 : -1];
-typedef char CreatureScriptHitFrameAt0x14[offsetof(CreatureScript, arg.hit.frame) == 0x14 ? 1 : -1];
-typedef char CreatureUnk48At0x48[offsetof(Creature, unk48) == 0x48 ? 1 : -1];
-typedef char CreatureSpawnedObjectAt0x49[offsetof(Creature, unk48.b.spawned_object) == 0x49 ? 1 : -1];
-typedef char CreatureRotationAt0x8C[offsetof(Creature, rotation) == 0x8c ? 1 : -1];
-typedef char CreatureScaleAt0x94[offsetof(Creature, scale) == 0x94 ? 1 : -1];
-typedef char CreatureAnimSlotAt0xA4[offsetof(Creature, anim_slot) == 0xa4 ? 1 : -1];
-typedef char CreatureScriptPtrAt0xA8[offsetof(Creature, script) == 0xa8 ? 1 : -1];
-typedef char CreatureSize[sizeof(Creature) == 212 ? 1 : -1];
-typedef char CreatureTypeSize[sizeof(CreatureType) == 192 ? 1 : -1];
-typedef char CreatureTableTypesAt0x3500[offsetof(CreatureTable, types) == 0x3500 ? 1 : -1];
-typedef char CreatureTableScriptDataAt0x4100[offsetof(CreatureTable, script_data) == 0x4100 ? 1 : -1];
-typedef char CreatureTableCountAt0x6100[offsetof(CreatureTable, count) == 0x6100 ? 1 : -1];
-typedef char CreatureTableSize[sizeof(CreatureTable) == 0x61d8 ? 1 : -1];
-typedef char AreaObjectRotationAt0x34[offsetof(AreaObject, rotation) == 0x34 ? 1 : -1];
-typedef char AreaObjectScaleAt0x3C[offsetof(AreaObject, scale) == 0x3c ? 1 : -1];
-typedef char AreaObjectAnimSlotAt0x44[offsetof(AreaObject, anim_slot) == 0x44 ? 1 : -1];
-typedef char AreaObjectParamsAt0x48[offsetof(AreaObject, params) == 0x48 ? 1 : -1];
-typedef char AreaObjectSoundAt0x4A[offsetof(AreaObject, params.snd.sound) == 0x4a ? 1 : -1];
-typedef char AreaObjectDoorLockAt0x4F[offsetof(AreaObject, params.door.lock) == 0x4f ? 1 : -1];
-typedef char AreaObjectKindDataAt0x50[offsetof(AreaObject, kind_data) == 0x50 ? 1 : -1];
-typedef char AreaObjectVoiceAt0x54[offsetof(AreaObject, kind_data.snd.voice) == 0x54 ? 1 : -1];
-typedef char AreaObjectMotionAt0x52[offsetof(AreaObject, kind_data.part.motion) == 0x52 ? 1 : -1];
-typedef char AreaObjectSize[sizeof(AreaObject) == 88 ? 1 : -1];
-typedef char AreaObjectTypeFlagsAt0x3[offsetof(AreaObjectType, flags) == 0x3 ? 1 : -1];
-typedef char AreaObjectTypeSize[sizeof(AreaObjectType) == 24 ? 1 : -1];
-typedef char AreaObjectTableEntriesAt0x1F20[offsetof(AreaObjectTable, entries) == 0x1f20 ? 1 : -1];
-typedef char AreaObjectTableListAt0x71B4[offsetof(AreaObjectTable, list) == 0x71b4 ? 1 : -1];
-typedef char ItemTypePickupRadiusAt0x1[offsetof(ItemType, pickup_radius) == 0x1 ? 1 : -1];
-typedef char ItemTypeIconAt0x5[offsetof(ItemType, icon) == 0x5 ? 1 : -1];
-typedef char ItemTypeHoldOffsetAt0x8[offsetof(ItemType, hold_offset) == 0x8 ? 1 : -1];
-typedef char ItemTypeFallRadiusAt0xE[offsetof(ItemType, fall_radius) == 0xe ? 1 : -1];
-typedef char ItemTypeAttributesAt0x10[offsetof(ItemType, attributes) == 0x10 ? 1 : -1];
-typedef char ItemTypeKind2At0x22[offsetof(ItemType, kind2) == 0x22 ? 1 : -1];
-typedef char ItemTypeWeightAt0x24[offsetof(ItemType, weight) == 0x24 ? 1 : -1];
-typedef char ItemTypeSize[sizeof(ItemType) == 44 ? 1 : -1];
-typedef char GroundItemAnimSlotAt0x4[offsetof(GroundItem, anim_slot) == 0x4 ? 1 : -1];
-typedef char GroundItemRotationAt0x18[offsetof(GroundItem, rotation) == 0x18 ? 1 : -1];
-typedef char GroundItemItemFlagsAt0x20[offsetof(GroundItem, item_flags) == 0x20 ? 1 : -1];
-typedef char GroundItemSize[sizeof(GroundItem) == 48 ? 1 : -1];
-typedef char ItemTableTypesAt0x118[offsetof(ItemTable, types) == 0x118 ? 1 : -1];
-typedef char ItemTableEntriesAt0x3710[offsetof(ItemTable, entries) == 0x3710 ? 1 : -1];
+KF_RETAIL_LAYOUT(CollisionStateWallNormalAt0x8C, offsetof(CollisionState, wall_normal) == 0x8c);
+KF_RETAIL_LAYOUT(CollisionStateLowWallNormalAt0x9C, offsetof(CollisionState, low_wall_normal) == 0x9c);
+KF_RETAIL_LAYOUT(CollisionStateHitBodyAt0xAC, offsetof(CollisionState, hit_body_position) == 0xac);
+KF_RETAIL_LAYOUT(CollisionStateSize, sizeof(CollisionState) == 0x47f0);
+KF_LAYOUT(CreatureScriptAnimStepAt0xC, offsetof(CreatureScript, anim_step) == 0xc);
+KF_LAYOUT(CreatureScriptHitReachAt0x10, offsetof(CreatureScript, arg.hit.reach) == 0x10);
+KF_LAYOUT(CreatureScriptHitBearingAt0x12, offsetof(CreatureScript, arg.hit.bearing_limit) == 0x12);
+KF_LAYOUT(CreatureScriptHitFrameAt0x14, offsetof(CreatureScript, arg.hit.frame) == 0x14);
+KF_LAYOUT(CreatureUnk48At0x48, offsetof(Creature, unk48) == 0x48);
+KF_LAYOUT(CreatureSpawnedObjectAt0x49, offsetof(Creature, unk48.b.spawned_object) == 0x49);
+KF_RETAIL_LAYOUT(CreatureRotationAt0x8C, offsetof(Creature, rotation) == 0x8c);
+KF_RETAIL_LAYOUT(CreatureScaleAt0x94, offsetof(Creature, scale) == 0x94);
+KF_RETAIL_LAYOUT(CreatureAnimSlotAt0xA4, offsetof(Creature, anim_slot) == 0xa4);
+KF_RETAIL_LAYOUT(CreatureScriptPtrAt0xA8, offsetof(Creature, script) == 0xa8);
+KF_RETAIL_LAYOUT(CreatureSize, sizeof(Creature) == 212);
+KF_RETAIL_LAYOUT(CreatureTypeSize, sizeof(CreatureType) == 192);
+KF_RETAIL_LAYOUT(CreatureTableTypesAt0x3500, offsetof(CreatureTable, types) == 0x3500);
+KF_RETAIL_LAYOUT(CreatureTableScriptDataAt0x4100, offsetof(CreatureTable, script_data) == 0x4100);
+KF_RETAIL_LAYOUT(CreatureTableCountAt0x6100, offsetof(CreatureTable, count) == 0x6100);
+KF_RETAIL_LAYOUT(CreatureTableSize, sizeof(CreatureTable) == 0x61d8);
+KF_RETAIL_LAYOUT(AreaObjectRotationAt0x34, offsetof(AreaObject, rotation) == 0x34);
+KF_RETAIL_LAYOUT(AreaObjectScaleAt0x3C, offsetof(AreaObject, scale) == 0x3c);
+KF_RETAIL_LAYOUT(AreaObjectAnimSlotAt0x44, offsetof(AreaObject, anim_slot) == 0x44);
+KF_RETAIL_LAYOUT(AreaObjectParamsAt0x48, offsetof(AreaObject, params) == 0x48);
+KF_RETAIL_LAYOUT(AreaObjectSoundAt0x4A, offsetof(AreaObject, params.snd.sound) == 0x4a);
+KF_RETAIL_LAYOUT(AreaObjectDoorLockAt0x4F, offsetof(AreaObject, params.door.lock) == 0x4f);
+KF_RETAIL_LAYOUT(AreaObjectKindDataAt0x50, offsetof(AreaObject, kind_data) == 0x50);
+KF_RETAIL_LAYOUT(AreaObjectVoiceAt0x54, offsetof(AreaObject, kind_data.snd.voice) == 0x54);
+KF_RETAIL_LAYOUT(AreaObjectMotionAt0x52, offsetof(AreaObject, kind_data.part.motion) == 0x52);
+KF_RETAIL_LAYOUT(AreaObjectSize, sizeof(AreaObject) == 88);
+KF_LAYOUT(AreaObjectTypeFlagsAt0x3, offsetof(AreaObjectType, flags) == 0x3);
+KF_LAYOUT(AreaObjectTypeSize, sizeof(AreaObjectType) == 24);
+KF_LAYOUT(AreaObjectTableEntriesAt0x1F20, offsetof(AreaObjectTable, entries) == 0x1f20);
+KF_RETAIL_LAYOUT(AreaObjectTableListAt0x71B4, offsetof(AreaObjectTable, list) == 0x71b4);
+KF_LAYOUT(ItemTypePickupRadiusAt0x1, offsetof(ItemType, pickup_radius) == 0x1);
+KF_LAYOUT(ItemTypeIconAt0x5, offsetof(ItemType, icon) == 0x5);
+KF_LAYOUT(ItemTypeHoldOffsetAt0x8, offsetof(ItemType, hold_offset) == 0x8);
+KF_LAYOUT(ItemTypeFallRadiusAt0xE, offsetof(ItemType, fall_radius) == 0xe);
+KF_LAYOUT(ItemTypeAttributesAt0x10, offsetof(ItemType, attributes) == 0x10);
+KF_LAYOUT(ItemTypeKind2At0x22, offsetof(ItemType, kind2) == 0x22);
+KF_LAYOUT(ItemTypeWeightAt0x24, offsetof(ItemType, weight) == 0x24);
+KF_LAYOUT(ItemTypeSize, sizeof(ItemType) == 44);
+KF_RETAIL_LAYOUT(GroundItemAnimSlotAt0x4, offsetof(GroundItem, anim_slot) == 0x4);
+KF_RETAIL_LAYOUT(GroundItemRotationAt0x18, offsetof(GroundItem, rotation) == 0x18);
+KF_RETAIL_LAYOUT(GroundItemItemFlagsAt0x20, offsetof(GroundItem, item_flags) == 0x20);
+KF_RETAIL_LAYOUT(GroundItemSize, sizeof(GroundItem) == 48);
+KF_LAYOUT(ItemTableTypesAt0x118, offsetof(ItemTable, types) == 0x118);
+KF_LAYOUT(ItemTableEntriesAt0x3710, offsetof(ItemTable, entries) == 0x3710);
 
 extern CreatureTable vis_table_a;
 extern AreaObjectTable vis_table_b;

@@ -40,8 +40,8 @@ typedef struct {
 } VsCardState;
 
 /* Layout checks: the offsets and strides the code proves. */
-typedef char VsCardDirectorySize[sizeof(VsCardDirectory) == 0xca ? 1 : -1];
-typedef char VsCardStateSize[sizeof(VsCardState) == 0x1b8 ? 1 : -1];
+KF_LAYOUT(VsCardDirectorySize, sizeof(VsCardDirectory) == 0xca);
+KF_RETAIL_LAYOUT(VsCardStateSize, sizeof(VsCardState) == 0x1b8);
 
 /* The two players' card file names (0x801a0a30, bss). */
 extern char save_file_names[2][40];

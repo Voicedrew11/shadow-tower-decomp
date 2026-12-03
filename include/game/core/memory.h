@@ -35,9 +35,9 @@ enum {
     ST_BLOCK_END = 0xff
 };
 
-u32 *copy_words(u32 *dst, u32 *src, int count);
+void *copy_words(void *dst, void *src, int count);
 u16 *copy_halfwords(u16 *dst, u16 *src, int count);
-u32 *fill_words(u32 *dst, u32 value, int count);
+void *fill_words(void *dst, u32 value, int count);
 u16 *fill_halfwords(u16 *dst, u16 value, int count);
 void heap_merge_free(StBlock *block);
 void heap_block_release(StBlock *block);

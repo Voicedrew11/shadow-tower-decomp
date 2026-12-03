@@ -23,11 +23,11 @@ typedef union {
     short halves[2];
 } ScratchPrimitiveCount;
 
-typedef char ScratchPrimitiveCountSize[sizeof(ScratchPrimitiveCount) == 4 ? 1 : -1];
-typedef char ScratchPrimitiveCountWordWidth[sizeof(((ScratchPrimitiveCount *)0)->count) == 4 ? 1 : -1];
-typedef char ScratchPrimitiveCountHalvesWidth[sizeof(((ScratchPrimitiveCount *)0)->halves) == 4 ? 1 : -1];
-typedef char ScratchPrimitiveCountWordAt0[offsetof(ScratchPrimitiveCount, count) == 0 ? 1 : -1];
-typedef char ScratchPrimitiveCountHalvesAt0[offsetof(ScratchPrimitiveCount, halves) == 0 ? 1 : -1];
+KF_LAYOUT(ScratchPrimitiveCountSize, sizeof(ScratchPrimitiveCount) == 4);
+KF_LAYOUT(ScratchPrimitiveCountWordWidth, sizeof(((ScratchPrimitiveCount *)0)->count) == 4);
+KF_LAYOUT(ScratchPrimitiveCountHalvesWidth, sizeof(((ScratchPrimitiveCount *)0)->halves) == 4);
+KF_LAYOUT(ScratchPrimitiveCountWordAt0, offsetof(ScratchPrimitiveCount, count) == 0);
+KF_LAYOUT(ScratchPrimitiveCountHalvesAt0, offsetof(ScratchPrimitiveCount, halves) == 0);
 
 typedef struct {
     u_long *ot;          /* 0x00 */
@@ -129,9 +129,9 @@ typedef struct {
     StLight *light;      /* 0x3c4: the world renderers' lighting environment */
 } ScratchPad;
 
-typedef char ScratchPrimitiveCountAt0x90[offsetof(ScratchPad, prim_count) == 0x90 ? 1 : -1];
-typedef char ScratchPrimitiveCountEndsAt0x94[offsetof(ScratchPad, prim_alloc_count) == 0x94 ? 1 : -1];
-typedef char ScratchPadAnimsAt0xA4[offsetof(ScratchPad, anims) == 0xa4 ? 1 : -1];
+KF_RETAIL_LAYOUT(ScratchPrimitiveCountAt0x90, offsetof(ScratchPad, prim_count) == 0x90);
+KF_RETAIL_LAYOUT(ScratchPrimitiveCountEndsAt0x94, offsetof(ScratchPad, prim_alloc_count) == 0x94);
+KF_RETAIL_LAYOUT(ScratchPadAnimsAt0xA4, offsetof(ScratchPad, anims) == 0xa4);
 
 #define SCRATCHPAD ((ScratchPad *)0x1f800000)
 /* The MATRIX model_draw and the anim sets build at 0xa8..0xc8. */

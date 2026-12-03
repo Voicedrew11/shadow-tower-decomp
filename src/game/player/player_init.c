@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <kf/lib/null.h>
 #include <LIBGTE.H>
@@ -213,14 +214,14 @@ void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
         TimBlock header;
         TimBlockWords words;
     } block;
-    typedef char HeaderWordSize[sizeof(u_long) == 4 ? 1 : -1];
-    typedef char HeaderSize[sizeof(TimBlock) == 12 ? 1 : -1];
-    typedef char HeaderLengthAt0[offsetof(TimBlock, bnum) == 0 ? 1 : -1];
-    typedef char HeaderRectAt4[offsetof(TimBlock, x) == 4 ? 1 : -1];
-    typedef char HeaderWordsSize[sizeof(TimBlockWords) == 12 ? 1 : -1];
-    typedef char HeaderPositionAt4[offsetof(TimBlockWords, position) == 4 ? 1 : -1];
-    typedef char HeaderDimensionsAt8[offsetof(TimBlockWords, dimensions) == 8 ? 1 : -1];
-    typedef char HeaderUnionSize[sizeof(block) == 12 ? 1 : -1];
+    KF_RETAIL_LAYOUT(HeaderWordSize, sizeof(u_long) == 4);
+    KF_RETAIL_LAYOUT(HeaderSize, sizeof(TimBlock) == 12);
+    KF_LAYOUT(HeaderLengthAt0, offsetof(TimBlock, bnum) == 0);
+    KF_RETAIL_LAYOUT(HeaderRectAt4, offsetof(TimBlock, x) == 4);
+    KF_RETAIL_LAYOUT(HeaderWordsSize, sizeof(TimBlockWords) == 12);
+    KF_RETAIL_LAYOUT(HeaderPositionAt4, offsetof(TimBlockWords, position) == 4);
+    KF_RETAIL_LAYOUT(HeaderDimensionsAt8, offsetof(TimBlockWords, dimensions) == 8);
+    KF_RETAIL_LAYOUT(HeaderUnionSize, sizeof(block) == 12);
     RECT rect;
     DVECTOR zero_clut;
     DVECTOR zero_pix;

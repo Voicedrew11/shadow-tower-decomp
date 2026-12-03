@@ -199,16 +199,17 @@ void cd_loc_add_sectors(CdlLOC *pos, int offset, CdlLOC *out)
 }
 
 ADDRESS(0x8002ed20, 0x54)
-int cd_checksum_mismatch(u32 *data, int sectors)
+int cd_checksum_mismatch(void *data, int sectors)
 {
+    u32 *words = data;
     u32 sum = 0x12345678;
     int last = (sectors << 9) - 1;
     int count = last;
-    u32 *p = data;
+    u32 *p = words;
 
     while (count--)
         sum += *p++;
-    return sum != data[last];
+    return sum != words[last];
 }
 
 /* Reads sectors at double speed until a read completes (no wait for the

@@ -32,8 +32,8 @@ typedef struct {
     s32 vsync_event;     /* 0x44: main's root counter 3 event */
 } VsPadState;
 
-typedef char VsPadSize[sizeof(VsPad) == 0x14 ? 1 : -1];
-typedef char VsPadStateSize[sizeof(VsPadState) == 0x48 ? 1 : -1];
+KF_LAYOUT(VsPadSize, sizeof(VsPad) == 0x14);
+KF_LAYOUT(VsPadStateSize, sizeof(VsPadState) == 0x48);
 
 extern VsPadState vs_pad_state;
 

@@ -27,7 +27,7 @@ typedef struct {
     u8 text[0x5400 - 0xc00];
 } MenuMessages;
 
-typedef char MenuMessagesSize[sizeof(MenuMessages) == 0x5400 ? 1 : -1];
+KF_LAYOUT(MenuMessagesSize, sizeof(MenuMessages) == 0x5400);
 
 /*
  * The id grid two screens share (menu_arrange_icons_draw_caption, menu_arrange_icons_draw_details): two tables
@@ -321,13 +321,13 @@ typedef struct {
     u8 area_kills[48];   /* by area */
 } GameProgress;
 extern GameProgress game_progress;
-typedef char GameProgressSize[sizeof(GameProgress) == 0x1714 ? 1 : -1];
-typedef char GameProgressEventFlagsAt0x1440[offsetof(GameProgress, event_flags) == 0x1440 ? 1 : -1];
-typedef char GameProgressKindBitsAt0x14A8[offsetof(GameProgress, creature_kind_bits) == 0x14a8 ? 1 : -1];
-typedef char GameProgressVsItemsLostAt0x14D0[offsetof(GameProgress, vs_items_lost) == 0x14d0 ? 1 : -1];
-typedef char GameProgressVsLineupAt0x160C[offsetof(GameProgress, vs_lineup) == 0x160c ? 1 : -1];
-typedef char GameProgressXaPositionsAt0x1618[offsetof(GameProgress, xa_positions) == 0x1618 ? 1 : -1];
-typedef char GameProgressItemUseResultAt0x16D8[offsetof(GameProgress, item_use_result) == 0x16d8 ? 1 : -1];
+KF_LAYOUT(GameProgressSize, sizeof(GameProgress) == 0x1714);
+KF_LAYOUT(GameProgressEventFlagsAt0x1440, offsetof(GameProgress, event_flags) == 0x1440);
+KF_LAYOUT(GameProgressKindBitsAt0x14A8, offsetof(GameProgress, creature_kind_bits) == 0x14a8);
+KF_LAYOUT(GameProgressVsItemsLostAt0x14D0, offsetof(GameProgress, vs_items_lost) == 0x14d0);
+KF_LAYOUT(GameProgressVsLineupAt0x160C, offsetof(GameProgress, vs_lineup) == 0x160c);
+KF_LAYOUT(GameProgressXaPositionsAt0x1618, offsetof(GameProgress, xa_positions) == 0x1618);
+KF_LAYOUT(GameProgressItemUseResultAt0x16D8, offsetof(GameProgress, item_use_result) == 0x16d8);
 
 
 /* .sbss words the area list page (menu_area_info_*) reads with lui; their

@@ -74,10 +74,10 @@ typedef union {
     s16 halves[4];
 } ActionTimers;
 
-typedef char ActionTimersSize[sizeof(ActionTimers) == 8 ? 1 : -1];
-typedef char ActionTimersWordWidth[sizeof(((ActionTimers *)0)->word) == 4 ? 1 : -1];
-typedef char ActionTimersWordAt0[offsetof(ActionTimers, word) == 0 ? 1 : -1];
-typedef char ActionTimersHalvesAt0[offsetof(ActionTimers, halves) == 0 ? 1 : -1];
+KF_LAYOUT(ActionTimersSize, sizeof(ActionTimers) == 8);
+KF_LAYOUT(ActionTimersWordWidth, sizeof(((ActionTimers *)0)->word) == 4);
+KF_LAYOUT(ActionTimersWordAt0, offsetof(ActionTimers, word) == 0);
+KF_LAYOUT(ActionTimersHalvesAt0, offsetof(ActionTimers, halves) == 0);
 
 /* Pitch and yaw offsets also tested together by the per-frame update. */
 typedef union {
@@ -98,11 +98,11 @@ typedef struct {
     u16 yaw;
 } StWarp;
 
-typedef char ViewerAnglePairSize[sizeof(ViewerAnglePair) == 4 ? 1 : -1];
-typedef char ViewerAnglePairWordWidth[sizeof(((ViewerAnglePair *)0)->word) == 4 ? 1 : -1];
-typedef char ViewerAnglePairHalfWidth[sizeof(((ViewerAnglePair *)0)->halves[0]) == 2 ? 1 : -1];
-typedef char ViewerAnglePairWordAt0[offsetof(ViewerAnglePair, word) == 0 ? 1 : -1];
-typedef char ViewerAnglePairHalvesAt0[offsetof(ViewerAnglePair, halves) == 0 ? 1 : -1];
+KF_LAYOUT(ViewerAnglePairSize, sizeof(ViewerAnglePair) == 4);
+KF_LAYOUT(ViewerAnglePairWordWidth, sizeof(((ViewerAnglePair *)0)->word) == 4);
+KF_LAYOUT(ViewerAnglePairHalfWidth, sizeof(((ViewerAnglePair *)0)->halves[0]) == 2);
+KF_LAYOUT(ViewerAnglePairWordAt0, offsetof(ViewerAnglePair, word) == 0);
+KF_LAYOUT(ViewerAnglePairHalvesAt0, offsetof(ViewerAnglePair, halves) == 0);
 
 typedef struct {
     u16 max_hp;
@@ -279,30 +279,30 @@ typedef struct {
     s32 shake_timer;     /* 0x2f4: player_update_shake's countdown, -1 when idle */
 } Viewer;
 
-typedef char ViewerActionTimersAt0x130[offsetof(Viewer, action_timers) == 0x130 ? 1 : -1];
-typedef char ViewerActionTimersEndAt0x138[offsetof(Viewer, action_sound_time) == 0x138 ? 1 : -1];
+KF_RETAIL_LAYOUT(ViewerActionTimersAt0x130, offsetof(Viewer, action_timers) == 0x130);
+KF_RETAIL_LAYOUT(ViewerActionTimersEndAt0x138, offsetof(Viewer, action_sound_time) == 0x138);
 
-typedef char ViewerTimersAt0x190[offsetof(Viewer, timers) == 0x190 ? 1 : -1];
-typedef char ViewerTimersEndAt0x1C4[offsetof(Viewer, hp_regen_interval) == 0x1c4 ? 1 : -1];
+KF_RETAIL_LAYOUT(ViewerTimersAt0x190, offsetof(Viewer, timers) == 0x190);
+KF_RETAIL_LAYOUT(ViewerTimersEndAt0x1C4, offsetof(Viewer, hp_regen_interval) == 0x1c4);
 
-typedef char ViewerAnglePairAt0x280[offsetof(Viewer, rot_offset) == 0x280 ? 1 : -1];
-typedef char ViewerAnglePairSecondAt0x282[offsetof(Viewer, rot_offset) + sizeof(s16) == 0x282 ? 1 : -1];
-typedef char ViewerAnglePairEndsAt0x284[offsetof(Viewer, roll_offset) == 0x284 ? 1 : -1];
+KF_RETAIL_LAYOUT(ViewerAnglePairAt0x280, offsetof(Viewer, rot_offset) == 0x280);
+KF_RETAIL_LAYOUT(ViewerAnglePairSecondAt0x282, offsetof(Viewer, rot_offset) + sizeof(s16) == 0x282);
+KF_RETAIL_LAYOUT(ViewerAnglePairEndsAt0x284, offsetof(Viewer, roll_offset) == 0x284);
 
-typedef char ViewerPositionAt0x248[offsetof(Viewer, position) == 0x248 ? 1 : -1];
-typedef char ViewerPositionEndsAt0x258[offsetof(Viewer, unk258) == 0x258 ? 1 : -1];
+KF_RETAIL_LAYOUT(ViewerPositionAt0x248, offsetof(Viewer, position) == 0x248);
+KF_RETAIL_LAYOUT(ViewerPositionEndsAt0x258, offsetof(Viewer, unk258) == 0x258);
 
-typedef char ViewerSlotModelFilesAt0xF8[offsetof(Viewer, slot_model_files) == 0xf8 ? 1 : -1];
-typedef char ViewerSlotAnimsAt0x108[offsetof(Viewer, slot_anims) == 0x108 ? 1 : -1];
-typedef char ViewerMagicDefsAt0x118[offsetof(Viewer, magic_defs) == 0x118 ? 1 : -1];
-typedef char ViewerBlockRecordAt0x174[offsetof(Viewer, block_record) == 0x174 ? 1 : -1];
-typedef char ViewerWarpReturnAt0x220[offsetof(Viewer, warp_return) == 0x220 ? 1 : -1];
-typedef char ViewerSavePointAt0x22C[offsetof(Viewer, save_point) == 0x22c ? 1 : -1];
-typedef char ViewerFallDeathAt0x238[offsetof(Viewer, fall_death) == 0x238 ? 1 : -1];
-typedef char ViewerRotationAt0x268[offsetof(Viewer, rotation) == 0x268 ? 1 : -1];
-typedef char ViewerCameraRotAt0x270[offsetof(Viewer, camera_rot) == 0x270 ? 1 : -1];
-typedef char ViewerSize[sizeof(Viewer) == 0x2f8 ? 1 : -1];
-typedef char StWarpSize[sizeof(StWarp) == 12 ? 1 : -1];
+KF_RETAIL_LAYOUT(ViewerSlotModelFilesAt0xF8, offsetof(Viewer, slot_model_files) == 0xf8);
+KF_RETAIL_LAYOUT(ViewerSlotAnimsAt0x108, offsetof(Viewer, slot_anims) == 0x108);
+KF_RETAIL_LAYOUT(ViewerMagicDefsAt0x118, offsetof(Viewer, magic_defs) == 0x118);
+KF_RETAIL_LAYOUT(ViewerBlockRecordAt0x174, offsetof(Viewer, block_record) == 0x174);
+KF_RETAIL_LAYOUT(ViewerWarpReturnAt0x220, offsetof(Viewer, warp_return) == 0x220);
+KF_RETAIL_LAYOUT(ViewerSavePointAt0x22C, offsetof(Viewer, save_point) == 0x22c);
+KF_RETAIL_LAYOUT(ViewerFallDeathAt0x238, offsetof(Viewer, fall_death) == 0x238);
+KF_RETAIL_LAYOUT(ViewerRotationAt0x268, offsetof(Viewer, rotation) == 0x268);
+KF_RETAIL_LAYOUT(ViewerCameraRotAt0x270, offsetof(Viewer, camera_rot) == 0x270);
+KF_RETAIL_LAYOUT(ViewerSize, sizeof(Viewer) == 0x2f8);
+KF_LAYOUT(StWarpSize, sizeof(StWarp) == 12);
 
 extern Viewer viewer;
 
@@ -415,10 +415,10 @@ typedef struct StSoundBuf {
     s16 unk6;
 } StSoundBuf;
 
-typedef char StSoundBufSize[(sizeof(StSoundBuf) == 8) ? 1 : -1];
-typedef char StSoundBufDataAt0[(offsetof(StSoundBuf, data) == 0) ? 1 : -1];
-typedef char StSoundBufStateAt4[(offsetof(StSoundBuf, state) == 4) ? 1 : -1];
-typedef char StSoundBufUnk6At6[(offsetof(StSoundBuf, unk6) == 6) ? 1 : -1];
+KF_RETAIL_LAYOUT(StSoundBufSize, sizeof(StSoundBuf) == 8);
+KF_LAYOUT(StSoundBufDataAt0, offsetof(StSoundBuf, data) == 0);
+KF_RETAIL_LAYOUT(StSoundBufStateAt4, offsetof(StSoundBuf, state) == 4);
+KF_RETAIL_LAYOUT(StSoundBufUnk6At6, offsetof(StSoundBuf, unk6) == 6);
 
 
 /* One 10-byte sound table entry: the bank slot, program, tone and a note

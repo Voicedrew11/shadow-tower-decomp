@@ -75,12 +75,12 @@ typedef struct StEffect {
     struct Creature *hit_target; /* 0x54: ST.EXE: the table A entry a bolt hit */
 } StEffect;
 
-typedef char StEffectAnimSlotAt0x48[offsetof(StEffect, anim_slot) == 0x48 ? 1 : -1];
-typedef char StEffectOwnerAt0x4C[offsetof(StEffect, owner) == 0x4c ? 1 : -1];
-typedef char StEffectAttackIndexAt0x4D[offsetof(StEffect, owner.vs.attack_index) == 0x4d ? 1 : -1];
-typedef char StEffectStateAt0x50[offsetof(StEffect, state) == 0x50 ? 1 : -1];
-typedef char StEffectHitTargetAt0x54[offsetof(StEffect, hit_target) == 0x54 ? 1 : -1];
-typedef char StEffectSize[sizeof(StEffect) == 88 ? 1 : -1];
+KF_RETAIL_LAYOUT(StEffectAnimSlotAt0x48, offsetof(StEffect, anim_slot) == 0x48);
+KF_RETAIL_LAYOUT(StEffectOwnerAt0x4C, offsetof(StEffect, owner) == 0x4c);
+KF_RETAIL_LAYOUT(StEffectAttackIndexAt0x4D, offsetof(StEffect, owner.vs.attack_index) == 0x4d);
+KF_RETAIL_LAYOUT(StEffectStateAt0x50, offsetof(StEffect, state) == 0x50);
+KF_RETAIL_LAYOUT(StEffectHitTargetAt0x54, offsetof(StEffect, hit_target) == 0x54);
+KF_RETAIL_LAYOUT(StEffectSize, sizeof(StEffect) == 88);
 
 #define ST_EFFECT_FREE 255
 #define ST_EFFECT_SLOTS 128
