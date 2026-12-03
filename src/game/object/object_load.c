@@ -71,7 +71,7 @@ void objects_load(u8 *src)
             e->position.vx = src[0] * 4096 + *(s16 *)(src + 8);
             e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
             e->position.vz = src[2] * 4096 + *(s16 *)(src + 12);
-            copy_words(e->params.words, (u32 *)(src + 16), 2);
+            copy_words(e->params.words, (src + 16), 2);
             fill_words(e->kind_data.words, 0xff, 2);
             kind = rec->kind;
             switch (kind) {

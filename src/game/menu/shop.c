@@ -47,12 +47,12 @@ void shop_open(void)
     cd_wait_idle();
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, (u_long *)p);
-    copy_words((u32 *)&menu_messages, (u32 *)(p + 4), 5376);
+    copy_words(&menu_messages, (p + 4), 5376);
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[0], &sp->image_vram[1], 1);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)p);
-    copy_words(sp->state.block, (u32 *)(p + 4), 5376);
+    copy_words(sp->state.block, (p + 4), 5376);
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     menu_store_screen();

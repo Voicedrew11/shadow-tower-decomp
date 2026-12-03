@@ -48,7 +48,7 @@ void menu_load_main_messages(void)
 
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (image + 1), 5376);
+    copy_words(&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &MENU_SCRATCH->image_vram[0], &MENU_SCRATCH->image_vram[1], 1);
 }
@@ -100,7 +100,7 @@ void card_screen_open(int arg0, int arg1)
     cd_wait_idle();
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (image + 1), 5376);
+    copy_words(&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     menu_store_screen();
@@ -139,7 +139,7 @@ void menu_main_run(void)
     cd_wait_idle();
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words((u32 *)&menu_messages, (image + 1), 5376);
+    copy_words(&menu_messages, (image + 1), 5376);
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     menu_store_screen();

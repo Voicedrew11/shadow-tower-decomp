@@ -807,7 +807,7 @@ int card_screen_run(int mode, int port)
     gfx_setup_320x240();
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_MESSAGES, buf);
-    copy_words((u32 *)vs_menu_messages[0].offsets, (buf + 1), 0x1500);
+    copy_words(vs_menu_messages[0].offsets, (buf + 1), 0x1500);
     buf = (u_long *)((u8 *)buf + (buf[0] + 4));
     tim_load_images_at(buf + 1, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -970,12 +970,12 @@ done:
         face.vy = 124;
         vs_cd_state.load_cursor = menu_buf = vs_cd_state.load_buffer;
         cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, menu_buf);
-        copy_words((u32 *)vs_menu_messages[1].offsets, &menu_buf[1], 0x1500);
+        copy_words(vs_menu_messages[1].offsets, &menu_buf[1], 0x1500);
         tim = (u_long *)((u8 *)menu_buf + vs_cd_state.load_buffer[0]);
         tim_load_images_at(tim + 2, &sp->item_font_vram, &sp->item_font_clut);
         DrawSync(0);
         cd_read_member(VS_ARCHIVE_STAT, 8, menu_buf);
-        copy_words((u32 *)vs_menu_messages[0].offsets, &menu_buf[1], 0x1500);
+        copy_words(vs_menu_messages[0].offsets, &menu_buf[1], 0x1500);
         tim = (u_long *)((u8 *)menu_buf + vs_cd_state.load_buffer[0]);
         tim_load_images_at(tim + 2, &sp->message_font_vram, &sp->message_font_clut);
         DrawSync(0);

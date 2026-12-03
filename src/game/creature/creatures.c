@@ -316,8 +316,8 @@ void creatures_load(CreatureFileEntry *src)
     vis_table_a.push_z = 0;
     vis_table_a.push_y = 0;
     vis_table_a.push_x = 0;
-    fill_words((u32 *)cnt, 0, 1);
-    fill_words((u32 *)map, -1, 4);
+    fill_words(cnt, 0, 1);
+    fill_words(map, -1, 4);
     e = vis_table_a.entries;
     i = 64;
     while (i--) {

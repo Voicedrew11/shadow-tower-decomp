@@ -164,7 +164,7 @@ void sound_bank_read_done(StCdRequest *request)
     switch (request->bank_step) {
     case 0:
         slot = &sound_state.slots[request->payload.bank.slot];
-        if (cd_checksum_mismatch((u32 *)request->payload.bank.buffer->data, request->sectors)) {
+        if (cd_checksum_mismatch(request->payload.bank.buffer->data, request->sectors)) {
             request->step = 0;
             while (CdControl(CdlSeekL, (u_char *)&request->loc, NULL) == 0)
                 ;

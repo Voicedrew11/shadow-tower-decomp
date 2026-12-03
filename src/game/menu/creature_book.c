@@ -110,12 +110,12 @@ void menu_creature_book_run(void)
         sp->scroll = 0;
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (p + 1), 5376);
+    copy_words(&menu_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words((u32 *)sp->state.book.names, (p + 1), 5376);
+    copy_words(sp->state.book.names, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);
@@ -125,7 +125,7 @@ void menu_creature_book_run(void)
     tim_load_images_at(CD_BUFFER, &image, &clut, 1);
     DrawSync(0);
     cd_read_member(ARCHIVE_CRT, 400, CD_BUFFER);
-    copy_words((u32 *)sp->state.book.entries, CD_BUFFER, 1661);
+    copy_words(sp->state.book.entries, CD_BUFFER, 1661);
     cd_state.load_cursor = CD_BUFFER;
     n = 15;
     if (sp->state.book.count < 16)

@@ -341,7 +341,7 @@ void debug_pan_display(void)
     PutDrawEnv(&world_state.draw[world_state.frame]);
     disp = &world_state.disp[world_state.frame];
     draw = &world_state.draw[world_state.frame];
-    copy_words((u32 *)&saved, (u32 *)&disp->disp, 2);
+    copy_words(&saved, &disp->disp, 2);
     while (!(RAW_BUTTONS & 0x8))
         ;
     for (;;) {
@@ -365,7 +365,7 @@ void debug_pan_display(void)
     }
     while (!(RAW_BUTTONS & 0x8))
         ;
-    copy_words((u32 *)&disp->disp, (u32 *)&saved, 2);
+    copy_words(&disp->disp, &saved, 2);
     world_state.draw[0].isbg = 1;
     world_state.draw[1].isbg = 1;
 }

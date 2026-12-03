@@ -128,14 +128,14 @@ void menu_equip_info_run(void)
     sp->ring_magic_bits = (u32 *)mem_alloc(144);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (p + 1), 5376);
+    copy_words(&menu_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = (u_long *)((u8 *)p + (*p + 4));
     copy_words(sp->ring_magic_bits, (p + 1), 36);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, p);
-    copy_words((u32 *)sp->item_messages, (p + 1), 5376);
+    copy_words(sp->item_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);

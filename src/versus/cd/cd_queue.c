@@ -139,7 +139,7 @@ void cd_queue_sync_callback(u_char status, u_char *result)
                         request->step = STEP_SEEK;
                         while (CdControl(CdlSeekL, (u_char *)&request->loc, 0) == 0)
                             ;
-                    } else if (cd_checksum_mismatch((u32 *)request->dest, request->sectors) != 0) {
+                    } else if (cd_checksum_mismatch(request->dest, request->sectors) != 0) {
                         request->step = STEP_SEEK;
                         while (CdControl(CdlSeekL, (u_char *)&request->loc, 0) == 0)
                             ;

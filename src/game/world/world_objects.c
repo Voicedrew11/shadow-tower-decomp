@@ -41,7 +41,7 @@ void world_draw_creatures(void)
 
     sp->model_needed_cur = sp->model_needed;
     sp->unkF4 = sp->unk244;
-    fill_words((u32 *)sp->model_needed, 0, 32);
+    fill_words(sp->model_needed, 0, 32);
     fill_words(sp->unk244, 0, 4);
     i = vis_table_a.count;
     sp->clut_base = 0;
@@ -136,7 +136,7 @@ void world_draw_objects(void)
 
     sp->model_needed_cur = sp->model_needed;
     sp->unkF4 = sp->unk244;
-    fill_words((u32 *)sp->model_needed, 0, 83);
+    fill_words(sp->model_needed, 0, 83);
     fill_words(sp->unk244, 0, 75);
     sp->clut_base = 0;
     i = vis_table_b.count;
@@ -340,7 +340,7 @@ void world_draw_ground_items(void)
 
     sp->model_needed_cur = sp->model_needed;
     sp->unkF4 = sp->unk244;
-    fill_words((u32 *)sp->model_needed, 0, 32);
+    fill_words(sp->model_needed, 0, 32);
     i = vis_table_c.count;
     sp->clut_base = 0;
     while (--i != -1) {

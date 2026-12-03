@@ -215,24 +215,24 @@ void game_load_common_data(void)
     cd_read_member(ARCHIVE_FDAT, 0x1e0, (u_long *)model_heap);
     image_stream_queue(ARCHIVE_FDAT, 0x1e1, (StCdDone)image_stream_set_ready);
     sound_bank_load(ARCHIVE_FDAT, 0x1e2, 0);
-    copy_words((u32 *)&vis_table_b, p + 1, *p >> 2);
+    copy_words(&vis_table_b, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)equipment_model_placements, p + 1, *p >> 2);
+    copy_words(equipment_model_placements, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
     copy_words(cd_file_buffer, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)effects.defs, p + 1, *p >> 2);
+    copy_words(effects.defs, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)lighting_defaults, p + 1, *p >> 2);
+    copy_words(lighting_defaults, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)sound_state.sounds, p + 1, *p >> 2);
+    copy_words(sound_state.sounds, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)&menu_messages, p + 1, *p >> 2);
+    copy_words(&menu_messages, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)vis_table_c.types, p + 1, *p >> 2);
+    copy_words(vis_table_c.types, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
     p = (u32 *)((u8 *)p + (*p + 4));
-    copy_words((u32 *)common_anim_pack, p + 1, *p >> 2);
+    copy_words(common_anim_pack, p + 1, *p >> 2);
     anim_register_pack(40, common_anim_pack);
     cd_wait_idle();
     player_init();
@@ -544,7 +544,7 @@ void area_load_update(void)
             area_load_overlay_done);
         viewer.block_record = NULL;
         viewer.block = -1;
-        copy_words((u32 *)vis_records, cd_file_buffer, 0x3e00);
+        copy_words(vis_records, cd_file_buffer, 0x3e00);
         if ((s8)area_state.shift_x != 127) {
             area_state.shift_applied = 1;
             player_shift_position((s8)area_state.shift_x * 4096 + (s8)area_state.shift_x_fine * 128,
@@ -613,12 +613,12 @@ void area_load_update(void)
                 if (world_state.model_files[MODEL_SLOT_ITEMS + i])
                     heap_free(world_state.model_files[MODEL_SLOT_ITEMS + i]);
             }
-            copy_words((u32 *)vis_table_a.types, (p + 1), 2816);
+            copy_words(vis_table_a.types, (p + 1), 2816);
             creature_types_link_scripts();
             p = (u_long *)((u8 *)p + (*p + 4));
             creatures_load((CreatureFileEntry *)(p + 1));
             p = (u_long *)((u8 *)p + (*p + 4));
-            copy_words((u32 *)&vis_table_b.types[300], (p + 1), 192);
+            copy_words(&vis_table_b.types[300], (p + 1), 192);
             p = (u_long *)((u8 *)p + (*p + 4));
             objects_load((u8 *)(p + 1));
             p = (u_long *)((u8 *)p + (*p + 4));

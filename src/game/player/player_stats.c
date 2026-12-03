@@ -77,7 +77,7 @@ void player_total_attributes(void)
         if ((u32)(i - 4) < 3 || i == 11 || i == 12 || i == 15 || i >= 17)
             continue;
         if (*id == 0xffff) {
-            fill_words((u32 *)at->next_rec, 0, 8);
+            fill_words(at->next_rec, 0, 8);
         } else {
             rec = &vis_table_c.types[*id];
             at->next_rec->weight = rec->weight;

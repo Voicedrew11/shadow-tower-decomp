@@ -36,8 +36,8 @@ void save_pack_data(StSaveData *save, int fresh)
     copy_words(save->objects_unlocked, game_progress.objects_unlocked[0], 0x180);
     copy_words(save->objects_finished, game_progress.objects_finished[0], 0x180);
     copy_words(&save->event_flags[0].word, &game_progress.event_flags.word, 2);
-    copy_words(save->talk_counts, (u32 *)game_progress.talk_counts, 12);
-    copy_words(save->areas_visited, (u32 *)game_progress.areas_visited, 12);
+    copy_words(save->talk_counts, game_progress.talk_counts, 12);
+    copy_words(save->areas_visited, game_progress.areas_visited, 12);
     copy_words(save->creature_seen_bits, game_progress.creature_kind_bits[0], 5);
     save->ground_item_counts[0] = vis_table_c.ground_item_counts[2];
     save->ground_item_counts[1] = vis_table_c.ground_item_counts[3];
@@ -87,7 +87,7 @@ void save_pack_data(StSaveData *save, int fresh)
     copy_halfwords((u16 *)save->attributes, (u16 *)viewer.attributes, 14);
     copy_halfwords((u16 *)save->attribute_bonuses, (u16 *)viewer.attribute_bonuses, 14);
     copy_halfwords(save->base_attributes, viewer.base_attributes, 14);
-    copy_words(save->save_point, (u32 *)&viewer.save_point, 3);
+    copy_words(save->save_point, &viewer.save_point, 3);
     save->status_timers[0][0] = viewer.timers.halves[0][0];
     save->status_timers[0][1] = viewer.timers.halves[0][1];
     save->status_timers[1][0] = viewer.timers.halves[1][0];
@@ -141,8 +141,8 @@ void save_pack_data(StSaveData *save, int fresh)
     }
     save->save_id = game_progress.save_id;
     copy_words(save->versus.creature_killed_bits, game_progress.creature_kind_bits[1], 5);
-    copy_words((u32 *)save->versus.items_lost, game_progress.vs_items_lost, 0x4f);
-    copy_words((u32 *)save->versus.inventory_counts, (u32 *)&inventory, 0x4f);
+    copy_words(save->versus.items_lost, game_progress.vs_items_lost, 0x4f);
+    copy_words(save->versus.inventory_counts, &inventory, 0x4f);
     copy_words(save->versus.placed_bits, vis_table_c.placed_bits, 10);
     save->versus.equipment[EQUIP_SLOT_RIGHT_RING] = viewer.equipment[EQUIP_SLOT_RIGHT_RING];
     save->versus.equipment[EQUIP_SLOT_RIGHT_BRACELET] = viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET];
@@ -171,7 +171,7 @@ void save_pack_data(StSaveData *save, int fresh)
     r = vis_table_c.types;
     for (i = 0; i < 314; i++, r++)
         save->versus.item_durability[i] = r->durability;
-    copy_words(save->area_light_modes, (u32 *)lighting.area_mode, 24);
+    copy_words(save->area_light_modes, lighting.area_mode, 24);
     copy_halfwords(save->shop_ids, inventory.shop_ids, 14);
     *(StHalves7 *)save->shop_stock = *(StHalves7 *)inventory.shop_stock;
     copy_halfwords(save->buttons, pad_state.buttons, 12);
@@ -194,8 +194,8 @@ void save_unpack_data(StSaveData *save)
     copy_words(game_progress.objects_unlocked[0], save->objects_unlocked, 0x180);
     copy_words(game_progress.objects_finished[0], save->objects_finished, 0x180);
     copy_words(&game_progress.event_flags.word, &save->event_flags[0].word, 2);
-    copy_words((u32 *)game_progress.talk_counts, save->talk_counts, 12);
-    copy_words((u32 *)game_progress.areas_visited, save->areas_visited, 12);
+    copy_words(game_progress.talk_counts, save->talk_counts, 12);
+    copy_words(game_progress.areas_visited, save->areas_visited, 12);
     copy_words(game_progress.creature_kind_bits[0], save->creature_seen_bits, 5);
     for (area = 0; area < 48; area++) {
         game_progress.area_kills[area] = 0;
@@ -278,7 +278,7 @@ void save_unpack_data(StSaveData *save)
     copy_halfwords((u16 *)viewer.attributes, (u16 *)save->attributes, 14);
     copy_halfwords((u16 *)viewer.attribute_bonuses, (u16 *)save->attribute_bonuses, 14);
     copy_halfwords(viewer.base_attributes, save->base_attributes, 14);
-    copy_words((u32 *)&viewer.save_point, save->save_point, 3);
+    copy_words(&viewer.save_point, save->save_point, 3);
     viewer.timers.halves[0][0] = save->status_timers[0][0];
     viewer.timers.halves[0][1] = save->status_timers[0][1];
     viewer.timers.halves[1][0] = save->status_timers[1][0];
@@ -318,8 +318,8 @@ void save_unpack_data(StSaveData *save)
     game_settings.vibration = save->settings[5];
     game_progress.save_id = save->save_id;
     copy_words(game_progress.creature_kind_bits[1], save->versus.creature_killed_bits, 5);
-    copy_words(game_progress.vs_items_lost, (u32 *)save->versus.items_lost, 0x4f);
-    copy_words((u32 *)&inventory, (u32 *)save->versus.inventory_counts, 0x4f);
+    copy_words(game_progress.vs_items_lost, save->versus.items_lost, 0x4f);
+    copy_words(&inventory, save->versus.inventory_counts, 0x4f);
     copy_words(vis_table_c.placed_bits, save->versus.placed_bits, 10);
     viewer.equipment[EQUIP_SLOT_RIGHT_RING] = save->versus.equipment[EQUIP_SLOT_RIGHT_RING];
     viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] = save->versus.equipment[EQUIP_SLOT_RIGHT_BRACELET];
@@ -348,7 +348,7 @@ void save_unpack_data(StSaveData *save)
     r = vis_table_c.types;
     for (i = 0; i < 314; i++, r++)
         r->durability = save->versus.item_durability[i];
-    copy_words((u32 *)lighting.area_mode, save->area_light_modes, 24);
+    copy_words(lighting.area_mode, save->area_light_modes, 24);
     copy_halfwords(inventory.shop_ids, save->shop_ids, 14);
     *(StHalves7 *)inventory.shop_stock = *(StHalves7 *)save->shop_stock;
     copy_halfwords(pad_state.buttons, save->buttons, 12);

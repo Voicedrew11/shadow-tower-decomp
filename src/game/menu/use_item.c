@@ -142,7 +142,7 @@ int menu_use_item_run(void)
     sp->state.block = (u32 *)mem_alloc(21504);
     image = (u8 *)CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)image);
-    copy_words(sp->state.block, (u32 *)(image + 4), 5376);
+    copy_words(sp->state.block, (image + 4), 5376);
     image += *(u32 *)image + 4;
     tim_load_images_at((u_long *)(image + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_state.load_cursor = CD_BUFFER;

@@ -63,12 +63,12 @@ void menu_arrange_icons_run(void)
     sp->state.grid.messages = (MenuMessages *)mem_alloc(21504);
     p = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (p + 1), 5376);
+    copy_words(&menu_messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, p);
-    copy_words((u32 *)sp->state.grid.messages, (p + 1), 5376);
+    copy_words(sp->state.grid.messages, (p + 1), 5376);
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, cd_file_buffer);
@@ -83,8 +83,8 @@ void menu_arrange_icons_run(void)
     sp->state.grid.bag_ids = (s16 *)mem_alloc(628);
     if (sp->state.grid.hand_ids == NULL || sp->state.grid.bag_ids == NULL)
         exit(1);
-    fill_words((u32 *)sp->state.grid.hand_ids, -1, 157);
-    fill_words((u32 *)sp->state.grid.bag_ids, -1, 157);
+    fill_words(sp->state.grid.hand_ids, -1, 157);
+    fill_words(sp->state.grid.bag_ids, -1, 157);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
     for (i = 0; i < 314; i++) {

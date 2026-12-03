@@ -96,13 +96,13 @@ int menu_vs_setup_run(void)
         u_long *message = LOAD_BUFFER;
 
         cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, message);
-        copy_words((u32 *)&vs_menu_messages[1], &message[1], 0x1500);
+        copy_words(&vs_menu_messages[1], &message[1], 0x1500);
         message = (u_long *)((message[0] + sizeof(*message)) + (u8 *)message);
         tim_load_images_at(message + 1, &sp->item_font_vram, &sp->item_font_clut);
         DrawSync(0);
         message = LOAD_BUFFER;
         cd_read_member(VS_ARCHIVE_STAT, 8, message);
-        copy_words((u32 *)&vs_menu_messages[0], &message[1], 0x1500);
+        copy_words(&vs_menu_messages[0], &message[1], 0x1500);
         message = (u_long *)((message[0] + sizeof(*message)) + (u8 *)message);
         tim_load_images_at(message + 1, &sp->message_font_vram, &sp->message_font_clut);
         DrawSync(0);
@@ -983,13 +983,13 @@ void menu_creature_select_run(int player)
     cd_read_member(VS_ARCHIVE_CRT, 400, (u_long *)sp->state.creature_select.entries);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, buf);
-    copy_words((u32 *)&vs_menu_messages[1], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[1], &buf[1], 0x1500);
     buf = (u_long *)((buf[0] + sizeof(*buf)) + (u8 *)buf);
     tim_load_images_at(buf + 1, &sp->item_font_vram, &sp->item_font_clut);
     DrawSync(0);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_SCREEN_MESSAGES, buf);
-    copy_words((u32 *)&vs_menu_messages[0], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[0], &buf[1], 0x1500);
     buf = (u_long *)((buf[0] + sizeof(*buf)) + (u8 *)buf);
     tim_load_images_at(buf + 1, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -1028,12 +1028,12 @@ void menu_creature_select_run(int player)
     pos.vy = 124;
     vs_cd_state.load_cursor = buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, buf);
-    copy_words((u32 *)&vs_menu_messages[1], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[1], &buf[1], 0x1500);
     tim = (u_long *)((u8 *)buf + vs_cd_state.load_buffer[0]);
     tim_load_images_at(tim + 2, &sp->item_font_vram, &sp->item_font_clut);
     DrawSync(0);
     cd_read_member(VS_ARCHIVE_STAT, 8, buf);
-    copy_words((u32 *)&vs_menu_messages[0], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[0], &buf[1], 0x1500);
     tim = (u_long *)((u8 *)buf + vs_cd_state.load_buffer[0]);
     tim_load_images_at(tim + 2, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
