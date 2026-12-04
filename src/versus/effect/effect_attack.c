@@ -21,8 +21,8 @@ RODATA(0x80011588, 0x33c)
 
 /* The attack's origin: its offset turned by the fighter's facing. */
 #define ORIGIN(o)                                                              \
-    s = rsin(f->facing - 0x800);                                             \
-    c = rcos(f->facing - 0x800);                                             \
+    s = rsin(f->facing - 2048);                                             \
+    c = rcos(f->facing - 2048);                                             \
     (o).vx = f->position.vx + (a->offset_x * c + a->offset_z * s) / 4096;              \
     (o).vy = f->position.vy + a->offset_y;                                         \
     (o).vz = f->position.vz + (a->offset_z * c - a->offset_x * s) / 4096
@@ -53,8 +53,8 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0x7d:
     case 0xa1:
         ORIGIN(p);
-        step.vx = rsin(f->facing - 0x800) / 16;
-        step.vz = rcos(f->facing - 0x800) / 16;
+        step.vx = rsin(f->facing - 2048) / 16;
+        step.vz = rcos(f->facing - 2048) / 16;
         for (i = 0; i < 3; i++) {
             dir.vx = step.vx * (256 + i * 64) / 256;
             dir.vy = 0;
@@ -64,14 +64,14 @@ void effect_spawn_attack(int n, VsAttack *a)
         break;
     case 0x3a:
         ORIGIN(q);
-        step.vx = rsin(f->facing - 0x800) / 16;
-        step.vz = rcos(f->facing - 0x800) / 16;
+        step.vx = rsin(f->facing - 2048) / 16;
+        step.vz = rcos(f->facing - 2048) / 16;
         for (i = 0; i < 3; i++) {
             dir.vx = step.vx * (512 + i * 128) / 512;
             dir.vy = 0;
             dir.vz = step.vz * (512 + i * 128) / 512;
             effect_jitter_offset(&dir, &p, &q);
-            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x1000, (SVECTOR *)&f->rot_x);
+            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 4096, (SVECTOR *)&f->rot_x);
         }
         break;
     case 0x3e:
@@ -83,24 +83,24 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0x89:
     case 0x93:
         ORIGIN(q);
-        dir.vx = rsin(f->facing - 0x800) / 16;
+        dir.vx = rsin(f->facing - 2048) / 16;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) / 16;
+        dir.vz = rcos(f->facing - 2048) / 16;
         effect_jitter_offset(&dir, &p, &q);
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x200, (SVECTOR *)&f->rot_x);
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 512, (SVECTOR *)&f->rot_x);
         break;
     case 0x57:
     case 0x61:
     case 0x68:
     case 0x74:
         ORIGIN(p);
-        dir.vx = rsin(f->facing - 0x800) * 0x180 / 4096;
+        dir.vx = rsin(f->facing - 2048) * 384 / 4096;
         if ((s16)a->effect == 0x74)
             dir.vy = 200;
         else
             dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) * 0x180 / 4096;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x400);
+        dir.vz = rcos(f->facing - 2048) * 384 / 4096;
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 1024);
         break;
     case 0x40:
     case 0x5d:
@@ -119,13 +119,13 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0xa6:
     case 0xa8:
         ORIGIN(p);
-        dir.vx = rsin(f->facing - 0x800) * 0x180 / 4096;
+        dir.vx = rsin(f->facing - 2048) * 384 / 4096;
         if ((s16)a->effect == 0xa6)
             dir.vy = 200;
         else
             dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) * 0x180 / 4096;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x1000, (SVECTOR *)&f->rot_x);
+        dir.vz = rcos(f->facing - 2048) * 384 / 4096;
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 4096, (SVECTOR *)&f->rot_x);
         break;
     case 0x7c:
     case 0x83:
@@ -137,10 +137,10 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0xa7:
     case 0xa9:
         ORIGIN(p);
-        dir.vx = rsin(f->facing - 0x800) * 0x180 / 4096;
+        dir.vx = rsin(f->facing - 2048) * 384 / 4096;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) * 0x180 / 4096;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x200, 1);
+        dir.vz = rcos(f->facing - 2048) * 384 / 4096;
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 512, 1);
         break;
     case 0x58:
     case 0x5c:
@@ -152,31 +152,31 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0x9c:
     case 0x9e:
         ORIGIN(p);
-        dir.vx = rsin(f->facing - 0x800) / 8;
+        dir.vx = rsin(f->facing - 2048) / 8;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) / 8;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x200);
+        dir.vz = rcos(f->facing - 2048) / 8;
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 512);
         break;
     case 0x56:
     case 0x5f:
     case 0x70:
         ORIGIN(q);
-        dir.vx = rsin(f->facing - 0x800) / 8;
+        dir.vx = rsin(f->facing - 2048) / 8;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) / 8;
+        dir.vz = rcos(f->facing - 2048) / 8;
         for (i = 0; i < 4; i++) {
             effect_jitter_offset(&dir, &p, &q);
-            effect_spawn(n, INDEX(), 0x81, a->effect, &q, &dir, 0x400, 1);
+            effect_spawn(n, INDEX(), 0x81, a->effect, &q, &dir, 1024, 1);
         }
         break;
     case 0x55:
     case 0x59:
     case 0x97:
         ORIGIN(p);
-        dir.vx = rsin(f->facing - 0x800) / 16;
+        dir.vx = rsin(f->facing - 2048) / 16;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) / 16;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x200);
+        dir.vz = rcos(f->facing - 2048) / 16;
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 512);
         break;
     case 0x31:
     case 0x32:
@@ -184,7 +184,7 @@ void effect_spawn_attack(int n, VsAttack *a)
         ORIGIN(q);
         for (i = 0; i < 4; i++) {
             effect_random_offset(&dir, &p, &q, -data->height, -48);
-            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x600, i & 1);
+            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 1536, i & 1);
         }
         break;
     case 0x47:
@@ -194,7 +194,7 @@ void effect_spawn_attack(int n, VsAttack *a)
         ORIGIN(q);
         for (i = 0; i < 4; i++) {
             effect_random_offset(&dir, &p, &q, 0, -48);
-            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x600, i & 1);
+            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 1536, i & 1);
         }
         break;
     case 0x33:
@@ -226,12 +226,12 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0x9f:
     case 0xa5:
         ORIGIN(q);
-        dir.vx = rsin(f->facing - 0x800) / 64;
+        dir.vx = rsin(f->facing - 2048) / 64;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) / 64;
+        dir.vz = rcos(f->facing - 2048) / 64;
         for (i = 0; i < 4; i++) {
             effect_jitter_offset(&dir, &p, &q);
-            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x400, i & 1);
+            effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 1024, i & 1);
         }
         break;
     case 0xc8:
@@ -248,10 +248,10 @@ void effect_spawn_attack(int n, VsAttack *a)
     case 0xeb:
     case 0xee:
         ORIGIN(p);
-        dir.vx = rsin(f->facing - 0x800) * 0x300 / 4096;
+        dir.vx = rsin(f->facing - 2048) * 768 / 4096;
         dir.vy = 0;
-        dir.vz = rcos(f->facing - 0x800) * 0x300 / 4096;
-        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 0x800, (SVECTOR *)&f->rot_x);
+        dir.vz = rcos(f->facing - 2048) * 768 / 4096;
+        effect_spawn(n, INDEX(), 0x81, a->effect, &p, &dir, 2048, (SVECTOR *)&f->rot_x);
         break;
     case 0x3b:
     case 0x44:

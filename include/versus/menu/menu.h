@@ -94,7 +94,7 @@ KF_RETAIL_LAYOUT(VsMenuScratchUnk244At0x244, offsetof(VsMenuScratch, clut_pos) =
 /* A 21504-byte message table: byte offsets of each message from text,
  * then the messages (ST.EXE's MenuMessages layout). */
 typedef struct {
-    u16 offsets[0x600];
+    u16 offsets[1536];
     u8 text[0x5400 - 0xc00];
 } VsMessages;
 

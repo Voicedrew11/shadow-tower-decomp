@@ -123,7 +123,7 @@ static int frame;
  * hash-bucket order, so their spellings are WIP names that keep retail order.
  */
 DATA(0x8001f800, 0x190000, ".bss")
-u_long text_buffer[0x190000 / 4];
+u_long text_buffer[1638400 / 4];
 DATA(0x801af800, 0xe4, ".bss")
 DisplayBuffers display;
 DATA(0x801af8e8, 0x4c, ".bss")
@@ -351,12 +351,12 @@ static void pad_update_state(void)
 ADDRESS(0x80012608, 0x98)
 static void pad_init(void)
 {
-    pad_data.act[0][0] = 0x40;
-    pad_data.act[1][0] = 0x40;
+    pad_data.act[0][0] = 64;
+    pad_data.act[1][0] = 64;
     pad_data.act[0][1] = 0;
     pad_data.act[1][1] = 0;
-    pad_data.act[0][2] = 0x40;
-    pad_data.act[1][2] = 0x40;
+    pad_data.act[0][2] = 64;
+    pad_data.act[1][2] = 64;
     pad_data.act[0][3] = 0;
     pad_data.act[1][3] = 0;
     PadInitDirect((u_char *)pad_data.buf[0], (u_char *)pad_data.buf[1]);

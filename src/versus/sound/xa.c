@@ -44,7 +44,7 @@ void sound_bank_open(int bank)
 
     b->vab = SsVabOpenHeadSticky(b->head, -1, bank * 0xa000 + 0x3e400);
     if (b->vab != -1) {
-        b->trans_result = SsVabTransBodyPartly(shared_buffer.bank[bank], 0x12c00, b->vab);
+        b->trans_result = SsVabTransBodyPartly(shared_buffer.bank[bank], 76800, b->vab);
         if (b->trans_result == b->vab)
             SsVabTransCompleted(SS_WAIT_COMPLETED);
     }

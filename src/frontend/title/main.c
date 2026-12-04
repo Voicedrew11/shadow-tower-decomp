@@ -70,7 +70,7 @@ typedef struct {
 /* The menu sound bank: its VAB id and the VAB header (VH) copy. */
 typedef struct {
     short id;
-    u_long head[0x2000 / 4];
+    u_long head[8192 / 4];
 } SoundBank;
 
 /*
@@ -144,7 +144,7 @@ static u_char pad_align[6];
 DATA(0x80028b28, 0x2004, ".bss")
 SoundBank sound_bank;
 DATA(0x8002ab30, 0x190000, ".bss")
-u_long file_buffer[0x190000 / 4];
+u_long file_buffer[1638400 / 4];
 DATA(0x801bab30, 0xe4, ".bss")
 DisplayBuffers display;
 DATA(0x801bac18, 0x4c, ".bss")
@@ -407,12 +407,12 @@ static void pad_update_state(void)
 ADDRESS(0x800137f0, 0x98)
 static void pad_init(void)
 {
-    pad_data.act[0][0] = 0x40;
-    pad_data.act[1][0] = 0x40;
+    pad_data.act[0][0] = 64;
+    pad_data.act[1][0] = 64;
     pad_data.act[0][1] = 0;
     pad_data.act[1][1] = 0;
-    pad_data.act[0][2] = 0x40;
-    pad_data.act[1][2] = 0x40;
+    pad_data.act[0][2] = 64;
+    pad_data.act[1][2] = 64;
     pad_data.act[0][3] = 0;
     pad_data.act[1][3] = 0;
     PadInitDirect(pad_data.rx[0], pad_data.rx[1]);

@@ -205,9 +205,9 @@ u_long image_rgb16[2][16 * 2 * 240 / 2];
 DATA(0x800429d0, 0x50000, ".bss")
 u_long vlc_buffer[2][320 / 2 * 256];
 DATA(0x800929d0, 0x20000, ".bss")
-u_long ring_buffer[0x8000];
+u_long ring_buffer[32768];
 DATA(0x800b29d0, 0x107ac0, ".bss")
-u_long staff_buffer[0x107ac0 / 4];
+u_long staff_buffer[1080000 / 4];
 DATA(0x801ba490, 0xe4, ".bss")
 DisplayBuffers display;
 

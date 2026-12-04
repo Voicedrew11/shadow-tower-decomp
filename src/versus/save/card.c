@@ -201,7 +201,7 @@ void card_read_directory(int port)
         total = 0;
         for (i = 0; i < sp->card->count; i++)
             total += dir[i].size;
-        if (total > 0x1a000)
+        if (total > 106496)
             sp->card->has_room = 0;
         else
             sp->card->has_room = 1;

@@ -156,15 +156,15 @@ static DECENV dec;
 DATA(0x80032950, 0x50000, ".bss")
 u_long vlc_buffer[2][320 / 2 * 256];
 DATA(0x80082950, 0x20000, ".bss")
-u_long ring_buffer[0x8000];
+u_long ring_buffer[32768];
 DATA(0x800a2950, 0x1e00, ".bss")
-u_long blend_buffer[0x1e00 / 4];
+u_long blend_buffer[7680 / 4];
 DATA(0x800a4750, 0x20000, ".bss")
-u_long tim_buf[0x8000];
+u_long tim_buf[32768];
 DATA(0x800c4750, 0xe4, ".bss")
 DisplayBuffers display;
 DATA(0x800c4838, 0x2000, ".bss")
-u_long poison_image[0x800];
+u_long poison_image[2048];
 DATA(0x800c6838, 0x4c, ".bss")
 volatile PadData pad_data;
 DATA(0x800c6888, 0x18, ".bss")
@@ -256,12 +256,12 @@ static void pad_update_state(void)
 ADDRESS(0x80012248, 0x98)
 static void pad_init(void)
 {
-    pad_data.act[0][0] = 0x40;
-    pad_data.act[1][0] = 0x40;
+    pad_data.act[0][0] = 64;
+    pad_data.act[1][0] = 64;
     pad_data.act[0][1] = 0;
     pad_data.act[1][1] = 0;
-    pad_data.act[0][2] = 0x40;
-    pad_data.act[1][2] = 0x40;
+    pad_data.act[0][2] = 64;
+    pad_data.act[1][2] = 64;
     pad_data.act[0][3] = 0;
     pad_data.act[1][3] = 0;
     PadInitDirect((u_char *)pad_data.buf[0], (u_char *)pad_data.buf[1]);

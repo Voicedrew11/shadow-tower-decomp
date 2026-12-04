@@ -975,7 +975,7 @@ void menu_creature_select_run(int player)
         sp->state.creature_select.last = 4;
         sp->state.creature_select.rows--;
     }
-    sp->state.creature_select.entries = (CreatureBookEntry *)mem_alloc_main_ram(0x2000);
+    sp->state.creature_select.entries = (CreatureBookEntry *)mem_alloc_main_ram(8192);
     cd_read_member(VS_ARCHIVE_CRT, 400, (u_long *)sp->state.creature_select.entries);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, buf);

@@ -55,7 +55,7 @@ typedef struct {
     StCdRequest *current; /* 0xdc: the entry being read (ST: current) */
     VsArchive archives[VS_ARCHIVES]; /* 0xe0: by archive number (cd_archive_open) */
     u_long *load_cursor; /* 0x4a0: load cursor in load_buffer (lineup_screen_show); the menu file buffer (card_screen_run) */
-    u_long load_buffer[0x8000]; /* 0x4a4: the 0x20000-byte load buffer */
+    u_long load_buffer[32768]; /* 0x4a4: the 0x20000-byte load buffer */
 } VsCdState;
 
 KF_RETAIL_LAYOUT(VsCdRequestRingStride, sizeof(((VsCdState *)0)->requests[0]) == 0x34);
@@ -103,7 +103,7 @@ typedef struct {
     StAnimSet anim_sets[12]; /* 0xa51c: 12 skeletal-animation slots (ST: 16 at 0xa77c) */
     MeshVertex projected_vertices[1024]; /* 0xa7ec: the renderers' transformed vertices (VsScratchPad.vertices) */
     u8 unkC7EC[4];
-    SVECTOR posed_vertices[0x2000]; /* 0xc7f0: the vertices anim_pose interpolates (ST: posed_vertices) */
+    SVECTOR posed_vertices[8192]; /* 0xc7f0: the vertices anim_pose interpolates (ST: posed_vertices) */
     u8 unk1C7F0[0x2c970 - 0x1c7f0];
     u8 drawn_frames;     /* 0x2c970: frames drawn since the last rate update (round_play) */
     u8 frame_rate;       /* 0x2c971: the frame rate round_play shows */
@@ -245,7 +245,7 @@ extern VsFighterData fighter_data[151];
  * start; only the state fields the code proves are spelled.
  */
 typedef struct {
-    u8 file[0x4b000];        /* 0x00000: the model file, then unmodeled */
+    u8 file[307200];         /* 0x00000: the model file, then unmodeled */
     u_long effect_model[(0x4dee0 - 0x4b000) / 4]; /* 0x4b000: a second mesh model, absent when its first word is 0 */
     StAnimSet *anim_set;     /* 0x4dee0: the fighter's skeletal-animation slot */
     StAnimSlot *anim_slot;   /* 0x4dee4: the fighter's vertex-animation slot (fighter_draw_vertex_anim) */
