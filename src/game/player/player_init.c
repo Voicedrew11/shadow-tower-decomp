@@ -17,12 +17,12 @@
 #include <game/anim/anim.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>
 #include <game/player/player.h>
 #include <game/core/scratch.h>
 #include <game/gfx/tim.h>
+#include <game/math/math.h>
 
 /* The camera position and angles. */
 ADDRESS(0x8003e734, 0x60)

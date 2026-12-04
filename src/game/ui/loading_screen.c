@@ -13,6 +13,7 @@
 #include <game/model/mesh.h>
 #include <LIBCD.H>
 #include <game/gfx/tim.h>
+#include <game/ui/loading_screen.h>
 
 ADDRESS(0x800210f4, 0x64)
 void loading_screen_find_file(void)

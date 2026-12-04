@@ -22,7 +22,6 @@
 #include <game/menu/equip.h>
 #include <game/save/card.h>
 #include <game/sound/sound.h>
-#include <game/core/funcs.h>
 #include <psyq/kernel.h>
 #include <LIBETC.H>
 #include <LIBSN.H>
@@ -30,6 +29,8 @@
 #include <game/menu/arrange_list.h>
 #include <game/input/pad.h>
 #include <game/menu/menu_main.h>
+#include <game/player/stats.h>
+#include <game/player/player.h>
 #include <game/menu/equip_arrange_local.h>
 
 RODATA(0x80013880, 0xf4)

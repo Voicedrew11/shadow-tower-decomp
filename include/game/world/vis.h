@@ -627,65 +627,6 @@ void vis_collect_creatures(void);
 void vis_collect_objects(void);
 void vis_collect_ground_items(void);
 
-/* src/game/collision/collision_query.c */
-void collision_locate_hit_body(VECTOR *pos);
-int collision_query(CollisionState *req);
-/* src/game/collision/collision.c */
-void collision_transform_vertices(VECTOR *pos);
-void collision_test_triangles(VECTOR *pos, int kind);
-void collision_test_quads(VECTOR *pos, int kind);
-int collision_test_map(CollisionState *req);
-int creature_find_in_reach(CollisionRequest *req, int arg1);
-int creature_find_touching(CollisionState *req);
-int object_find_in_reach(CollisionRequest *req);
-/* src/game/player/player_status.c */
-int player_distance_in_reach(CollisionState *t);
-
-/* src/game/creature/creature.c */
-void creature_return_home(Creature *e);
-void creature_reset_facing(Creature *e);
-int creature_vertex_offset(Creature *e, int index, VECTOR *out);
-int creature_aim_shot(Creature *e, VECTOR *pos, int speed, VECTOR *target, SVECTOR *dir, SVECTOR *out,
-                  int pitch, int turn, int n);
-void creature_copy_type_stats(Creature *e);
-void creature_reset_for_spawn(Creature *e);
-void creature_despawn(Creature *e);
-void creature_spawn(Creature *e, CreatureType *r);
-void creature_spawn_by_index(u16 i);
-void creature_set_script(Creature *e, CreatureScript *p);
-int creature_score_script(CreatureScript *p, int arg);
-void creature_pick_script(int arg);
-void creature_pick_script_by_distance(void);
-CreatureScript *creature_type_find_script(CreatureType *r, u8 id);
-void creature_set_script_by_id(Creature *e, u8 id);
-void creature_end_script(void);
-void creature_set_anim(u8 v);
-void creature_update_spawn(void);
-int func_8004b5d8(int a, int b, int c);
-int vector_point_segment_distance(int x, int y, int z, int r, VECTOR *a, VECTOR *b, int extra);
-void creature_set_current(Creature *e);
-void creature_anim_step_wrap(Creature *e, short step);
-void creature_anim_step_clamp(Creature *e, short step);
-int creature_anim_passed_frame(Creature *e, u16 v);
-void creature_move(Creature *e);
-void creature_move_vertical(void);
-VECTOR *creature_get_position(Creature *e, VECTOR *out);
-/* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
-#ifndef VS_EXE
-void effect_random_offset(SVECTOR *off, VECTOR *out, VECTOR *base, int arg3, short height, short up);
-#endif
-void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base);
-
-/* src/game/creature/creature_damage.c */
-int creature_sound_note(Creature *e);
-void creature_play_script_sound(Creature *e);
-void func_8004d7fc(void);
-void creature_drop_item(Creature *e, int id);
-void creature_roll_drops(Creature *e);
-void creature_award_kill_bonuses(Creature *e);
-int creature_test_player_aim(Creature *e, short reach);
-int creature_calc_damage(Creature *e, int arg, u16 *levels);
-
 /* One 24-byte table A entry of an area file (creatures_load). */
 typedef struct {
     u8 spawn_chance;     /* 0x00: 0xff: unused */
@@ -702,39 +643,6 @@ typedef struct {
     s16 home_offset_y;
     s16 home_offset_z;
 } CreatureFileEntry;
-
-/* src/game/creature/creatures.c */
-int creature_take_damage(Creature *e, int kind, int power, u16 *levels, int crit);
-void creatures_bind_previous_zone(void);
-void creature_types_link_scripts(void);
-void creatures_load(CreatureFileEntry *src);
-
-/* src/game/object/object_init.c (objects_clear: game/core/funcs.h) */
-void object_reset(AreaObject *e);
-void ground_item_set_hidden(int index, int mode);
-
-/* src/game/object/object_load.c */
-void objects_load(u8 *src);
-
-/* src/game/object/object_init.c */
-void object_play_sound(AreaObject *e, int sound);
-
-/* src/game/object/object.c (player_in_cell_rect, player_in_centred_rect,
- * fade_run_frames: game/core/funcs.h) */
-int object_find_usable(int i, CollisionState *req);
-void object_start_kind(AreaObject *e, int kind);
-AreaObject *object_alloc(int start, int n, int now);
-void objects_toggle_by_link_id(int key);
-int object_try_key(AreaObject *e, int id);
-void objects_try_key(int key);
-void func_8004fc84(void);
-int object_move_child(AreaObject *src, AreaObject *e, SVECTOR *from, SVECTOR *to, int fade, int steps);
-void world_shift_position(int dx, int dy, int dz);
-AreaObject *object_spawn_part(AreaObject *src, int kind, int state, int arg3, int size, int angle, int ox,
-                     int oy, int oz);
-void object_spawn_side_parts(AreaObject *e, int arg);
-void object_spawn_forward_parts(AreaObject *e, int arg);
-void object_spawn_side_parts_alt(AreaObject *e, int arg);
 
 /* One 24-byte table C entry of an area file. */
 typedef struct {
@@ -753,20 +661,5 @@ typedef struct {
     u8 unk14[2];
     u16 block;
 } GroundItemFileEntry;
-
-/* src/game/item/ground_item.c (ground_items_clear: game/core/funcs.h;
- * item_model_slots_clear: game/area/area.h) */
-void ground_items_load(GroundItemFileEntry *src);
-void player_warp(StWarp *to, int keep);
-void player_warp_to_save_point(void);
-void player_warp_back(void);
-int item_is_uncollected(int id);
-void item_record_pickup(u16 *id);
-void ground_item_remove(GroundItem *c);
-int ground_item_find_in_reach(CollisionRequest *req, int unused);
-
-/* 0x8005335c: no source yet. */
-void ground_item_pick_up(GroundItem *c, int arg1);
-
 
 #endif

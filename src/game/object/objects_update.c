@@ -16,8 +16,11 @@
 #include <game/world/lighting.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/world/vis.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/input/pad.h>
+#include <game/sound/sound.h>
 
 /* objects_update's switch table (a door's swing side). */
 

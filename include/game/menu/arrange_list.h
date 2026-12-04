@@ -26,19 +26,21 @@ typedef struct {
 
 extern ArrangeListState arrange_list_state;
 
-/* Raw controller bits (active low), owner unknown; debug_pan_display polls them,
- * so they change under the code. */
-
+/* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
 s16 cd_queue_busy(void);
+#endif
 void menu_arrange_list_upload_image(void);
 void menu_arrange_list_queue_image(u16 archive, u16 member);
 void menu_arrange_list_open(void);
 void menu_arrange_list_loop(void);
 void menu_arrange_list_close(void);
-void menu_arrange_list_run(void);
 void menu_arrange_list_draw_details(void);
 void menu_arrange_list_draw_list(u8 grid);
 void menu_arrange_list_draw(void);
 void debug_pan_display(void);
+
+/* src/game/menu/arrange_list.c */
+void menu_arrange_list_run(void);
 
 #endif

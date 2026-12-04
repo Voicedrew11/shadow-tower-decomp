@@ -1,6 +1,6 @@
 /*
- * ST.EXE globals that no reconstructed source owns yet and that several
- * modules share. Each declaration spells only the fields the reconstructed
+ * ST.EXE globals that no module source owns (the data placement units in
+ * src/units/st/ define them) and that several modules share. Each declaration spells only the fields the reconstructed
  * code proves, at the offsets its instructions use.
  */
 #ifndef ST_DATA_H

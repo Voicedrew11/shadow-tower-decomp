@@ -22,7 +22,6 @@
 #include <game/menu/equip.h>
 #include <game/save/card.h>
 #include <game/sound/sound.h>
-#include <game/core/funcs.h>
 #include <psyq/kernel.h>
 #include <LIBETC.H>
 #include <LIBSN.H>

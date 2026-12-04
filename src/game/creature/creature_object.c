@@ -5,8 +5,9 @@
  */
 #include <kf/lib/address.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/item/item.h>
+#include <game/object/object.h>
+#include <game/creature/creature.h>
 
 /* Spawns table B kind 150 for entry e and returns it; e->spawned_object remembers it
  * as 106 + its index. */

@@ -15,10 +15,10 @@
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
 #include <game/input/pad.h>
+#include <game/gfx/tim.h>
 #include <game/menu/menu_local.h>
 
 /*

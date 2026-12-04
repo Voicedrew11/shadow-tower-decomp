@@ -329,14 +329,12 @@ KF_LAYOUT(GameProgressVsLineupAt0x160C, offsetof(GameProgress, vs_lineup) == 0x1
 KF_LAYOUT(GameProgressXaPositionsAt0x1618, offsetof(GameProgress, xa_positions) == 0x1618);
 KF_LAYOUT(GameProgressItemUseResultAt0x16D8, offsetof(GameProgress, item_use_result) == 0x16d8);
 
-
 /* .sbss words the area list page (menu_area_info_*) reads with lui; their
  * owner is unknown. */
 extern s32 area_info_first_row;
 extern u16 area_info_list_shown;
 
 /* Option page state bytes; owner unknown. */
-
 
 extern MenuMessages menu_messages;
 
@@ -354,7 +352,6 @@ extern u16 menu_figure_tenths;
 extern u16 menu_second_page;
 extern u16 menu_page_arrow_shown;
 
-
 /* Seven list slots cleared together by card_draw_port_choice. */
 extern s32 file_row_clipped[7];
 extern s16 DAT_800881f0[7];
@@ -368,17 +365,8 @@ void menu_options_draw(void);
 void menu_button_config_draw(void);
 
 /* the first menu page bodies */
-void card_draw_checking(void);
-void card_draw_port_choice(void);
-void card_draw_format_prompt(void);
-void card_draw_file_list(void);
 
 /* the page frame and dialogs */
-void card_draw_transfer(void);
-void card_draw_finished(void);
-void card_draw_message(void);
-void menu_draw_background(void);
-void card_screen_draw(void);
 void menu_end_game_draw_dialog(void);
 void menu_end_game_draw(void);
 void menu_game_over_draw(void);
@@ -423,8 +411,21 @@ void menu_arrange_icons_draw_caption(void);
 void menu_arrange_icons_draw_details(void);
 void menu_draw_button_prompt(void);
 void menu_arrange_icons_draw(void);
-void clear_vram(void);
-void pause_screen_draw(void);
 
+/* src/game/menu/dialogs.c */
+void pause_screen_run(void);
+int menu_game_over_run(void);
+void menu_save_prompt_run(void);
+
+/* src/game/menu/shop.c */
+void shop_open(void);
+void shop_restore_texture_page(void);
+void shop_run(void);
+
+/* src/game/menu/use_item.c */
+int menu_attribute_points_run(int points);
+
+/* src/game/menu/equip_info.c */
+void fade_screen_to_black(void);
 
 #endif

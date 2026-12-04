@@ -8,6 +8,7 @@
 #include <game/core/data.h>
 #include <game/core/memory.h>
 #include <game/world/vis.h>
+#include <game/object/object.h>
 
 /* Each entry takes its record, position and parameters from the file; the
  * record's kind (byte 0) sets its state, unknown kinds go to the area's

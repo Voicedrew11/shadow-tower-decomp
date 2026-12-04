@@ -10,7 +10,6 @@
 #include <MALLOC.H>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 
 ADDRESS(0x80014f90, 0x94)

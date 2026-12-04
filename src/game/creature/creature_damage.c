@@ -8,8 +8,11 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/core/data.h>
+#include <game/item/item.h>
+#include <game/player/stats.h>
+#include <game/sound/sound.h>
+#include <game/creature/creature.h>
 
 ADDRESS(0x8004d75c, 0x8)
 int creature_sound_note(Creature *e)

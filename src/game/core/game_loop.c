@@ -17,11 +17,23 @@
 #include <game/core/data.h>
 #include <game/core/main.h>
 #include <game/gfx/gfx.h>
-#include <game/core/funcs.h>
 #include <game/cd/cd.h>
 #include <game/ui/hud.h>
 #include <game/world/lighting.h>
 #include <game/effect/effect.h>
+#include <game/area/area.h>
+#include <game/save/save.h>
+#include <game/menu/menu_main.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/item/item.h>
+#include <game/ui/loading_screen.h>
+#include <game/menu/menu.h>
+#include <game/input/pad.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
+#include <game/save/card.h>
+#include <game/world/world.h>
 
 SDATA(0x80087ec4, 0x8)
 

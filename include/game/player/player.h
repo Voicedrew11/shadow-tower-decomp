@@ -3,14 +3,9 @@
  * viewer block's hit points, status timers, equipment bonuses and
  * durability, damage and its screen shake, the equipment model and item
  * slots, and the equipment effects. The viewer block itself is game/core/data.h's
- * Viewer. Address-derived names stay until behaviour is proven; the band's
- * functions that other modules already call keep their game/core/funcs.h
- * prototypes (player_update_status, player_hit, player_distance_in_arc,
- * player_load_magic, player_load_equipment_model; player_distance_in_reach,
- * which takes a CollisionState, is declared in game/world/vis.h), as do
- * st.math's (game/core/funcs.h), st.light's (game/world/lighting.h) and
- * st.anim's (game/anim/anim.h). The held items and magic follow in the same
- * unit.
+ * Viewer. Address-derived names stay until behaviour is proven. The held
+ * items and magic follow in the same unit; the prototypes are grouped by
+ * source file.
  */
 #ifndef ST_PLAYER_H
 #define ST_PLAYER_H
@@ -19,24 +14,13 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <game/world/vis.h>
 
 /* Clamps the hit points to their maximum. */
 #define PLAYER_CLAMP_HP()                                                      \
     if (viewer.max_hp < viewer.hp) {                                           \
         viewer.hp = viewer.max_hp;                                             \
     }
-
-/* Not reconstructed yet. */
-void play_death_sound(void);
-void pad_vibrate(int arg0);
-void item_counts_clear(void);
-void equip_load_item_slot_pictures(void);
-/* src/game/effect/effect_spawn.c: the effect spawned (game/effect/effect.h) or NULL */
-struct StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...);
-#ifndef ST_AREA_REQUEST_LOAD_OLD_STYLE /* one caller has no prototype in scope */
-KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 f1, s8 f2, u8 f3, u8 f4,
-                   u8 f5);           /* src/game/area/area_load.c */
-#endif
 
 /* src/game/player/player_status.c: death, submersion, status timers */
 void player_kill(int unused);
@@ -87,7 +71,48 @@ void player_cast_magic(u8 magic, u8 hand);
 void player_swap_hand_items(u8 a, u8 b);
 void player_enter_hurt_state(SVECTOR *a, SVECTOR *b, s16 c, int d);
 
-/* src/game/item/item.c: the examine action. */
-void player_examine(long *pos, SVECTOR *rot);
+/* src/game/player/player_damage.c */
+void player_hit(u16 *damage, u16 scale, u16 effect, long *from);
+
+/* src/game/player/player_equipment.c */
+void player_recalc_stats(void);
+
+/* src/game/player/player_hands.c */
+void player_load_magic(u16 id, u8 slot);
+void player_load_equipment_model(u16 id, u8 slot, u8 reload);
+void player_update_hand_action(u8 hand);
+
+/* src/game/player/player_init.c */
+/* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
+void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute);
+#endif
+void player_get_camera(VECTOR *a, SVECTOR *b);
+void player_reset_motion(void);
+int player_distance_in_arc(VECTOR *pos, int yaw, int range, int arg3);
+
+/* src/game/player/player_status.c */
+int player_distance_in_reach(CollisionState *t);
+void player_reload_equipment(void);
+void player_update_status(int apply);
+
+/* src/game/player/player_update.c */
+void player_enter_normal_state(void);
+void player_enter_frozen_state(void);
+void anim_free_all_for_menu(void);
+void player_update(void);
+void player_update_hands(void);
+void player_handle_examine(void);
+
+/* src/game/player/player_warp.c */
+void player_warp(StWarp *to, int keep);
+void player_warp_to_save_point(void);
+void player_warp_back(void);
+
+/* src/game/player/player_motion.c */
+void player_move(int angle, int speed);
+void player_update_motion(void);
+void player_update_look(void);
+void player_update_walk(void);
 
 #endif

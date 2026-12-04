@@ -19,7 +19,6 @@
 #include <game/anim/anim.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/hud.h>
 #include <game/world/lighting.h>
@@ -32,6 +31,8 @@
 #include <game/save/card.h>
 #include <game/item/item.h>
 #include <game/menu/menu_main.h>
+#include <game/player/stats.h>
+#include <game/sound/sound_ids.h>
 
 RODATA(0x80011c7c, 0x29c)
 SDATA(0x8008802c, 0x10)

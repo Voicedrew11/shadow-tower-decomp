@@ -20,11 +20,13 @@
 #include <game/core/data.h>
 #include <game/menu/menu.h>
 #include <game/core/main.h>
-#include <game/core/funcs.h>
 #include <game/cd/cd.h>
 #include <game/world/vis.h>
 #include <game/ui/hud.h>
 #include <game/world/lighting.h>
+#include <game/input/pad.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
 
 SDATA(0x80087ec0, 0x4)
 

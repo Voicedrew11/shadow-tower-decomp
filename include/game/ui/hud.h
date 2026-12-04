@@ -43,12 +43,5 @@ void hud_set_number(int value, int first, u8 width);
 void hud_update(void);
 void hud_draw_records(u8 first);
 void hud_queue_damage_number(short value);
-void world_render_frame(VECTOR *pos, SVECTOR *rot);
-/* Returns int as far as its callers can tell: FDAT_272's map_turn_view_during_script only
- * matches when this call has a value (reload then keeps v0 free). Nothing
- * uses the result. */
-int world_run_frame(VECTOR *pos, SVECTOR *rot, int arg);
-void gfx_store_screen(void);
-void gfx_restore_buffers(void);
 
 #endif

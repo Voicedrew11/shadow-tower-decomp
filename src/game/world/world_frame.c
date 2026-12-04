@@ -12,7 +12,6 @@
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/cd/cd.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/model/mesh.h>
 #include <game/world/lighting.h>
@@ -20,6 +19,9 @@
 #include <game/world/world_objects.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/input/pad.h>
+#include <game/player/player.h>
+#include <game/world/world.h>
 
 /* Blink phase of world_render_frame's selection frame (0..31). */
 DATA(0x80087f18, 0x4, ".sdata")

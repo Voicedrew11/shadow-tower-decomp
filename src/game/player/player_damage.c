@@ -11,9 +11,12 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/world/vis.h>
+#include <game/input/pad.h>
+#include <game/player/stats.h>
+#include <game/math/math.h>
+#include <game/sound/sound_ids.h>
 
 /* The screen shake offsets player_update_shake adds to the view angles. */
 DATA(0x800881d0, 0x4, ".sbss")

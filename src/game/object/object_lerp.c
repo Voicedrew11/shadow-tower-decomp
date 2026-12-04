@@ -11,7 +11,8 @@
 #include <game/core/data.h>
 #include <game/world/vis.h>
 #include <game/world/lighting.h>
-#include <game/core/funcs.h>
+#include <game/math/math.h>
+#include <game/object/object.h>
 
 ADDRESS(0x80053d38, 0x8)
 void func_80053d38(void)

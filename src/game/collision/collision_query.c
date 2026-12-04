@@ -8,7 +8,10 @@
 #include <LIBGTE.H>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
+#include <game/collision/collision.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/player/player.h>
 
 /*
  * Records the source the request resolved to (the viewer, table A entry

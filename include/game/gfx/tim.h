@@ -44,4 +44,8 @@ typedef struct {
 void placements_expand(StPlacement *src);
 int tim_load_images(u_long *buf, u_long size);
 
+/* src/game/gfx/tim.c */
+void clear_vram(void);
+void pause_screen_draw(void);
+
 #endif

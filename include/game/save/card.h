@@ -63,24 +63,16 @@ int card_save_game(u8 *data);
 long card_format(int port);
 int card_screen_run(int arg);
 #endif
-int menu_end_game_run(void);
-void pause_screen_run(void);
-int menu_game_over_run(void);
 
-/* src/game/menu/use_item.c */
-int menu_attribute_points_run(int points);
-
-/* src/game/menu/shop.c */
-void shop_open(void);
-void shop_restore_texture_page(void);
-
-/* src/game/menu/options.c */
-void menu_options_run(void);
-
-/* src/game/menu/equip_open.c */
-void menu_equip_save_vram(void);
-void menu_equip_restore_vram(void);
-void menu_equip_open(void);
-void menu_equip_close(void);
+/* src/game/save/card_screen_draw.c */
+void card_draw_checking(void);
+void card_draw_port_choice(void);
+void card_draw_format_prompt(void);
+void card_draw_file_list(void);
+void card_draw_transfer(void);
+void card_draw_finished(void);
+void card_draw_message(void);
+void menu_draw_background(void);
+void card_screen_draw(void);
 
 #endif

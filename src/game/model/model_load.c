@@ -15,12 +15,12 @@
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/world/vis.h>
 #include <LIBSND.H>
 #include <game/model/model_load.h>
 #include <game/world/world_objects.h>
+#include <game/sound/sound.h>
 
 ADDRESS(0x80023208, 0x80)
 u16 object_model_slot(u16 id)

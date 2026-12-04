@@ -8,6 +8,7 @@
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/core/scratch.h>
+#include <game/math/math.h>
 
 /*
  * Returns nonzero when the scratchpad position lies inside the wedge in

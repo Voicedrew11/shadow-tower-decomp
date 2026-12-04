@@ -19,12 +19,13 @@
 #include <game/menu/menu.h>
 #include <game/world/vis.h>
 #include <game/sound/sound.h>
-#include <game/core/funcs.h>
 #include <psyq/kernel.h>
 #include <psyq/libc.h>
 #include <game/menu/arrange_list.h>
 #include <game/input/pad.h>
 #include <game/menu/menu_main.h>
+#include <game/gfx/tim.h>
+#include <game/player/player.h>
 #include <game/menu/equip_arrange_local.h>
 
 /* Nonzero while the CD request ring still holds a request. */

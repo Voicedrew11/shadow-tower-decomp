@@ -191,4 +191,9 @@ void cd_shutdown(void);
 void frame_rate_update(void);
 void fade_reset(void);
 
+/* src/game/cd/image_stream.c */
+void image_stream_queue(int archive, int member, StCdDone done);
+void image_stream_next_run(StCdRequest *request);
+void image_stream_update(void);
+
 #endif

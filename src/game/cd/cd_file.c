@@ -15,7 +15,7 @@
 #include <game/cd/cd.h>
 #include <game/gfx/gfx.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
+#include <game/ui/loading_screen.h>
 
 SDATA(0x80087ecc, 0xb)
 

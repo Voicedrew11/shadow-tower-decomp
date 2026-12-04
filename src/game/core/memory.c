@@ -10,7 +10,6 @@
 #include <sys/types.h>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
-#include <game/core/funcs.h>
 
 /* Returns the end of the source. */
 ADDRESS(0x80014cfc, 0x30)

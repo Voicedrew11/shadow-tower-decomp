@@ -19,10 +19,4 @@ void world_draw_objects(void);
 void world_draw_ground_items(void);
 void world_draw_effects_placements(void);
 
-/* src/game/model/model_load.c */
-void object_model_load(int archive, int index, int slot);
-void creature_models_sync(int archive, int first, int slot, int count);
-void item_models_sync(int archive, int first, int slot, int count);
-void object_models_sync(int archive, int first, int slot, int count);
-
 #endif

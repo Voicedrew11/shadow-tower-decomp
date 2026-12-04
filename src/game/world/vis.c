@@ -12,7 +12,6 @@
 #include <game/gfx/gfx.h>
 #include <game/core/memory.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
 #include <game/world/vis.h>
 #include <game/effect/effect.h>
 

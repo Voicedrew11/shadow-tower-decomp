@@ -8,10 +8,12 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/core/data.h>
 #include <game/menu/menu.h>
 #include <game/anim/anim.h>
+#include <game/math/math.h>
+#include <game/collision/collision.h>
+#include <game/creature/creature.h>
 
 /* Moves the entry to the cell of record home_block, offset by home_offset_x..home_offset_z. */
 ADDRESS(0x8004ac38, 0x64)

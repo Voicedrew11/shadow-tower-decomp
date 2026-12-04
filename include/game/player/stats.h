@@ -19,4 +19,8 @@ typedef struct {
 
 void player_store_attributes(void);
 
+/* src/game/player/player_stats.c */
+void player_total_attributes(void);
+void player_compute_derived_stats(int arg);
+
 #endif

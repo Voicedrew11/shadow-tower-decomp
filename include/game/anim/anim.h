@@ -138,4 +138,17 @@ int anim_prepare_any(StAnimState *slotp, int id, int clip, int frame);
 void anim_set_node_vertex(StAnimSet *set, int id, int node, int index, VECTOR *out);
 #endif
 
+/* src/game/anim/anim_slots.c */
+u_long anim_vertex_count(int id, int part);
+
+/* src/game/anim/vertex_list.c */
+void vertex_list_add(SVECTOR *dst, SVECTOR *a, short *b);
+void vertex_list_accumulate(SVECTOR *dst, short *src);
+
+/* src/game/anim/vertex_list_scale.c */
+void vertex_list_scale_add(SVECTOR *dst, short *src, long p);
+
+/* src/game/anim/vertices.c */
+void vertex_list_copy(short *dst, short *src);
+
 #endif

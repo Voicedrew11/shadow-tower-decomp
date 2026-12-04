@@ -14,7 +14,6 @@
 #include <game/anim/anim.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/hud.h>
 #include <game/world/lighting.h>
@@ -25,6 +24,11 @@
 #include <game/save/card.h>
 #include <game/item/item.h>
 #include <game/menu/menu_main.h>
+#include <game/object/object.h>
+#include <game/input/pad.h>
+#include <game/player/stats.h>
+#include <game/world/world.h>
+#include <game/sound/sound_ids.h>
 
 /* Swaps hand `a`'s item with slot `b`, twice for a two-handed item. */
 ADDRESS(0x80042620, 0x2e0)

@@ -265,9 +265,6 @@ extern PlacementObjects placement_objects;
 /* The CLUT a type-49 texture slot cycles (entries 1-14 rotate). */
 extern u16 texanim_clut_buffer[16];
 
-/* src/game/math/view.c */
-int view_point_in_near_cone(void);
-
 /* src/game/gfx/texanim.c */
 void texanim_clear_all(void);
 StTexAnim *texanim_find_free(void);
@@ -285,25 +282,12 @@ void gfx_draw_ot(void);
 void gfx_end_frame(void);
 void gfx_set_camera(VECTOR *pos, SVECTOR *rot);
 
-/* src/game/model/mesh.c: model and area geometry helpers (the FT3 tint pair is
- * declared with the other renderers' in game/model/mesh.h) */
-void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
-void func_80017c5c(u16 index, void *p);
-void world_set_area_geometry(u16 index, void *p);
-u_char *func_80017cb0(u16 offset);
-void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2);
-void lighting_load_gte(u32 t, int flags);
-
 /* src/game/gfx/quad.c, src/game/ui/loading_screen.c and src/game/gfx/fade.c:
  * screen quads and the loading screen */
 void quad_draw_now(int x0, int y0, int x1, int y1, u8 u, u8 v, u8 w, u8 h, u8 semi,
                    u16 tpage, u16 clut, u8 r, u8 g, u8 b);
 void quad_add(int x0, int y0, int x1, int y1, int u, int v, int w, int h, u8 semi,
                    int tpage, int clut, int r, int g, int b);
-void loading_screen_find_file(void);
-void loading_screen_show(void);
-void loading_screen_end(void);
-void loading_screen_step(void);
 /* An old-style definition; this is its promoted prototype. */
 void quad_add_at_depth(int x0, int y0, int x1, int y1, int u, int v, int w, int h, int semi,
                    int tpage, int clut, int r, int g, int b, int depth);
@@ -313,5 +297,9 @@ void area_draw_entry_fade(void);
 void fade_draw_additive(void);
 void fade_draw_subtractive(void);
 void fade_add_color(int r, int g, int b, int scale, int mode);
+
+/* Scrolls one VRAM strip (src/game/gfx/vram.c, object st.vram). */
+void vram_roll(u8 right, u8 *step, RECT *src, DVECTOR *dst);
+void vram_move_to(RECT *rect, DVECTOR *pos);
 
 #endif

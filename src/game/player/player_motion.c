@@ -9,10 +9,11 @@
 #include <INLINE_C.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <game/world/vis.h>
+#include <game/math/math.h>
+#include <game/collision/collision.h>
 
 /* Moves the viewer `speed` units along heading `angle`, sliding along the
  * walls collision_query reports (at most three tries), and keeps the motion

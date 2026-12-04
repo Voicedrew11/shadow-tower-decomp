@@ -7,7 +7,8 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
+#include <game/sound/sound.h>
+#include <game/object/object.h>
 
 /* Plays sound `sound` at the entry's position when the area has it. */
 ADDRESS(0x8004ed54, 0x54)

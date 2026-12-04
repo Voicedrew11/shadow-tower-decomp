@@ -16,7 +16,6 @@
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 

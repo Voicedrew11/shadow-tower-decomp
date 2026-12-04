@@ -16,16 +16,14 @@
 #include <game/world/lighting.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/world/vis.h>
 #include <kf/lib/null.h>
 #include <game/menu/menu.h>
 #include <INLINE_C.H>
-
-/* Draws the HUD (src/game/world/world_frame.c, declared void in game/ui/hud.h,
- * which this object does not include). Retail's calls here see it, as
- * object.c's do, as a function returning a word. */
-int world_render_frame(VECTOR *pos, SVECTOR *rot);
+#include <game/math/math.h>
+#include <game/collision/collision.h>
+#include <game/world/world.h>
+#include <game/item/item.h>
 
 RODATA(0x80012738, 0x14)
 

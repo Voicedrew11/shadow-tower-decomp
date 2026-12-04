@@ -9,13 +9,14 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/core/data.h>
-#include <game/core/funcs.h>
 #include <game/sound/sound.h>
 #include <game/save/card.h>
 #include <game/menu/menu.h>
 #include <game/player/player.h>
 #include <game/item/item.h>
 #include <game/world/vis.h>
+#include <game/object/object.h>
+#include <game/sound/sound_ids.h>
 
 RODATA(0x8001274c, 0x108)
 

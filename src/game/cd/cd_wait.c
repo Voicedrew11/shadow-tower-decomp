@@ -11,7 +11,6 @@
 #include <LIBCD.H>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
-#include <game/core/funcs.h>
 
 ADDRESS(0x80015a94, 0x40)
 void cd_loc_add_sectors(CdlLOC *pos, int offset, CdlLOC *out)

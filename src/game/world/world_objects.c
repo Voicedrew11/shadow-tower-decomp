@@ -14,7 +14,6 @@
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/model/mesh.h>
 #include <game/world/vis.h>
@@ -24,6 +23,9 @@
 #include <game/menu/menu.h>
 #include <game/world/world_objects.h>
 #include <game/effect/effect.h>
+#include <game/object/object.h>
+#include <game/sound/sound.h>
+#include <game/math/math.h>
 
 ADDRESS(0x800241d0, 0x514)
 void world_draw_creatures(void)

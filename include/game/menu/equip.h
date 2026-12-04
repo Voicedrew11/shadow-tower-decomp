@@ -56,7 +56,6 @@ void menu_equip_pick_item(void);
 int menu_equip_pick_slot(int *sel);
 void menu_equip_pick_magic(void);
 void menu_equip_loop(void);
-void menu_equip_run(void);
 void func_80065020(void);
 void menu_equip_draw_frame(void);
 void menu_equip_draw_cursor(void);
@@ -65,5 +64,14 @@ void menu_equip_draw_slots(void);
 void menu_equip_draw_magic_list(void);
 void menu_equip_draw_backdrop(void);
 void menu_equip_draw(void);
+
+/* src/game/menu/equip.c */
+void menu_equip_run(void);
+
+/* src/game/menu/equip_open.c */
+void menu_equip_save_vram(void);
+void menu_equip_restore_vram(void);
+void menu_equip_open(void);
+void menu_equip_close(void);
 
 #endif

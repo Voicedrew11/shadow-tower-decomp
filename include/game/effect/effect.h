@@ -129,4 +129,19 @@ void effect_step_back_half(void);
 void effects_clear(void);
 void effects_run(void);
 
+/* src/game/effect/effect_update.c */
+void effect_update(void); /* runs effects.cur one frame by its kind (a per-kind switch with a step counter) */
+
+/* src/game/effect/effect_spawn.c: the effect spawned or NULL. VS.EXE has its
+ * own port under this name, with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
+StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...);
+#endif
+
+/* src/game/effect/effect_attack.c. VS.EXE has its own port under this name,
+ * with another signature; VS units define VS_EXE. */
+#ifndef VS_EXE
+void effect_spawn_attack(struct Creature *e, int arg, VECTOR *pos);
+#endif
+
 #endif

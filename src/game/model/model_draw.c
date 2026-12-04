@@ -13,11 +13,12 @@
 #include <game/gfx/gfx.h>
 #include <INLINE_C.H>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/model/mesh.h>
 #include <GTEMAC.H>
 #include <game/model/model_load.h>
+#include <game/math/math.h>
+#include <game/player/player.h>
 
 /* A camera-space vertex (RT result). */
 #define MODEL_POS(sp) ((VECTOR *)&(sp)->vertex_pos)

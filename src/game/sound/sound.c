@@ -16,9 +16,11 @@
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
+#include <game/math/math.h>
+#include <game/input/pad.h>
+#include <game/sound/sound_ids.h>
 
 /* On a landing speed (`damage`; its only caller passes viewer.vertical_speed) of
  * 256 or more, plays the hit sound and shakes the pad by it. */
@@ -251,14 +253,19 @@ s16 sound_play_positional(int id, VECTOR *pos, int volume, int range, int fade, 
     return sound_key_on(id, left, right, note);
 }
 
+/*
+ * The two positional starters return sound_play_positional's voice in v0 by
+ * falling off the end: the FDAT overlays keep it (Creature.voice), and an
+ * explicit `return` re-extends the s16, which retail does not.
+ */
 ADDRESS(0x80058220, 0x34)
-void sound_play_at(int id, VECTOR *pos, short volume, int note)
+int sound_play_at(int id, VECTOR *pos, short volume, int note)
 {
     sound_play_positional(id, pos, volume, 20480, 18432, note);
 }
 
 ADDRESS(0x80058254, 0x34)
-void sound_play_at_range(int id, VECTOR *pos, short volume, int range, int fade, int note)
+int sound_play_at_range(int id, VECTOR *pos, short volume, int range, int fade, int note)
 {
     sound_play_positional(id, pos, volume, range, fade, note);
 }

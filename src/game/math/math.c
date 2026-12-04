@@ -9,7 +9,7 @@
 #include <psyq/libc.h>
 #include <game/gfx/gfx.h>
 #include <game/world/lighting.h>
-#include <game/core/funcs.h>
+#include <game/math/math.h>
 
 /* Turns `angle` toward `to` the shorter way round by `step`, stopping at
  * `to`. */

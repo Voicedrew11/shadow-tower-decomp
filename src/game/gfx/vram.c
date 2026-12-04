@@ -8,6 +8,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <game/gfx/gfx.h>
 
 ADDRESS_AT("ST", 0x80038438, 0x2c)
 ADDRESS_AT("VS", 0x80033470, 0x2c)

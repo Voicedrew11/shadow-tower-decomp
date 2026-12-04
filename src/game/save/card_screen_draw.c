@@ -12,6 +12,7 @@
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
+#include <game/save/card.h>
 
 ADDRESS(0x8002c050, 0x40)
 void card_draw_checking(void)

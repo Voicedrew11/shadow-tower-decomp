@@ -13,6 +13,7 @@
 #include <game/world/lighting.h>
 #include <game/world/vis.h>
 #include <game/save/save.h>
+#include <game/item/item.h>
 
 /* Clears the counts: each byte (count and flag) whole, which lets the
  * compiler reverse the loop (one store, no reads). */

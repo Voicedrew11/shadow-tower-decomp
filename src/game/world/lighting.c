@@ -18,7 +18,6 @@
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/model/mesh.h>
 #include <game/world/lighting.h>
@@ -36,6 +35,7 @@
 #include <game/effect/effect.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
+#include <game/math/math.h>
 
 /* Fills the environments from the defaults. */
 ADDRESS(0x80032058, 0x114)

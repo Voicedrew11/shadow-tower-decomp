@@ -366,8 +366,10 @@ profile = "probe-gcc272cdk-o2-g0"
 # ST_AREA_REQUEST_LOAD_OLD_STYLE: retail compiled this object and st.player_warp
 # without the area request's prototype in scope (the calls pass its last
 # three arguments as sign-extended bytes, as calls through an implicit
-# declaration do); the headers leave the u8/s8 prototype out under it and
-# the sources declare the promoted parameters their calls pass.
+# declaration do); game/area/area.h gives them the promoted parameters their
+# calls pass. ST_WORLD_RENDER_FRAME_OLD_STYLE: likewise world_render_frame
+# (this object and st.ground_item), which their calls see returning a word
+# (game/world/world.h).
 [[unit]]
 unit = "st.objects"
 image = "ST.EXE"
@@ -376,7 +378,7 @@ sources = [
     "src/game/object/objects_update.c",
 ]
 profile = "probe-gcc272cdk-o2-g8"
-defines = ["ST_AREA_REQUEST_LOAD_OLD_STYLE"]
+defines = ["ST_AREA_REQUEST_LOAD_OLD_STYLE", "ST_WORLD_RENDER_FRAME_OLD_STYLE"]
 
 [[unit]]
 unit = "st.player_warp"
@@ -385,11 +387,13 @@ source = "src/game/player/player_warp.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["ST_AREA_REQUEST_LOAD_OLD_STYLE"]
 
+# ST_WORLD_RENDER_FRAME_OLD_STYLE: see st.objects.
 [[unit]]
 unit = "st.ground_item"
 image = "ST.EXE"
 source = "src/game/item/ground_item.c"
 profile = "probe-gcc272cdk-o2-g8"
+defines = ["ST_WORLD_RENDER_FRAME_OLD_STYLE"]
 
 [[unit]]
 unit = "st.object_lerp"

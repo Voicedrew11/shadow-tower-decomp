@@ -26,7 +26,6 @@
 #include <game/menu/menu.h>
 #include <game/ui/hud.h>
 #include <game/area/area.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
@@ -35,6 +34,10 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/world/world.h>
+#include <game/ui/loading_screen.h>
+#include <game/menu/arrange_list.h>
+#include <game/menu/equip.h>
 
 SDATA(0x800880a4, 0x8)
 

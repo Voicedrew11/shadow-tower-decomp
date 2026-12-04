@@ -14,7 +14,9 @@
 #include <game/core/data.h>
 #include <game/cd/cd.h>
 #include <game/gfx/gfx.h>
-#include <game/core/funcs.h>
+#include <game/ui/loading_screen.h>
+#include <game/input/pad.h>
+#include <game/sound/sound.h>
 
 /* unk1 of the current request: the step its read is at. */
 #define STEP_SEEK 0

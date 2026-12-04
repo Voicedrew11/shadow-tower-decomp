@@ -12,15 +12,12 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
 #include <LIBGPU.H>
 #include <game/anim/anim.h>
+#include <game/math/math.h>
 #include <game/effect/effect_local.h>
-
-/* Scrolls one VRAM strip (src/game/gfx/vram.c, object st.vram). */
-void vram_roll(u8 right, u8 *step, RECT *src, DVECTOR *dst);
 
 RODATA(0x800118a4, 0x3d8)
 /* The script's flame frames, smoke strip VRAM source and spark frames. */

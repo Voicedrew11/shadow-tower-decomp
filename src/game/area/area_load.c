@@ -19,7 +19,6 @@
 #include <game/core/memory.h>
 #include <game/anim/anim.h>
 #include <game/world/lighting.h>
-#include <game/core/funcs.h>
 #include <game/area/area.h>
 #include <game/gfx/gfx.h>
 #include <psyq/kernel.h>
@@ -28,6 +27,11 @@
 #include <LIBSND.H>
 #include <game/gfx/tim.h>
 #include <game/model/model_slots.h>
+#include <game/creature/creature.h>
+#include <game/item/item.h>
+#include <game/object/object.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
 
 RODATA(0x80011f18, 0x39b)
 SDATA(0x80088064, 0x38)

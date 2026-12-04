@@ -15,12 +15,19 @@
 #include <game/world/lighting.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/input/pad.h>
 #include <game/sound/xa.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/math/math.h>
+#include <game/menu/menu_main.h>
+#include <game/creature/creature.h>
+#include <game/ui/talk.h>
+#include <game/object/object.h>
+#include <game/sound/sound.h>
+#include <game/save/card.h>
+#include <game/sound/sound_ids.h>
 
 ADDRESS(0x8005529c, 0x20)
 int item_is_held(int id)

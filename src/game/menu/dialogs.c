@@ -11,13 +11,13 @@
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>
 #include <game/save/save.h>
+#include <game/gfx/tim.h>
 
 /*
  * The quit dialog: returns 1 after setting game_exit_request to 2 (leave for

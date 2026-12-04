@@ -20,7 +20,6 @@
 #include <game/anim/anim.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/hud.h>
 #include <game/world/lighting.h>
@@ -33,6 +32,10 @@
 #include <game/save/card.h>
 #include <game/item/item.h>
 #include <game/menu/menu_main.h>
+#include <game/area/area.h>
+#include <game/object/object.h>
+#include <game/player/stats.h>
+#include <game/math/math.h>
 
 /* Kills the player (state 4). */
 ADDRESS(0x8003bd14, 0x9c)

@@ -18,6 +18,7 @@
 #include <game/core/scratch.h>
 #include <game/model/mesh.h>
 #include <game/world/vis.h>
+#include <game/world/world.h>
 #include <game/world/world_draw_local.h>
 
 /*

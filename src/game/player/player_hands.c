@@ -18,12 +18,13 @@
 #include <game/anim/anim.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/hud.h>
 #include <game/player/player.h>
 #include <game/core/scratch.h>
 #include <game/world/vis.h>
+#include <game/creature/creature.h>
+#include <game/math/math.h>
 
 /* Loads item `id`'s parts and textures into item slot `slot` (0xffff:
  * empty), freeing the slot's old effects. */

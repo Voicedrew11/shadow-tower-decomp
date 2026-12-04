@@ -12,9 +12,13 @@
 #include <game/core/data.h>
 #include <game/world/vis.h>
 #include <game/ui/hud.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/effect/effect.h>
+#include <game/math/math.h>
+#include <game/collision/collision.h>
+#include <game/creature/creature.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
 
 /* Plays sound `id` at the effect's position. */
 ADDRESS(0x80035cc8, 0x3c)

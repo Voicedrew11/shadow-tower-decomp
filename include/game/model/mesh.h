@@ -142,11 +142,6 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 void mesh_div_draw_part(u_short part, u_int flags);
 
-/* The world renderers (src/game/world/world_draw_near.c, src/game/world/world_draw_far.c). */
-void world_transform_parts(VECTOR *trans);
-void world_project_parts(VECTOR *trans);
-void world_draw(void);
-
 /*
  * The model renderers (src/game/model/model_draw.c). A model block (a
  * world_state.model_files slot) is a StAnimFile (game/anim/anim.h): its part data is
@@ -162,5 +157,29 @@ void model_draw_list(u8 flags, SVECTOR *rot);
 void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale, StAnimState *anim,
                 MATRIX *view, u16 part, u16 arg8, short light, short unused10, u8 flags,
                 int z);
+
+/* src/game/model/mesh.c */
+void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
+void func_80017c5c(u16 index, void *p);
+void world_set_area_geometry(u16 index, void *p);
+u_char *func_80017cb0(u16 offset);
+void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2);
+void lighting_load_gte(u32 t, int flags);
+void mesh_ft4_tint_a(CVECTOR *rgb);
+void mesh_ft4_tint_b(CVECTOR *rgb);
+void mesh_gt3_tint_a(CVECTOR *rgb);
+void mesh_gt3_tint_b(CVECTOR *rgb);
+void mesh_gt4_tint_a(CVECTOR *rgb);
+void mesh_gt4_tint_b(CVECTOR *rgb);
+
+/* src/game/model/mesh_div.c */
+void mesh_div_ft3_tint_a(CVECTOR *rgb);
+void mesh_div_ft3_tint_b(CVECTOR *rgb);
+void mesh_div_ft4_tint_a(CVECTOR *rgb);
+void mesh_div_ft4_tint_b(CVECTOR *rgb);
+void mesh_div_gt3_tint_a(CVECTOR *rgb);
+void mesh_div_gt3_tint_b(CVECTOR *rgb);
+void mesh_div_gt4_tint_a(CVECTOR *rgb, int depth);
+void mesh_div_gt4_tint_b(CVECTOR *rgb, int depth);
 
 #endif

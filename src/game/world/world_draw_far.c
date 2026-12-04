@@ -18,6 +18,7 @@
 #include <game/model/mesh.h>
 #include <game/world/vis.h>
 #include <RAND.H>
+#include <game/world/world.h>
 #include <game/world/world_draw_local.h>
 
 ADDRESS(0x8001f954, 0x3ac)

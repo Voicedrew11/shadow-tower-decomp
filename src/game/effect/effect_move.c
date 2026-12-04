@@ -11,11 +11,12 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
 #include <LIBGPU.H>
 #include <game/anim/anim.h>
+#include <game/math/math.h>
+#include <game/creature/creature.h>
 
 /*
  * Adds `accel` (scaled by vector_scale) to the current effect's velocity,

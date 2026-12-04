@@ -12,7 +12,6 @@
 #include <game/core/data.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
 #include <game/save/card.h>

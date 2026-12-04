@@ -10,7 +10,6 @@
 #include <LIBPAD.H>
 #include <game/core/data.h>
 #include <game/input/pad.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 
 RODATA(0x80012854, 0x1c)

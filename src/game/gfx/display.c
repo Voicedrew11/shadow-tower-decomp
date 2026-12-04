@@ -12,8 +12,8 @@
 #include <game/gfx/gfx.h>
 #include <LIBETC.H>
 #include <INLINE_C.H>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
+#include <game/math/math.h>
 
 #define OT_LENGTH 4096
 #define OT2_LENGTH 64

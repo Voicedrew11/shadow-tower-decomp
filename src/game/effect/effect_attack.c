@@ -9,9 +9,9 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/world/vis.h>
+#include <game/creature/creature.h>
 
 RODATA(0x800122b4, 0x31c)
 

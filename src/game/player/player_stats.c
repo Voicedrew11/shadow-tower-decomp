@@ -12,7 +12,6 @@
 #include <game/world/vis.h>
 #include <game/effect/effect.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <game/save/save.h>

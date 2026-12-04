@@ -23,7 +23,6 @@
 #include <game/menu/menu.h>
 #include <game/ui/hud.h>
 #include <game/area/area.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>

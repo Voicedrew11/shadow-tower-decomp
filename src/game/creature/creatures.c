@@ -14,8 +14,10 @@
 #include <game/menu/menu.h>
 #include <game/anim/anim.h>
 #include <game/player/player.h>
-#include <game/core/funcs.h>
 #include <game/world/vis.h>
+#include <game/creature/creature.h>
+#include <game/sound/sound.h>
+#include <game/sound/sound_ids.h>
 
 /* Takes `power` damage (times three for a critical hit), doubled by luck or
  * kind 2; on death starts the record's 'P' script, on a heavy hit its '@'

@@ -115,7 +115,6 @@ KF_RETAIL_LAYOUT(StSaveDataLightModesAt0x1CE4, offsetof(StSaveData, area_light_m
 KF_RETAIL_LAYOUT(StSaveDataSize, sizeof(StSaveData) == 0x1d88);
 KF_RETAIL_LAYOUT(StSaveDataPairSize, sizeof(StSaveData[2]) == 0x3b10);
 
-void item_counts_clear(void);
 void save_reset_new_game(void);
 void area_save_snapshot(int area);
 void area_restore_snapshot(int area);

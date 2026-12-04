@@ -12,7 +12,6 @@
 #include <game/core/memory.h>
 #include <game/core/data.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/sound/sound.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>

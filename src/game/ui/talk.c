@@ -21,9 +21,12 @@
 #include <game/menu/menu.h>
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
-#include <game/core/funcs.h>
 #include <game/input/pad.h>
 #include <game/sound/xa.h>
+#include <game/creature/creature.h>
+#include <game/world/world.h>
+#include <game/ui/talk.h>
+#include <game/player/player.h>
 
 /* Nonzero once the stream has run its length (or 3600 ticks). */
 ADDRESS(0x800541f4, 0x84)
