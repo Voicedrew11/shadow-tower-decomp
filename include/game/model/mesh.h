@@ -167,7 +167,7 @@ void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scal
 void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
 void func_80017c5c(u16 index, void *p);
 void world_set_area_geometry(u16 index, void *p);
-u_char *func_80017cb0(u16 offset);
+u_char *mesh_vertex_at(u16 offset);
 void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2);
 void lighting_load_gte(u32 t, int flags);
 void mesh_ft4_tint_a(CVECTOR *rgb);

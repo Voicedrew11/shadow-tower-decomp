@@ -45,6 +45,10 @@ void objects_load(u8 *src);
 void objects_update(void);
 
 /* src/game/object/object_lerp.c */
+void object_noop_0(void);
+void object_noop_1(void);
+void object_noop_2(void);
+void object_noop_3(void);
 void player_point_to_world(int x, int y, int z, int pitch, int yaw, int dy, int dz, VECTOR *out);
 void object_lerp_pose(AreaObject *e, VECTOR *from, VECTOR *to, SVECTOR *rfrom, SVECTOR *rto, int t);
 void object_lerp_position(AreaObject *e, VECTOR *from, VECTOR *to, int t);

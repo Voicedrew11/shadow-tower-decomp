@@ -121,7 +121,7 @@ void world_set_area_geometry(u16 index, void *p)
 }
 
 ADDRESS(0x80017cb0, 0x14)
-u_char *func_80017cb0(u16 offset)
+u_char *mesh_vertex_at(u16 offset)
 {
     return SCRATCHPAD->vertices + offset;
 }

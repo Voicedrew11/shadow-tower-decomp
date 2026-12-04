@@ -1,8 +1,9 @@
 /*
- * ST.EXE: empty hooks and table B entry interpolation helpers (WIP module,
- * 0x80053d38..0x80054000). No ST.EXE code or data references these
- * functions; their callers are outside the image (overlay code is the likely
- * user). Band M's file before 0x80053d38 may continue here.
+ * ST.EXE: four empty functions and table B entry interpolation helpers (WIP
+ * module, 0x80053d38..0x80054000). Nothing calls the empty ones or holds
+ * their address: no jal/j, no pointer word and no hi/lo address pair for
+ * them in any retail image or overlay (ST.EXE, VS.EXE, FDAT_*.BIN).
+ * Band M's file before 0x80053d38 may continue here.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -15,22 +16,22 @@
 #include <game/object/object.h>
 
 ADDRESS(0x80053d38, 0x8)
-void func_80053d38(void)
+void object_noop_0(void)
 {
 }
 
 ADDRESS(0x80053d40, 0x8)
-void func_80053d40(void)
+void object_noop_1(void)
 {
 }
 
 ADDRESS(0x80053d48, 0x8)
-void func_80053d48(void)
+void object_noop_2(void)
 {
 }
 
 ADDRESS(0x80053d50, 0x8)
-void func_80053d50(void)
+void object_noop_3(void)
 {
 }
 
