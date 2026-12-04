@@ -21,7 +21,7 @@
 /*
  * The falling entry's stages (Creature.status byte 0): 1 falls and pushes the
  * viewer away while near, 2 lands (animation 6), 3 walks off (animation
- * 7) until x 247808. Its hit flash (unk34) runs down meanwhile.
+ * 7) until x 247808. Its hurt_timer runs down meanwhile.
  */
 ADDRESS(0x801edbec, 0x320)
 void map_step_falling_creature(Creature *e)
