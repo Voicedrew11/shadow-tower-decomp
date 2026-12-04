@@ -48,7 +48,7 @@ void map_update_events(void)
         e32->fade = -1;
         e32->visibility = 1;
         e32->status.bytes[2] &= 0xf2;
-    } else if (game_progress.event_flags.field.gate == 1 && d5->anim_frame > 0x800) {
+    } else if (game_progress.event_flags.field.gate == 1 && d5->anim_frame > 2048) {
         game_progress.event_flags.field.gate = 2;
     }
     if (fdat_801ef938 == 0 && area_state.loading == 0)
@@ -84,7 +84,7 @@ void map_update_events(void)
 }
 
 /*
- * Sets up the area by the story flags: flag 14 (item 0x12f used) or not,
+ * Sets up the area by the story flags: flag 14 (item 303 used) or not,
  * flag 29 swaps two records' parts, gate stage 3 and up places entry 32,
  * and the scene stage (bits 8-9) poses entries 50/51 and table C item 28.
  */
@@ -113,7 +113,7 @@ void map_restore_progress(void)
         d15->anim = 0;
         d15->anim_frame = 0xfff;
         d15->state = 0xff;
-        c29->position.vx += 0x1ea;
+        c29->position.vx += 490;
     } else {
         fdat_801ef93c = 0;
         e49->status.bytes[3] = 1;
@@ -131,10 +131,10 @@ void map_restore_progress(void)
         vis_records[330].part = part;
     }
     if ((int)(game_progress.event_flags.word >> 10 & 7) >= 3) {
-        e32->rotation.vy = 0x400;
-        e32->home_block = 0x31;
-        e32->home_offset_x = 0x800;
-        e32->home_offset_z = -0x800;
+        e32->rotation.vy = 1024;
+        e32->home_block = 49;
+        e32->home_offset_x = 2048;
+        e32->home_offset_z = -2048;
         e32->home_offset_y = 0;
         e32->spawn_chance = 100;
         e32->region = vis_records[49].region;
@@ -149,8 +149,8 @@ void map_restore_progress(void)
     if (stage == 1) {
         creature_start_script(e50, 1);
         e50->status.bytes[3] = 2;
-        r11->radius = 0x200;
-        r11->height = 0x800;
+        r11->radius = 512;
+        r11->height = 2048;
         e51->state = CREATURE_STATE_GONE;
         fdat_801ef92c = stage;
         c28->state = GROUND_ITEM_HIDDEN;
@@ -160,7 +160,7 @@ void map_restore_progress(void)
         e51->state = CREATURE_STATE_GONE;
         fdat_801ef92c = 2;
         c28->state = GROUND_ITEM_SCRIPTED;
-        c28->position.vz = 0x41b88;
+        c28->position.vz = 269192;
         d16->kind = OBJECT_KIND_GATE;
         d16->anim_frame = 0xfff;
         d16->anim = 0;
@@ -252,7 +252,7 @@ void map_pick_creature_move(void)
 }
 
 /*
- * The current entry's handler: kind 4 runs the item 0x12f scene once,
+ * The current entry's handler: kind 4 runs the item 303 scene once,
  * kind 0 steps the gate stages (story flag bits 10-12), kind 10 the scene
  * stages in fdat_801ef924, kind 11 holds its pose; then the animation
  * steps as creature_step_script does.
@@ -271,14 +271,14 @@ void map_step_creature(void)
 
     if (e->type == 4 && fdat_801ef93c == 1) {
         rot.vx = 0;
-        rot.vy = -0x400;
+        rot.vy = -1024;
         viewer.state = VIEWER_STATE_SCRIPTED;
-        pos.vx = e48->position.vx - 0xa00;
+        pos.vx = e48->position.vx - 2560;
         pos.vz = e48->position.vz;
         player_glide_to_pose(&pos, &rot);
         map_slide_ground_item();
-        rot.vx = 0xc0;
-        rot.vy = -0x500;
+        rot.vx = 192;
+        rot.vy = -1280;
         player_glide_to_pose(&pos, &rot);
         map_open_object();
         map_turn_view_during_script();
@@ -298,29 +298,29 @@ void map_step_creature(void)
             map_walk_creature_off();
             viewer.state = VIEWER_STATE_NORMAL;
             e->spawn_chance = 100;
-            e->rotation.vy = 0x400;
-            e->home_block = 0x31;
-            e->position.vx = 0x40800;
-            e->position.vy = 0x41000;
-            e->position.vz = 0x38800;
+            e->rotation.vy = 1024;
+            e->home_block = 49;
+            e->position.vx = 264192;
+            e->position.vy = 266240;
+            e->position.vz = 231424;
             part = vis_records[49].region;
-            e->home_offset_x = 0x800;
+            e->home_offset_x = 2048;
             e->home_offset_y = 0;
-            e->home_offset_z = -0x800;
+            e->home_offset_z = -2048;
             e->region = part;
             game_progress.event_flags.word = (game_progress.event_flags.word & ~0x1c00) | 0xc00;
             break;
         case 3:
-            if (viewer.block == 0x2f) {
+            if (viewer.block == 47) {
                 creature_force_talk(e, 0, 0);
                 game_progress.event_flags.word = (game_progress.event_flags.word & ~0x1c00) | 0x1000;
-            } else if (viewer.block == 0x16) {
+            } else if (viewer.block == 22) {
                 game_progress.talk_counts[r->talk_id]++;
                 game_progress.event_flags.word = (game_progress.event_flags.word & ~0x1c00) | 0x1400;
             }
             break;
         case 4:
-            if (viewer.block == 0x16)
+            if (viewer.block == 22)
                 game_progress.event_flags.word = (game_progress.event_flags.word & ~0x1c00) | 0x1400;
             break;
         case 5:
@@ -361,7 +361,7 @@ void map_step_creature(void)
         }
         switch (fdat_801ef924) {
         case 0:
-            if (viewer.block == 0xa4) {
+            if (viewer.block == 164) {
                 e50->fade = -1;
                 e50->status.bytes[2] &= 0xf2;
                 creature_force_talk(e, 0, 0);
@@ -379,7 +379,7 @@ void map_step_creature(void)
             }
             break;
         case 3:
-            if ((short)e->anim_frame + e->anim_step >= 0x1000) {
+            if ((short)e->anim_frame + e->anim_step >= 4096) {
                 creature_despawn(e);
                 fdat_801ef924 = 4;
             }
@@ -387,7 +387,7 @@ void map_step_creature(void)
         }
     }
     if (e->type == 11) {
-        if (fdat_801ef924 == 3 && (short)e->anim_frame + e->anim_step >= 0x1000) {
+        if (fdat_801ef924 == 3 && (short)e->anim_frame + e->anim_step >= 4096) {
             e->anim_frame = 0xfff;
             e->anim_step = 0;
         }
@@ -455,7 +455,7 @@ void map_object_take_equipment(void)
     if (d == &vis_table_b.entries[16] && viewer.equipment[EQUIP_SLOT_RIGHT_HAND] < 50 && d->state == 1
         && fdat_801ef92c == 0) {
         pos.vx = d->position.vx;
-        pos.vz = d->position.vz - 0x600;
+        pos.vz = d->position.vz - 1536;
         rot.vx = 0;
         rot.vy = 0;
         viewer.state = VIEWER_STATE_SCRIPTED;
@@ -471,7 +471,7 @@ void map_object_take_equipment(void)
     }
 }
 
-/* Item 0x12f used in front of table A entry 0x30 sets fdat_801ef93c; the
+/* Item 303 used in front of table A entry 48 sets fdat_801ef93c; the
  * result is 1 then, else 2. */
 ADDRESS(0x801ee544, 0xcc)
 void map_use_item_on_creature(short id)
@@ -491,8 +491,8 @@ void map_use_item_on_creature(short id)
     req.velocity.vz = 0;
     req.speed = 0;
     req.heading = 0;
-    if (id == 0x12f) {
-        if (creature_find_in_reach(&req, 1) == 0x30) {
+    if (id == 303) {
+        if (creature_find_in_reach(&req, 1) == 48) {
             fdat_801ef93c = 1;
             game_progress.item_use_result = 1;
         } else {
@@ -528,7 +528,7 @@ void map_take_equipment_raise_object(void)
     for (;;) {
         StAnimFile *file;
 
-        if (c28->position.vz > d16->position.vz - 0x300)
+        if (c28->position.vz > d16->position.vz - 768)
             goto item_placed;
         anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
         if (file != NULL)
@@ -541,14 +541,14 @@ item_placed:
         int v;
         int next;
 
-        object_play_sound(d16, d16->type * 3 + 0xd0);
+        object_play_sound(d16, d16->type * 3 + 208);
         v = d16->anim_frame;
         next = v + step;
         if (v == 0xfff) {
             d16->state = 0xff;
             break;
         }
-        if (next >= 0x1000)
+        if (next >= 4096)
             d16->anim_frame = 0xfff;
         else
             d16->anim_frame = next;
@@ -577,11 +577,11 @@ void map_play_two_creature_scripts(void)
         creature_update_script_sound(e50);
         creature_update_script_sound(e51);
         e50->anim_frame += e50->anim_step;
-        if ((short)e50->anim_frame > 0x800)
+        if ((short)e50->anim_frame > 2048)
             e51->anim_frame += e51->anim_step;
-        if ((short)e51->anim_frame >= 0x1000)
+        if ((short)e51->anim_frame >= 4096)
             e51->anim_frame = 0xfff;
-        if ((short)e50->anim_frame >= 0x1000)
+        if ((short)e50->anim_frame >= 4096)
             e50->anim_frame = 0xfff;
         world_run_frame(NULL, NULL, 0);
     } while ((short)e51->anim_frame != 0xfff);
@@ -634,14 +634,14 @@ void map_start_creature_pair_scene(void)
         creature_start_script(e51, 8);
         creature_start_script(e50, 1);
         fdat_801ef92c = 1;
-        r->radius = 0x200;
-        r->height = 0x800;
+        r->radius = 512;
+        r->height = 2048;
         fdat_801ef928 = 1;
         game_progress.event_flags.word = (game_progress.event_flags.word & ~0x300) | 0x100;
     }
 }
 
-/* Slides table C item 29 by 0x1ea, 24 a frame while its model is loaded. */
+/* Slides table C item 29 by 490, 24 a frame while its model is loaded. */
 ADDRESS(0x801eead8, 0xdc)
 void map_slide_ground_item(void)
 {
@@ -651,7 +651,7 @@ void map_slide_ground_item(void)
     int top;
 
     item->state = GROUND_ITEM_SCRIPTED;
-    top = item->position.vx + 0x1ea;
+    top = item->position.vx + 490;
     item->depth_bias -= 2;
     for (;;) {
         StAnimFile *file;
@@ -681,9 +681,9 @@ void map_open_object(void)
     step = d->params.door.swing_step * 4;
     do {
         if (d->anim_frame == 0)
-            object_play_sound(d, d->type * 3 + 0xd0);
+            object_play_sound(d, d->type * 3 + 208);
         d->anim_frame += step;
-        if (d->anim_frame >= 0x1000)
+        if (d->anim_frame >= 4096)
             d->anim_frame = 0xfff;
         world_run_frame(NULL, NULL, 0);
     } while (d->anim_frame != 0xfff);
@@ -691,7 +691,7 @@ void map_open_object(void)
 }
 
 /* Entry 49 plays animation 0 to its end while the view turns from its
- * pitch and yaw to (0, -0x400). */
+ * pitch and yaw to (0, -1024). */
 ADDRESS(0x801eec74, 0x240)
 void map_turn_view_during_script(void)
 {
@@ -703,19 +703,19 @@ void map_turn_view_during_script(void)
 
     from = viewer.view_rot;
     e = &vis_table_a.entries[49];
-    to.vy = -0x400;
+    to.vy = -1024;
     to.vx = 0;
     if (from.vx > 2048)
         from.vx -= 4096;
     if (from.vy > 2048)
         from.vy -= 4096;
     creature_start_script(e, 0);
-    n = 0x1000 / e->anim_step;
+    n = 4096 / e->anim_step;
     total = n;
     do {
         creature_update_script_sound(e);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
         viewer.view_rot.vx = (from.vx * n + to.vx * (total - n)) / total;
         viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
@@ -729,7 +729,7 @@ void map_turn_view_during_script(void)
 
 /*
  * Entry 49 plays animation 4 and lifts its arm a frame at a time; table C
- * item 10 (11 once 10 is taken) rides on vertex 0x160 until the arm is up.
+ * item 10 (11 once 10 is taken) rides on vertex 352 until the arm is up.
  * Then the view settles and the item drops.
  */
 ADDRESS(0x801eeeb4, 0x1c8)
@@ -749,9 +749,9 @@ void map_hand_over_item(void)
     do {
         creature_update_script_sound(e);
         e->anim_frame += e->anim_step;
-        if ((s16)e->anim_frame >= 0x1000)
+        if ((s16)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
-        anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 0x160, &v);
+        anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 352, &v);
         c->position.vx = e->position.vx - v.vx;
         c->position.vy = e->position.vy + v.vy;
         c->position.vz = e->position.vz - v.vz;
@@ -769,7 +769,7 @@ void map_hand_over_item(void)
 }
 
 /* Entry 32 plays animation 9 (the ground shakes through its middle part
- * and it starts moving near the end), then walks off along x to 0x3f000. */
+ * and it starts moving near the end), then walks off along x to 258048. */
 ADDRESS(0x801ef07c, 0x144)
 void map_walk_creature_off(void)
 {
@@ -779,23 +779,23 @@ void map_walk_creature_off(void)
     do {
         creature_update_script_sound(e);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
-        if (e->anim_frame > 0xa00 && e->anim_frame < 0xdfc)
-            creature_turn_toward(0x400, 0x80);
-        if ((short)e->anim_frame > 0xdfc)
-            e->position.vx += 0x40;
+        if (e->anim_frame > 2560 && e->anim_frame < 3580)
+            creature_turn_toward(1024, 128);
+        if ((short)e->anim_frame > 3580)
+            e->position.vx += 64;
         world_run_frame(NULL, NULL, 0);
     } while ((short)e->anim_frame != 0xfff);
     creature_start_script(e, 1);
     do {
         creature_update_script_sound(e);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame > 0x1000)
+        if ((short)e->anim_frame > 4096)
             e->anim_frame = 0;
-        e->position.vx += 0x40;
+        e->position.vx += 64;
         world_run_frame(NULL, NULL, 0);
-    } while (e->position.vx <= 0x3f000);
+    } while (e->position.vx <= 258048);
 }
 
 /*

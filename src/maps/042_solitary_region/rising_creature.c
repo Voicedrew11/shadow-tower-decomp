@@ -21,7 +21,7 @@ int fdat_801ed970;
 
 /*
  * The current entry's handler: while the scene runs (fdat_801ed970 is 1),
- * table A entry 32 sinks 0x180 a frame down to y 0x40000 and then wakes;
+ * table A entry 32 sinks 384 a frame down to y 262144 and then wakes;
  * then the animation steps as creature_step_script does.
  */
 ADDRESS(0x801ed7b4, 0x11c)
@@ -31,8 +31,8 @@ void map_step_creature(void)
 
     if (fdat_801ed970 == 1 && e == &vis_table_a.entries[32] && e->anim_slot.slot != NULL) {
         e->anim_frame += e->anim_step;
-        if (e->position.vy > 0x3ffff) {
-            e->position.vy -= 0x180;
+        if (e->position.vy > 262143) {
+            e->position.vy -= 384;
             return;
         }
         e->move_mode = 0;
@@ -52,7 +52,7 @@ void map_step_creature(void)
     }
 }
 
-/* The scene: table A entry 32 wakes (animation 2), rises 0xc00 into the
+/* The scene: table A entry 32 wakes (animation 2), rises 3072 into the
  * current area, and flag 1 is set. */
 ADDRESS(0x801ed8d0, 0x9c)
 void map_spawn_rising_creature(void)
@@ -68,6 +68,6 @@ void map_spawn_rising_creature(void)
     e->move_mode = 1;
     e->status.bytes[3] = 1;
     fdat_801ed96c = 0;
-    e->position.vy += 0xc00;
+    e->position.vy += 3072;
     e->zone = vis_table_a.prev_zone;
 }

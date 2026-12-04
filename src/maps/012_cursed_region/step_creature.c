@@ -63,16 +63,16 @@ void map_step_creature(void)
              * cast cse merges the halving into the extension's shift. */
             a = e->anim_frame << 16;
             a >>= 16;
-            if (a < 0x400) {
+            if (a < 1024) {
                 a >>= 1;
                 e->position.vy = e->spawn_y - a;
-            } else if (a < 0x800) {
-                offset = (a - 0x400) * 5 >> 2;
-                offset -= 0x200;
+            } else if (a < 2048) {
+                offset = (a - 1024) * 5 >> 2;
+                offset -= 512;
                 e->position.vy = e->spawn_y + offset;
             } else {
-                offset = (a - 0x800) * 3 >> 3;
-                offset -= 0x300;
+                offset = (a - 2048) * 3 >> 3;
+                offset -= 768;
                 e->position.vy = e->spawn_y - offset;
             }
         } else {

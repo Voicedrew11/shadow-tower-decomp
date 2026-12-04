@@ -43,7 +43,7 @@ void map_step_creature(void)
             e->flags |= 0x2000000;
             r->scripts[7]->command = 0x72;
             r->scripts[9]->command = 0x70;
-            r->scripts[9]->anim_step = -0xc0;
+            r->scripts[9]->anim_step = -192;
             creature_force_talk(e, 0, 0);
             fdat_801ee474 = 2;
         } else {
@@ -57,18 +57,18 @@ void map_step_creature(void)
     }
 }
 
-/* Moves the viewer, every live table A entry and every live effect 0x6000
+/* Moves the viewer, every live table A entry and every live effect 24576
  * along z (`up`) or back. */
 ADDRESS(0x801edd9c, 0x104)
 void map_shift_player_and_creatures(int up)
 {
     Creature *e = vis_table_a.entries;
     StEffect *fx = effects.slots;
-    int dz = 0x6000;
+    int dz = 24576;
     int i;
 
     if (up == 0)
-        dz = -0x6000;
+        dz = -24576;
     viewer.position.vz += dz;
     i = 64;
     while (i--) {
@@ -98,11 +98,11 @@ void map_warp_player(void)
     int slot = e->model_slot + 128;
 
     play_warp_sound();
-    fade_run_frames(2, 0, 0x1000, 0x100);
+    fade_run_frames(2, 0, 4096, 256);
     creatures_bind_previous_zone();
-    viewer.position.vx = 0x45800;
-    viewer.position.vy = 0x3f9c0;
-    viewer.position.vz = 0x40000;
+    viewer.position.vx = 284672;
+    viewer.position.vy = 260544;
+    viewer.position.vz = 262144;
     viewer.view_rot.vy = 0;
     viewer.view_rot.vx = 0;
     viewer.state = VIEWER_STATE_NORMAL;
@@ -111,7 +111,7 @@ void map_warp_player(void)
     viewer.shake_pitch = 0;
     viewer.rotation = viewer.view_rot;
     viewer.state = VIEWER_STATE_SCRIPTED;
-    fade_run_frames(2, 0x1000, 0x1000, 0);
+    fade_run_frames(2, 4096, 4096, 0);
     creatures_update();
     creature_spawn_now(e);
     if (world_state.model_files[slot] == NULL)
@@ -122,7 +122,7 @@ void map_warp_player(void)
     vis_table_a.zone = 0;
     cd_wait_idle();
     play_warp_sound();
-    fade_run_frames(2, 0x1000, 0, -0x100);
+    fade_run_frames(2, 4096, 0, -256);
     pad_clear_input();
     if (game_progress.talk_counts[r->talk_id] == 0) {
         creature_force_talk(e, 0, 0);
@@ -168,7 +168,7 @@ void map_transform_creature(void)
     creature_start_script(e0, 10);
     for (;;) {
         e0->anim_frame += e0->anim_step;
-        if ((short)e0->anim_frame >= 0x1000)
+        if ((short)e0->anim_frame >= 4096)
             goto first_animation_done;
         world_run_frame(NULL, NULL, 0);
     }
@@ -194,15 +194,15 @@ first_animation_done:
     e49->position = e3->position;
     e49->rotation = e3->rotation;
     e49->block = e3->block;
-    r2->scripts[0]->anim_step = 0x90;
+    r2->scripts[0]->anim_step = 144;
     creature_start_script(e49, 0);
     creature_despawn(e48);
     for (;;) {
         e49->anim_frame += e49->anim_step;
         e3->anim_frame += e3->anim_step;
-        if ((short)e49->anim_frame >= 0x1000)
+        if ((short)e49->anim_frame >= 4096)
             e49->anim_frame = 0xfff;
-        if ((short)e3->anim_frame >= 0x1000)
+        if ((short)e3->anim_frame >= 4096)
             break;
         creature_update_script_sound(e49);
         creature_update_script_sound(e3);

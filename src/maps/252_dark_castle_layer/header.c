@@ -28,7 +28,7 @@
 RODATA(0x801eb560, 0x24c)
 
 const FdatHeader fdat_header = {
-    0x1e,
+    30,
     {
         map_hook_none, map_update_events, map_hook_none, map_hook_none,
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
@@ -42,5 +42,5 @@ const FdatHeader fdat_header = {
             map_hook_none, map_hook_none,
         },
     },
-    0x51,
+    81,
 };

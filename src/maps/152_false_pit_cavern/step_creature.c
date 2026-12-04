@@ -18,7 +18,7 @@
 
 /*
  * The current entry's handler: the animation steps as creature_step_script does,
- * except that a script of kind 0x17 flies the entry: it keeps 0x640 under
+ * except that a script of kind 0x17 flies the entry: it keeps 1600 under
  * the viewer and turns, moves and climbs by its arguments scaled by the
  * animation speed.
  */
@@ -42,13 +42,13 @@ void map_step_creature(void)
     speed = abs(e->anim_step);
     switch (e->command) {
     case 0x17:
-        e->unk48.fly_height = viewer.position.vy - 0x640;
+        e->unk48.fly_height = viewer.position.vy - 1600;
         break;
     }
     if (e->command == 0x17) {
         e->anim = s->anim;
         creature_turn_toward(e->target_heading, s->arg.s[1] * speed >> 12);
-        creature_set_velocity(e->rotation.vy + s->arg.u[2] - 0x400, s->arg.s[0] * speed >> 12);
+        creature_set_velocity(e->rotation.vy + s->arg.u[2] - 1024, s->arg.s[0] * speed >> 12);
         creature_steer_height(viewer.position.vy + s->arg.s[4], s->arg.s[3] * speed >> 12);
         e->script_state = 0xf0;
     } else {

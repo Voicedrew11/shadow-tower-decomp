@@ -46,8 +46,8 @@ void map_restore_progress(void)
 
 /*
  * Runs the area: once record 0's stream counter reaches 2, entry 48 takes
- * item 0x127 and leaves; a hit does the same. Record 4's counter is held at
- * 1 or more. Item 0x12b used on entry 0x31 (map_use_item_on_creature) sends entry 49
+ * item 295 and leaves; a hit does the same. Record 4's counter is held at
+ * 1 or more. Item 299 used on entry 49 (map_use_item_on_creature) sends entry 49
  * away, links table B entries 39..42 and sets flag 19.
  */
 ADDRESS(0x801ed554, 0x164)
@@ -64,7 +64,7 @@ void map_update_events(void)
     AreaObject *d42 = &vis_table_b.entries[42];
 
     if (state != 0xff && game_progress.talk_counts[r0->talk_id] == 2) {
-        creature_drop_item(e48, 0x127);
+        creature_drop_item(e48, 295);
         creature_fade_out_despawn(e48);
         fdat_801eda78 = 0xff;
     }
@@ -86,7 +86,7 @@ void map_update_events(void)
     }
 }
 
-/* Item 0x12b used in front of table A entry 0x31 sets fdat_801eda7c; the
+/* Item 299 used in front of table A entry 49 sets fdat_801eda7c; the
  * result is 1 then, else 2. */
 ADDRESS(0x801ed6b8, 0xcc)
 void map_use_item_on_creature(short id)
@@ -106,8 +106,8 @@ void map_use_item_on_creature(short id)
     req.velocity.vz = 0;
     req.speed = 0;
     req.heading = 0;
-    if (id == 0x12b) {
-        if (creature_find_in_reach(&req, 1) == 0x31) {
+    if (id == 299) {
+        if (creature_find_in_reach(&req, 1) == 49) {
             fdat_801eda7c = 1;
             game_progress.item_use_result = 1;
         } else {

@@ -33,11 +33,11 @@ void map_restore_progress(void)
         fdat_801ed938 = 0;
 }
 
-/* Plays the scene once the viewer stands on record 0x35. */
+/* Plays the scene once the viewer stands on record 53. */
 ADDRESS(0x801ed4e4, 0x54)
 void map_update_events(void)
 {
-    if (fdat_801ed938 == 1 && viewer.block == 0x35) {
+    if (fdat_801ed938 == 1 && viewer.block == 53) {
         map_spawn_creature_group();
         fdat_801ed938 = 2;
     }

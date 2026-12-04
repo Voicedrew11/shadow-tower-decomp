@@ -15,7 +15,7 @@
 #include <game/world/world.h>
 #include <maps/fdat_152.h>
 
-/* Slides table C item 11 by 0x1e0 along x, 24 a frame while its model is
+/* Slides table C item 11 by 480 along x, 24 a frame while its model is
  * loaded. */
 ADDRESS(0x801eda8c, 0xf8)
 void map_slide_ground_item(void)
@@ -27,7 +27,7 @@ void map_slide_ground_item(void)
 
     item->state = GROUND_ITEM_SCRIPTED;
     kind = &vis_table_c.types[item->item];
-    end = item->position.vx + 0x1e0;
+    end = item->position.vx + 480;
     item->depth_bias -= 2;
     for (;;) {
         StAnimFile *file;

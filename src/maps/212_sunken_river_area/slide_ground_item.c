@@ -23,7 +23,7 @@
 #include <game/world/world.h>
 #include <maps/fdat_212.h>
 
-/* Slides table C item 28 (`which` 0) or 29 0x200 along z (horizontal),
+/* Slides table C item 28 (`which` 0) or 29 512 along z (horizontal),
  * 24 a frame while its model is loaded. */
 ADDRESS(0x801edbd0, 0x104)
 void map_slide_ground_item(int which)
@@ -39,7 +39,7 @@ void map_slide_ground_item(int which)
         item = &vis_table_c.entries[29];
     item->state = GROUND_ITEM_SCRIPTED;
     kind = &vis_table_c.types[item->item];
-    end = item->position.vz + 0x200;
+    end = item->position.vz + 512;
     item->depth_bias -= 12;
     for (;;) {
         StAnimFile *file;

@@ -36,7 +36,7 @@ void map_restore_progress(void)
 }
 
 /* While pending: ends the scene once entry 48 is beaten, and turns it into
- * item 0x116 once record 0's stream counter reaches 1. */
+ * item 278 once record 0's stream counter reaches 1. */
 ADDRESS(0x801ed4f8, 0x90)
 void map_update_events(void)
 {
@@ -47,7 +47,7 @@ void map_update_events(void)
         if (e->hp == 0)
             fdat_801ed87c = 0xff;
         if (game_progress.talk_counts[r->talk_id] == 1) {
-            creature_drop_item(e, 0x116);
+            creature_drop_item(e, 278);
             creature_fade_out_despawn(e);
             fdat_801ed87c = 0xff;
         }

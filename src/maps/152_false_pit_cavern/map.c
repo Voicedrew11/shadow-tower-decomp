@@ -40,7 +40,7 @@ void map_restore_progress(void)
         item->state = GROUND_ITEM_SCRIPTED;
         d[0].visibility = d[1].visibility = d[2].visibility = d[3].visibility = d[4].visibility = 0;
         fdat_801edb84 = 2;
-        item->position.vx += 0x1e0;
+        item->position.vx += 480;
     }
 }
 
@@ -73,7 +73,7 @@ void map_object_hook_none(void)
 {
 }
 
-/* Item 0x130 used in front of table B entry 4 sets fdat_801edb84; the
+/* Item 304 used in front of table B entry 4 sets fdat_801edb84; the
  * result is 1 then, else 2. */
 ADDRESS(0x801ed5e8, 0xc8)
 void map_use_item_on_object(short id)
@@ -93,7 +93,7 @@ void map_use_item_on_object(short id)
     req.velocity.vz = 0;
     req.speed = 0;
     req.heading = 0;
-    if (id == 0x130) {
+    if (id == 304) {
         if (object_find_in_reach(&req) == 4) {
             fdat_801edb84 = 1;
             game_progress.item_use_result = 1;

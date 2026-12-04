@@ -20,7 +20,7 @@
 #include <game/player/player.h>
 #include <maps/fdat_182.h>
 
-/* 1 or 2: the gate the event 0x131 opened (map_use_item_request_warp); 0 none. */
+/* 1 or 2: the gate the event 305 opened (map_use_item_request_warp); 0 none. */
 DATA(0x801edc50, 0x4, ".bss")
 int fdat_801edc50;
 
@@ -68,11 +68,11 @@ void map_update_events(void)
     }
 }
 
-/* Event 0x131 opens a gate: 2 when the viewer stands in area 3, else 1. */
+/* Event 305 opens a gate: 2 when the viewer stands in area 3, else 1. */
 ADDRESS(0x801ed604, 0x58)
 void map_use_item_request_warp(short id)
 {
-    if (id == 0x131 && fdat_801edc50 == 0) {
+    if (id == 305 && fdat_801edc50 == 0) {
         if (viewer.block_record->zone == 3)
             fdat_801edc50 = 2;
         else

@@ -21,7 +21,7 @@
 /*
  * The falling entry's stages (Creature.status byte 0): 1 falls and pushes the
  * viewer away while near, 2 lands (animation 6), 3 walks off (animation
- * 7) until x 0x3c800. Its hit flash (unk34) runs down meanwhile.
+ * 7) until x 247808. Its hit flash (unk34) runs down meanwhile.
  */
 ADDRESS(0x801edbec, 0x320)
 void map_step_falling_creature(Creature *e)
@@ -33,38 +33,38 @@ void map_step_falling_creature(Creature *e)
     e->anim_frame += e->anim_step;
     switch (e->status.bytes[0]) {
     case 1:
-        if (e->height_above_floor == 0 && (short)e->anim_frame > 0x800) {
+        if (e->height_above_floor == 0 && (short)e->anim_frame > 2048) {
             e->anim = 6;
             e->anim_frame = 0;
-            e->anim_step = 0x100;
+            e->anim_step = 256;
             e->status.bytes[0] = 2;
             break;
         }
-        if ((short)e->anim_frame < 0x400) {
+        if ((short)e->anim_frame < 1024) {
             e->anim_frame += e->anim_step;
         } else {
-            if ((short)e->anim_frame < 0x680)
+            if ((short)e->anim_frame < 1664)
                 e->vertical_speed -= r->gravity;
             e->anim_frame += e->anim_step;
-            if ((short)e->anim_frame >= 0x1000)
+            if ((short)e->anim_frame >= 4096)
                 e->anim_frame = 0xfff;
-            creature_set_velocity(0xc00, 0x80);
+            creature_set_velocity(3072, 128);
         }
         pos.vx = e->position.vx + e->velocity.vx;
         pos.vz = e->position.vz + e->velocity.vz;
         d = e->player_dist_xz;
-        if (d < e->radius + 0x420) {
-            d -= 0x420;
+        if (d < e->radius + 1056) {
+            d -= 1056;
             d = e->radius - d;
-            viewer.position.vx += d * rcos((short)e->player_heading - 0x400) >> 12;
-            viewer.position.vz += d * rsin((short)e->player_heading - 0x400) >> 12;
+            viewer.position.vx += d * rcos((short)e->player_heading - 1024) >> 12;
+            viewer.position.vz += d * rsin((short)e->player_heading - 1024) >> 12;
         }
         break;
     case 2:
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000) {
+        if ((short)e->anim_frame >= 4096) {
             e->anim = 7;
-            e->anim_step = 0xa0;
+            e->anim_step = 160;
             e->status.bytes[0] = 3;
             e->move_mode = 1;
             e->anim_frame = 0;
@@ -72,17 +72,17 @@ void map_step_falling_creature(Creature *e)
         }
         break;
     case 3: {
-        int target_x = 0x3c800;
-        int target_z = 0x47000;
+        int target_x = 247808;
+        int target_z = 290816;
 
         if (e->position.vx < target_x) {
             creature_despawn(e);
             break;
         }
-        creature_turn_toward(ratan2(e->position.vz - target_z, e->position.vx - target_x) + 0xc00, 0x20);
-        creature_set_velocity(e->rotation.vy - 0x400, 0x40);
+        creature_turn_toward(ratan2(e->position.vz - target_z, e->position.vx - target_x) + 3072, 32);
+        creature_set_velocity(e->rotation.vy - 1024, 64);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             e->anim_frame = 0;
         break;
     }

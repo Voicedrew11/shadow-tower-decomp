@@ -79,7 +79,7 @@ void map_restore_progress(void)
         e49->spawn_chance = 100;
         break;
     case 1:
-        e50->home_facing = (e50->home_facing + 0x800) & 0xfff;
+        e50->home_facing = (e50->home_facing + 2048) & 0xfff;
     case 4:
         e50->spawn_chance = 0;
         e49->spawn_chance = 0;
@@ -92,7 +92,7 @@ void map_restore_progress(void)
 /*
  * Runs the area: table B entries 4 then 3 open the exit scene
  * (map_wind_down_texanims, flag 17), which ends once the viewer leaves area 3; the
- * viewer standing on records 0x126, 0xa0, 0x124 and 0x146 steps the gate
+ * viewer standing on records 294, 160, 292 and 326 steps the gate
  * scene through entries 50, 48, 50 and 49; and the texture animation
  * starts or its pages are moved.
  */
@@ -121,22 +121,22 @@ void map_update_events(void)
         creature_despawn(e48);
         e33->spawn_chance = 100;
     }
-    if (fdat_801ee0b8 == 0 && viewer.block == 0x126) {
+    if (fdat_801ee0b8 == 0 && viewer.block == 294) {
         creature_force_talk(e50, 0, 0);
         creature_start_script(e50, 0);
         creature_fade_out_despawn(e50);
         e50->state = CREATURE_STATE_WAITING;
         e50->spawn_chance = 0;
         fdat_801ee0b8 = 1;
-        e50->home_facing = (e50->home_facing + 0x800) & 0xfff;
+        e50->home_facing = (e50->home_facing + 2048) & 0xfff;
     }
-    if (fdat_801ee0b8 == 1 && viewer.block == 0xa0) {
+    if (fdat_801ee0b8 == 1 && viewer.block == 160) {
         creature_force_talk(e48, 0, 0);
         fdat_801ee0b8 = 2;
         e50->spawn_chance = 100;
         e48->flags &= ~0x2000000;
     }
-    if (fdat_801ee0b8 == 2 && viewer.block == 0x124) {
+    if (fdat_801ee0b8 == 2 && viewer.block == 292) {
         creature_force_talk(e50, 0, 0);
         creature_start_script(e50, 0);
         creature_fade_out_despawn(e50);
@@ -144,7 +144,7 @@ void map_update_events(void)
         e49->spawn_chance = 100;
         e50->flags &= ~0x2000000;
     }
-    if (fdat_801ee0b8 == 3 && viewer.block == 0x146) {
+    if (fdat_801ee0b8 == 3 && viewer.block == 326) {
         creature_force_talk(e49, 0, 0);
         creature_start_script(e49, 0);
         play_unlock_sound();
@@ -158,7 +158,7 @@ void map_update_events(void)
         RECT b = {512, 483, 16, 1};
 
         texanim_start(&a, 0, 4, 2, 24);
-        texanim_start(&b, 2, 1, 0x31, 24);
+        texanim_start(&b, 2, 1, 49, 24);
         fdat_801ee0bc = 0;
     } else if (fdat_801ee0bc == 2 && area_state.loading == 0) {
         map_move_texture_pages();
@@ -166,7 +166,7 @@ void map_update_events(void)
     }
 }
 
-/* Using item 0x10e opens the armed gate: table A entry 50 dies, 49 wakes, and
+/* Using item 270 opens the armed gate: table A entry 50 dies, 49 wakes, and
  * record stream counter 13 advances. */
 ADDRESS(0x801edaa4, 0x6c)
 void map_use_item_advance_scene(short id)

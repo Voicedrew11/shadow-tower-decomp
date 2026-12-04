@@ -53,7 +53,7 @@ void map_restore_progress(void)
         fdat_801edb00 = 0;
 }
 
-/* Runs the area: the viewer reaching z 0x3a800 wakes entry 32 (or sends
+/* Runs the area: the viewer reaching z 239616 wakes entry 32 (or sends
  * it, with entries 0 and 32 out of range); beaten, it changes the lighting
  * of four areas (flag 24) and leaves. */
 ADDRESS(0x801ed588, 0x1c4)
@@ -63,7 +63,7 @@ void map_update_events(void)
     Creature *e32 = &vis_table_a.entries[32];
     CreatureType *r1 = &vis_table_a.types[1];
 
-    if (fdat_801edb00 == 0 && viewer.position.vz < 0x3a800) {
+    if (fdat_801edb00 == 0 && viewer.position.vz < 239616) {
         if (fdat_801edafc == 0) {
             game_progress.talk_counts[r1->talk_id] = 0;
             creature_force_talk(e32, 1, 0);

@@ -21,14 +21,14 @@
 DATA(0x801ed96c, 0x4, ".bss")
 int fdat_801ed96c;
 
-/* Plays the scene once door 19 of table B is raised past 0xa00, unless
+/* Plays the scene once door 19 of table B is raised past 2560, unless
  * flag 1 is set. */
 ADDRESS(0x801ed4a0, 0x60)
 void map_update_events(void)
 {
     AreaObject *door = &vis_table_b.entries[19];
 
-    if (!game_progress.event_flags.bit.f1 && door->anim_frame > 0xa00 && fdat_801ed96c == -1)
+    if (!game_progress.event_flags.bit.f1 && door->anim_frame > 2560 && fdat_801ed96c == -1)
         map_spawn_rising_creature();
 }
 

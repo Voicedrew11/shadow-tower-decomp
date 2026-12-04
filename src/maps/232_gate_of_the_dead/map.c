@@ -57,7 +57,7 @@ void map_restore_progress(void)
 /*
  * Runs the area: once the fade is done table A entry 32 wakes; the
  * viewer's status 0x188 is held at 30 meanwhile; the viewer passing (x
- * 0x4c000, z 0x55000) while record 12's counter is 1 sends it; beaten, it
+ * 311296, z 348160) while record 12's counter is 1 sends it; beaten, it
  * leaves (flag 28).
  */
 ADDRESS(0x801ed59c, 0x23c)
@@ -81,7 +81,7 @@ void map_update_events(void)
         viewer.magic_gauge = 0;
     }
     n = game_progress.talk_counts[r->talk_id];
-    if (n == 1 && viewer.position.vx > 0x4c000 && viewer.position.vz > 0x55000) {
+    if (n == 1 && viewer.position.vx > 311296 && viewer.position.vz > 348160) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         creature_force_talk(e, 0, 0);
         e->hit = n;

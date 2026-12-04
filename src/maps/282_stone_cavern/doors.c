@@ -35,17 +35,17 @@ void map_step_creature(void)
     Creature *a49 = &vis_table_a.entries[49];
 
     if (e == a48) {
-        if (viewer.block == 0x55 || viewer.block == 0x29) {
-            map_talk_then_open_door(0x55);
+        if (viewer.block == 85 || viewer.block == 41) {
+            map_talk_then_open_door(85);
             creature_despawn(e);
             return;
         }
-        if (viewer.block == 0x3b)
-            e->rotation.vy = 0x800;
-        else if (viewer.block == 0x13d)
+        if (viewer.block == 59)
+            e->rotation.vy = 2048;
+        else if (viewer.block == 317)
             e->rotation.vy = 0;
     }
-    if (e == a50 && viewer.block == 0x65) {
+    if (e == a50 && viewer.block == 101) {
         map_open_door_then_play_script();
         creature_despawn(e);
         creature_despawn(a48);
@@ -60,8 +60,8 @@ void map_step_creature(void)
         if (game_progress.talk_counts[r->talk_id] == 4)
             e->flags &= ~0x2000000;
     }
-    if (e == a49 && viewer.block == 0x61) {
-        map_talk_then_open_door(0x61);
+    if (e == a49 && viewer.block == 97) {
+        map_talk_then_open_door(97);
         creature_despawn(e);
         return;
     }
@@ -111,14 +111,14 @@ void map_open_object_drop_item(void)
     player_glide_to_pose(&pos, &rot);
     step = 28;
     do {
-        if (door->anim_frame < 0xf00 && door->anim_frame + step >= 0xf00)
+        if (door->anim_frame < 3840 && door->anim_frame + step >= 3840)
             object_play_sound(door, door->type * 3 + 208);
         door->anim_frame += step;
-        if (door->anim_frame >= 0x1000)
+        if (door->anim_frame >= 4096)
             door->anim_frame = 0xfff;
-        if (door->anim_frame > 0x400 && item->state == GROUND_ITEM_HIDDEN)
+        if (door->anim_frame > 1024 && item->state == GROUND_ITEM_HIDDEN)
             item->state = GROUND_ITEM_RESTING;
-        if (door->anim_frame > 0xf00 && item->state == GROUND_ITEM_RESTING)
+        if (door->anim_frame > 3840 && item->state == GROUND_ITEM_RESTING)
             item->state = GROUND_ITEM_FALLING;
         ground_items_update();
         world_run_frame(NULL, NULL, 0);
@@ -128,7 +128,7 @@ void map_open_object_drop_item(void)
 }
 
 /*
- * The door scene of table A entry 48 (`id` 0x55, door 2) or 49 (door 1):
+ * The door scene of table A entry 48 (`id` 85, door 2) or 49 (door 1):
  * plays the entry's opening script, then raises the door and swaps its
  * records.
  */
@@ -142,7 +142,7 @@ void map_talk_then_open_door(int id)
     u16 n;
     u8 t;
 
-    if (id == 0x55) {
+    if (id == 85) {
         e = &vis_table_a.entries[48];
         door = &vis_table_b.entries[2];
     } else {
@@ -150,7 +150,7 @@ void map_talk_then_open_door(int id)
         door = &vis_table_b.entries[1];
     }
     r = &vis_table_a.types[e->type];
-    if (id == 0x55)
+    if (id == 85)
         game_progress.talk_counts[r->talk_id] = 0;
     else
         game_progress.talk_counts[r->talk_id] = 1;
@@ -166,9 +166,9 @@ void map_talk_then_open_door(int id)
     creature_start_script(e, 3);
     do {
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
-        if ((short)e->anim_frame + e->anim_step >= 0x800 && (short)e->anim_frame < 0x800) {
+        if ((short)e->anim_frame + e->anim_step >= 2048 && (short)e->anim_frame < 2048) {
             viewer.timers.halves[4][0] = 0;
             viewer.timers.halves[4][1] = 6000;
             viewer.status_flags |= STATUS_CURSED;
@@ -179,7 +179,7 @@ void map_talk_then_open_door(int id)
         if (door->anim_frame < 1 && door->anim_frame + step >= 1)
             object_play_sound(door, door->type * 3 + 208);
         door->anim_frame += step;
-        if (door->anim_frame + step >= 0x1000)
+        if (door->anim_frame + step >= 4096)
             break;
         world_run_frame(NULL, NULL, 0);
     }
@@ -227,7 +227,7 @@ void map_open_door_then_play_script(void)
     raising_step = step;
     for (;;) {
         door->anim_frame += step;
-        if (door->anim_frame + raising_step >= 0x1000)
+        if (door->anim_frame + raising_step >= 4096)
             goto gate_raised;
         world_run_frame(NULL, NULL, 0);
     }
@@ -238,7 +238,7 @@ gate_raised:
     creature_start_script(e, 8);
     do {
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
         world_run_frame(NULL, NULL, 0);
     } while ((short)e->anim_frame != 0xfff);

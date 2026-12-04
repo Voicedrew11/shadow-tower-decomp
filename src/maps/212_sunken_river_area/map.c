@@ -21,17 +21,17 @@
 #include <game/model/model_load.h>
 #include <maps/fdat_212.h>
 
-/* Set once key item 0x114 unlocks table B entry 46 (0x2e), which carries
+/* Set once key item 276 unlocks table B entry 46, which carries
  * table C item 28. */
 DATA(0x801edcd4, 0x4, ".bss")
 static int fdat_801edcd4;
 
-/* Set once key item 0x114 unlocks table B entry 2, which carries table C
+/* Set once key item 276 unlocks table B entry 2, which carries table C
  * item 29. */
 DATA(0x801edcd8, 0x4, ".bss")
 static int fdat_801edcd8;
 
-/* The bridge (table B kind 0x97): 1 rising, 2 risen, 0xff down. */
+/* The bridge (table B kind 151): 1 rising, 2 risen, 0xff down. */
 DATA(0x801edcdc, 0x4, ".bss")
 static int fdat_801edcdc;
 
@@ -40,7 +40,7 @@ DATA(0x801edce0, 0x4, ".bss")
 static int fdat_801edce0;
 
 /* Sets up the area by the second flag word's bits 8 and 9: table C items
- * 28/29, the scene words and the bridge pieces (table B kind 0x97). */
+ * 28/29, the scene words and the bridge pieces (table B kind 151). */
 ADDRESS(0x801ed4a0, 0xf4)
 void map_restore_progress(void)
 {
@@ -58,7 +58,7 @@ void map_restore_progress(void)
         b = vis_table_b.entries;
         fdat_801edcd8 = 0xff;
         for (i = 239; i != -1; i--) {
-            if (b->type == 0x97)
+            if (b->type == 151)
                 b->visibility = 2;
             b++;
         }
@@ -73,8 +73,8 @@ void map_restore_progress(void)
 
 /*
  * Runs the area: unlocking table B entries 46 and 2 starts them (each
- * carrying its table C item on node 0, vertex 0x23); once entry 2 and then
- * entry 3 are done the bridge rises 0x18 a frame for 0x97 frames.
+ * carrying its table C item on node 0, vertex 35); once entry 2 and then
+ * entry 3 are done the bridge rises 24 a frame for 151 frames.
  */
 ADDRESS(0x801ed594, 0x2fc)
 void map_update_events(void)
@@ -96,10 +96,10 @@ void map_update_events(void)
         d46->anim = 0;
         game_progress.event_flags2.word |= 0x100;
     } else if (fdat_801edcd4 == 2) {
-        anim_set_node_vertex(d46->anim_slot.set, object_model_slot(d46->type), 0, 0x23, &v1);
+        anim_set_node_vertex(d46->anim_slot.set, object_model_slot(d46->type), 0, 35, &v1);
         c28->position.vx = d46->position.vx + v1.vx;
         c28->position.vy = d46->position.vy + v1.vy;
-        c28->position.vz = d46->position.vz + v1.vz - 0x12;
+        c28->position.vz = d46->position.vz + v1.vz - 18;
         if (d46->state == 0xff)
             fdat_801edcd4 = 0xff;
     }
@@ -110,10 +110,10 @@ void map_update_events(void)
         d2->anim = 0;
         game_progress.event_flags2.word |= 0x200;
     } else if (fdat_801edcd8 == 2) {
-        anim_set_node_vertex(d2->anim_slot.set, object_model_slot(d2->type), 0, 0x23, &v2);
+        anim_set_node_vertex(d2->anim_slot.set, object_model_slot(d2->type), 0, 35, &v2);
         c29->position.vx = d2->position.vx + v2.vx;
         c29->position.vy = d2->position.vy + v2.vy;
-        c29->position.vz = d2->position.vz + v2.vz - 0x12;
+        c29->position.vz = d2->position.vz + v2.vz - 18;
         if (d2->state == 0xff)
             fdat_801edcd8 = 0xfe;
     } else if (fdat_801edcd8 == 0xfe && d3->state == 0xff) {
@@ -124,16 +124,16 @@ void map_update_events(void)
     if (fdat_801edcdc == 1) {
         AreaObject *rising_bridge = vis_table_b.entries;
         for (i = 239; i != -1; i--) {
-            if (rising_bridge->type == 0x97)
-                rising_bridge->position.vy += 0x18;
+            if (rising_bridge->type == 151)
+                rising_bridge->position.vy += 24;
             rising_bridge++;
         }
-        if (++fdat_801edce0 >= 0x97)
+        if (++fdat_801edce0 >= 151)
             fdat_801edcdc = 2;
     } else if (fdat_801edcdc == 2) {
         b = vis_table_b.entries;
         for (i = 239; i != -1; i--) {
-            if (b->type == 0x97)
+            if (b->type == 151)
                 b->visibility = 2;
             b++;
         }
@@ -142,7 +142,7 @@ void map_update_events(void)
     }
 }
 
-/* Records which of table B entries 46 (0x2e) and 2 key item 0x114
+/* Records which of table B entries 46 and 2 key item 276
  * unlocked: item_use passes 0x4000 | the object's index. */
 ADDRESS(0x801ed890, 0x4c)
 void map_use_key_on_object(int event)
@@ -150,7 +150,7 @@ void map_use_key_on_object(int event)
     short id = event & ~0x4000;
 
     if (event & 0x4000) {
-        if (id == 0x2e)
+        if (id == 46)
             fdat_801edcd4 = 1;
         else if (id == 2)
             fdat_801edcd8 = 1;

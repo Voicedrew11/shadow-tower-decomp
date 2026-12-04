@@ -38,7 +38,7 @@ DATA(0x801ed988, 0x4, ".bss")
 static int fdat_801ed988;
 
 const FdatHeader fdat_header = {
-    0x32,
+    50,
     {
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
         map_hook_none, map_enter_shop, map_hook_none, map_hook_none,
@@ -52,5 +52,5 @@ const FdatHeader fdat_header = {
             map_hook_none, map_hook_none,
         },
     },
-    0x65,
+    101,
 };

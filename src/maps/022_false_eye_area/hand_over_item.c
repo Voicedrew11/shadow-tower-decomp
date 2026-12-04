@@ -22,7 +22,7 @@
 
 /*
  * Entry 48 plays animation 6 and turns its arm up a frame at a time; table
- * C item 5 (6 once 5 is taken) rides on vertex 0x15a until the arm is up.
+ * C item 5 (6 once 5 is taken) rides on vertex 346 until the arm is up.
  * Then the view settles, the entry leaves, the item drops and flag 25 is
  * set.
  */
@@ -42,9 +42,9 @@ void map_hand_over_item(void)
         c = c6;
     do {
         e->anim_frame += e->anim_step;
-        if ((s16)e->anim_frame >= 0x1000)
+        if ((s16)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
-        anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 0x15a, &v);
+        anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 346, &v);
         c->position.vx = e->position.vx - v.vz;
         c->position.vy = e->position.vy + v.vy;
         c->position.vz = e->position.vz + v.vx;

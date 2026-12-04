@@ -100,7 +100,7 @@ void creature_emit_script_sound(Creature *e)
 
     e->sound_id = e->model_slot * 10 + 48 + sound;
     if (e->flags & 0x800000)
-        e->voice = sound_play_at_range(e->model_slot * 10 + 48 + sound, &e->position, 127, 0x6000, 0x7800,
+        e->voice = sound_play_at_range(e->model_slot * 10 + 48 + sound, &e->position, 127, 24576, 30720,
                                  creature_random_note(e));
     else
         e->voice = sound_play_at(e->model_slot * 10 + 48 + sound, &e->position, 127, creature_random_note(e));

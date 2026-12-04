@@ -51,7 +51,7 @@ void map_update_events(void)
             creature_start_script(e4, 5);
             creature_roll_drops(e4);
             creature_award_kill_bonuses(e4);
-            e4->hurt_timer = 0x1000;
+            e4->hurt_timer = 4096;
             viewer.creatures_killed++;
         }
         if (e5->state == CREATURE_STATE_ACTIVE) {
@@ -61,7 +61,7 @@ void map_update_events(void)
             creature_start_script(e5, 5);
             creature_roll_drops(e5);
             creature_award_kill_bonuses(e5);
-            e5->hurt_timer = 0x1000;
+            e5->hurt_timer = 4096;
             viewer.creatures_killed++;
         }
     }

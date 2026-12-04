@@ -91,7 +91,7 @@ void map_restore_progress(void)
     } else {
         c28->state = GROUND_ITEM_SCRIPTED;
         fdat_801ee380 = 0xff;
-        c28->position.vx -= 0x200;
+        c28->position.vx -= 512;
         c28->depth_bias -= 1;
     }
     if (!(game_progress.event_flags2.word >> 11 & 1)) {
@@ -102,7 +102,7 @@ void map_restore_progress(void)
     } else {
         c29->state = GROUND_ITEM_SCRIPTED;
         fdat_801ee384 = 0xff;
-        c29->position.vx += 0x200;
+        c29->position.vx += 512;
         c29->depth_bias -= 1;
     }
 }
@@ -110,8 +110,8 @@ void map_restore_progress(void)
 /*
  * Runs the area: entry 48 wakes when hit or once record 1's counter is 2
  * (map_hand_over_item's scene) and changes its scripts after its flash; entry
- * 50 leaves; the viewer on records 0x9c, 0xe9, 0xa0, 0xa2 or 0xa4 sends
- * entry 33 until entry 49 is beaten; item 0x129's two scenes run.
+ * 50 leaves; the viewer on records 156, 233, 160, 162 or 164 sends
+ * entry 33 until entry 49 is beaten; item 297's two scenes run.
  */
 ADDRESS(0x801ed740, 0x3cc)
 void map_update_events(void)
@@ -161,8 +161,8 @@ void map_update_events(void)
         fdat_801ee374 = 0xff;
     }
     if (fdat_801ee378 == 0) {
-        if (viewer.block == 0x9c || viewer.block == 0xe9 || viewer.block == 0xa0
-            || viewer.block == 0xa2 || viewer.block == 0xa4) {
+        if (viewer.block == 156 || viewer.block == 233 || viewer.block == 160
+            || viewer.block == 162 || viewer.block == 164) {
             viewer.state = VIEWER_STATE_SCRIPTED;
             creature_force_talk(e33, 0, 0);
             e33->hit = 1;
@@ -197,7 +197,7 @@ void map_update_events(void)
     }
 }
 
-/* Item 0x129 used in front of table B entry 0x16 or 0x17 starts its
+/* Item 297 used in front of table B entry 22 or 23 starts its
  * scene; the result is 1 then, else 2. */
 ADDRESS(0x801edb0c, 0x10c)
 void map_use_item_on_object(short id)
@@ -206,7 +206,7 @@ void map_use_item_on_object(short id)
     CollisionRequest req;
     int n;
 
-    if (id == 0x129) {
+    if (id == 297) {
         p.vx = viewer.position.vx;
         p.vy = viewer.position.vy + 1600;
         p.vz = viewer.position.vz;
@@ -220,10 +220,10 @@ void map_use_item_on_object(short id)
         req.height = 1600;
         req.heading = 0;
         n = object_find_usable(0, (CollisionState *)&req);
-        if (fdat_801ee380 == 0 && n == 0x16) {
+        if (fdat_801ee380 == 0 && n == 22) {
             fdat_801ee380 = 1;
             game_progress.item_use_result = 1;
-        } else if (fdat_801ee384 == 0 && n == 0x17) {
+        } else if (fdat_801ee384 == 0 && n == 23) {
             fdat_801ee384 = 1;
             game_progress.item_use_result = 1;
         } else {
@@ -323,7 +323,7 @@ void map_step_creature(void)
 
 /*
  * Entry 48 plays animation 15 and lifts its arm a frame at a time; table C
- * item 5 rides on vertex 0x160 until the arm is up. Then the view settles
+ * item 5 rides on vertex 352 until the arm is up. Then the view settles
  * and the item drops.
  */
 ADDRESS(0x801edfb4, 0x18c)
@@ -337,9 +337,9 @@ void map_hand_over_item(void)
     creature_start_script(e, 15);
     do {
         e->anim_frame += e->anim_step;
-        if ((s16)e->anim_frame >= 0x1000)
+        if ((s16)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
-        anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 0x160, &v);
+        anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 352, &v);
         c->position.vx = e->position.vx - v.vz;
         c->position.vy = e->position.vy + v.vy;
         c->position.vz = e->position.vz + v.vx;
@@ -356,7 +356,7 @@ void map_hand_over_item(void)
     ground_item_pick_up(c, 1);
 }
 
-/* Slides table C item 28 (`which` 0, by -0x200) or 29 (by 0x200) along x,
+/* Slides table C item 28 (`which` 0, by -512) or 29 (by 512) along x,
  * 24 a frame while its model is loaded. */
 ADDRESS(0x801ee140, 0x138)
 void map_slide_ground_item(int which)
@@ -369,11 +369,11 @@ void map_slide_ground_item(int which)
     if (which == 0) {
         item = &vis_table_c.entries[28];
         step = -24;
-        end = item->position.vx - 0x200;
+        end = item->position.vx - 512;
     } else {
         item = &vis_table_c.entries[29];
         step = 24;
-        end = item->position.vx + 0x200;
+        end = item->position.vx + 512;
     }
     item->state = GROUND_ITEM_SCRIPTED;
     kind = &vis_table_c.types[item->item];

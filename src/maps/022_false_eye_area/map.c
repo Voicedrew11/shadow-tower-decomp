@@ -41,7 +41,7 @@ void map_restore_progress(void)
     }
 }
 
-/* Once the viewer stands on record 0x27, entry 49 leaves and entry 48 is
+/* Once the viewer stands on record 39, entry 49 leaves and entry 48 is
  * marked; when record 2's stream counter reaches 3 the scene plays. */
 ADDRESS(0x801ed514, 0xe8)
 void map_update_events(void)
@@ -50,7 +50,7 @@ void map_update_events(void)
     CreatureType *r = &vis_table_a.types[2];
     Creature *e49 = &vis_table_a.entries[49];
 
-    if (fdat_801edad0 == 0 && viewer.block == 0x27) {
+    if (fdat_801edad0 == 0 && viewer.block == 39) {
         creature_force_talk(e49, 0, 0);
         creature_force_talk(e49, 0, 0);
         creature_fade_out_despawn(e49);

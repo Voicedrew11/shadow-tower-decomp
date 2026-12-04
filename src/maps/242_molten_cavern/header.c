@@ -36,7 +36,7 @@ static int fdat_801ee0b0;
 DATA(0x801ee0b4, 0x4, ".bss")
 int fdat_801ee0b4;
 
-/* The gate scene state: 2 armed, 3 opened by using item 0x10e. */
+/* The gate scene state: 2 armed, 3 opened by using item 270. */
 DATA(0x801ee0b8, 0x4, ".bss")
 int fdat_801ee0b8;
 
@@ -45,7 +45,7 @@ DATA(0x801ee0bc, 0x4, ".bss")
 int fdat_801ee0bc;
 
 const FdatHeader fdat_header = {
-    0x1d,
+    29,
     {
         map_hook_none, map_update_events, map_hook_none, map_hook_none,
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
@@ -59,5 +59,5 @@ const FdatHeader fdat_header = {
             map_hook_none, map_hook_none,
         },
     },
-    0x50,
+    80,
 };

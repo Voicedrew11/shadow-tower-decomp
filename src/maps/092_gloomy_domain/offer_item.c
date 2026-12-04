@@ -33,7 +33,7 @@ void map_play_creature_script(void)
     do {
         creature_update_script_sound(e);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             e->anim_frame = 0xfff;
         world_run_frame(NULL, NULL, 0);
     } while ((short)e->anim_frame != 0xfff);

@@ -10,7 +10,7 @@
 #include <game/creature/creature.h>
 #include <maps/fdat_012.h>
 
-/* When item 0x10e is used, removes table A entry 48 (creature_despawn)
+/* When item 270 is used, removes table A entry 48 (creature_despawn)
  * unless it is in state 3. */
 ADDRESS(0x801ed9e0, 0x58)
 void map_use_item_remove_fallen(short id)

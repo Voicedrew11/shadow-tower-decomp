@@ -47,5 +47,5 @@ const FdatHeader fdat_header = {
             map_hook_none, map_hook_none,
         },
     },
-    0x42,
+    66,
 };

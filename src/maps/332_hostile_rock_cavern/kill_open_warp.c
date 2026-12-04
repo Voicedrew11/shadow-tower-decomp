@@ -38,7 +38,7 @@ void map_kill_creature_open_warp(void)
     player_turn_to_creature(e);
     for (;;) {
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 0x1000)
+        if ((short)e->anim_frame >= 4096)
             goto animation_done;
         world_run_frame(NULL, NULL, 0);
     }

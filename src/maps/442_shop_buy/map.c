@@ -61,7 +61,7 @@ void map_pick_shopkeeper_line(void)
             } else if (viewer.hp < viewer.max_hp >> 3) {
                 fdat_801ed8c8 = 3;
                 creature_start_script(e, 3);
-            } else if (rand() < 0x2000) {
+            } else if (rand() < 8192) {
                 fdat_801ed8c8 = 4;
                 creature_start_script(e, 1);
             } else {
@@ -105,17 +105,17 @@ void map_run_shop_visit(void)
         world_state.talk_overlay_state = 0;
     }
     e->anim_frame += e->anim_step;
-    if ((short)e->anim_frame >= 0x1000) {
+    if ((short)e->anim_frame >= 4096) {
         e->anim_frame = 0;
         if (fdat_801ed8c4 == 2 && fdat_801ed8c8 == 0)
             creature_start_script(e, 1);
     }
     if (fdat_801ed8c4 == 1) {
         int ending = fdat_801ed8c8;
-        if (ending != 0 || (short)e->anim_frame >= 0x600) {
+        if (ending != 0 || (short)e->anim_frame >= 1536) {
             viewer.unk1E4 = 0;
             xa_start_stream(r->talk_id, ending);
-            SsSetSerialVol(0, 0x40, 0x40);
+            SsSetSerialVol(0, 64, 64);
             world_state.talk_overlay_state = 2;
             world_state.talk_overlay_mode = 1;
             world_state.talk_frame = 0;

@@ -26,10 +26,10 @@ void map_spawn_creature_group(void)
         creature_spawn_now(&vis_table_a.entries[34]);
 }
 
-/* Restarts script 0 of an entry of record 0x35 that is running script 1. */
+/* Restarts script 0 of an entry of record 53 that is running script 1. */
 ADDRESS(0x801ed8f8, 0x40)
 void map_restart_script_on_block(Creature *e)
 {
-    if (e->block == 0x35 && e->script_index == 1)
+    if (e->block == 53 && e->script_index == 1)
         creature_start_script(e, 0);
 }

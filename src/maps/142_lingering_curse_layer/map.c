@@ -62,10 +62,10 @@ void map_restore_progress(void)
 }
 
 /*
- * Runs the area: the viewer standing on record 0x1f2 or 0x63 picks the
+ * Runs the area: the viewer standing on record 498 or 99 picks the
  * scene words; entry 48 asleep until it wakes (scene word 3 armed), then
  * leaves once the area fade is done, keeping the viewer's status 0x188 at
- * 30; record 0x10e with both words set sends entry 49 away and frees
+ * 30; record 270 with both words set sends entry 49 away and frees
  * entries 5..7.
  */
 ADDRESS(0x801ed54c, 0x26c)
@@ -78,10 +78,10 @@ void map_update_events(void)
     Creature *e7 = &vis_table_a.entries[7];
 
     if (fdat_801edaf8 == 0) {
-        if (viewer.block == 0x1f2) {
+        if (viewer.block == 498) {
             fdat_801edaf4 = 1;
             fdat_801edaf8 = 1;
-        } else if (viewer.block == 0x63) {
+        } else if (viewer.block == 99) {
             fdat_801edaf4 = 0;
             fdat_801edaf8 = 1;
         }
@@ -108,7 +108,7 @@ void map_update_events(void)
         viewer.magic_gauge_delay = 30;
         viewer.magic_gauge = 0;
     }
-    if (fdat_801edb00 == 0 && viewer.block == 0x10e && fdat_801edaf4 == 1
+    if (fdat_801edb00 == 0 && viewer.block == 270 && fdat_801edaf4 == 1
         && fdat_801edaf8 == 1) {
         creature_force_talk(e49, 0, 0);
         creature_force_talk(e49, 0, 0);

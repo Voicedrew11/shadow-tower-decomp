@@ -38,7 +38,7 @@ void map_restore_progress(void)
         r->actions &= ~0x180;
 }
 
-/* Until record 5's stream counter starts, the viewer passing z 0x4c000
+/* Until record 5's stream counter starts, the viewer passing z 311296
  * sends table A entry 32; beaten, it changes the lighting of four areas
  * (flag 20) and leaves. */
 ADDRESS(0x801ed510, 0x178)
@@ -47,7 +47,7 @@ void map_update_events(void)
     Creature *e = &vis_table_a.entries[32];
     CreatureType *r = &vis_table_a.types[5];
 
-    if (game_progress.talk_counts[r->talk_id] == 0 && viewer.position.vz > 0x4c000) {
+    if (game_progress.talk_counts[r->talk_id] == 0 && viewer.position.vz > 311296) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         creature_force_talk(e, 0, 0);
         e->hit = 1;

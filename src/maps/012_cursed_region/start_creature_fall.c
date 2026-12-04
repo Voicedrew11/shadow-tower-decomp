@@ -23,7 +23,7 @@
  * be held in place: sched2 lifts every load as far as its register allows.
  * The block is the plain statements in this order,
  *     e->flags &= ~0x2000000; e->command = 0x80; e->anim = 9;
- *     e->anim_step = 0x40; e->move_mode = 8; e->collision_tests &= ~0x80;
+ *     e->anim_step = 64; e->move_mode = 8; e->collision_tests &= ~0x80;
  *     e->status.bytes[0] = 1; e->status.bytes[3] = 1;
  *     r = &vis_table_a.types[e->type]; e->anim_frame = 0; e->vertical_speed = 0;
  * and it comes out as retail's, instruction for instruction, once two of its
@@ -53,7 +53,7 @@
  * as a parameter compile like the literal. */
 /*
  * Starts the entry's fall (animation 9) and, once its record's stream
- * counter is 4, adds table C item 0x10a at its place to the drop slots
+ * counter is 4, adds table C item 266 at its place to the drop slots
  * 48..63 (the oldest drops out when all 16 are used).
  */
 ADDRESS(0x801eda38, 0x1b4)
@@ -71,7 +71,7 @@ void map_start_creature_fall(Creature *e)
     range = e->flags;
     e->command = 0x80;
     e->anim = 9;
-    e->anim_step = 0x40;
+    e->anim_step = 64;
     e->move_mode = 8;
     collision = e->collision_tests;
     record = 1;

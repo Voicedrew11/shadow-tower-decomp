@@ -37,7 +37,7 @@ void map_restore_progress(void)
     }
 }
 
-/* Until the scene ran, the viewer standing on record 0x33 or 0x36 sends
+/* Until the scene ran, the viewer standing on record 51 or 54 sends
  * table A entry 32 off (record 8 loses its range bits); otherwise the entry
  * keeps state 0x80. */
 ADDRESS(0x801ed4ec, 0xc8)
@@ -47,7 +47,7 @@ void map_update_events(void)
     CreatureType *r = &vis_table_a.types[8];
 
     if (fdat_801ed8cc == 0) {
-        if (viewer.block == 0x33 || viewer.block == 0x36) {
+        if (viewer.block == 51 || viewer.block == 54) {
             viewer.state = VIEWER_STATE_SCRIPTED;
             creature_force_talk(e, 0, 0);
             e->hit = 1;

@@ -69,10 +69,10 @@ next:
             c7->state = GROUND_ITEM_RESTING;
         }
         if (e->status.bytes[0] == 1) {
-            if ((short)e->anim_frame > 0xa00) {
+            if ((short)e->anim_frame > 2560) {
                 anim_set_node_vertex(e->anim_slot.set, e->model_slot + 128, 7, 13, &v);
                 c7->position.vx = e->position.vx + v.vx;
-                c7->position.vy = e->position.vy + v.vy - 0x80;
+                c7->position.vy = e->position.vy + v.vy - 128;
                 c7->position.vz = e->position.vz + v.vz;
             }
         } else if (e->status.bytes[0] == 2) {
@@ -81,7 +81,7 @@ next:
             return;
         } else if (e->hit != 0) {
             c7->state = GROUND_ITEM_RESTING;
-            c7->depth_bias += 0x20;
+            c7->depth_bias += 32;
         }
     }
     e->anim_frame += e->anim_step;

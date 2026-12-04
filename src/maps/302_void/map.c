@@ -73,7 +73,7 @@ void map_restore_progress(void)
 
 /*
  * Runs the area: with all doors open, table B entry 9's square starts the
- * hall scene; the viewer crossing z 0x46800 / 0x40800 moves the hall
+ * hall scene; the viewer crossing z 288768 / 264192 moves the hall
  * along; entries 0, 3 and 5 are kept in range by their distance; entry 0
  * dying starts its scene, entries 3 and 5 leave once beaten.
  */
@@ -86,29 +86,29 @@ void map_update_events(void)
     Creature *e5 = &vis_table_a.entries[5];
 
     if (fdat_801ee46c != 0
-        && player_in_centred_rect(d9->position.vx, d9->position.vz, 0xc00, 0xc00, d9->position.vy)) {
+        && player_in_centred_rect(d9->position.vx, d9->position.vz, 3072, 3072, d9->position.vy)) {
         map_warp_player();
         fdat_801ee470 = 1;
     }
-    if (viewer.position.vz > 0x46800) {
+    if (viewer.position.vz > 288768) {
         map_shift_player_and_creatures(0);
         fdat_801ee470++;
     }
-    if (viewer.position.vz < 0x40800) {
+    if (viewer.position.vz < 264192) {
         map_shift_player_and_creatures(1);
         fdat_801ee470--;
     }
-    if (e0->player_dist_xz >= 0x6000)
+    if (e0->player_dist_xz >= 24576)
         e0->visibility = 2;
-    if (e3->player_dist_xz >= 0x6000)
+    if (e3->player_dist_xz >= 24576)
         e3->visibility = 2;
-    if (e5->player_dist_xz >= 0x6000)
+    if (e5->player_dist_xz >= 24576)
         e5->visibility = 2;
-    if (e0->player_dist_xz <= 0x6000)
+    if (e0->player_dist_xz <= 24576)
         e0->visibility = 0;
-    if (e3->player_dist_xz <= 0x6000)
+    if (e3->player_dist_xz <= 24576)
         e3->visibility = 0;
-    if (e5->player_dist_xz <= 0x6000)
+    if (e5->player_dist_xz <= 24576)
         e5->visibility = 0;
     if (fdat_801ee478 != 0xff && fdat_801ee470 >= 2)
         fdat_801ee470 = 1;
@@ -146,7 +146,7 @@ void map_update_events(void)
         game_exit_request = 3;
         game_progress.event_flags2.word |= 0x80; /* flag 39: game cleared */
     }
-    if (fdat_801ee47c == 1 && viewer.position.vz > 0x41000) {
+    if (fdat_801ee47c == 1 && viewer.position.vz > 266240) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         creature_force_talk(e5, 0, 0);
         e5->status.bytes[3] = 0;

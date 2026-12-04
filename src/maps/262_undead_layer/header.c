@@ -41,7 +41,7 @@ static int fdat_801ee378;
 DATA(0x801ee37c, 0x4, ".bss")
 static int fdat_801ee37c;
 
-/* Item 0x129 on table B entries 0x16 and 0x17: 1 due, 0xff done (second
+/* Item 297 on table B entries 22 and 23: 1 due, 0xff done (second
  * flag word bits 10 and 11). */
 DATA(0x801ee380, 0x4, ".bss")
 static int fdat_801ee380;
@@ -64,5 +64,5 @@ const FdatHeader fdat_header = {
             map_hook_none, map_hook_none,
         },
     },
-    0x52,
+    82,
 };

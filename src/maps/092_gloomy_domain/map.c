@@ -69,7 +69,7 @@ void map_restore_progress(void)
         } else {
             fdat_801edf64 = 0;
             fdat_801edf6c = e39->position.vy;
-            e39->position.vy += 0xc00;
+            e39->position.vy += 3072;
         }
     }
     if (e38->state != CREATURE_STATE_GONE) {
@@ -79,7 +79,7 @@ void map_restore_progress(void)
         } else {
             fdat_801edf68 = 0;
             fdat_801edf70 = e38->position.vy;
-            e38->position.vy += 0xa00;
+            e38->position.vy += 2560;
         }
     }
 }
@@ -154,7 +154,7 @@ void map_update_events(void)
         e39->status.bytes[2] &= 0xf2;
         creature_start_script(e39, 0);
         e39->spawn_chance = 100;
-        e39->position.vy += 0xa00;
+        e39->position.vy += 2560;
         e39->status.bytes[3] = 1;
         e39->zone = vis_table_a.prev_zone;
         fdat_801edf64 = 1;
@@ -166,22 +166,22 @@ void map_update_events(void)
         e38->status.bytes[2] &= 0xf2;
         creature_start_script(e38, 0);
         e38->spawn_chance = 100;
-        e38->position.vy += 0xa00;
+        e38->position.vy += 2560;
         e38->status.bytes[3] = 1;
         e38->zone = vis_table_a.prev_zone;
         fdat_801edf68 = 1;
         game_progress.event_flags2.word |= 0x20000;
     }
-    if (fdat_801edf64 == 1 && d14->anim_frame > 0xc00)
+    if (fdat_801edf64 == 1 && d14->anim_frame > 3072)
         fdat_801edf64 = 2;
-    if (fdat_801edf68 == 1 && d17->anim_frame > 0xc00)
+    if (fdat_801edf68 == 1 && d17->anim_frame > 3072)
         fdat_801edf68 = 2;
     if (fdat_801edf64 == 2) {
         if (e39->position.vy <= fdat_801edf6c) {
             e39->status.bytes[3] = 0;
             fdat_801edf64 = 0xff;
         } else {
-            e39->position.vy -= 0x100;
+            e39->position.vy -= 256;
         }
     }
     if (fdat_801edf68 == 2) {
@@ -189,7 +189,7 @@ void map_update_events(void)
             e38->status.bytes[3] = 0;
             fdat_801edf68 = 0xff;
         } else {
-            e38->position.vy -= 0x100;
+            e38->position.vy -= 256;
         }
     }
 }

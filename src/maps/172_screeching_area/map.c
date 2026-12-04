@@ -36,7 +36,7 @@ void map_restore_progress(void)
     if (game_progress.event_flags.bit.f26 == 1) {
         c28->state = GROUND_ITEM_SCRIPTED;
         fdat_801edfd0 = 0xff;
-        c28->position.vy += 0x200;
+        c28->position.vy += 512;
     } else {
         c28->state = GROUND_ITEM_HIDDEN;
         fdat_801edfd0 = 0;
@@ -67,10 +67,10 @@ void map_restore_progress(void)
 }
 
 /*
- * Runs the area: item 0x12a's scene (map_use_item_on_object) lowers table C item 28;
+ * Runs the area: item 298's scene (map_use_item_on_object) lowers table C item 28;
  * entry 48 wakes when hit or once record 1's stream counter is 2, and
  * changes its scripts once its flash is over; entry 33 is sent by the
- * viewer passing z 0x4a000 and, once beaten, changes the lighting and
+ * viewer passing z 303104 and, once beaten, changes the lighting and
  * leaves (flag 27).
  */
 ADDRESS(0x801ed614, 0x328)
@@ -112,7 +112,7 @@ void map_update_events(void)
     }
     if (e48->hp == 0)
         game_progress.event_flags.word |= 0x20000000;
-    if (game_progress.talk_counts[r14->talk_id] == 0 && viewer.position.vz > 0x4a000) {
+    if (game_progress.talk_counts[r14->talk_id] == 0 && viewer.position.vz > 303104) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         creature_force_talk(e33, 0, 0);
         e33->hit = 1;
@@ -232,7 +232,7 @@ void map_step_creature(void)
     }
 }
 
-/* Item 0x12a used in front of table B entry 12 sets fdat_801edfd0; the
+/* Item 298 used in front of table B entry 12 sets fdat_801edfd0; the
  * result is 1 then, else 2. */
 ADDRESS(0x801edd38, 0xc8)
 void map_use_item_on_object(short id)
@@ -240,7 +240,7 @@ void map_use_item_on_object(short id)
     VECTOR p;
     CollisionRequest req;
 
-    if (id == 0x12a) {
+    if (id == 298) {
         p.vx = viewer.position.vx;
         p.vy = viewer.position.vy + 1600;
         p.vz = viewer.position.vz;
@@ -262,7 +262,7 @@ void map_use_item_on_object(short id)
     }
 }
 
-/* Moves table C item 28 0x200 down (y grows downwards), 24 a frame while
+/* Moves table C item 28 512 down (y grows downwards), 24 a frame while
  * its model is loaded. */
 ADDRESS(0x801ede00, 0xf8)
 void map_slide_ground_item(void)
@@ -274,7 +274,7 @@ void map_slide_ground_item(void)
 
     item->state = GROUND_ITEM_SCRIPTED;
     kind = &vis_table_c.types[item->item];
-    top = item->position.vy + 0x200;
+    top = item->position.vy + 512;
     item->depth_bias -= 2;
     for (;;) {
         StAnimFile *file;
