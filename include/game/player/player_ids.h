@@ -5,6 +5,10 @@
 #ifndef ST_PLAYER_IDS_H
 #define ST_PLAYER_IDS_H
 
+/* The 14 attributes, strength .. soul (MSG_ATTR_STRENGTH): viewer.attributes,
+ * base_attributes, attribute_bonuses, CreatureType.kill_bonus. */
+#define ATTRIBUTES 14
+
 /* viewer.state. player_update reads input only in NORMAL, QUICK_ITEM,
  * DYING and HURT; the others hold the player while something else runs. */
 #define VIEWER_STATE_NORMAL 0      /* walk, hands, examine (player_enter_normal_state) */
@@ -34,6 +38,7 @@
 #define STATUS_SLOW 0x80
 #define STATUS_CURSED 0x100
 #define STATUS_FLOOR_HIT 0x400     /* a damaging floor hit this frame */
+#define STATUS_CREATURES_HALTED 0x40000 /* set by item_use (0x122): creatures_update applies no velocity */
 #define STATUS_FIRE_WARD 0x80000   /* quarters fire damage */
 #define STATUS_POISON_WARD 0x100000 /* blocks poison */
 #define STATUS_ATTACK_BOOST 0x200000 /* the player's hits on creatures x3/2 */

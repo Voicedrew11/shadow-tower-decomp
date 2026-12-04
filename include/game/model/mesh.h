@@ -93,6 +93,11 @@ typedef struct {
     u8 unk20[8];
 } MeshHeader;
 
+/* A model file: a 12-byte header, then its MeshHeader array; part offsets
+ * (vertices, normals, faces) count from the end of that header. */
+#define MODEL_HEADER_SIZE 12
+#define MODEL_PARTS(model) ((MeshHeader *)((u8 *)(model) + MODEL_HEADER_SIZE))
+
 /* Links a primitive of `len` words into an OT entry, writing both words
  * whole. The halves are also used apart, with a GTE command between them to
  * cover its input delay. */

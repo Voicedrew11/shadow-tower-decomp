@@ -8,7 +8,6 @@
 #include <game/model/mesh.h>
 
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
-#define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
-#define PART_VERTICES(model, part) ((SVECTOR *)((model) + (MODEL_PARTS(model)[part].vertices + 12)))
+#define PART_VERTICES(model, part) ((SVECTOR *)((model) + (MODEL_PARTS(model)[part].vertices + MODEL_HEADER_SIZE)))
 
 #endif

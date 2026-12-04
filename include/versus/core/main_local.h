@@ -7,8 +7,7 @@
 /* The packet buffers' size in words. */
 #define PACKET_WORDS (0x20000 / 4)
 
-/* The file's mesh model and its part headers. */
+/* The file's mesh model. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
-#define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
 
 #endif

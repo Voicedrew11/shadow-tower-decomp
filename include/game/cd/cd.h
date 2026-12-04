@@ -22,6 +22,8 @@
  * three more 12-byte tables that nothing touches, ending at loading_file,
  * as VS.EXE's port of this block has 12 (VS_ARCHIVES, versus/core/data.h). */
 #define ST_ARCHIVES 12
+/* One CD-ROM data sector (mode 2 form 1), the read cursor's step. */
+#define CD_SECTOR_SIZE 2048
 
 /* A request's completion callback. The request calls it with the
  * destination buffer when a checked read (kind 2) completes, else with the
@@ -81,23 +83,23 @@ typedef struct {
 } StCdRequest;
 
 KF_RETAIL_LAYOUT(StCdRequestSize, sizeof(StCdRequest) == 0x34);
-KF_LAYOUT(StCdRequestunk0Offset, offsetof(StCdRequest, kind) == 0x0);
-KF_LAYOUT(StCdRequestunk1Offset, offsetof(StCdRequest, step) == 0x1);
-KF_LAYOUT(StCdRequestunk2Offset, offsetof(StCdRequest, unk2) == 0x2);
-KF_RETAIL_LAYOUT(StCdRequestunk4Offset, offsetof(StCdRequest, payload) == 0x4);
-KF_RETAIL_LAYOUT(StCdRequestunkCOffset, offsetof(StCdRequest, stream_sectors) == 0xc);
-KF_RETAIL_LAYOUT(StCdRequestunkEOffset, offsetof(StCdRequest, stream_left) == 0xe);
-KF_RETAIL_LAYOUT(StCdRequestunk10Offset, offsetof(StCdRequest, status) == 0x10);
-KF_RETAIL_LAYOUT(StCdRequestunk11Offset, offsetof(StCdRequest, bank_step) == 0x11);
-KF_RETAIL_LAYOUT(StCdRequestunk12Offset, offsetof(StCdRequest, unk12) == 0x12);
-KF_RETAIL_LAYOUT(StCdRequestunk14Offset, offsetof(StCdRequest, read_loc) == 0x14);
-KF_RETAIL_LAYOUT(StCdRequestunk18Offset, offsetof(StCdRequest, loc) == 0x18);
-KF_RETAIL_LAYOUT(StCdRequestunk1COffset, offsetof(StCdRequest, read_cursor) == 0x1c);
-KF_RETAIL_LAYOUT(StCdRequestunk20Offset, offsetof(StCdRequest, dest) == 0x20);
-KF_RETAIL_LAYOUT(StCdRequestunk24Offset, offsetof(StCdRequest, sectors_left) == 0x24);
-KF_RETAIL_LAYOUT(StCdRequestunk28Offset, offsetof(StCdRequest, sectors) == 0x28);
-KF_RETAIL_LAYOUT(StCdRequestDoneOffset, offsetof(StCdRequest, done) == 0x2c);
-KF_RETAIL_LAYOUT(StCdRequestunk30Offset, offsetof(StCdRequest, unk30) == 0x30);
+KF_LAYOUT(StCdRequestKindAt0x0, offsetof(StCdRequest, kind) == 0x0);
+KF_LAYOUT(StCdRequestStepAt0x1, offsetof(StCdRequest, step) == 0x1);
+KF_LAYOUT(StCdRequestUnk2At0x2, offsetof(StCdRequest, unk2) == 0x2);
+KF_RETAIL_LAYOUT(StCdRequestPayloadAt0x4, offsetof(StCdRequest, payload) == 0x4);
+KF_RETAIL_LAYOUT(StCdRequestStreamSectorsAt0xC, offsetof(StCdRequest, stream_sectors) == 0xc);
+KF_RETAIL_LAYOUT(StCdRequestStreamLeftAt0xE, offsetof(StCdRequest, stream_left) == 0xe);
+KF_RETAIL_LAYOUT(StCdRequestStatusAt0x10, offsetof(StCdRequest, status) == 0x10);
+KF_RETAIL_LAYOUT(StCdRequestBankStepAt0x11, offsetof(StCdRequest, bank_step) == 0x11);
+KF_RETAIL_LAYOUT(StCdRequestUnk12At0x12, offsetof(StCdRequest, unk12) == 0x12);
+KF_RETAIL_LAYOUT(StCdRequestReadLocAt0x14, offsetof(StCdRequest, read_loc) == 0x14);
+KF_RETAIL_LAYOUT(StCdRequestLocAt0x18, offsetof(StCdRequest, loc) == 0x18);
+KF_RETAIL_LAYOUT(StCdRequestReadCursorAt0x1C, offsetof(StCdRequest, read_cursor) == 0x1c);
+KF_RETAIL_LAYOUT(StCdRequestDestAt0x20, offsetof(StCdRequest, dest) == 0x20);
+KF_RETAIL_LAYOUT(StCdRequestSectorsLeftAt0x24, offsetof(StCdRequest, sectors_left) == 0x24);
+KF_RETAIL_LAYOUT(StCdRequestSectorsAt0x28, offsetof(StCdRequest, sectors) == 0x28);
+KF_RETAIL_LAYOUT(StCdRequestDoneAt0x2C, offsetof(StCdRequest, done) == 0x2c);
+KF_RETAIL_LAYOUT(StCdRequestUnk30At0x30, offsetof(StCdRequest, unk30) == 0x30);
 
 
 /* A file's CD position and byte size (CdlFILE's first two fields). */

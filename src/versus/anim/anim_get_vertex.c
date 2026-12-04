@@ -12,10 +12,9 @@
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 
-/* The file's mesh model, part headers and part vertex arrays. */
+/* The file's mesh model and part vertex arrays. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
-#define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
-#define PART_VERTICES(model, part) ((SVECTOR *)((model) + (MODEL_PARTS(model)[part].vertices + 12)))
+#define PART_VERTICES(model, part) ((SVECTOR *)((model) + (MODEL_PARTS(model)[part].vertices + MODEL_HEADER_SIZE)))
 
 /*
  * Vertex `index` of fighter `id`'s model: of part `part` & 0x7f when `part`

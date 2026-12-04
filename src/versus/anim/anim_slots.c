@@ -18,9 +18,8 @@
 #include <versus/core/scratch.h>
 #include <MALLOC.H>
 
-/* The file's mesh model and part headers. */
+/* The file's mesh model. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
-#define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
 
 ADDRESS(0x80027fec, 0x3c)
 void anim_register(u16 id, StAnimFile *file)

@@ -35,6 +35,13 @@
 #define EQUIP_MENU_MAGIC_LIST 0x2 /* a ring's magic */
 #define EQUIP_MENU_ITEM_LIST 0x8  /* the items for one slot */
 
+/* MenuScratch.mode of the shop (shop_run, shop_draw): the trade the shop
+ * overlay (FDAT_442..472 map_run_shop_visit) sets before it runs. */
+#define SHOP_MODE_BUY 0x1                   /* FDAT_442: shop_draw_buy_list */
+#define SHOP_MODE_TRADE_HEALING_POTION 0x2  /* FDAT_452: trades for item 284 */
+#define SHOP_MODE_TRADE_MAGIC_POTION 0x4    /* FDAT_462: trades for item 285 */
+#define SHOP_MODE_REPAIR 0x8                /* FDAT_472: shop_draw_repair_list */
+
 /* STAT.T member 0. */
 #define MSG_PAUSE_ROWS 11        /* "use item" .. "end game" */
 #define MSG_STATUS_NORMAL 19

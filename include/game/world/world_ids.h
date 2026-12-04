@@ -26,6 +26,10 @@
 #define CREATURE_ACTION_DORMANT 0x80
 #define CREATURE_ACTION_WAKING 0x100
 
+/* Creature.flags (copied from CreatureType.flags). Other bits stay numeric. */
+#define CREATURE_FLAG_FAR_SOUNDS 0x800000 /* its script sounds carry over 24576..30720 (sound_play_at_range) */
+#define CREATURE_FLAG_TALKS 0x2000000     /* creature_talk runs only for an entry with this; overlays clear it once the talk is spent */
+
 /* AreaObject.kind (objects_load, objects_update, player_examine). */
 #define OBJECT_KIND_DOOR 0           /* swaps two map-block runs open and shut */
 #define OBJECT_KIND_MODEL_DOOR 1     /* the same, with a model drawn while shut */
@@ -46,6 +50,25 @@
 #define DOOR_LOCK_OPENS_FROM_BACK 252
 #define DOOR_UNLOCKED 255
 #define DOOR_KEY_ITEM_BASE 272       /* object_try_key: lock = item id - 272 */
+
+/*
+ * AreaObject.params.door.mode (objects_load, objects_update, player_examine):
+ * how a door or gate opens and closes. Below 0x80 it is also the anim the
+ * door plays (and gets back once shut); 0xf8, 0xfb, 0xfd and 0xfe pick
+ * the start states 11/9/5/4 of gates and stay numeric.
+ */
+#define DOOR_MODE_REVERSE 0x80       /* flag: closes by playing its animation back */
+#define DOOR_MODE_AUTO 249           /* opens by itself when the player is within 8192, shuts when away */
+#define DOOR_MODE_AUTO_STAY_OPEN 250 /* opens by itself and stays open */
+#define DOOR_MODE_STAY_OPEN 252      /* stays open once opened (the group gate sets it) */
+
+/* AreaObject.state of a door or gate (OBJECT_KIND_DOOR, MODEL_DOOR, GATE,
+ * ITEM_GATE, GROUP_GATE only: other kinds use state otherwise). */
+#define DOOR_STATE_SHUT 0
+#define DOOR_STATE_OPENING 1
+#define DOOR_STATE_OPEN 2            /* waits until the player is 8192 away */
+#define DOOR_STATE_CLOSING 3
+#define DOOR_STATE_HELD_OPEN 255     /* open for good (or until its group shuts it) */
 
 /* GroundItem.state (ground_items_update, world_draw_ground_items). */
 #define GROUND_ITEM_NONE 0
