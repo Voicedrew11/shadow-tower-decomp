@@ -16,8 +16,9 @@
 #include <versus/core/buffer.h>
 #include <versus/gfx/gfx.h>
 
+/* Empty; nothing in VS.EXE calls it (no ST.EXE twin before cd_queue_busy). */
 ADDRESS(0x8001ca10, 0x8)
-void func_8001ca10(void)
+void tim_load_async_nop(void)
 {
 }
 

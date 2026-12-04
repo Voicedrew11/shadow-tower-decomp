@@ -20,9 +20,11 @@ void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
     (void)pos;
 }
 
-/* 0 for an effect whose flag 0x40 is set, else 5. */
+/* 0 for an effect whose flag 0x40 is set (in ST.EXE the flag of the
+ * viewer's effects, which home on creatures), else 5; nothing in VS.EXE
+ * calls it. */
 ADDRESS(0x80032208, 0x20)
-int func_80032208(StEffect *e)
+int effect_level_by_flag(StEffect *e)
 {
     int kind = e->flags & 0x40;
 

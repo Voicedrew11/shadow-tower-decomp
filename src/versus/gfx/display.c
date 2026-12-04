@@ -13,6 +13,7 @@
 #include <versus/core/data.h>
 #include <LIBSN.H>
 #include <versus/gfx/gfx.h>
+#include <game/menu/menu_main.h>
 
 /* The graphics reset's RECT initializer: 8 bytes, so .sdata under -G8. */
 SDATA(0x80063234, 0x8)
@@ -70,10 +71,11 @@ void gfx_setup_320x240(void)
     PutDispEnv(&vs_gfx_state.disp[1]);
 }
 
-/* ResetGraph only (ST.EXE's copy then reloads and shows the loading
- * picture); the two locals are unused, as there. */
+/* VS's copy of ST.EXE's menu_show_loading_screen (same body and locals) with
+ * the loading picture calls left out: ResetGraph only; the two locals are
+ * unused, as there. Nothing in VS.EXE calls it. */
 ADDRESS(0x80016eb8, 0x58)
-void func_80016eb8(void)
+void menu_show_loading_screen(void)
 {
     RECT rect = {576, 384, 64, 16};
     DVECTOR size = {576, 480};

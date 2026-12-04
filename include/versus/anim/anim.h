@@ -21,4 +21,7 @@ void *mem_alloc_main_ram(u32 size);           /* ST mem_alloc_checked */
 /* src/versus/anim/anim_set_alloc.c */
 void debug_print_matrix(MATRIX *m);
 
+/* src/versus/anim/skip_list.c */
+short *skip_list_entry(short *list, int index);
+
 #endif

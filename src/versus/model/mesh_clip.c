@@ -7,9 +7,12 @@
 #include <sys/types.h>
 #include <INLINE_C.H>
 #include <versus/core/scratch.h>
+#include <versus/model/mesh.h>
 
+/* The scratchpad vertex buffer at byte offset `offset` (a face's i0..i3);
+ * nothing in VS.EXE calls it (ST.EXE's copy is uncalled too). */
 ADDRESS(0x80025878, 0x14)
-u_char *func_80025878(u16 offset)
+u_char *mesh_vertex_at(u16 offset)
 {
     return VS_SCRATCHPAD->vertices + offset;
 }

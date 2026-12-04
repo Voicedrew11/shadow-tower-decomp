@@ -1,6 +1,6 @@
 /*
- * VS.EXE: an empty function, like ST.EXE's func_800443ec (src/game/area/area_load.c),
- * and the effect hit test (WIP module).
+ * VS.EXE: the emptied effect sound and the effect hit test (WIP module), in
+ * the place of ST.EXE's effect_play_sound and effect_attack (src/game/effect/effect.c).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -11,9 +11,13 @@
 #include <versus/effect/effect.h>
 #include <versus/core/buffer.h>
 
+/* Empty in VS (no effect plays a sound; nothing calls it): ST.EXE's
+ * effect_play_sound slot, as effect_emit is ST's effect_emit slot. */
 ADDRESS(0x80032108, 0x8)
-void func_80032108(void)
+void effect_play_sound(StEffect *e, int id)
 {
+    (void)e;
+    (void)id;
 }
 
 /*

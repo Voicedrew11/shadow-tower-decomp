@@ -13,6 +13,7 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
+#include <versus/anim/anim.h>
 
 /*
  * The entry `index` of a count-prefixed list of three-halfword entries,
@@ -20,7 +21,7 @@
  * NULL when the index is skipped or past the end.
  */
 ADDRESS(0x80027eb4, 0x7c)
-short *func_80027eb4(short *list, int index)
+short *skip_list_entry(short *list, int index)
 {
     int i = 0;
     int count = *list++;

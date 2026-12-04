@@ -18,6 +18,7 @@ void fighter_offset_textures(int id);
 void fighter_set_semi_trans(int id, int mode);
 
 /* src/versus/gfx/tim_async.c */
+void tim_load_async_nop(void);
 int cd_queue_busy(void);
 void tim_load_member_done(void);
 void tim_load_member_async(int archive_arg, int member_arg, s32 x, s32 y);

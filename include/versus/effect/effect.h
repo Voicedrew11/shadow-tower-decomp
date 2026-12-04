@@ -48,6 +48,10 @@ void sparks_clear_all(void);
 /* src/versus/effect/sparks_update.c */
 void sparks_update(void);
 
+/* src/versus/effect/effect_emit.c (effect_emit itself shares ST.EXE's
+ * declaration, game/effect/effect.h) */
+int effect_level_by_flag(StEffect *e);
+
 /* src/versus/effect/effect.c */
 void effect_preset_1(StEffect *e, s16 a, s16 scale, u8 b);
 void effect_preset_5(StEffect *e, s16 a, s16 scale, u8 b);
