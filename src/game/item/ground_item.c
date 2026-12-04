@@ -175,6 +175,8 @@ int ground_item_find_in_reach(CollisionRequest *req, int unused)
     int dz;
     int dist;
 
+    (void)unused;
+
     c = vis_table_c.entries;
     for (i = 0; i < 64; i++, c++) {
         if (c->state != GROUND_ITEM_FALLING && c->state != GROUND_ITEM_RESTING)

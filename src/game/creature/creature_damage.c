@@ -14,6 +14,7 @@
 ADDRESS(0x8004d75c, 0x8)
 int creature_sound_note(Creature *e)
 {
+    (void)e;
     return 0;
 }
 

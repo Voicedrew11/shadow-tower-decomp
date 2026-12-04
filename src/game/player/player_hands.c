@@ -216,6 +216,8 @@ void player_start_cast(u8 unused, u8 slot)
 {
     Viewer *v;
 
+    (void)unused;
+
     v = &viewer;
     if (*(s32 *)v->cast_request == -1 && v->action_timers.word == -1 && v->magic_ids[slot] != 255 &&
         !(v->status_flags & STATUS_PARALYZE_2) && (!v->blocks_magic || v->timers.halves[12][0] != 0)) {

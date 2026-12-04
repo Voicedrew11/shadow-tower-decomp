@@ -106,7 +106,7 @@ ADDRESS(0x8002d574, 0x98)
 void shop_draw_cursor(void)
 {
     MenuScratch *sp = MENU_SCRATCH;
-    int x, w;
+    int x;
 
     if (sp->mode & 0x6) {
         x = 54;

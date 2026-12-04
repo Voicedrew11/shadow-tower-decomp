@@ -33,6 +33,8 @@ void xa_ready_callback(u8 intr, u8 *result)
 {
     u8 loc[8];
 
+    (void)result;
+
     while (CdControl(CdlGetlocL, NULL, loc) == 0)
         ;
     viewer.xa_pos.minute = loc[0];

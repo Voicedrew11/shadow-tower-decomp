@@ -81,7 +81,7 @@ int tim_load_images(u_long *buf, u_long size)
         TimHeader *tim;
         TimBlock *block;
         u_long *pixels;
-        int bytes;
+        u_long bytes;
 
         if (size < p - (u_char *)buf + sizeof(TimHeader))
             break;
@@ -125,4 +125,4 @@ int tim_load_images(u_long *buf, u_long size)
 /* Unreferenced: the module's last .sdata word (0x80088014), after the menu
  * text's literals and before the effect module's. */
 DATA(0x80088014, 0x4, ".sdata")
-static u32 DAT_80088014 = 0;
+static u32 DAT_80088014 __attribute__((unused)) = 0;

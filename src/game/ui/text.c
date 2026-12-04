@@ -18,7 +18,7 @@
 
 /* Unreferenced: the halfword before the text clip window. */
 DATA(0x800881b8, 0x2, ".sbss")
-static s16 DAT_800881b8;
+static s16 DAT_800881b8 __attribute__((unused));
 /* The text clip window. */
 DATA(0x800881ba, 0x2, ".sbss")
 static s16 text_clip_left;
@@ -273,7 +273,7 @@ void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color)
             pow *= 10;
         } while (--i != -1);
     }
-    if (value < pow) {
+    if ((u32)value < pow) {
         div = pow;
         i = n;
         while (i--) {

@@ -163,6 +163,8 @@ void creature_set_script(Creature *e, CreatureScript *p)
 ADDRESS(0x8004b090, 0x8)
 int creature_score_script(CreatureScript *p, int arg)
 {
+    (void)p;
+    (void)arg;
     return 0;
 }
 
@@ -458,7 +460,6 @@ int creature_find_in_reach(CollisionRequest *req, int arg1)
     int dist;
     int fwd;
     int lim;
-    int miss;
 
     min = 0x7fffffff;
     best = -1;
@@ -850,6 +851,7 @@ VECTOR *creature_get_position(Creature *e, VECTOR *out)
 ADDRESS(0x8004ca90, 0x110)
 void effect_random_offset(SVECTOR *off, VECTOR *out, VECTOR *base, int arg3, short height, short up)
 {
+    (void)arg3;
     off->vx = 8 - rand() / 2024;
     off->vy = up - rand() / 1024;
     off->vz = 8 - rand() / 2024;

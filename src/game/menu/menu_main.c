@@ -98,6 +98,8 @@ void card_screen_open(int arg0, int arg1)
     MenuScratch *sp = MENU_SCRATCH;
     u_long *image;
 
+    (void)arg1;
+
     sp->image_vram[0].vx = 960;
     sp->image_vram[0].vy = 256;
     sp->image_vram[1].vx = 560;

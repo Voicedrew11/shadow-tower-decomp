@@ -129,8 +129,8 @@ ST.EXE	0x8001a6ec	mesh_div_draw_ft4			void	int count;MeshFaceFT4 *face;u_long *o
 ST.EXE	0x8001adf8	mesh_div_gt3_tint_a			void	CVECTOR *rgb	supported	proven	asm;callers;src/st band C	tint callback
 ST.EXE	0x8001ae38	mesh_div_gt3_tint_b			void	CVECTOR *rgb	supported	proven	asm;callers;src/st band C	tint callback
 ST.EXE	0x8001ae7c	mesh_div_draw_gt3			void	int count;MeshFaceGT3 *face;u_long *ot;int flags	supported	proven	asm;callers;src/st band C	GT3 renderer with RCpolyGT3 subdivision
-ST.EXE	0x8001b558	mesh_div_gt4_tint_a			void	CVECTOR *rgb	supported	proven	asm;callers;src/st band C	tint callback
-ST.EXE	0x8001b598	mesh_div_gt4_tint_b			void	CVECTOR *rgb	supported	proven	asm;callers;src/st band C	tint callback
+ST.EXE	0x8001b558	mesh_div_gt4_tint_a			void	CVECTOR *rgb;int depth	supported	proven	asm;callers;src/st band C	tint callback
+ST.EXE	0x8001b598	mesh_div_gt4_tint_b			void	CVECTOR *rgb;int depth	supported	proven	asm;callers;src/st band C	tint callback
 ST.EXE	0x8001b5dc	mesh_div_draw_gt4			void	int count;MeshFaceGT4 *face;u_long *ot;int flags	supported	proven	asm;callers;src/st band C	GT4 renderer with RCpolyGT4 subdivision
 ST.EXE	0x8001bf10	mesh_div_draw_part			void	u_short part;u_int flags	supported	proven	asm;callers;src/st band C	sets up a model part and runs the subdividing renderers
 ST.EXE	0x8001c100	vis_build_visible			void	u8 *arg	supported	proven	asm;callers;src/st band C	builds the visible id list from the source ids masks

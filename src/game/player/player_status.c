@@ -38,6 +38,7 @@
 ADDRESS(0x8003bd14, 0x9c)
 void player_kill(int unused)
 {
+    (void)unused;
     if (viewer.state != VIEWER_STATE_DYING) {
         viewer.state = VIEWER_STATE_DYING;
         viewer.hp = 0;
@@ -341,6 +342,7 @@ void player_update_status(int apply)
 ADDRESS(0x8003c95c, 0x188)
 void area_load_set_blocking(int r, int g, int b, int arg3, int arg4, int arg5)
 {
+    (void)arg5;
     cd_wait_idle();
     do {
         cd_wait_frame();

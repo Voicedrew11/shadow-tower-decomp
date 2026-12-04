@@ -148,8 +148,8 @@ ADDRESS(0x8005a3a8, 0x6d8)
 void player_compute_derived_stats(int apply)
 {
     MenuAttrScratch *at = MENU_ATTR;
-    u16 b6;
-    u16 b8;
+    u16 physical;
+    u16 magic;
     u16 *p = NULL;
     u16 min;
     u16 max;
@@ -165,10 +165,10 @@ void player_compute_derived_stats(int apply)
     viewer.physical_base = viewer.max_hp / 80;
     viewer.magic_base = viewer.max_mp / 80;
     if (viewer.status_flags & STATUS_CURSED) {
-        b6 = viewer.physical_base;
-        viewer.physical_base = b6 / 2;
-        b8 = viewer.magic_base;
-        viewer.magic_base = b8 / 2;
+        physical = viewer.physical_base;
+        viewer.physical_base = physical / 2;
+        magic = viewer.magic_base;
+        viewer.magic_base = magic / 2;
     }
     if (viewer.max_hp == 0)
         viewer.max_hp = 1;

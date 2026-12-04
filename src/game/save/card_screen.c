@@ -134,11 +134,12 @@ select:
     }
     mem_free(buf);
     if (result == 0) {
-        if (sp->state.half[0] == 0)
+        if (sp->state.half[0] == 0) {
             if (sp->mode & 0xff00)
                 sp->state.half[0] = MSG_CARD_SAVE_FAILED;
             else
                 sp->state.half[0] = MSG_CARD_LOAD_FAILED;
+        }
         sp->mode <<= 2;
         goto done;
     }

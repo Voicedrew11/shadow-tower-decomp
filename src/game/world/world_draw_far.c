@@ -34,6 +34,8 @@ void world_draw_ft3_far(VECTOR *trans)
     int n;
     int t;
 
+    (void)trans;
+
     i = vis_lists.n_visible;
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
@@ -116,6 +118,8 @@ void world_draw_ft4_far(VECTOR *trans)
     int i;
     int n;
     int t;
+
+    (void)trans;
 
     i = vis_lists.n_visible;
     while (i--) {
@@ -212,6 +216,8 @@ void world_draw_gt3_far(VECTOR *trans)
     int i;
     int n;
 
+    (void)trans;
+
     i = vis_lists.n_visible;
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
@@ -297,6 +303,8 @@ void world_draw_gt4_far(VECTOR *trans)
     POLY_GT4 *p;
     int i;
     int n;
+
+    (void)trans;
 
     i = vis_lists.n_visible;
     while (i--) {

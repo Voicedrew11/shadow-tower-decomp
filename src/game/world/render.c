@@ -68,4 +68,4 @@ static const RECT DAT_80087ee0 = {960, 256, 64, 240};
 DATA(0x80087ee8, 0x4, ".sdata")
 u_long equipment_model_rgb = 0x00808080;
 DATA(0x80087eec, 0x8, ".sdata")
-static u32 DAT_80087eec[2] = {0, 0};
+static u32 DAT_80087eec[2] __attribute__((unused)) = {0, 0};

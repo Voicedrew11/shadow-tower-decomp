@@ -261,6 +261,9 @@ void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scal
     u_int i;
     int n;
 
+    (void)unused0;
+    (void)unused10;
+
     sp->vertices = (u8 *)world_state.world_vertices;
     /* 0x44 holds a second vertex cursor in this phase. */
     (&sp->vertices)[1] = (u8 *)world_state.world_vertices;

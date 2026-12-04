@@ -97,7 +97,7 @@ StBlock *heap_find_free(StBlock *heap, u32 size)
     StBlock *run;
 
     for (p = heap; p->state != ST_BLOCK_END; p = NEXT_BLOCK(p)) {
-        if (p->state == ST_BLOCK_FREE && p->size >= size)
+        if (p->state == ST_BLOCK_FREE && (u32)p->size >= size)
             return p;
     }
     for (p = heap; p->state != ST_BLOCK_END;) {

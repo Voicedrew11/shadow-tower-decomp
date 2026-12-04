@@ -230,13 +230,12 @@ void menu_creature_book_run(void)
                 k = sp->scroll * 5 + sp->cursor;
                 if (k < sp->state.book.count) {
                     if (k != shown) {
-                        u_long *p = CD_BUFFER;
+                        u_long *file = CD_BUFFER;
 
-
-                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k] + 200, p);
-                        tim_load_images_at(p + 1, &sp->state.book.image, NULL, 1);
-                        p = (u_long *)((u8 *)p + (*p + 4));
-                        tim_load_images_at(p + 1, &detail, &detail_clut, 1);
+                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k] + 200, file);
+                        tim_load_images_at(file + 1, &sp->state.book.image, NULL, 1);
+                        file = (u_long *)((u8 *)file + (*file + 4));
+                        tim_load_images_at(file + 1, &detail, &detail_clut, 1);
                     }
                     sp->mode = 2;
                 }

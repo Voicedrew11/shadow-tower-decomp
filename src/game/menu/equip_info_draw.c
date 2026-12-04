@@ -188,7 +188,7 @@ void menu_equip_info_draw_attributes(void)
 
 /* Unreferenced: eight zero bytes before the figure page's constants. */
 DATA(0x80087f68, 0x8, ".sdata")
-static s32 DAT_80087f68[2] = {0, 0};
+static s32 DAT_80087f68[2] __attribute__((unused)) = {0, 0};
 
 /*
  * The figure page: two current/maximum pairs coloured by how low the
@@ -266,6 +266,8 @@ void ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color
     StPacketBuffer *buf;
     POLY_FT4 *p;
     CVECTOR c;
+
+    (void)arg4;
 
     cols = 25;
     rows = 5;
@@ -416,7 +418,7 @@ void menu_equip_info_draw_magic(void)
 
 /* Unreferenced: four zero bytes before the status frame's constants. */
 DATA(0x80087f84, 0x4, ".sdata")
-static s32 DAT_80087f84 = 0;
+static s32 DAT_80087f84 __attribute__((unused)) = 0;
 
 /* The status screen frame: page toggles, colours, arrows and pages. */
 ADDRESS(0x8002fc4c, 0x200)

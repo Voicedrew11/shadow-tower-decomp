@@ -171,11 +171,13 @@ void player_enter_normal_state(void)
 }
 
 DATA(0x80088050, 0x4, ".sdata")
-static s32 guard_sound_frame = 0;
+static u32 guard_sound_frame = 0;
 
 ADDRESS(0x80042c44, 0xa8)
 void player_enter_hurt_state(SVECTOR *arg0, SVECTOR *arg1, s16 arg2, int arg3)
 {
+    (void)arg0;
+    (void)arg1;
     viewer.state = VIEWER_STATE_HURT;
     viewer.red_fade = 3500;
     viewer.red_fade_step = arg2;

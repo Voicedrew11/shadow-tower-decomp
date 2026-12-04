@@ -85,7 +85,7 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
     }
     t = (set->length * frame) >> 12;
     set->clip = clip;
-    if (t < set->posed_frame && set->posed_frame != -1) {
+    if (t < set->posed_frame && set->posed_frame != (u_long)-1) {
         while (set->blocks_run++ < set->block_count) {
             set->next_block = anim_block_run(set->next_block->frame, set->next_block, set->list, set->node_ids,
                                         set->node_table, (u_long *)(ANIM_MODEL(file) + 4));

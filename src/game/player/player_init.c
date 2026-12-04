@@ -197,6 +197,27 @@ void func_8003ec4c(volatile u8 *p)
     p[16] = 1;
 }
 
+/* A TIM block header (TimBlock) read as its three words. */
+typedef struct {
+    u_long byte_count;
+    u_long position;
+    u_long dimensions;
+} TimBlockWords;
+
+typedef union {
+    TimBlock header;
+    TimBlockWords words;
+} TimBlockView;
+
+KF_RETAIL_LAYOUT(HeaderWordSize, sizeof(u_long) == 4);
+KF_RETAIL_LAYOUT(HeaderSize, sizeof(TimBlock) == 12);
+KF_LAYOUT(HeaderLengthAt0, offsetof(TimBlock, bnum) == 0);
+KF_RETAIL_LAYOUT(HeaderRectAt4, offsetof(TimBlock, x) == 4);
+KF_RETAIL_LAYOUT(HeaderWordsSize, sizeof(TimBlockWords) == 12);
+KF_RETAIL_LAYOUT(HeaderPositionAt4, offsetof(TimBlockWords, position) == 4);
+KF_RETAIL_LAYOUT(HeaderDimensionsAt8, offsetof(TimBlockWords, dimensions) == 8);
+KF_RETAIL_LAYOUT(HeaderUnionSize, sizeof(TimBlockView) == 12);
+
 /*
  * Uploads the TIM images in `data` (until a block without the TIM id): each
  * CLUT block at `clut` and each pixel block at `pix`, offset from the
@@ -205,23 +226,7 @@ void func_8003ec4c(volatile u8 *p)
 ADDRESS(0x8003ec5c, 0x1dc)
 void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
 {
-    typedef struct {
-        u_long byte_count;
-        u_long position;
-        u_long dimensions;
-    } TimBlockWords;
-    union {
-        TimBlock header;
-        TimBlockWords words;
-    } block;
-    KF_RETAIL_LAYOUT(HeaderWordSize, sizeof(u_long) == 4);
-    KF_RETAIL_LAYOUT(HeaderSize, sizeof(TimBlock) == 12);
-    KF_LAYOUT(HeaderLengthAt0, offsetof(TimBlock, bnum) == 0);
-    KF_RETAIL_LAYOUT(HeaderRectAt4, offsetof(TimBlock, x) == 4);
-    KF_RETAIL_LAYOUT(HeaderWordsSize, sizeof(TimBlockWords) == 12);
-    KF_RETAIL_LAYOUT(HeaderPositionAt4, offsetof(TimBlockWords, position) == 4);
-    KF_RETAIL_LAYOUT(HeaderDimensionsAt8, offsetof(TimBlockWords, dimensions) == 8);
-    KF_RETAIL_LAYOUT(HeaderUnionSize, sizeof(block) == 12);
+    TimBlockView block;
     RECT rect;
     DVECTOR zero_clut;
     DVECTOR zero_pix;

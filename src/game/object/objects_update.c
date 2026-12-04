@@ -71,7 +71,7 @@ void objects_update(void)
         dx = e->position.vx - viewer.position.vx;
         dy = e->position.vy - viewer.position.vy;
         dz = e->position.vz - viewer.position.vz;
-        if (dx + 0x8000 > 0x10000u || dy > 0x8000 || dy < -0x8000 || dz > 0x8000 || dz < -0x8000) {
+        if ((u_int)(dx + 0x8000) > 0x10000u || dy > 0x8000 || dy < -0x8000 || dz > 0x8000 || dz < -0x8000) {
             e->player_dist_sq = 0x40000000;
             e->player_dist_xz = 0x8000;
         } else {

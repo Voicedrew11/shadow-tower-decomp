@@ -435,8 +435,9 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
 }
 
 ADDRESS(0x8001b558, 0x40)
-void mesh_div_gt4_tint_a(CVECTOR *rgb)
+void mesh_div_gt4_tint_a(CVECTOR *rgb, int depth)
 {
+    (void)depth;
     if (rgb->b > 85) {
         rgb->b = 85;
     }
@@ -445,8 +446,9 @@ void mesh_div_gt4_tint_a(CVECTOR *rgb)
 }
 
 ADDRESS(0x8001b598, 0x44)
-void mesh_div_gt4_tint_b(CVECTOR *rgb)
+void mesh_div_gt4_tint_b(CVECTOR *rgb, int depth)
 {
+    (void)depth;
     if (rgb->r > 85) {
         rgb->r = 85;
     }
@@ -454,8 +456,7 @@ void mesh_div_gt4_tint_b(CVECTOR *rgb)
     rgb->g = rgb->r * 3;
 }
 
-/* The tint callbacks take only the colour; this renderer also passes each
- * vertex's depth, through a pointer typed for the call it makes. */
+/* The tint callbacks get each vertex's depth too; neither reads it. */
 ADDRESS(0x8001b5dc, 0x934)
 void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
 {
@@ -476,9 +477,9 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
     start = sp->prim;
     sp->face_count += count;
     if (MESH_MODE & MESH_TINT_A) {
-        tint = (void (*)(CVECTOR *, int))mesh_div_gt4_tint_a;
+        tint = mesh_div_gt4_tint_a;
     } else if (MESH_MODE & MESH_TINT_B) {
-        tint = (void (*)(CVECTOR *, int))mesh_div_gt4_tint_b;
+        tint = mesh_div_gt4_tint_b;
     }
     while ((t = count, count = count - 1, t)) {
         v0 = (MeshVertex *)(sp->vertices + face->i0);

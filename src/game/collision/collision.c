@@ -117,6 +117,9 @@ void collision_test_triangles(VECTOR *pos, int kind)
     int h2;
     u_int n;
 
+    (void)pos;
+    (void)kind;
+
     i = vis_lists.n_sources;
     while (i--) {
         rec = &vis_records[vis_lists.sources[i]];
@@ -324,6 +327,9 @@ void collision_test_quads(VECTOR *pos, int kind)
     int h1;
     int h2;
     u_int n;
+
+    (void)pos;
+    (void)kind;
 
     i = vis_lists.n_sources;
     while (i--) {

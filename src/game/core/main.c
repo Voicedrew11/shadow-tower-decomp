@@ -44,6 +44,8 @@ SDATA(0x80087ec0, 0x4)
 #define FN_SLOT_FIRST 970
 #define FN_SLOTS 21
 
+/* Returns no value: retail leaves v0 as game_loop left it. `return 0;`
+ * adds an instruction, and a void main draws a cc1 warning. */
 ADDRESS(0x8001435c, 0xb4)
 int main(void)
 {
@@ -209,7 +211,7 @@ void game_load_start_file(void)
 
 /* Unreferenced: sixteen zero bytes between the end of .text and the records. */
 DATA(0x8007f3e4, 0x10, ".data")
-static u32 DAT_8007f3e4[4] = {0, 0, 0, 0};
+static u32 DAT_8007f3e4[4] __attribute__((unused)) = {0, 0, 0, 0};
 
 DATA(0x8007f3f4, 0x398, ".data")
 StHudSprite hud_sprites[46] = {
@@ -261,60 +263,64 @@ StHudSprite hud_sprites[46] = {
     {0xff, 0x00, 0, 0, 0, 0, {0, 0, 0, 0}, 0x0000, 0x0000, 0},
 };
 
+/* An all-zero StLightInit. */
+#define LIGHT_INIT_ZERO \
+    {{{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, 0}, {{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, 0}, {0, 0, 0, 0}, 0, 0}
+
 /*
  * The default lighting environments (lighting_load_defaults); 0..47 are
  * zero until an area loads its own (copy_words copies them in).
  */
 DATA(0x8007f78c, 0xc00, ".data")
 StLightInit lighting_defaults[64] = {
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
-    {{{0}}},
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
+    LIGHT_INIT_ZERO,
     {{{{0, 0, -4096}, {0, 0, -3800}, {0, 0, -3800}}, 0},
      {{{900, 900, 900}, {900, 900, 900}, {900, 900, 900}}, 0},
      {60, 60, 60, 0}, -1, -1},

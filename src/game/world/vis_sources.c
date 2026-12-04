@@ -29,20 +29,20 @@ void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c)
     for (i = 0; i < 16; i++)
         mask[i] = x[i] & z[i] & y[i];
     if (b) {
-        u_long *x = vis_axis_masks[0][b->vx / 4096].bits;
-        u_long *y = vis_axis_masks[1][b->vy / 4096].bits;
-        u_long *z = vis_axis_masks[2][b->vz / 4096].bits;
+        u_long *bx = vis_axis_masks[0][b->vx / 4096].bits;
+        u_long *by = vis_axis_masks[1][b->vy / 4096].bits;
+        u_long *bz = vis_axis_masks[2][b->vz / 4096].bits;
 
         for (i = 0; i < 16; i++)
-            mask[i] |= x[i] & z[i] & y[i];
+            mask[i] |= bx[i] & bz[i] & by[i];
     }
     if (c) {
-        u_long *x = vis_axis_masks[0][c->vx / 4096].bits;
-        u_long *y = vis_axis_masks[1][c->vy / 4096].bits;
-        u_long *z = vis_axis_masks[2][c->vz / 4096].bits;
+        u_long *cx = vis_axis_masks[0][c->vx / 4096].bits;
+        u_long *cy = vis_axis_masks[1][c->vy / 4096].bits;
+        u_long *cz = vis_axis_masks[2][c->vz / 4096].bits;
 
         for (i = 0; i < 16; i++)
-            mask[i] |= x[i] & z[i] & y[i];
+            mask[i] |= cx[i] & cz[i] & cy[i];
     }
     for (id = i = 0; i < 16; i++) {
         for (j = 0; j < 32; j++) {
