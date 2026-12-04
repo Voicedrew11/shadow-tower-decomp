@@ -32,6 +32,7 @@
 #include <game/player/stats.h>
 #include <game/player/player.h>
 #include <game/item/item_ids.h>
+#include <kf/lib/countof.h>
 #include <game/menu/equip_arrange_local.h>
 
 RODATA(0x80013880, 0xf4)
@@ -334,9 +335,9 @@ int menu_equip_pick_slot(int *sel)
                 else
                     bits = &equip_magic_list.bits[viewer.equipment[EQUIP_SLOT_LEFT_RING] - 196];
                 equip_magic_list.count = 0;
-                for (i = 0; i < 12; i++)
+                for (i = 0; i < ARRAY_COUNT(entries); i++)
                     equip_magic_list.entries[i] = 255;
-                for (i = 0; i < 12; i++) {
+                for (i = 0; i < ARRAY_COUNT(entries); i++) {
                     if (*bits & (1 << entries[i]))
                         equip_magic_list.entries[equip_magic_list.count++] = entries[i];
                 }
@@ -356,7 +357,7 @@ int menu_equip_pick_slot(int *sel)
             return 0;
         }
         play_confirm_sound();
-        sp->state.list.ids = (s16 *)mem_alloc(532);
+        sp->state.list.ids = (s16 *)mem_alloc(ITEM_CUNES * sizeof(s16));
         sp->state.list.count = 0;
         table = &vis_table_c;
         for (i = 0; i < ITEM_CUNES; i++) {

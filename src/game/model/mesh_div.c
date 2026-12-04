@@ -14,6 +14,7 @@
 #include <INLINE_C.H>
 #include <game/core/scratch.h>
 #include <game/model/mesh.h>
+#include <kf/lib/countof.h>
 
 ADDRESS(0x80019fb4, 0x40)
 void mesh_div_ft3_tint_a(CVECTOR *rgb)
@@ -146,7 +147,7 @@ void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 8;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x8001a668, 0x40)
@@ -292,7 +293,7 @@ void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 10;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x8001adf8, 0x40)
@@ -431,7 +432,7 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 10;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x8001b558, 0x40)
@@ -606,7 +607,7 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
     }
     sp->faces = (u8 *)face;
     /* 12 words per primitive, although a POLY_GT4 is 13. */
-    sp->prim_count.count += (sp->prim - start) / 12;
+    sp->prim_count.count += (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
 }
 
 ADDRESS(0x8001bf10, 0x1f0)
@@ -617,8 +618,8 @@ void mesh_div_draw_part(u_short part, u_int flags)
 
     mode = (flags >> 1) & 2;
     mode |= (flags & 3) << 21;
-    sp->header = (MeshHeader *)(sp->model + 12) + part;
-    sp->normals = sp->model + 12 + sp->header->normals;
+    sp->header = MODEL_PARTS(sp->model) + part;
+    sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
     if (MESH_MODE & MESH_TINT_A) {
         if (MESH_MODE & MESH_TINT_SLOW) {
             sp->rgb.r = sp->rgb.g = sp->rgb.b = -120 - (MESH_TINT_LEVEL >> 13);
@@ -635,7 +636,7 @@ void mesh_div_draw_part(u_short part, u_int flags)
     } else {
         gte_SetFarColor(5, 5, 5);
     }
-    sp->faces = sp->model + 12 + sp->header->faces;
+    sp->faces = sp->model + MODEL_HEADER_SIZE + sp->header->faces;
     mesh_div_draw_ft3(sp->header->n_ft3, (MeshFaceFT3 *)sp->faces, sp->ot, mode);
     mesh_div_draw_ft4(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot, mode);
     mesh_div_draw_gt3(sp->header->n_gt3, (MeshFaceGT3 *)sp->faces, sp->ot, mode);

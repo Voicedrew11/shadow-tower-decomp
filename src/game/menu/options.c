@@ -12,6 +12,7 @@
 #include <game/menu/menu_main.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>
+#include <kf/lib/countof.h>
 
 /*
  * The area list page: marks the areas not yet visited (89) and the groups
@@ -36,7 +37,7 @@ void menu_area_info_run(void)
     seen = 0;
     sp->state.map.scroll = 0;
     sp->state.map.current = -1;
-    for (i = 0; i < 35; i++) {
+    for (i = 0; i < ARRAY_COUNT(areas); i++) {
         if (areas[i] >= 90) {
             if (head != NULL && !seen)
                 *head = 99;
@@ -53,7 +54,7 @@ void menu_area_info_run(void)
     }
     if (!seen)
         *head = 99;
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < ARRAY_COUNT(sp->state.map.ids); i++)
         sp->state.map.ids[i] = areas[i];
     for (;;) {
         moved = 0;
@@ -85,7 +86,7 @@ void menu_area_info_run(void)
             area_info_first_row = 0;
         }
         if (moved) {
-            for (i = 0; i < 10; i++)
+            for (i = 0; i < ARRAY_COUNT(sp->state.map.ids); i++)
                 sp->state.map.ids[i] = areas[sp->state.map.scroll + i];
         }
         if (pad_state.pressed_repeat & PAD_BUTTON_L1) {
@@ -151,7 +152,7 @@ void menu_options_run(void)
                     int i;
 
                     play_confirm_sound();
-                    for (i = 0; i < 12; i++, decode++) {
+                    for (i = 0; i < ARRAY_COUNT(sp->state.levels.level); i++, decode++) {
                         if (*decode & 0x1000)
                             sp->state.levels.level[i] = 0;
                         else if (*decode & 0x2000)

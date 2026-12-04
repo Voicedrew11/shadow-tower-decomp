@@ -22,6 +22,7 @@
 #include <game/save/save.h>
 #include <game/item/item_ids.h>
 #include <game/menu/menu_ids.h>
+#include <kf/lib/countof.h>
 
 /*
  * Copies the texture page at 896,256 up to 896,0, then loads the menu
@@ -43,17 +44,17 @@ void shop_open(void)
     sp->image_vram[2].vy = 256;
     sp->image_vram[3].vx = 560;
     sp->image_vram[3].vy = 497;
-    sp->state.block = (u32 *)mem_alloc(21504);
+    sp->state.block = (u32 *)mem_alloc(sizeof(MenuMessages));
     MoveImage(&page, 896, 0);
     cd_wait_idle();
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, (u_long *)p);
-    copy_words(&menu_messages, (p + 4), 5376);
+    copy_words(&menu_messages, (p + 4), WORD_COUNT(MenuMessages));
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[0], &sp->image_vram[1], 1);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)p);
-    copy_words(sp->state.block, (p + 4), 5376);
+    copy_words(sp->state.block, (p + 4), WORD_COUNT(MenuMessages));
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     menu_store_screen();
@@ -97,9 +98,9 @@ void shop_run(void)
     sp->scroll = 0;
     sp->cursor = 0;
     if (sp->mode & SHOP_MODE_BUY) {
-        sp->state.list.ids = (s16 *)mem_alloc(28);
+        sp->state.list.ids = (s16 *)mem_alloc(ARRAY_COUNT(inventory.shop_ids) * sizeof(s16));
         sp->state.list.count = 0;
-        for (i = 0; i < 14; i++) {
+        for (i = 0; i < ARRAY_COUNT(inventory.shop_ids); i++) {
             if (inventory.shop_stock[i] != 0 && item_is_uncollected(inventory.shop_ids[i]) != 0)
                 sp->state.list.ids[sp->state.list.count++] = i;
         }

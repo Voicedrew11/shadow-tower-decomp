@@ -23,6 +23,9 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/gfx/tim.h>
+#include <kf/lib/countof.h>
+#include <game/item/item_ids.h>
+#include <game/player/player_ids.h>
 #include <game/menu/menu_local.h>
 
 /*
@@ -124,18 +127,18 @@ void menu_equip_info_run(void)
     CdControl(CdlSetloc, (u_char *)&loc, NULL);
     ResetGraph(1);
     fade_screen_to_black();
-    sp->item_messages = (MenuMessages *)mem_alloc(21504);
+    sp->item_messages = (MenuMessages *)mem_alloc(sizeof(MenuMessages));
     sp->ring_magic_bits = (u32 *)mem_alloc(144);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words(&menu_messages, (p + 1), 5376);
+    copy_words(&menu_messages, (p + 1), WORD_COUNT(MenuMessages));
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = (u_long *)((u8 *)p + (*p + 4));
     copy_words(sp->ring_magic_bits, (p + 1), 36);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, p);
-    copy_words(sp->item_messages, (p + 1), 5376);
+    copy_words(sp->item_messages, (p + 1), WORD_COUNT(MenuMessages));
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);
@@ -161,7 +164,7 @@ void menu_equip_info_run(void)
     sp->choices = (s16 *)mem_alloc(140);
     sp->category_counts[0] = sp->category_counts[1] = sp->category_counts[2] = sp->category_counts[3] = sp->category_counts[4]
         = sp->category_counts[5] = sp->category_counts[6] = sp->category_counts[7] = sp->category_counts[8] = sp->category_counts[9] = 0;
-    for (i = 0; i < 314; i++) {
+    for (i = 0; i < ITEM_TYPES; i++) {
         if (inventory.counts[i].count == 0 || inventory.counts[i].in_bag)
             continue;
         if (vis_table_c.types[i].category == 0xff)
@@ -186,7 +189,7 @@ void menu_equip_info_run(void)
     DrawSync(0);
     gfx_setup_640x240();
     sp->bar_scale = -1;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         if (sp->bar_scale < viewer.attributes[i])
             sp->bar_scale = viewer.attributes[i];
     }
@@ -212,7 +215,7 @@ void menu_equip_info_run(void)
         menu_equip_info_draw();
         equip_load_slot_picture(slots[0]);
         menu_equip_info_draw();
-        for (j = 1; j < 20; j++) {
+        for (j = 1; j < ARRAY_COUNT(slots); j++) {
             if ((viewer.equipment[EQUIP_SLOT_RIGHT_HAND] == EQUIP_NONE
                 || vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_HAND]].category != 9
                  || slots[j] != 16)

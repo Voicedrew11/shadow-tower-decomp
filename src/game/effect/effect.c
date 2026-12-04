@@ -19,6 +19,7 @@
 #include <game/creature/creature.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
+#include <kf/lib/countof.h>
 
 /* Plays sound `id` at the effect's position. */
 ADDRESS(0x80035cc8, 0x3c)
@@ -131,7 +132,7 @@ void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
     for (i = 0; i < 3; i++, src++)
         levels[i] = *src;
     src = def->element_damage;
-    for (i = 0; i < 6; i++, src++) {
+    for (i = 0; i < ARRAY_COUNT(bias); i++, src++) {
         if (*src == 0)
             levels[3 + i] = 0;
         else

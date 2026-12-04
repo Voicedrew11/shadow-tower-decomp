@@ -14,6 +14,7 @@
 #include <game/sound/sound.h>
 #include <game/creature/creature.h>
 #include <game/world/world_ids.h>
+#include <game/player/player_ids.h>
 
 ADDRESS(0x8004d75c, 0x8)
 int creature_sound_note(Creature *e)
@@ -115,7 +116,7 @@ void creature_award_kill_bonuses(Creature *e)
     CreatureType *r = &vis_table_a.types[e->type];
     int i;
 
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         viewer.base_attributes[i] += r->kill_bonus[i];
         viewer.sp_total += r->kill_bonus[i];
     }

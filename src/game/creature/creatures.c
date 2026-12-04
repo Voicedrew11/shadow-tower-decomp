@@ -19,6 +19,7 @@
 #include <game/sound/sound.h>
 #include <game/sound/sound_ids.h>
 #include <game/player/player_ids.h>
+#include <kf/lib/countof.h>
 
 /* Takes `power` damage (times three for a critical hit), doubled by luck or
  * kind 2; on death starts the record's 'P' script, on a heavy hit its '@'
@@ -320,7 +321,7 @@ void creatures_load(CreatureFileEntry *src)
     vis_table_a.push_y = 0;
     vis_table_a.push_x = 0;
     fill_words(cnt, 0, 1);
-    fill_words(map, -1, 4);
+    fill_words(map, -1, WORD_COUNT(map));
     e = vis_table_a.entries;
     i = 64;
     while (i--) {
@@ -379,7 +380,7 @@ void creatures_load(CreatureFileEntry *src)
         e->hit = 0;
         creature_return_home(e);
         e->spawn_y = e->position.vy;
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < ARRAY_COUNT(ids); j++) {
             if (ids[j] != 0xffff) {
                 c = &vis_table_c.types[ids[j]];
                 if (vis_table_c.model_slots[c->model] == 0xff)

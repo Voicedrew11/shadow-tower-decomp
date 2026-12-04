@@ -14,6 +14,7 @@
 #include <game/world/vis.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <game/item/item_ids.h>
 
 /* Clears the counts: each byte (count and flag) whole, which lets the
  * compiler reverse the loop (one store, no reads). */
@@ -22,7 +23,7 @@ void item_counts_clear(void)
 {
     int i;
 
-    for (i = 0; i < 314; i++)
+    for (i = 0; i < ITEM_TYPES; i++)
         *(u8 *)&inventory.counts[i] = 0;
     viewer.cunes_found = 0;
 }

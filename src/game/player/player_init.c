@@ -24,6 +24,7 @@
 #include <game/gfx/tim.h>
 #include <game/math/math.h>
 #include <game/area/area_ids.h>
+#include <kf/lib/countof.h>
 
 /* The camera position and angles. */
 ADDRESS(0x8003e734, 0x60)
@@ -62,7 +63,7 @@ void hud_clear_damage_numbers(void)
 {
     int i;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(viewer.damage_numbers); i++) {
         viewer.damage_number_timers[i] = 0;
         viewer.damage_numbers[i] = 0;
     }

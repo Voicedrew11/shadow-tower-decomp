@@ -284,7 +284,7 @@ int anim_pose(StAnimSlot **slotp, int id, int clip, int frame)
     if (slot->clip != clip || slot->key != key) {
         model = sp->model;
         sp->header = MODEL_PARTS(model);
-        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + 12);
+        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + MODEL_HEADER_SIZE);
         frames = (u_long *)((u8 *)file + file->frames);
         slot->from_keyframe = (SVECTOR *)((u8 *)file + frames[k->from]);
         slot->to_keyframe = (SVECTOR *)((u8 *)file + frames[k->to]);
@@ -294,7 +294,7 @@ int anim_pose(StAnimSlot **slotp, int id, int clip, int frame)
     }
     frames = (u_long *)((u8 *)file + file->frames);
     slot->from_keyframe = (SVECTOR *)((u8 *)file + frames[k->from]);
-    vertices_add(world_state.posed_vertices, (SVECTOR *)(sp->model + 12 + sp->header->vertices),
+    vertices_add(world_state.posed_vertices, (SVECTOR *)(sp->model + MODEL_HEADER_SIZE + sp->header->vertices),
                  slot->from_keyframe, sp->header->n_vertices);
     gteMIMefunc(world_state.posed_vertices, slot->deltas, sp->header->n_vertices, frac);
     sp->local_vertices = (u8 *)world_state.posed_vertices;
@@ -324,7 +324,7 @@ int anim_prepare(StAnimSlot **slotp, int id, int clip, int frame)
         model = ANIM_MODEL(file);
         sp->model = model;
         sp->header = MODEL_PARTS(model);
-        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + 12);
+        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + MODEL_HEADER_SIZE);
         return 1;
     }
     if (world_state.model_files[id]->node_count == 0)

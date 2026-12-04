@@ -31,6 +31,7 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
+#include <kf/lib/countof.h>
 
 RODATA(0x800128d0, 0xfb0)
 SDATA(0x800880ac, 0x37)
@@ -181,7 +182,7 @@ void equip_load_item_slot_pictures(void)
     ids[3] = viewer.equipment[EQUIP_SLOT_QUICK_4];
     ids[4] = viewer.equipment[EQUIP_SLOT_QUICK_5];
     cd_state.load_cursor = (u_long *)(&cd_state + 1);
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < ARRAY_COUNT(ids); i++) {
         if (used + 2048 > 0x12000) {
             DrawSync(0);
             cd_state.load_cursor = (u_long *)(&cd_state + 1);

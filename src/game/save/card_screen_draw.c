@@ -13,6 +13,7 @@
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
 #include <game/save/card.h>
+#include <kf/lib/countof.h>
 
 ADDRESS(0x8002c050, 0x40)
 void card_draw_checking(void)
@@ -37,7 +38,7 @@ void card_draw_port_choice(void)
         sp->cursor_rect.y = 132;
     ui_draw_rect_outline(&sp->cursor_rect, &sp->cursor_color, 257, 1);
     ui_add_draw_mode(1, 0, 0);
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(file_row_clipped); i++) {
         file_row_clipped[i] = 0;
         DAT_800881f0[i] = 0;
     }

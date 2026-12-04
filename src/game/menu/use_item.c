@@ -17,6 +17,9 @@
 #include <game/save/card.h>
 #include <game/input/pad.h>
 #include <game/item/item.h>
+#include <kf/lib/countof.h>
+#include <game/item/item_ids.h>
+#include <game/player/player_ids.h>
 #include <game/menu/menu_local.h>
 
 /*
@@ -33,7 +36,7 @@ int menu_attribute_points_run(int points)
 
     sp->state.stats.value = points;
     sp->state.stats.selected = 0;
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         sp->state.stats.base[0][i] = viewer.base_attributes[i];
         sp->state.stats.bonus[0][i] = 0;
     }
@@ -88,7 +91,7 @@ int menu_attribute_points_run(int points)
         menu_attribute_points_draw();
     } while (sp->state.stats.value > 0);
     menu_attribute_points_draw();
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         viewer.base_attributes[i] += sp->state.stats.bonus[0][i];
         viewer.sp_total += sp->state.stats.bonus[0][i];
     }
@@ -138,17 +141,17 @@ int menu_use_item_run(void)
     sp->state.page_list.icons[3].vy = 464;
     sp->state.page_list.icons[4].vx = 896;
     sp->state.page_list.icons[4].vy = 488;
-    sp->state.block = (u32 *)mem_alloc(21504);
+    sp->state.block = (u32 *)mem_alloc(sizeof(MenuMessages));
     image = (u8 *)CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)image);
-    copy_words(sp->state.block, (image + 4), 5376);
+    copy_words(sp->state.block, (image + 4), WORD_COUNT(MenuMessages));
     image += *(u32 *)image + 4;
     tim_load_images_at((u_long *)(image + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_state.load_cursor = CD_BUFFER;
     cd_read_member(ARCHIVE_ICON, 800, cd_state.load_cursor);
     sp->state.page_list.entries = (s16 *)mem_alloc(92);
     sp->state.page_list.count = 0;
-    for (i = 268; i < 314; i++) {
+    for (i = 268; i < ITEM_TYPES; i++) {
         if ((vis_table_c.types[i].category == 20 || vis_table_c.types[i].category == 30)
             && inventory.counts[i].count != 0 && inventory.counts[i].in_bag == 0)
             sp->state.page_list.entries[sp->state.page_list.count++] = i;

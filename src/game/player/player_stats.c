@@ -15,6 +15,8 @@
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <game/save/save.h>
+#include <kf/lib/countof.h>
+#include <game/player/player_ids.h>
 
 /*
  * Totals the attribute rows from the viewer's figures and equipment, and
@@ -29,7 +31,7 @@ void player_total_attributes(void)
     int i;
     int j;
 
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         at->bonus_changes[i] = 0;
         at->base_attributes[i] = viewer.base_attributes[i];
         at->prev_attribute_bonuses[i] = viewer.attribute_bonuses[i];
@@ -38,7 +40,7 @@ void player_total_attributes(void)
     id = viewer.equipment;
     for (i = 0; i < 11; i++) {
         if (*id != 0xffff) {
-            for (j = 0; j < 14; j++)
+            for (j = 0; j < ATTRIBUTES; j++)
                 at->attribute_bonuses[j] += vis_table_c.types[*id].attributes[j];
         }
         if (i == 3)
@@ -54,9 +56,9 @@ void player_total_attributes(void)
         at->attribute_bonuses[1] >>= 1;
         at->base_attributes[1] >>= 1;
     }
-    for (i = 0; i < 14; i++)
+    for (i = 0; i < ATTRIBUTES; i++)
         at->bonus_changes[i] = at->attribute_bonuses[i] - at->prev_attribute_bonuses[i];
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         at->attributes[i] = at->base_attributes[i] + at->attribute_bonuses[i];
         if (at->attributes[i] >= 1000)
             at->attributes[i] = 999;
@@ -76,11 +78,11 @@ void player_total_attributes(void)
         if ((u32)(i - 4) < 3 || i == 11 || i == 12 || i == 15 || i >= 17)
             continue;
         if (*id == 0xffff) {
-            fill_words(at->next_rec, 0, 8);
+            fill_words(at->next_rec, 0, WORD_COUNT(*at->next_rec));
         } else {
             rec = &vis_table_c.types[*id];
             at->next_rec->weight = rec->weight;
-            for (j = 0; j < 14; j++)
+            for (j = 0; j < ATTRIBUTES; j++)
                 at->next_rec->attributes[j] = rec->attributes[j];
             at->next_rec->element_amount = 0;
             at->next_rec->element = 0;
@@ -107,7 +109,7 @@ void player_total_attributes(void)
         at->left_magic_attr = 0xffff;
         at->left_magic_bonus = 0;
     }
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < ARRAY_COUNT(at->armour_elements); i++) {
         at->armour_elements[i] = 0;
         at->accessory_elements[i] = 0;
     }
@@ -131,7 +133,7 @@ void player_store_attributes(void)
     StatsScratch *sp = STATS_SCRATCH;
     int i;
 
-    for (i = 0; i < 14; i++) {
+    for (i = 0; i < ATTRIBUTES; i++) {
         viewer.attributes[i] = sp->attributes[i];
         viewer.attribute_bonuses[i] = sp->attribute_bonuses[i];
     }

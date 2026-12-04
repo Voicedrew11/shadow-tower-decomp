@@ -31,8 +31,8 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     int effect;
 
     r = &vis_table_a.types[e->type];
-    memset(dmg, 0, 18);
-    memset(from, 0, 16);
+    memset(dmg, 0, sizeof(dmg));
+    memset(from, 0, sizeof(from));
     p.vx = pos->vx;
     p.vy = pos->vy;
     p.vz = pos->vz;

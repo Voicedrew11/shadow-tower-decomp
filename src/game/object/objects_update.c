@@ -440,7 +440,7 @@ void objects_update(void)
                 e->kind_data.b[0]--;
             if (e->state == 0) {
                 if (e->player_dist_xz < 1024 && e->kind_data.b[0] == 0) {
-                    memset(dmg, 0, 18);
+                    memset(dmg, 0, sizeof(dmg));
                     dmg[3] = 100;
                     player_hit(dmg, 4096, 0, (long *)&e->position);
                     e->kind_data.b[0] = 20;
@@ -474,12 +474,12 @@ void objects_update(void)
                 e->params.b[0]--;
             if (e->player_dist_xz < e->scale.vx / 4 && e->params.b[0] == 0) {
                 if (e->kind == 4) {
-                    memset(dmg, 0, 18);
+                    memset(dmg, 0, sizeof(dmg));
                     dmg[3] = 180;
                     player_hit(dmg, 4096, 0, (long *)&e->position);
                     e->params.b[0] = 20;
                 } else if (e->kind == 8) {
-                    memset(dmg2, 0, 18);
+                    memset(dmg2, 0, sizeof(dmg2));
                     dmg2[6] = 135;
                     player_hit(dmg2, 4096, 5120, (long *)&e->position);
                     e->params.b[0] = 20;
@@ -526,7 +526,7 @@ void objects_update(void)
             if (e->params.b[0])
                 e->params.b[0]--;
             if (e->player_dist_xz < e->scale.vx / 4 && e->params.b[0] == 0) {
-                memset(dmg, 0, 18);
+                memset(dmg, 0, sizeof(dmg));
                 dmg[3] = 100;
                 player_hit(dmg, 4096, 0, (long *)&e->position);
                 e->params.b[0] = 20;

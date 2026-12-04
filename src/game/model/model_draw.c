@@ -125,7 +125,7 @@ void player_draw_equipment_model(u8 slot)
         gte_SetRotMatrix(SCRATCH_MATRIX(sp));
         gte_SetTransMatrix(SCRATCH_MATRIX(sp));
         sp->model = MODEL_DATA(world_state.model_files[slot + 32]);
-        sp->header = (MeshHeader *)(sp->model + 12);
+        sp->header = MODEL_PARTS(sp->model);
         if (anim_prepare(&viewer.slot_anims[slot].slot, slot + 32, viewer.slot_anim_ids[slot],
                           viewer.action_timers.halves[slot])) {
             sp->z_ot += sp->header->n_vertices;
@@ -218,8 +218,8 @@ void model_draw_list(u8 flags, SVECTOR *rot)
             ScaleMatrix(&scale, &e->record->transform->scale);
             gte_SetRotMatrix(&scale);
         }
-        sp->header = (MeshHeader *)(sp->model + 12) + e->part;
-        sp->local_vertices = sp->model + 12 + sp->header->vertices;
+        sp->header = MODEL_PARTS(sp->model) + e->part;
+        sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
         out = (MeshVertex *)sp->vertices;
         in = (SVECTOR *)sp->local_vertices;
         n = sp->header->n_vertices;
@@ -315,30 +315,30 @@ void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scal
         sp->model = MODEL_DATA(world_state.model_files[model]);
         if (part < 128) {
             i = 0;
-            sp->header = (MeshHeader *)(sp->model + 12);
+            sp->header = MODEL_PARTS(sp->model);
             if (anim_prepare(&anim->slot, model, part, arg8) == 0) {
-                sp->header = (MeshHeader *)(sp->model + 12);
-                sp->local_vertices = sp->model + 12 + sp->header->vertices;
+                sp->header = MODEL_PARTS(sp->model);
+                sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
             }
         } else {
             i = part & 0x7f;
-            sp->header = (MeshHeader *)(sp->model + 12) + i;
-            sp->local_vertices = sp->model + 12 + sp->header->vertices;
+            sp->header = MODEL_PARTS(sp->model) + i;
+            sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
         }
     } else {
         sp->model = MODEL_DATA(world_state.model_files[model]);
         if (part < 128) {
             if (anim_prepare_any(anim, model, part, arg8) == 0) {
-                sp->header = (MeshHeader *)(sp->model + 12);
-                sp->local_vertices = sp->model + 12 + sp->header->vertices;
+                sp->header = MODEL_PARTS(sp->model);
+                sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
             } else {
                 model_draw_list(flags, rot);
             }
             goto done;
         } else {
             i = part & 0x7f;
-            sp->header = (MeshHeader *)(sp->model + 12) + i;
-            sp->local_vertices = sp->model + 12 + sp->header->vertices;
+            sp->header = MODEL_PARTS(sp->model) + i;
+            sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
         }
     }
     if (flags & 0x40) {

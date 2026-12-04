@@ -15,6 +15,8 @@
 #include <game/menu/menu.h>
 #include <game/save/save.h>
 #include <game/area/area_ids.h>
+#include <kf/lib/countof.h>
+#include <game/item/item_ids.h>
 
 #define BIT(i) (1 << ((i) % 32))
 
@@ -31,20 +33,20 @@ void save_pack_data(StSaveData *save, int fresh)
         save->loaded_ids[0] = save->loaded_ids[1] = save->loaded_ids[2] = save->loaded_ids[3] = save->loaded_ids[4] = 0;
     else
         *(StBytes5 *)save->loaded_ids = ((StAreaBytes *)&area_state)->loaded_ids;
-    copy_words(save->creatures_gone, game_progress.creatures_gone[0], 0x60);
-    copy_words(save->ground_items_gone, game_progress.ground_items_gone[0], 0x30);
-    copy_words(save->objects_removed, game_progress.objects_removed[0], 0x180);
-    copy_words(save->objects_unlocked, game_progress.objects_unlocked[0], 0x180);
-    copy_words(save->objects_finished, game_progress.objects_finished[0], 0x180);
-    copy_words(&save->event_flags[0].word, &game_progress.event_flags.word, 2);
-    copy_words(save->talk_counts, game_progress.talk_counts, 12);
-    copy_words(save->areas_visited, game_progress.areas_visited, 12);
-    copy_words(save->creature_seen_bits, game_progress.creature_kind_bits[0], 5);
+    copy_words(save->creatures_gone, game_progress.creatures_gone[0], WORD_COUNT(save->creatures_gone));
+    copy_words(save->ground_items_gone, game_progress.ground_items_gone[0], WORD_COUNT(save->ground_items_gone));
+    copy_words(save->objects_removed, game_progress.objects_removed[0], WORD_COUNT(save->objects_removed));
+    copy_words(save->objects_unlocked, game_progress.objects_unlocked[0], WORD_COUNT(save->objects_unlocked));
+    copy_words(save->objects_finished, game_progress.objects_finished[0], WORD_COUNT(save->objects_finished));
+    copy_words(&save->event_flags[0].word, &game_progress.event_flags.word, WORD_COUNT(save->event_flags));
+    copy_words(save->talk_counts, game_progress.talk_counts, WORD_COUNT(save->talk_counts));
+    copy_words(save->areas_visited, game_progress.areas_visited, WORD_COUNT(save->areas_visited));
+    copy_words(save->creature_seen_bits, game_progress.creature_kind_bits[0], WORD_COUNT(save->creature_seen_bits));
     save->ground_item_counts[0] = vis_table_c.ground_item_counts[2];
     save->ground_item_counts[1] = vis_table_c.ground_item_counts[3];
     save->ground_item_counts[2] = vis_table_c.ground_item_counts[4];
     save->ground_item_counts[3] = vis_table_c.ground_item_counts[5];
-    copy_words(save->collected_bits, vis_table_c.collected_bits, 9);
+    copy_words(save->collected_bits, vis_table_c.collected_bits, WORD_COUNT(save->collected_bits));
     e32 = &vis_table_c.entries[32];
     for (i = 0; i < 16; i++, e32++) {
         if (i < vis_table_c.ground_item_counts[2]) {
@@ -88,7 +90,7 @@ void save_pack_data(StSaveData *save, int fresh)
     copy_halfwords((u16 *)save->attributes, (u16 *)viewer.attributes, 14);
     copy_halfwords((u16 *)save->attribute_bonuses, (u16 *)viewer.attribute_bonuses, 14);
     copy_halfwords(save->base_attributes, viewer.base_attributes, 14);
-    copy_words(save->save_point, &viewer.save_point, 3);
+    copy_words(save->save_point, &viewer.save_point, WORD_COUNT(save->save_point));
     save->status_timers[0][0] = viewer.timers.halves[0][0];
     save->status_timers[0][1] = viewer.timers.halves[0][1];
     save->status_timers[1][0] = viewer.timers.halves[1][0];
@@ -141,10 +143,10 @@ void save_pack_data(StSaveData *save, int fresh)
         ((u16 *)&game_progress.save_id)[1] = rand();
     }
     save->save_id = game_progress.save_id;
-    copy_words(save->versus.creature_killed_bits, game_progress.creature_kind_bits[1], 5);
-    copy_words(save->versus.items_lost, game_progress.vs_items_lost, 0x4f);
-    copy_words(save->versus.inventory_counts, &inventory, 0x4f);
-    copy_words(save->versus.placed_bits, vis_table_c.placed_bits, 10);
+    copy_words(save->versus.creature_killed_bits, game_progress.creature_kind_bits[1], WORD_COUNT(save->versus.creature_killed_bits));
+    copy_words(save->versus.items_lost, game_progress.vs_items_lost, WORD_COUNT(save->versus.items_lost));
+    copy_words(save->versus.inventory_counts, &inventory, WORD_COUNT(save->versus.inventory_counts));
+    copy_words(save->versus.placed_bits, vis_table_c.placed_bits, WORD_COUNT(save->versus.placed_bits));
     save->versus.equipment[EQUIP_SLOT_RIGHT_RING] = viewer.equipment[EQUIP_SLOT_RIGHT_RING];
     save->versus.equipment[EQUIP_SLOT_RIGHT_BRACELET] = viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET];
     save->versus.equipment[EQUIP_SLOT_GLOVES] = viewer.equipment[EQUIP_SLOT_GLOVES];
@@ -170,9 +172,9 @@ void save_pack_data(StSaveData *save, int fresh)
     save->versus.lineup[1] = game_progress.vs_lineup[1];
     save->versus.lineup[2] = game_progress.vs_lineup[2];
     r = vis_table_c.types;
-    for (i = 0; i < 314; i++, r++)
+    for (i = 0; i < ITEM_TYPES; i++, r++)
         save->versus.item_durability[i] = r->durability;
-    copy_words(save->area_light_modes, lighting.area_mode, 24);
+    copy_words(save->area_light_modes, lighting.area_mode, WORD_COUNT(save->area_light_modes));
     copy_halfwords(save->shop_ids, inventory.shop_ids, 14);
     *(StHalves7 *)save->shop_stock = *(StHalves7 *)inventory.shop_stock;
     copy_halfwords(save->buttons, pad_state.buttons, 12);
@@ -189,15 +191,15 @@ void save_unpack_data(StSaveData *save)
     ItemType *r;
 
     ((StAreaBytes *)&area_state)->loaded_ids = *(StBytes5 *)save->loaded_ids;
-    copy_words(game_progress.creatures_gone[0], save->creatures_gone, 0x60);
-    copy_words(game_progress.ground_items_gone[0], save->ground_items_gone, 0x30);
-    copy_words(game_progress.objects_removed[0], save->objects_removed, 0x180);
-    copy_words(game_progress.objects_unlocked[0], save->objects_unlocked, 0x180);
-    copy_words(game_progress.objects_finished[0], save->objects_finished, 0x180);
-    copy_words(&game_progress.event_flags.word, &save->event_flags[0].word, 2);
-    copy_words(game_progress.talk_counts, save->talk_counts, 12);
-    copy_words(game_progress.areas_visited, save->areas_visited, 12);
-    copy_words(game_progress.creature_kind_bits[0], save->creature_seen_bits, 5);
+    copy_words(game_progress.creatures_gone[0], save->creatures_gone, WORD_COUNT(save->creatures_gone));
+    copy_words(game_progress.ground_items_gone[0], save->ground_items_gone, WORD_COUNT(save->ground_items_gone));
+    copy_words(game_progress.objects_removed[0], save->objects_removed, WORD_COUNT(save->objects_removed));
+    copy_words(game_progress.objects_unlocked[0], save->objects_unlocked, WORD_COUNT(save->objects_unlocked));
+    copy_words(game_progress.objects_finished[0], save->objects_finished, WORD_COUNT(save->objects_finished));
+    copy_words(&game_progress.event_flags.word, &save->event_flags[0].word, WORD_COUNT(save->event_flags));
+    copy_words(game_progress.talk_counts, save->talk_counts, WORD_COUNT(save->talk_counts));
+    copy_words(game_progress.areas_visited, save->areas_visited, WORD_COUNT(save->areas_visited));
+    copy_words(game_progress.creature_kind_bits[0], save->creature_seen_bits, WORD_COUNT(save->creature_seen_bits));
     for (area = 0; area < AREAS; area++) {
         game_progress.area_kills[area] = 0;
         for (i = 0; i < 64; i++) {
@@ -209,7 +211,7 @@ void save_unpack_data(StSaveData *save)
     vis_table_c.ground_item_counts[3] = save->ground_item_counts[1];
     vis_table_c.ground_item_counts[4] = save->ground_item_counts[2];
     vis_table_c.ground_item_counts[5] = save->ground_item_counts[3];
-    copy_words(vis_table_c.collected_bits, save->collected_bits, 9);
+    copy_words(vis_table_c.collected_bits, save->collected_bits, WORD_COUNT(save->collected_bits));
     entry = &vis_table_c.entries[32];
     for (i = 0; i < 16; i++, entry++) {
         if (i < vis_table_c.ground_item_counts[2]) {
@@ -271,7 +273,7 @@ void save_unpack_data(StSaveData *save)
     viewer.unk26 = save->unk1800;
     viewer.cunes_found = save->cunes_found;
     viewer.items_found = 0;
-    for (bit = 0; bit < 266; bit++) {
+    for (bit = 0; bit < ITEM_CUNES; bit++) {
         if (vis_table_c.collected_bits[bit / 32] & BIT(bit))
             viewer.items_found++;
     }
@@ -279,7 +281,7 @@ void save_unpack_data(StSaveData *save)
     copy_halfwords((u16 *)viewer.attributes, (u16 *)save->attributes, 14);
     copy_halfwords((u16 *)viewer.attribute_bonuses, (u16 *)save->attribute_bonuses, 14);
     copy_halfwords(viewer.base_attributes, save->base_attributes, 14);
-    copy_words(&viewer.save_point, save->save_point, 3);
+    copy_words(&viewer.save_point, save->save_point, WORD_COUNT(save->save_point));
     viewer.timers.halves[0][0] = save->status_timers[0][0];
     viewer.timers.halves[0][1] = save->status_timers[0][1];
     viewer.timers.halves[1][0] = save->status_timers[1][0];
@@ -318,10 +320,10 @@ void save_unpack_data(StSaveData *save)
     game_settings.subtitles = save->settings[4];
     game_settings.vibration = save->settings[5];
     game_progress.save_id = save->save_id;
-    copy_words(game_progress.creature_kind_bits[1], save->versus.creature_killed_bits, 5);
-    copy_words(game_progress.vs_items_lost, save->versus.items_lost, 0x4f);
-    copy_words(&inventory, save->versus.inventory_counts, 0x4f);
-    copy_words(vis_table_c.placed_bits, save->versus.placed_bits, 10);
+    copy_words(game_progress.creature_kind_bits[1], save->versus.creature_killed_bits, WORD_COUNT(save->versus.creature_killed_bits));
+    copy_words(game_progress.vs_items_lost, save->versus.items_lost, WORD_COUNT(save->versus.items_lost));
+    copy_words(&inventory, save->versus.inventory_counts, WORD_COUNT(save->versus.inventory_counts));
+    copy_words(vis_table_c.placed_bits, save->versus.placed_bits, WORD_COUNT(save->versus.placed_bits));
     viewer.equipment[EQUIP_SLOT_RIGHT_RING] = save->versus.equipment[EQUIP_SLOT_RIGHT_RING];
     viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] = save->versus.equipment[EQUIP_SLOT_RIGHT_BRACELET];
     viewer.equipment[EQUIP_SLOT_GLOVES] = save->versus.equipment[EQUIP_SLOT_GLOVES];
@@ -347,9 +349,9 @@ void save_unpack_data(StSaveData *save)
     game_progress.vs_lineup[1] = save->versus.lineup[1];
     game_progress.vs_lineup[2] = save->versus.lineup[2];
     r = vis_table_c.types;
-    for (i = 0; i < 314; i++, r++)
+    for (i = 0; i < ITEM_TYPES; i++, r++)
         r->durability = save->versus.item_durability[i];
-    copy_words(lighting.area_mode, save->area_light_modes, 24);
+    copy_words(lighting.area_mode, save->area_light_modes, WORD_COUNT(save->area_light_modes));
     copy_halfwords(inventory.shop_ids, save->shop_ids, 14);
     *(StHalves7 *)inventory.shop_stock = *(StHalves7 *)save->shop_stock;
     copy_halfwords(pad_state.buttons, save->buttons, 12);

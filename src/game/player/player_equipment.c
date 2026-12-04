@@ -33,6 +33,7 @@
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <game/sound/sound_ids.h>
+#include <kf/lib/countof.h>
 
 RODATA(0x80011c7c, 0x29c)
 SDATA(0x8008802c, 0x10)
@@ -131,7 +132,7 @@ void player_sum_equipment_bonuses(void)
         amount[0] = item->amount0;
         amount[1] = item->amount1;
         amount[2] = item->amount2;
-        for (j = 0; j < 3; j++) {
+        for (j = 0; j < ARRAY_COUNT(amount); j++) {
             switch (kind[j]) {
             case 1:
                 a1 += amount[j];

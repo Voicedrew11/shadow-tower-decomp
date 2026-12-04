@@ -9,6 +9,7 @@
 #include <game/core/memory.h>
 #include <game/world/vis.h>
 #include <game/object/object.h>
+#include <kf/lib/countof.h>
 
 /* Each entry takes its record, position and parameters from the file; the
  * record's kind (byte 0) sets its state, unknown kinds go to the area's
@@ -72,8 +73,8 @@ void objects_load(u8 *src)
             e->position.vx = src[0] * 4096 + *(s16 *)(src + 8);
             e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
             e->position.vz = src[2] * 4096 + *(s16 *)(src + 12);
-            copy_words(e->params.words, (src + 16), 2);
-            fill_words(e->kind_data.words, 0xff, 2);
+            copy_words(e->params.words, (src + 16), WORD_COUNT(e->params.words));
+            fill_words(e->kind_data.words, 0xff, WORD_COUNT(e->kind_data.words));
             kind = rec->kind;
             switch (kind) {
             case OBJECT_KIND_DOOR:

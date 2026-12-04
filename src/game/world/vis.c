@@ -14,6 +14,7 @@
 #include <game/core/scratch.h>
 #include <game/world/vis.h>
 #include <game/effect/effect.h>
+#include <kf/lib/countof.h>
 
 ADDRESS(0x8001c100, 0x164)
 void vis_build_visible(u8 *arg)
@@ -28,16 +29,16 @@ void vis_build_visible(u8 *arg)
 
     vis_lists.n_sources = 0;
     vis_collect_sources((VECTOR *)arg, 0, 0);
-    fill_words(mask, 0, 16);
+    fill_words(mask, 0, WORD_COUNT(mask));
     i = vis_lists.n_sources;
     while (i--) {
         bits = vis_source_masks[vis_lists.sources[i]].bits;
-        for (j = 0; j < 16; j++) {
+        for (j = 0; j < ARRAY_COUNT(mask); j++) {
             mask[j] |= *bits++;
         }
     }
     vis_lists.n_visible = 0;
-    for (id = j = 0; j < 16; j++) {
+    for (id = j = 0; j < ARRAY_COUNT(mask); j++) {
         for (k = 0; k < 32; k++) {
             if (mask[j] & 1) {
                 if (area_state.loading != 1 || area_state.loading_world == 0) {

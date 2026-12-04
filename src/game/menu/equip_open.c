@@ -19,6 +19,7 @@
 #include <game/ui/loading_screen.h>
 #include <game/input/pad.h>
 #include <game/player/player.h>
+#include <kf/lib/countof.h>
 
 SDATA(0x800880e4, 0x28)
 
@@ -76,7 +77,7 @@ void menu_equip_open(void)
     sp->image_vram[2].vy = 256;
     sp->image_vram[3].vx = 560;
     sp->image_vram[3].vy = 497;
-    sp->state.block = (u32 *)mem_alloc(21504);
+    sp->state.block = (u32 *)mem_alloc(sizeof(MenuMessages));
     equip_magic_list.bits = (u32 *)mem_alloc(144);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, (u_long *)p);
@@ -85,7 +86,7 @@ void menu_equip_open(void)
     copy_words(equip_magic_list.bits, (p + 4), 36);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)p);
-    copy_words(sp->state.block, (p + 4), 5376);
+    copy_words(sp->state.block, (p + 4), WORD_COUNT(MenuMessages));
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     equip_menu_saved_ids[0] = viewer.equipment[EQUIP_SLOT_RIGHT_HAND];

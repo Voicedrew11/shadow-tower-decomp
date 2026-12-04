@@ -13,6 +13,7 @@
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
+#include <game/player/player_ids.h>
 
 /* The cells per grid row and the rows shown at once. */
 #define STORE_COLUMNS 5
@@ -111,7 +112,7 @@ void menu_creature_book_draw_entry(void)
     sp->style[0].cd &= 0x7f;
     ui_draw_cell_grid(&pos, &tex, &clut, &sp->style[0], 0xf0005);
     if (menu_second_page) {
-        for (i = 0; i < 14; i++) {
+        for (i = 0; i < ATTRIBUTES; i++) {
             ui_draw_text(MESSAGE(MSG_HI_BOOK_ATTRIBUTES + i), 336, i * 15 + 16, &sp->style[0]);
             ui_draw_number((u16)item->attributes[i] | DIGITS(2), 582, i * 15 + 16, &sp->style[4]);
         }

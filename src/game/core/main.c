@@ -27,6 +27,8 @@
 #include <game/input/pad.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
+#include <kf/lib/countof.h>
+#include <game/item/item_ids.h>
 
 SDATA(0x80087ec0, 0x4)
 
@@ -161,7 +163,7 @@ void game_load_start_file(void)
                 continue;
             equipment[slot] = value;
             inventory.counts[value].count++;
-            if (value < 266 && !(vis_table_c.collected_bits[value / 32] & (1 << (value % 32))))
+            if (value < ITEM_CUNES && !(vis_table_c.collected_bits[value / 32] & (1 << (value % 32))))
                 viewer.items_found++;
             vis_table_c.collected_bits[value / 32] |= 1 << (value % 32);
         } else {
@@ -170,7 +172,7 @@ void game_load_start_file(void)
             if (value <= 0)
                 continue;
             inventory.counts[id].count = value;
-            if (id < 266 && !(vis_table_c.collected_bits[id / 32] & (1 << (id % 32))))
+            if (id < ITEM_CUNES && !(vis_table_c.collected_bits[id / 32] & (1 << (id % 32))))
                 viewer.items_found++;
             vis_table_c.collected_bits[id / 32] |= 1 << (id % 32);
         }
@@ -182,10 +184,10 @@ void game_load_start_file(void)
         viewer.max_mp = viewer.mp = y;
     mem_free(buf);
     if (all_items) {
-        for (i = 0; i < 314; i++) {
+        for (i = 0; i < ITEM_TYPES; i++) {
             if (vis_table_c.types[i].model != 0xff)
                 inventory.counts[i].count++;
-            if (i < 266 && !(vis_table_c.collected_bits[i / 32] & (1 << (i % 32))))
+            if (i < ITEM_CUNES && !(vis_table_c.collected_bits[i / 32] & (1 << (i % 32))))
                 viewer.items_found++;
             vis_table_c.collected_bits[i / 32] |= 1 << (i % 32);
         }
@@ -193,8 +195,8 @@ void game_load_start_file(void)
     if (clear_flags) {
         u32 (*row)[5] = &game_progress.creature_kind_bits[1];
 
-        fill_words(row[0], -1, 5);
-        fill_words(row[-1], -1, 5);
+        fill_words(row[0], -1, WORD_COUNT(row[0]));
+        fill_words(row[-1], -1, WORD_COUNT(row[-1]));
         row[0][4] &= ~0x4000;
         row[-1][4] &= ~0x4000;
     }

@@ -26,6 +26,8 @@
 #include <game/menu/menu_main.h>
 #include <game/gfx/tim.h>
 #include <game/player/player.h>
+#include <kf/lib/countof.h>
+#include <game/item/item_ids.h>
 #include <game/menu/equip_arrange_local.h>
 
 /* Nonzero while the CD request ring still holds a request. */
@@ -81,16 +83,16 @@ void menu_arrange_list_open(void)
     arrange_list_state.range_held = 0;
     arrange_list_state.range_anchor = arrange_list_state.range_end = arrange_list_state.range_start = -1;
     menu_show_loading_screen();
-    MENU_SCRATCH->state.grid.messages = (MenuMessages *)mem_alloc(21504);
+    MENU_SCRATCH->state.grid.messages = (MenuMessages *)mem_alloc(sizeof(MenuMessages));
     tim = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, tim);
-    copy_words(&menu_messages, (tim + 1), 5376);
+    copy_words(&menu_messages, (tim + 1), WORD_COUNT(MenuMessages));
     tim = (u_long *)((u8 *)tim + (*tim + sizeof(*tim)));
     tim_load_images_at(tim + 1, &MENU_SCRATCH->image_vram[0], &MENU_SCRATCH->image_vram[1], 1);
     tim = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, tim);
     sp = MENU_SCRATCH;
-    copy_words(sp->state.grid.messages, (tim + 1), 5376);
+    copy_words(sp->state.grid.messages, (tim + 1), WORD_COUNT(MenuMessages));
     tim = (u_long *)((u8 *)tim + (*tim + sizeof(*tim)));
     tim_load_images_at(tim + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, cd_file_buffer);
@@ -101,16 +103,16 @@ void menu_arrange_list_open(void)
     DrawSync(0);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    sp->state.grid.hand_ids = (s16 *)mem_alloc(628);
-    sp->state.grid.bag_ids = (s16 *)mem_alloc(628);
+    sp->state.grid.hand_ids = (s16 *)mem_alloc(ITEM_TYPES * sizeof(s16));
+    sp->state.grid.bag_ids = (s16 *)mem_alloc(ITEM_TYPES * sizeof(s16));
     if (sp->state.grid.hand_ids == NULL || sp->state.grid.bag_ids == NULL)
         exit(1);
     fill_words(sp->state.grid.hand_ids, -1, 157);
     fill_words(sp->state.grid.bag_ids, -1, 157);
     sp->state.grid.hand_count = 0;
     sp->state.grid.bag_count = 0;
-    for (i = 0; i < 314; i++) {
-        if (vis_table_c.types[i].icon != 255 && i < 314 && i != 266 &&
+    for (i = 0; i < ITEM_TYPES; i++) {
+        if (vis_table_c.types[i].icon != 255 && i < ITEM_TYPES && i != ITEM_CUNES &&
             inventory.counts[i].count && i != viewer.equipment[EQUIP_SLOT_RIGHT_RING]
                 && i != viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] &&
             i != viewer.equipment[EQUIP_SLOT_GLOVES] && i != viewer.equipment[EQUIP_SLOT_RIGHT_HAND]
@@ -269,9 +271,9 @@ void menu_arrange_list_loop(void)
                 play_confirm_sound();
                 PAD.pressed = 0;
                 if (ST.grid == 104) {
-                    for (i = 0; i < 314; i++) {
+                    for (i = 0; i < ITEM_TYPES; i++) {
                         if (GRID->hand_ids[i] == -1) {
-                            for (j = i; j < 314; j++) {
+                            for (j = i; j < ITEM_TYPES; j++) {
                                 if (GRID->hand_ids[j] != -1) {
                                     GRID->hand_ids[i] = GRID->hand_ids[j];
                                     GRID->hand_ids[j] = -1;
@@ -281,9 +283,9 @@ void menu_arrange_list_loop(void)
                         }
                     }
                 } else {
-                    for (i = 0; i < 314; i++) {
+                    for (i = 0; i < ITEM_TYPES; i++) {
                         if (GRID->bag_ids[i] == -1) {
-                            for (j = i; j < 314; j++) {
+                            for (j = i; j < ITEM_TYPES; j++) {
                                 if (GRID->bag_ids[j] != -1) {
                                     GRID->bag_ids[i] = GRID->bag_ids[j];
                                     GRID->bag_ids[j] = -1;

@@ -14,6 +14,7 @@
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
 #include <game/collision/collision.h>
+#include <game/model/mesh.h>
 
 #define DOT(a, b) ((a).vx * (b).vx + (a).vy * (b).vy + (a).vz * (b).vz)
 /* The edge cross products' sign along the vertical axis. */
@@ -56,7 +57,7 @@ void collision_transform_vertices(VECTOR *pos)
         o0 = sp->rel[0];
         o1 = sp->rel[1];
         o2 = sp->rel[2];
-        sp->part = (CollisionPart *)HIT_DATA(sp, rec->part * 40);
+        sp->part = (CollisionPart *)HIT_DATA(sp, rec->part * sizeof(CollisionPart));
         sp->vertices = HIT_DATA(sp, sp->part->vertices);
         v = (SVECTOR *)sp->vertices;
         n = sp->part->n_vertices;
@@ -124,15 +125,15 @@ void collision_test_triangles(VECTOR *pos, int kind)
     i = vis_lists.n_sources;
     while (i--) {
         rec = &vis_records[vis_lists.sources[i]];
-        sp->part = (CollisionPart *)HIT_DATA(sp, rec->part * 40);
+        sp->part = (CollisionPart *)HIT_DATA(sp, rec->part * sizeof(CollisionPart));
         sp->vertices = HIT_DATA(sp, sp->part->vertices);
         sp->normals = HIT_DATA(sp, sp->part->normals);
         n = sp->part->n_tris;
         f = (CollisionTri *)HIT_DATA(sp, sp->part->faces);
-        f = (CollisionTri *)((u8 *)f + sp->part->n18 * 20);
-        f = (CollisionTri *)((u8 *)f + sp->part->n1c * 28);
-        f = (CollisionTri *)((u8 *)f + sp->part->n1a * 24);
-        f = (CollisionTri *)((u8 *)f + sp->part->n1e * 32);
+        f = (CollisionTri *)((u8 *)f + sp->part->n18 * sizeof(MeshFaceFT3));
+        f = (CollisionTri *)((u8 *)f + sp->part->n1c * sizeof(MeshFaceFT4));
+        f = (CollisionTri *)((u8 *)f + sp->part->n1a * sizeof(MeshFaceGT3));
+        f = (CollisionTri *)((u8 *)f + sp->part->n1e * sizeof(MeshFaceGT4));
         m = &quarter_turn_matrices[rec->turn & 3];
         while (n-- > 0) {
             fn = (SVECTOR *)(sp->normals + f->normal);
@@ -335,16 +336,16 @@ void collision_test_quads(VECTOR *pos, int kind)
     i = vis_lists.n_sources;
     while (i--) {
         rec = &vis_records[vis_lists.sources[i]];
-        sp->part = (CollisionPart *)HIT_DATA(sp, rec->part * 40);
+        sp->part = (CollisionPart *)HIT_DATA(sp, rec->part * sizeof(CollisionPart));
         sp->vertices = HIT_DATA(sp, sp->part->vertices);
         sp->normals = HIT_DATA(sp, sp->part->normals);
         n = sp->part->n_quads;
         f = (CollisionQuad *)HIT_DATA(sp, sp->part->faces);
-        f = (CollisionQuad *)((u8 *)f + sp->part->n18 * 20);
-        f = (CollisionQuad *)((u8 *)f + sp->part->n1c * 28);
-        f = (CollisionQuad *)((u8 *)f + sp->part->n1a * 24);
-        f = (CollisionQuad *)((u8 *)f + sp->part->n1e * 32);
-        f = (CollisionQuad *)((u8 *)f + sp->part->n_tris * 12);
+        f = (CollisionQuad *)((u8 *)f + sp->part->n18 * sizeof(MeshFaceFT3));
+        f = (CollisionQuad *)((u8 *)f + sp->part->n1c * sizeof(MeshFaceFT4));
+        f = (CollisionQuad *)((u8 *)f + sp->part->n1a * sizeof(MeshFaceGT3));
+        f = (CollisionQuad *)((u8 *)f + sp->part->n1e * sizeof(MeshFaceGT4));
+        f = (CollisionQuad *)((u8 *)f + sp->part->n_tris * sizeof(CollisionTri));
         m = &quarter_turn_matrices[rec->turn & 3];
         while (n-- > 0) {
             fn = (SVECTOR *)(sp->normals + f->normal);

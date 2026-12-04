@@ -17,6 +17,7 @@
 #include <game/core/scratch.h>
 #include <game/model/mesh.h>
 #include <game/world/lighting.h>
+#include <kf/lib/countof.h>
 
 /* Texture fields shared by the textured primitive kinds. */
 typedef struct {
@@ -45,8 +46,8 @@ void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count)
     if (n == 0)
         n = model->parts_count;
     for (part = model->parts; n--; part++) {
-        p = (u8 *)model + (part->offset + 12);
-        for (i = part->counts[0]; i--; p += 20) {
+        p = (u8 *)model + (part->offset + MODEL_HEADER_SIZE);
+        for (i = part->counts[0]; i--; p += sizeof(MeshFaceFT3)) {
             t = (TexPrim *)p;
             t->tsb += (uv->vx >> 6) + ((uv->vy >> 8) << 4);
             t->cba += (clut->vy << 6) + (clut->vx >> 4);
@@ -57,7 +58,7 @@ void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count)
             t->u2 += uv->vx & 0x3f;
             t->v2 += uv->vy & 0xff;
         }
-        for (i = part->counts[2]; i--; p += 28) {
+        for (i = part->counts[2]; i--; p += sizeof(MeshFaceFT4)) {
             t = (TexPrim *)p;
             t->tsb += (uv->vx >> 6) + ((uv->vy >> 8) << 4);
             t->cba += (clut->vy << 6) + (clut->vx >> 4);
@@ -70,7 +71,7 @@ void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count)
             t->u3 += uv->vx & 0x3f;
             t->v3 += uv->vy & 0xff;
         }
-        for (i = part->counts[1]; i--; p += 24) {
+        for (i = part->counts[1]; i--; p += sizeof(MeshFaceGT3)) {
             t = (TexPrim *)p;
             t->tsb += (uv->vx >> 6) + ((uv->vy >> 8) << 4);
             t->cba += (clut->vy << 6) + (clut->vx >> 4);
@@ -81,7 +82,7 @@ void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count)
             t->u2 += uv->vx & 0x3f;
             t->v2 += uv->vy & 0xff;
         }
-        for (i = part->counts[3]; i--; p += 32) {
+        for (i = part->counts[3]; i--; p += sizeof(MeshFaceGT4)) {
             t = (TexPrim *)p;
             t->tsb += (uv->vx >> 6) + ((uv->vy >> 8) << 4);
             t->cba += (clut->vy << 6) + (clut->vx >> 4);
@@ -324,7 +325,7 @@ void mesh_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 8;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x800187a4, 0x40)
@@ -405,7 +406,7 @@ void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 10;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x80018b1c, 0x40)
@@ -484,7 +485,7 @@ void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 10;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x80018ec4, 0x40)
@@ -574,7 +575,7 @@ void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
     }
     sp->faces = (u8 *)face;
     /* 12 words per primitive, although a POLY_GT4 is 13. */
-    sp->prim_count.count += (sp->prim - start) / 12;
+    sp->prim_count.count += (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
 }
 
 ADDRESS(0x800192d4, 0x1f0)
@@ -585,8 +586,8 @@ void mesh_draw_part(u_short part, u_int flags)
 
     mode = (flags >> 1) & 2;
     mode |= (flags & 3) << 21;
-    sp->header = (MeshHeader *)(sp->model + 12) + part;
-    sp->normals = sp->model + 12 + sp->header->normals;
+    sp->header = MODEL_PARTS(sp->model) + part;
+    sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
     if (MESH_MODE & MESH_TINT_A) {
         if (MESH_MODE & MESH_TINT_SLOW) {
             sp->rgb.r = sp->rgb.g = sp->rgb.b = -120 - (MESH_TINT_LEVEL >> 13);
@@ -603,7 +604,7 @@ void mesh_draw_part(u_short part, u_int flags)
     } else {
         gte_SetFarColor(5, 5, 5);
     }
-    sp->faces = sp->model + 12 + sp->header->faces;
+    sp->faces = sp->model + MODEL_HEADER_SIZE + sp->header->faces;
     mesh_draw_ft3(sp->header->n_ft3, (MeshFaceFT3 *)sp->faces, sp->ot, mode);
     mesh_draw_ft4(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot, mode);
     mesh_draw_gt3(sp->header->n_gt3, (MeshFaceGT3 *)sp->faces, sp->ot, mode);

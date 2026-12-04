@@ -15,6 +15,7 @@
 #include <game/sound/sound.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>
+#include <kf/lib/countof.h>
 
 /* Clears any pending SwCARD event. */
 ADDRESS(0x80060bac, 0x54)
@@ -202,7 +203,7 @@ void card_read_directory(int port)
         used[n] = -1;
         sp->card->files[i].number = n;
     }
-    for (i = 1; i < 8; i++) {
+    for (i = 1; i < ARRAY_COUNT(used); i++) {
         if (used[i] != -1)
             break;
     }

@@ -127,7 +127,7 @@ int anim_prepare_any(StAnimState *slotp, int id, int clip, int frame)
         model = ANIM_MODEL(file);
         sp->model = model;
         sp->header = MODEL_PARTS(model);
-        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + 12);
+        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + MODEL_HEADER_SIZE);
         return 1;
     }
     if (world_state.model_files[id]->node_count == 0)

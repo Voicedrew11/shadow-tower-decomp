@@ -19,6 +19,7 @@
 #include <game/menu/menu_main.h>
 #include <game/input/pad.h>
 #include <game/gfx/tim.h>
+#include <kf/lib/countof.h>
 #include <game/menu/menu_local.h>
 
 /*
@@ -53,8 +54,8 @@ void menu_creature_book_run(void)
     int i;
 
     menu_show_loading_screen();
-    sp->state.book.names = (MenuMessages *)mem_alloc(21504);
-    sp->state.book.entries = (CreatureBookEntry *)mem_alloc(6644);
+    sp->state.book.names = (MenuMessages *)mem_alloc(sizeof(MenuMessages));
+    sp->state.book.entries = (CreatureBookEntry *)mem_alloc(151 * sizeof(CreatureBookEntry));
     sp->state.book.cell_tex[0].vx = 640;
     sp->state.book.cell_tex[0].vy = 144;
     sp->state.book.cell_tex[1].vx = 640;
@@ -110,12 +111,12 @@ void menu_creature_book_run(void)
         sp->scroll = 0;
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words(&menu_messages, (p + 1), 5376);
+    copy_words(&menu_messages, (p + 1), WORD_COUNT(MenuMessages));
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words(sp->state.book.names, (p + 1), 5376);
+    copy_words(sp->state.book.names, (p + 1), WORD_COUNT(MenuMessages));
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);
@@ -125,7 +126,7 @@ void menu_creature_book_run(void)
     tim_load_images_at(CD_BUFFER, &image, &clut, 1);
     DrawSync(0);
     cd_read_member(ARCHIVE_CRT, 400, CD_BUFFER);
-    copy_words(sp->state.book.entries, CD_BUFFER, 1661);
+    copy_words(sp->state.book.entries, CD_BUFFER, 151 * WORD_COUNT(CreatureBookEntry));
     cd_state.load_cursor = CD_BUFFER;
     n = 15;
     if (sp->state.book.count < 16)

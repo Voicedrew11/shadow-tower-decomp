@@ -21,6 +21,7 @@
 #include <game/math/math.h>
 #include <game/input/pad.h>
 #include <game/sound/sound_ids.h>
+#include <kf/lib/countof.h>
 
 /* On a landing speed (`damage`; its only caller passes viewer.vertical_speed) of
  * 256 or more, plays the hit sound and shakes the pad by it. */
@@ -154,25 +155,25 @@ void sound_init(void)
         *voice++ = -1;
     }
     buf = &sound_state.bufs[0];
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_buffers_magic); i++) {
         buf->state = 0;
         buf->data = sound_buffers_magic[i];
         buf++;
     }
     buf = &sound_state.bufs[2];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_buffers_creature); i++) {
         buf->state = 0;
         buf->data = sound_buffers_creature[i];
         buf++;
     }
     buf = &sound_state.bufs[6];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_buffers_object); i++) {
         buf->state = 0;
         buf->data = sound_buffers_object[i];
         buf++;
     }
     buf = &sound_state.bufs[10];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ARRAY_COUNT(sound_buffers_equipment); i++) {
         buf->state = 0;
         buf->data = sound_buffers_equipment[i];
         buf++;

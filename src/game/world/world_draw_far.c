@@ -41,15 +41,15 @@ void world_draw_ft3_far(VECTOR *trans)
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceFT3 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceFT3 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             n = sp->header->n_ft3;
             sp->part_faces += n;
             while ((t = n, n = n - 1, t)) {
@@ -100,7 +100,7 @@ void world_draw_ft3_far(VECTOR *trans)
                 mesh_set_ot(sp->ot + sp->z_ot, p);
                 face++;
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
@@ -126,15 +126,15 @@ void world_draw_ft4_far(VECTOR *trans)
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceFT4 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceFT4 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             face = (MeshFaceFT4 *)((u8 *)face + sp->header->n_ft3 * sizeof(MeshFaceFT3));
             n = sp->header->n_ft4;
             sp->part_faces += n;
@@ -199,7 +199,7 @@ void world_draw_ft4_far(VECTOR *trans)
                 face++;
                 mesh_add_prim(sp->ot + sp->z_ot, p, 9);
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
@@ -223,15 +223,15 @@ void world_draw_gt3_far(VECTOR *trans)
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceGT3 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceGT3 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             face = (MeshFaceGT3 *)((u8 *)face + sp->header->n_ft3 * sizeof(MeshFaceFT3));
             face = (MeshFaceGT3 *)((u8 *)face + sp->header->n_ft4 * sizeof(MeshFaceFT4));
             n = sp->header->n_gt3;
@@ -286,7 +286,7 @@ void world_draw_gt3_far(VECTOR *trans)
                 face++;
                 mesh_add_prim(sp->ot + sp->z_ot, p, 9);
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
@@ -311,15 +311,15 @@ void world_draw_gt4_far(VECTOR *trans)
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceGT4 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceGT4 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             face = (MeshFaceGT4 *)((u8 *)face + sp->header->n_ft3 * sizeof(MeshFaceFT3));
             face = (MeshFaceGT4 *)((u8 *)face + sp->header->n_ft4 * sizeof(MeshFaceFT4));
             face = (MeshFaceGT4 *)((u8 *)face + sp->header->n_gt3 * sizeof(MeshFaceGT3));
@@ -391,7 +391,7 @@ void world_draw_gt4_far(VECTOR *trans)
                 /* 12 words, although a POLY_GT4 is 13. */
                 mesh_add_prim(sp->ot + sp->z_ot, p, 12);
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }

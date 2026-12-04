@@ -18,6 +18,7 @@
 #include <game/input/pad.h>
 #include <game/save/save.h>
 #include <game/gfx/tim.h>
+#include <kf/lib/countof.h>
 
 /*
  * The quit dialog: returns 1 after setting game_exit_request to 2 (leave for
@@ -110,7 +111,7 @@ int menu_game_over_run(void)
     cd_wait_idle();
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, (u_long *)p);
-    copy_words(&menu_messages, (p + 4), 5376);
+    copy_words(&menu_messages, (p + 4), WORD_COUNT(MenuMessages));
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[0], &sp->image_vram[1], 1);
     sp->state.word = 0;
@@ -161,7 +162,7 @@ void menu_save_prompt_run(void)
     cd_wait_idle();
     image = cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_MESSAGES, image);
-    copy_words(&menu_messages, (image + 1), 5376);
+    copy_words(&menu_messages, (image + 1), WORD_COUNT(MenuMessages));
     image = (u_long *)((u8 *)image + (cd_file_buffer[0] + 4));
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     ClearImage(&clear, 0, 0, 0);

@@ -11,6 +11,7 @@
 #include <INLINE_C.H>
 #include <game/core/scratch.h>
 #include <game/model/mesh.h>
+#include <kf/lib/countof.h>
 
 ADDRESS(0x800194c4, 0x1fc)
 void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags)
@@ -55,7 +56,7 @@ void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 8;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x800196c0, 0x234)
@@ -105,7 +106,7 @@ void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 10;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x800198f4, 0x240)
@@ -151,7 +152,7 @@ void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot, int flags)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count.count += (sp->prim - start) / 10;
+    sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x80019b34, 0x294)
@@ -207,7 +208,7 @@ void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot, int flags)
     }
     sp->faces = (u8 *)face;
     /* 12 words per primitive, although a POLY_GT4 is 13. */
-    sp->prim_count.count += (sp->prim - start) / 12;
+    sp->prim_count.count += (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
 }
 
 ADDRESS(0x80019dc8, 0x1ec)
@@ -218,9 +219,9 @@ void mesh_draw_part_nccs(u_short part, u_int flags)
 
     mode = (flags >> 1) & 2;
     mode |= (flags & 3) << 21;
-    sp->header = (MeshHeader *)(sp->model + 12) + part;
-    sp->normals = sp->model + 12 + sp->header->normals;
-    sp->faces = sp->model + 12 + sp->header->faces;
+    sp->header = MODEL_PARTS(sp->model) + part;
+    sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+    sp->faces = sp->model + MODEL_HEADER_SIZE + sp->header->faces;
     if (MESH_MODE & MESH_TINT_A) {
         if (MESH_MODE & MESH_TINT_SLOW) {
             sp->rgb.r = sp->rgb.g = sp->rgb.b = -120 - (MESH_TINT_LEVEL >> 13);

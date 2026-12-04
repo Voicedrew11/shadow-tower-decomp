@@ -18,6 +18,7 @@
 #include <game/object/object.h>
 #include <game/sound/sound_ids.h>
 #include <game/area/area_ids.h>
+#include <kf/lib/countof.h>
 
 RODATA(0x8001274c, 0x108)
 
@@ -277,7 +278,7 @@ done:
         };
         int slot;
 
-        for (slot = 0; slot < 5; slot++) {
+        for (slot = 0; slot < ARRAY_COUNT(slots); slot++) {
             if (*slots[slot] == id && !inventory.counts[*slots[slot]].count)
                 *slots[slot] = 0xffff;
         }

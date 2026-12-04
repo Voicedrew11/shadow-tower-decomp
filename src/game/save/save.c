@@ -14,6 +14,7 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 #include <game/save/save.h>
+#include <kf/lib/countof.h>
 
 #define BIT(i) (1 << ((i) % 32))
 
@@ -32,9 +33,9 @@ void save_reset_new_game(void)
 {
     u8 unused[128];
 
-    fill_words(game_progress.talk_counts, 0, 12);
+    fill_words(game_progress.talk_counts, 0, WORD_COUNT(game_progress.talk_counts));
     fill_words(&inventory, 0, 89);
-    fill_words(game_progress.vs_items_lost, 0, 79);
+    fill_words(game_progress.vs_items_lost, 0, WORD_COUNT(game_progress.vs_items_lost));
     game_progress.vs_lineup[0] = -1;
     game_progress.vs_lineup[1] = -1;
     game_progress.vs_lineup[2] = -1;
@@ -123,15 +124,15 @@ void save_reset_new_game(void)
     inventory.shop_stock[12] = 1;
     inventory.shop_ids[13] = 133;
     inventory.shop_stock[13] = 1;
-    fill_words(game_progress.ground_items_gone[0], 0, 48);
-    fill_words(game_progress.creatures_gone[0], 0, 96);
-    fill_words(game_progress.objects_removed[0], 0, 384);
-    fill_words(game_progress.objects_unlocked[0], 0, 384);
-    fill_words(game_progress.objects_finished[0], 0, 384);
-    fill_words(game_progress.areas_visited, 0, 12);
-    fill_words(game_progress.creature_kind_bits[0], 0, 5);
-    fill_words(game_progress.creature_kind_bits[1], 0, 5);
-    fill_words(game_progress.area_kills, 0, 12);
+    fill_words(game_progress.ground_items_gone[0], 0, WORD_COUNT(game_progress.ground_items_gone));
+    fill_words(game_progress.creatures_gone[0], 0, WORD_COUNT(game_progress.creatures_gone));
+    fill_words(game_progress.objects_removed[0], 0, WORD_COUNT(game_progress.objects_removed));
+    fill_words(game_progress.objects_unlocked[0], 0, WORD_COUNT(game_progress.objects_unlocked));
+    fill_words(game_progress.objects_finished[0], 0, WORD_COUNT(game_progress.objects_finished));
+    fill_words(game_progress.areas_visited, 0, WORD_COUNT(game_progress.areas_visited));
+    fill_words(game_progress.creature_kind_bits[0], 0, WORD_COUNT(game_progress.creature_kind_bits[0]));
+    fill_words(game_progress.creature_kind_bits[1], 0, WORD_COUNT(game_progress.creature_kind_bits[1]));
+    fill_words(game_progress.area_kills, 0, WORD_COUNT(game_progress.area_kills));
     game_progress.save_id = -1;
 }
 

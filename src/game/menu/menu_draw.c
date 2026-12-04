@@ -15,6 +15,7 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
+#include <kf/lib/countof.h>
 
 /* Blink phase of the area list page's arrows (0..31). */
 DATA(0x80087f34, 0x4, ".sdata")
@@ -74,7 +75,7 @@ void menu_main_draw(void)
     } else {
         ui_draw_text(MESSAGE(MSG_ELEMENT_NONE), 119, 208, &sp->style[0]);
     }
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ARRAY_COUNT(label_x); i++)
         ui_draw_text(MESSAGE(MSG_PAUSE_ROWS + i), label_x[i] + 172, i * 16 + 90, &sp->style[2]);
     ui_draw_number_fixed(viewer.hp | DIGITS(4), 78, 48, &sp->style[0]);
     i = 0;
@@ -101,7 +102,7 @@ void menu_main_draw(void)
     sp->rect.w = 72;
     sp->rect.h = 24;
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 1);
-    for (; i < 8; i++) {
+    for (; i < MENU_ROWS; i++) {
         if (i == (s16)sp->main_row)
             ui_draw_gouraud_quad(row, lit, 1);
         else
@@ -306,7 +307,7 @@ void menu_area_info_draw(void)
     sp->cursor_color.r = (u8)sp->blink_level * 4 + 96;
     sp->cursor_color.g = (u8)sp->blink_level * 4 + 48;
     if (area_info_list_shown != 0) {
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < ARRAY_COUNT(sp->state.map.ids); i++) {
             id = sp->state.map.ids[i];
             if (id >= 90) {
                 if (id == 99)
@@ -447,7 +448,7 @@ void menu_options_draw(void)
     sp->rect.h = 14;
     sp->tex_pos.vy = 416;
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 1);
-    for (i = 0; i < 6; y += 20, i++)
+    for (i = 0; i < ARRAY_COUNT(label_x); y += 20, i++)
         ui_draw_text(MESSAGE(MSG_OPTION_LABELS + i), label_x[i] + 32, y, &sp->style[2]);
     for (on = &game_settings.walk_bob, i = 1; i < 5; on++, i++) {
         if (*on == 1) {
