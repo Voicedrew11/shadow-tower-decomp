@@ -9,7 +9,6 @@
 #include <psyq/libc.h>
 #include <game/anim/anim.h>
 #include <game/sound/sound.h>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 #include <game/creature/creature.h>
 #include <game/ui/talk.h>

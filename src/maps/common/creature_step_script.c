@@ -11,7 +11,6 @@
  */
 #include <kf/lib/address.h>
 #include <psyq/libc.h>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 
 #ifndef FDAT_PICK_MOVE

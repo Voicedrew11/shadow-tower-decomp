@@ -11,7 +11,6 @@
 #include <game/cd/cd.h>
 #include <game/anim/anim.h>
 #include <game/sound/sound.h>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>

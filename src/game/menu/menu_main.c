@@ -24,7 +24,6 @@
 #include <game/player/stats.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>
-#include <game/save/save.h>
 #include <game/world/world.h>
 #include <game/ui/loading_screen.h>
 #include <game/menu/arrange_list.h>

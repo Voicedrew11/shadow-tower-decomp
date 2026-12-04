@@ -10,7 +10,6 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>

@@ -6,9 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <RAND.H>
-#include <LIBGTE.H>
 #include <game/core/data.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>

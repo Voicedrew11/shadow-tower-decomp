@@ -8,7 +8,6 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 
 /*

@@ -8,7 +8,6 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/core/memory.h>

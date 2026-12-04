@@ -20,7 +20,6 @@
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
 #include <game/input/pad.h>
-#include <game/save/save.h>
 #include <game/gfx/tim.h>
 #include <kf/lib/countof.h>
 #include <game/item/item_ids.h>

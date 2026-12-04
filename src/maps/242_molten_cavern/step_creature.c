@@ -4,7 +4,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <psyq/libc.h>
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>

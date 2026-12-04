@@ -3,7 +3,6 @@
  * shared map_enter_shop.c.
  */
 #include <kf/lib/address.h>
-#include <psyq/libc.h>
 #include <game/cd/cd.h>
 #include <game/gfx/gfx.h>
 #include <game/core/data.h>

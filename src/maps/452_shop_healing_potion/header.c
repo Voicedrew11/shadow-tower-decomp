@@ -7,7 +7,6 @@
  * are consecutive statics after the code.
  */
 #include <kf/lib/address.h>
-#include <sys/types.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 

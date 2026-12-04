@@ -4,7 +4,6 @@
  */
 #include <kf/lib/address.h>
 #include <sys/types.h>
-#include <LIBGTE.H>
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 

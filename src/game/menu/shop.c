@@ -18,7 +18,6 @@
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
 #include <game/input/pad.h>
-#include <game/save/save.h>
 #include <game/item/item_ids.h>
 #include <game/menu/menu_ids.h>
 #include <kf/lib/countof.h>

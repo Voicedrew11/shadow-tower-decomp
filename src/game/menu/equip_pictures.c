@@ -17,7 +17,6 @@
 #include <game/player/player.h>
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
-#include <game/save/save.h>
 #include <kf/lib/countof.h>
 
 RODATA(0x800128d0, 0xfb0)

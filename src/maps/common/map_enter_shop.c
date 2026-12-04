@@ -7,7 +7,6 @@
  */
 #include <kf/lib/address.h>
 #include <game/sound/sound.h>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 
 /* Resets the map scene: the viewer's slots, pitch and the scene state. */

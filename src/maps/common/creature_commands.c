@@ -10,7 +10,6 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/sound/sound.h>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 
 /* A hit window of a script: frame `f` is passed during this step. */

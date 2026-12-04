@@ -14,7 +14,6 @@
 #include <game/menu/menu.h>
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
-#include <game/save/save.h>
 #include <kf/lib/countof.h>
 #include <game/player/player_ids.h>
 
