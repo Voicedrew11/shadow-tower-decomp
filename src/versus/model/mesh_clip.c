@@ -7,7 +7,7 @@
 #include <sys/types.h>
 #include <INLINE_C.H>
 #include <versus/core/scratch.h>
-#include <versus/model/mesh.h>
+#include <game/model/mesh.h>
 
 /* The scratchpad vertex buffer at byte offset `offset` (a face's i0..i3);
  * nothing in VS.EXE calls it (ST.EXE's copy is uncalled too). */

@@ -82,10 +82,6 @@ void mesh_draw_g3_nccs(int count, VsFaceG3 *face, u_long *ot);
 void mesh_draw_g4_nccs(int count, VsFaceG4 *face, u_long *ot);
 void mesh_draw_part_nccs(int part_arg);
 
-/* src/versus/model/mesh_clip.c (mesh_nclip_triangle shares ST.EXE's declaration,
- * game/model/mesh.h) */
-u_char *mesh_vertex_at(u16 offset);
-
 /* src/versus/model/model_mirror.c */
 void model_draw_mirrored(void);
 
