@@ -391,7 +391,9 @@ bind = "name"
   that unit only. Use it for constants that provably differ between the
   images, not to fork whole bodies silently, and for a switch a retail
   object was compiled with (`st.objects` and `st.player_warp` define
-  `ST_AREA_REQUEST_LOAD_OLD_STYLE`); a file never defines a macro for
+  `ST_AREA_REQUEST_LOAD_OLD_STYLE`: retail compiled them without that
+  function's prototype in scope, and the one header that declares it keeps
+  their view next to the prototype); a file never defines a macro for
   another file to read. Every `VS.EXE` unit defines
   `VS_EXE`: VS reads the ST headers (`include/game/`) for their types, and a
   VS port of an ST function shares its name, so where the port's signature
