@@ -625,7 +625,7 @@ void round_draw_frame(void)
 }
 
 /* Top of the heap: main RAM (KSEG0) below the 8 KB stack (0x801fe000). */
-#define HEAP_TOP ((u8 *)(0x80000000 + KF_MAIN_RAM_BYTES - 0x2000))
+#define HEAP_TOP ((u8 *)(KF_KSEG0_BASE + KF_MAIN_RAM_BYTES - 0x2000))
 
 /* The heap starts at the first 2 KB boundary past the load image. */
 #define HEAP_ALIGN 2048

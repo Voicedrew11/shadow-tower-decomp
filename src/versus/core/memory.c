@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <MALLOC.H>
 #include <LIBETC.H>
@@ -54,7 +55,7 @@ void *mem_alloc_checked(u32 size)
 {
     u8 *p = (u8 *)malloc(size);
 
-    if ((u32)(p - (u8 *)0x80000000) > 0x1fffff)
+    if ((u32)(p - (u8 *)KF_KSEG0_BASE) > KF_MAIN_RAM_BYTES - 1)
         return NULL;
     return p;
 }

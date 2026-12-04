@@ -14,6 +14,7 @@
 #include <versus/menu/menu.h>
 #include <versus/save/card.h>
 #include <versus/ui/ui.h>
+#include <game/model/mesh.h>
 #include <versus/ui/prim_local.h>
 
 /* The body of a flat rectangle: the code (semi-transparent when `semi` is
@@ -21,10 +22,10 @@
  * and the colour. */
 #define FILL_F4(p, semi, x0, y0, x1, y1, x2, y2, x3, y3, color)      \
     (p)->code = (semi) == 1 ? 0x2a : 0x28;                           \
-    (p)->tag = (*vs_gfx_state.ot_cur & 0xffffff) | 0x05000000;       \
+    mesh_set_tag(vs_gfx_state.ot_cur, p, 5);       \
     setXY4(p, x0, y0, x1, y1, x2, y2, x3, y3);                       \
     setRGB0(p, (color)->r, (color)->g, (color)->b);                  \
-    *vs_gfx_state.ot_cur = (u_long)(p) & 0xffffff
+    mesh_set_ot(vs_gfx_state.ot_cur, p)
 
 /* FILL_F4 over the rectangle with top left (x, y), width w and height h. */
 #define FILL_RECT_F4(p, semi, x, y, w, h, color)     FILL_F4(p, semi, x, y, (x) + (w), y, x, (y) + (h), (x) + (w), (y) + (h), color)
@@ -119,7 +120,7 @@ void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mod
     } else {
         setRGB0(p, color->r, color->g, color->b);
     }
-    p->tag = (*vs_gfx_state.ot_cur & 0xffffff) | 0x09000000;
+    mesh_set_tag(vs_gfx_state.ot_cur, p, 9);
     setXY4(p, r->x, r->y, r->x + r->w, r->y, r->x, r->y + r->h, r->x + r->w, r->y + r->h);
     if (flip == 1)
         setUV4(p, u1 - 1, v0, u0 - 1, v0, u1 - 1, v1, u0 - 1, v1);
@@ -128,7 +129,7 @@ void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mod
     else
         setUV4(p, u0, v0, u1, v0, u0, v1, u1, v1);
     p->code = semi ? 0x2e : 0x2c;
-    *vs_gfx_state.ot_cur = (u_long)p & 0xffffff;
+    mesh_set_ot(vs_gfx_state.ot_cur, p);
 }
 
 /* Adds a draw-mode primitive selecting the texture page at (x, y) with
@@ -152,14 +153,14 @@ void ui_draw_gouraud_quad(DVECTOR *xy, CVECTOR *rgb, int semi)
     POLY_G4 *p;
 
     NEW_PRIM(buf, p, POLY_G4);
-    p->tag = (*vs_gfx_state.ot_cur & 0xffffff) | 0x08000000;
+    mesh_set_tag(vs_gfx_state.ot_cur, p, 8);
     setRGB0(p, rgb[0].r, rgb[0].g, rgb[0].b);
     setRGB1(p, rgb[1].r, rgb[1].g, rgb[1].b);
     setRGB2(p, rgb[2].r, rgb[2].g, rgb[2].b);
     setRGB3(p, rgb[3].r, rgb[3].g, rgb[3].b);
     setXY4(p, xy[0].vx, xy[0].vy, xy[1].vx, xy[1].vy, xy[2].vx, xy[2].vy, xy[3].vx, xy[3].vy);
     p->code = semi == 0 ? 0x38 : 0x3a;
-    *vs_gfx_state.ot_cur = (u_long)p & 0xffffff;
+    mesh_set_ot(vs_gfx_state.ot_cur, p);
 }
 
 /*
@@ -181,25 +182,25 @@ void ui_fill_rect_gradient(RECT *r, CVECTOR *mid, CVECTOR *edge, int semi)
     b.h = b.h >> 1;
     NEW_PRIM(buf, p, POLY_G4);
     p->code = semi == 0 ? 0x38 : 0x3a;
-    p->tag = (*vs_gfx_state.ot_cur & 0xffffff) | 0x08000000;
+    mesh_set_tag(vs_gfx_state.ot_cur, p, 8);
     setRGB0(p, edge->r, edge->g, edge->b);
     setRGB1(p, edge->r, edge->g, edge->b);
     setRGB2(p, mid->r, mid->g, mid->b);
     setRGB3(p, mid->r, mid->g, mid->b);
     setXY4(p, b.x, b.y, b.x + b.w, b.y, b.x, b.y + b.h, b.x + b.w, b.y + b.h);
-    *vs_gfx_state.ot_cur = (u_long)p & 0xffffff;
+    mesh_set_ot(vs_gfx_state.ot_cur, p);
     b = *r;
     b.h = b.h >> 1;
     b.y += b.h;
     NEW_PRIM(lower, p, POLY_G4);
     p->code = semi == 0 ? 0x38 : 0x3a;
-    p->tag = (*vs_gfx_state.ot_cur & 0xffffff) | 0x08000000;
+    mesh_set_tag(vs_gfx_state.ot_cur, p, 8);
     setRGB0(p, mid->r, mid->g, mid->b);
     setRGB1(p, mid->r, mid->g, mid->b);
     setRGB2(p, edge->r, edge->g, edge->b);
     setRGB3(p, edge->r, edge->g, edge->b);
     setXY4(p, b.x, b.y, b.x + b.w, b.y, b.x, b.y + b.h, b.x + b.w, b.y + b.h);
-    *vs_gfx_state.ot_cur = (u_long)p & 0xffffff;
+    mesh_set_ot(vs_gfx_state.ot_cur, p);
 }
 
 /* Draws a triangle filling `r` that points along `dir` (0, 1024, 2048 or

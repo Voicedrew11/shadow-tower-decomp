@@ -11,6 +11,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -111,7 +112,7 @@ int movie_width = 0;
 DATA(0x8002fd10, 0x4, ".sdata")
 int movie_height = 0;
 DATA(0x8002fd14, 0x4, ".sdata")
-u_long *scratchpad = (u_long *)0x1f800000;
+u_long *scratchpad = (u_long *)KF_SCRATCHPAD_ADDR;
 
 ADDRESS(0x80011fa8, 0x54)
 static void clear_vram(void)

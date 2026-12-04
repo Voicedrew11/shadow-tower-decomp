@@ -7,6 +7,7 @@
 #define VS_SCRATCH_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -58,6 +59,6 @@ typedef struct {
 KF_RETAIL_LAYOUT(VsScratchPadOpzAt0x70, offsetof(VsScratchPad, opz) == 0x70);
 KF_RETAIL_LAYOUT(VsScratchPadAnimsAt0xA4, offsetof(VsScratchPad, anims) == 0xa4);
 
-#define VS_SCRATCHPAD ((VsScratchPad *)0x1f800000)
+#define VS_SCRATCHPAD ((VsScratchPad *)KF_SCRATCHPAD_ADDR)
 
 #endif
