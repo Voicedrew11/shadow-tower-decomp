@@ -233,6 +233,16 @@ class ClaimScanTests(unittest.TestCase):
             ],
         )
 
+    def test_data_claim_ignores_gnu_attributes(self) -> None:
+        claims = self._scan_data(
+            "DATA(0x80057b0c, 0x4, \".sbss\")\n"
+            "static int spare __attribute__((unused));\n\n"
+            "DATA(0x80057b10, 0x10, \".data\")\n"
+            "static u32 pad[4] __attribute__((unused, aligned(4))) = {0, 0, 0, 0};\n"
+        )
+        self.assertEqual([(claim.va, claim.name) for claim in claims],
+                         [(0x80057b0c, "spare"), (0x80057b10, "pad")])
+
     def test_data_claim_reaches_a_c_only_repeated_tentative_definition(self) -> None:
         claims = self._scan_data(
             "static u32 *cursor;\n"

@@ -40,6 +40,7 @@ DATA_AT_RE = re.compile(
 C_ONLY_GUARD_RE = re.compile(r"^\s*#\s*ifndef\s+__cplusplus\s*$")
 IDENTIFIER_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 FUNCTION_POINTER_RE = re.compile(r"\(\s*\*\s*([A-Za-z_][A-Za-z0-9_]*)")
+ATTRIBUTE_RE = re.compile(r"\b__attribute__\s*\(")
 BINDING_FIELDS = ("image", "va", "kind", "name", "unit", "source", "line", "ordinal")
 
 
@@ -239,10 +240,31 @@ def _definition_after(lines: list[str], index: int) -> str:
     return ""
 
 
+def _strip_attributes(text: str) -> str:
+    """Drop GNU ``__attribute__((...))`` specifiers (balanced parentheses)."""
+    while (match := ATTRIBUTE_RE.search(text)) is not None:
+        depth = 0
+        end = len(text)
+        for index in range(match.end() - 1, len(text)):
+            if text[index] == "(":
+                depth += 1
+            elif text[index] == ")":
+                depth -= 1
+                if depth == 0:
+                    end = index + 1
+                    break
+        text = text[:match.start()] + text[end:]
+    return text
+
+
 def _data_name(definition: str) -> str | None:
-    """Declarator identifier of a global definition line (``u32 x[4] = {``)."""
+    """Declarator identifier of a global definition line (``u32 x[4] = {``).
+
+    GNU attributes (``static int x __attribute__((unused));``) are ignored.
+    """
     if not definition or definition.startswith("extern ") or definition.startswith("#"):
         return None
+    definition = _strip_attributes(definition)
     cut = len(definition)
     for stop in "=;[{":
         position = definition.find(stop)
