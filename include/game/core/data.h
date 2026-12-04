@@ -253,8 +253,8 @@ typedef struct {
     u16 shake_roll;
     u8 unk28E[2];
     s16 fall_pitch;
-    s16 unk292;
-    s16 unk294;
+    s16 yaw_adjust;      /* 0x292, 0x294: added to the view's yaw and roll next to shake_yaw/shake_roll; only ever 0 */
+    s16 roll_adjust;
     u8 unk296[2];
     MATRIX camera_matrix; /* 0x298: player_get_launch_vector's rotation */
     VECTOR walk_velocity; /* 0x2b8: walk velocity: vx strafes, vz moves ahead (player_update_walk) */
@@ -263,7 +263,7 @@ typedef struct {
     s16 pitch_speed;     /* 0x2cc: pitch speed */
     short bob_offset;    /* 0x2ce: added to y by world_transform_parts */
     short bob_phase;
-    short unk2D2;        /* 0x2d2: added to y by world_transform_parts */
+    short eye_height_adjust; /* 0x2d2: added to the eye height next to bob_offset; only ever 0 */
     s16 vertical_speed;
     s16 red_fade;        /* 0x2d6: red fade level, falls by red_fade_step */
     s16 red_fade_step;
@@ -340,7 +340,7 @@ typedef struct {
     u8 shift_x_fine;
     u8 shift_y_fine;
     u8 shift_z_fine;
-    u16 unk26;           /* 0x26 */
+    u16 bgm_volume;      /* 0x26: game_settings.bgm_volume, copied when the area's images are in (area_load_images_done); never read */
 } AreaState;
 
 extern AreaState area_state;

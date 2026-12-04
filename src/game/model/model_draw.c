@@ -285,10 +285,10 @@ void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scal
     gte_SetTransMatrix(&world_state.view_matrix);
     if (view) {
         rel_l.vx = pos->vx - viewer.position.vx;
-        rel_l.vy = pos->vy - (viewer.position.vy + viewer.bob_offset + viewer.unk2D2);
+        rel_l.vy = pos->vy - (viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust);
         rel_l.vz = pos->vz - viewer.position.vz;
         rel.vx = pos->vx - viewer.position.vx;
-        rel.vy = pos->vy - (viewer.position.vy + viewer.bob_offset + viewer.unk2D2);
+        rel.vy = pos->vy - (viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust);
         rel.vz = pos->vz - viewer.position.vz;
         gte_RotTrans(&rel, sp->model_t, &flag);
     } else {

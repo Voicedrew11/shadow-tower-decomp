@@ -176,7 +176,7 @@ void player_examine(long *pos, SVECTOR *rot)
                     b->state = 1;
                     b->anim = 0;
                 }
-                if (b->state == 255 && b->params.door.unk49 != 252) {
+                if (b->state == 255 && b->params.door.mode != 252) {
                     b->state = 3;
                     b->anim = 1;
                 }

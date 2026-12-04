@@ -507,7 +507,7 @@ ADDRESS(0x801ee610, 0x1c4)
 void map_take_equipment_raise_object(void)
 {
     AreaObject *d16 = &vis_table_b.entries[16];
-    u8 *speed = &d16->params.door.unk48;
+    u8 *speed = &d16->params.door.swing_step;
     GroundItem *c28 = &vis_table_c.entries[28];
     Inventory *items = &inventory;
     ItemType *kind;
@@ -678,7 +678,7 @@ void map_open_object(void)
     d->kind = OBJECT_KIND_GATE;
     d->anim = 0;
     d->anim_frame = 0;
-    step = d->params.door.unk48 * 4;
+    step = d->params.door.swing_step * 4;
     do {
         if (d->anim_frame == 0)
             object_play_sound(d, d->type * 3 + 0xd0);
@@ -720,7 +720,7 @@ void map_turn_view_during_script(void)
         viewer.view_rot.vx = (from.vx * n + to.vx * (total - n)) / total;
         viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
         viewer.view_rot.vy = (from.vy * n + to.vy * (total - n)) / total;
-        viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.unk292;
+        viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
         world_run_frame(NULL, &viewer.rotation, 0);
         n--;
     } while ((short)e->anim_frame != 0xfff);
@@ -759,8 +759,8 @@ void map_hand_over_item(void)
     } while ((s16)e->anim_frame != 0xfff);
     c->state = GROUND_ITEM_RESTING;
     viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
-    viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.unk292;
-    viewer.rotation.vz = viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.unk294;
+    viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
+    viewer.rotation.vz = viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.roll_adjust;
     viewer.camera_rot.vx = 4096 - viewer.rotation.vx;
     viewer.camera_rot.vy = 4096 - viewer.rotation.vy;
     viewer.camera_rot.vz = 4096 - viewer.rotation.vz;

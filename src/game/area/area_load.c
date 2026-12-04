@@ -467,7 +467,7 @@ void area_load_images_done(StCdRequest *request)
     } else if (request->status == 2) {
         area_state.load_step = 6;
         sound_state.unkC = 0;
-        area_state.unk26 = game_settings.bgm_volume;
+        area_state.bgm_volume = game_settings.bgm_volume;
     }
 }
 

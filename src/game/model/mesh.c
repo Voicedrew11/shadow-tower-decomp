@@ -132,10 +132,10 @@ void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2)
     ScratchPad *sp = SCRATCHPAD;
     u_char *base = sp->vertices;
 
-    sp->unk2C.ptr = (u_long *)(base + i0);
-    sp->unk30 = (u_long *)(base + i1);
+    sp->nclip_v0.ptr = (u_long *)(base + i0);
+    sp->nclip_v1 = (u_long *)(base + i1);
     sp->vertex_out = (u_long *)(base + i2);
-    gte_ldsxy3(*sp->unk2C.ptr, *sp->unk30, *sp->vertex_out);
+    gte_ldsxy3(*sp->nclip_v0.ptr, *sp->nclip_v1, *sp->vertex_out);
     gte_nclip();
     gte_stopz(&SCRATCHPAD->opz);
 }

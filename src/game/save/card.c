@@ -1069,7 +1069,7 @@ int card_save_game(u8 *data)
     strcpy(header.magic, "SC");
     header.icon = 0x12;
     header.blocks = blocks;
-    memset(header.unk44, 0, sizeof(header.unk44));
+    memset(header.reserved, 0, sizeof(header.reserved));
     if (new_file)
         n = sp->free_file_number;
     else

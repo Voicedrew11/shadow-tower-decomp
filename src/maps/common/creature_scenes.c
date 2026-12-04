@@ -161,7 +161,7 @@ void player_glide_to_pose(VECTOR *pos, SVECTOR *rot)
         viewer.view_rot.vx = (a.vx * n + b.vx * (16 - n)) >> 4;
         viewer.view_rot.vy = (a.vy * n + b.vy * (16 - n)) >> 4;
         viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
-        viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.unk292;
+        viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
         world_run_frame(NULL, &viewer.rotation, 0);
     }
 }
@@ -194,7 +194,7 @@ void player_turn_to_creature(Creature *e)
     step = turn / n;
     while (n--) {
         viewer.view_rot.vy += step;
-        viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.unk292;
+        viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
         world_run_frame(NULL, &viewer.rotation, 0);
     }
 }

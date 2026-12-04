@@ -40,7 +40,7 @@ void world_transform_parts(VECTOR *trans)
         sp->y = (rec->cell_y << 12) + ((rec->y_offset - 128) << 7);
         sp->z = rec->cell_z << 12;
         sp->x = sp->x - viewer.position.vx;
-        sp->y = sp->y - (viewer.position.vy + viewer.bob_offset + viewer.unk2D2);
+        sp->y = sp->y - (viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust);
         sp->z = sp->z - viewer.position.vz;
         sp->part_shift = 0;
         while (sp->x > 32767 || sp->x < -32768 || sp->y > 32767 || sp->y < -32768
@@ -75,7 +75,7 @@ void world_transform_parts(VECTOR *trans)
  * the lighting's near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 /*
- * Not exact (same size, same instructions): retail keeps the unk38 copy
+ * Not exact (same size, same instructions): retail keeps the part_vertex_start copy
  * (`lw v0,52(t0)` ... `sw v0,56(t0)`) behind the two vertex pointer stores;
  * here sched1 lifts it above the header->vertices load, which swaps v0/v1
  * in between. In the sched1 trace the copy's store has priority 4 (a load
@@ -122,7 +122,7 @@ void world_project_parts(VECTOR *trans)
         gte_SetTransVector(&trans[i]);
         sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
         sp->vertices = sp->part_vertices = sp->model + 12 + sp->header->vertices;
-        sp->unk38 = sp->vertex_out;
+        sp->part_vertex_start = sp->vertex_out;
         n = sp->header->n_vertices / 3;
         out = (MeshVertex *)sp->vertex_out;
         in = (SVECTOR *)sp->part_vertices;
@@ -280,8 +280,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -330,8 +330,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -470,8 +470,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -529,8 +529,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;

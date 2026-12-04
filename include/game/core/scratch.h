@@ -46,10 +46,10 @@ typedef struct {
     union {
         u_long *ptr;
         CVECTOR rgb;
-    } unk2C;
-    u_long *unk30;       /* 0x30 */
+    } nclip_v0;
+    u_long *nclip_v1;    /* 0x30: mesh_nclip_triangle's second screen-point pointer */
     u_long *vertex_out;  /* 0x34 */
-    u_long *unk38;       /* 0x38: world_project_parts' output start for the current part */
+    u_long *part_vertex_start; /* 0x38: world_project_parts' output start for the current part */
     u8 *part_vertices;   /* 0x3c: the world renderers' model-space vertices (SVECTOR) */
     u8 *vertices;        /* 0x40: transformed vertices (MeshVertex), by byte offset */
     CVECTOR part_rgb;    /* 0x44: the world renderers' NCCS input colour; .cd carries the GPU code */

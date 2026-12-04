@@ -437,7 +437,7 @@ void player_fire_magic_shot(int kind, int slot, ...)
             vector_scale(viewer.swing_gauge * 1024 / 5120, &dir);
         }
         pos.vx = pos2.vx;
-        pos.vy = pos2.vy + viewer.bob_offset + viewer.unk2D2;
+        pos.vy = pos2.vy + viewer.bob_offset + viewer.eye_height_adjust;
         pos.vz = pos2.vz;
         effect_spawn(10, side | 0x42, kind, &pos, &dir, &rot, viewer.swing_gauge);
         break;

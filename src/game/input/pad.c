@@ -119,13 +119,13 @@ ADDRESS(0x80057684, 0xc0)
 void pad_init(void)
 {
     pad_buffers.actuators[0] = 0x40;
-    pad_buffers.unk48[0] = 0x40;
+    pad_buffers.actuators_port2[0] = 0x40;
     pad_buffers.actuators[1] = 0;
-    pad_buffers.unk48[1] = 0;
+    pad_buffers.actuators_port2[1] = 0;
     pad_buffers.actuators[2] = 0x40;
-    pad_buffers.unk48[2] = 0x40;
+    pad_buffers.actuators_port2[2] = 0x40;
     pad_buffers.actuators[3] = 0;
-    pad_buffers.unk48[3] = 0;
+    pad_buffers.actuators_port2[3] = 0;
     PadInitDirect((u8 *)&pad_buffers.status, (u8 *)pad_buffers.port2);
     PadSetAct(0, (u8 *)pad_buffers.actuators, 4);
     PadStartCom();

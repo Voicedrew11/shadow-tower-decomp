@@ -22,7 +22,7 @@ typedef struct {
     u8 unk4[0x22 - 0x4];
     u8 port2[0x22];      /* 0x22: port 2 receive buffer */
     u8 actuators[4];     /* 0x44: actuator data PadSetAct reads (+1 small motor, +3 large) */
-    u8 unk48[4];
+    u8 actuators_port2[4]; /* 0x48: pad_init sets it with actuators; never passed to PadSetAct */
 } PadBuffers;
 
 extern volatile PadBuffers pad_buffers;

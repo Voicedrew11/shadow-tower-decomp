@@ -123,12 +123,12 @@ void player_reset_state(void)
 {
     viewer.bob_offset = 0;
     viewer.bob_phase = 0;
-    viewer.unk2D2 = 0;
+    viewer.eye_height_adjust = 0;
     viewer.unk239 = 0;
     viewer.vertical_speed = 0;
     viewer.state = VIEWER_STATE_NORMAL;
-    viewer.unk294 = 0;
-    viewer.unk292 = 0;
+    viewer.roll_adjust = 0;
+    viewer.yaw_adjust = 0;
     viewer.fall_pitch = 0;
     viewer.shake_roll = 0;
     viewer.shake_yaw = 0;

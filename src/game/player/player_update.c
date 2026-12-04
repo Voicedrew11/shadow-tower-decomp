@@ -171,7 +171,7 @@ void player_enter_normal_state(void)
     viewer.state = VIEWER_STATE_NORMAL;
     viewer.rot_offset.halves[0] = viewer.rot_offset.halves[1] = viewer.roll_offset = 0;
     viewer.shake_pitch = viewer.shake_yaw = viewer.shake_roll = 0;
-    viewer.fall_pitch = viewer.unk292 = viewer.unk294 = 0;
+    viewer.fall_pitch = viewer.yaw_adjust = viewer.roll_adjust = 0;
 }
 
 DATA(0x80088050, 0x4, ".sdata")
@@ -678,8 +678,8 @@ void player_update(void)
             }
             player_update_shake();
             viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
-            viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.unk292;
-            viewer.rotation.vz = viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.unk294;
+            viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
+            viewer.rotation.vz = viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.roll_adjust;
             viewer.shake_pitch = viewer.shake_yaw = viewer.shake_roll = 0;
             viewer.camera_rot.vx = 4096 - viewer.rotation.vx;
             viewer.camera_rot.vy = 4096 - viewer.rotation.vy;

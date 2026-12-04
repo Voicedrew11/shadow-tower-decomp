@@ -366,7 +366,7 @@ void creatures_load(CreatureFileEntry *src)
         e->script = NULL;
         e->voice = -1;
         e->depth_bias = t->depth_bias;
-        e->unk0A = t->kind;
+        e->type_kind = t->kind;
         e->radius = t->radius;
         e->height = t->height;
         e->collision_tests = 178;

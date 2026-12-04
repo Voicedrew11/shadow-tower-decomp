@@ -154,7 +154,7 @@ void map_talk_then_open_door(int id)
         game_progress.talk_counts[r->talk_id] = 0;
     else
         game_progress.talk_counts[r->talk_id] = 1;
-    step = door->params.door.unk48 * 4;
+    step = door->params.door.swing_step * 4;
     r->scripts[0]->command = 0x70;
     r->scripts[1]->command = 0x71;
     r->scripts[2]->command = 0x72;
@@ -205,7 +205,7 @@ void map_open_door_then_play_script(void)
     Creature *e = &vis_table_a.entries[50];
     CreatureType *r = &vis_table_a.types[e->type];
     AreaObject *door = &vis_table_b.entries[3];
-    u16 step = door->params.door.unk48 * 4;
+    u16 step = door->params.door.swing_step * 4;
     u16 n;
     u8 t;
 

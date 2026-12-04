@@ -87,11 +87,11 @@ void objects_load(u8 *src)
                     vis_records[e->params.door.block_a + n].part = t;
                 }
                 e->kind = rec->kind;
-                if (!(e->params.door.unk49 & 0x80))
-                    e->anim = e->params.door.unk49;
+                if (!(e->params.door.mode & 0x80))
+                    e->anim = e->params.door.mode;
                 else
                     e->anim = 0;
-                state = e->params.door.unk49;
+                state = e->params.door.mode;
                 if (state == 0xfc || state == 0xfa || state == 0xf9)
                     e->state = 0;
                 else if (state == 0xf8)
@@ -102,11 +102,11 @@ void objects_load(u8 *src)
             case OBJECT_KIND_GATE:
             case OBJECT_KIND_ITEM_GATE:
                 e->kind = kind;
-                if (!(e->params.door.unk49 & 0x80))
-                    e->anim = e->params.door.unk49;
+                if (!(e->params.door.mode & 0x80))
+                    e->anim = e->params.door.mode;
                 else
                     e->anim = 0;
-                state = e->params.door.unk49;
+                state = e->params.door.mode;
                 if (state == 0xfe)
                     e->state = 4;
                 else if (state == 0xfd)

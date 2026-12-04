@@ -30,7 +30,7 @@ void player_get_camera(VECTOR *pos, SVECTOR *rot)
 {
     pos->vx = viewer.position.vx;
     pos->vz = viewer.position.vz;
-    pos->vy = viewer.position.vy + viewer.bob_offset + viewer.unk2D2 - 1600;
+    pos->vy = viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust - 1600;
     rot->vx = viewer.rotation.vx;
     rot->vy = viewer.rotation.vy;
     rot->vz = viewer.rotation.vz;

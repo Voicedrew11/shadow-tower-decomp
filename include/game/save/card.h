@@ -29,7 +29,7 @@ typedef struct {
     u8 icon;             /* 0x02: 0x12: two icon frames */
     u8 blocks;           /* 0x03 */
     CardTitle title;     /* 0x04 */
-    u8 unk44[0x1c];      /* 0x44 */
+    u8 reserved[0x1c];   /* 0x44: reserved, zero (card_save_game) */
     u16 clut[16];        /* 0x60: the icon CLUT */
     u8 icons[0x100];     /* 0x80: two 16x16 4-bit icon frames */
     u8 unk180[0x80];     /* 0x180 */

@@ -251,7 +251,7 @@ typedef struct Creature {
     u8 zone;             /* 0x07: zone, 0xfd: the previous zone (creatures_bind_previous_zone) */
     u8 anim;             /* 0x08 */
     u8 vram_tag_count;   /* 0x09: the type's vram_tag_count (creatures_load); never read */
-    u8 unk0A;            /* 0x0a: creatures_load stores CreatureType.kind (u16) here, truncated; never read */
+    u8 type_kind;        /* 0x0a: creatures_load stores CreatureType.kind (u16) here, truncated; never read */
     u8 model_slot;       /* 0x0b: model slot - 128 */
     u8 vram_tag;         /* 0x0c: heap/VRAM tag: picks the texture column and CLUT row (creature_model_load) */
     u8 spawn_cost;       /* 0x0d: added to vis_table_a.spawn_cost_total while live */
@@ -426,8 +426,8 @@ typedef struct {
      * three bytes from 0x48 are 0xffffff when unset) */
     union {
         struct {
-            u8 unk48;    /* 0x48: area width (2048 units) */
-            u8 unk49;    /* 0x49: area depth */
+            u8 width;    /* 0x48: area width (2048 units) */
+            u8 depth;    /* 0x49: area depth */
             u8 sound;    /* 0x4a: sound id */
             u8 volume;   /* 0x4b: volume */
             u8 fade_range; /* 0x4c: fade range */
@@ -435,8 +435,8 @@ typedef struct {
             u16 period;  /* 0x4e: repeat period */
         } snd;
         struct {
-            u8 unk48;    /* 0x48: swing step (x4 per frame) */
-            u8 unk49;    /* 0x49: start state: its anim unless bit 7, 0xf8..0xfe special */
+            u8 swing_step; /* 0x48: anim frames per frame / 4 */
+            u8 mode;     /* 0x49: DOOR_MODE_* (world_ids.h); below 0x80 also its anim */
             u16 block_a; /* 0x4a: first record of one swap range */
             u16 block_b; /* 0x4c: first record of the other */
             u8 n_blocks; /* 0x4e: records to swap */
@@ -537,7 +537,7 @@ typedef struct {
     VECTOR position;     /* 0x08: position */
     SVECTOR rotation;    /* 0x18: rotation; vy is the facing */
     u16 item_flags;      /* 0x20: the item type's flags; never read. ground_items_load copies
-                          * GroundItemFileEntry.unk02 instead, 0 in every placed retail entry */
+                          * GroundItemFileEntry.item_flags instead, 0 in every placed retail entry */
     u8 state;            /* 0x22: state; 0 and 4 are not drawn */
     u8 prev_state;
     u8 draw_flags;       /* 0x24 */
@@ -647,7 +647,7 @@ typedef struct {
 /* One 24-byte table C entry of an area file. */
 typedef struct {
     u16 item;            /* 0x00: ItemType index, 0xffff none */
-    u16 unk02;           /* 0x02: copied into GroundItem.item_flags; 0 in every placed retail entry */
+    u16 item_flags;      /* 0x02: copied into GroundItem.item_flags; 0 in every placed retail entry */
     u8 cell_x;           /* 0x04..0x06: cell */
     u8 cell_y;
     u8 cell_z;

@@ -51,7 +51,7 @@ void menu_equip_recalc_stats(void)
     MenuMessages *messages = MENU_SCRATCH->state.list.messages;
     s16 *ids = MENU_SCRATCH->state.list.ids;
     s16 count = MENU_SCRATCH->state.list.count;
-    u16 unkA = MENU_SCRATCH->state.list.confirm_choice;
+    u16 saved_choice = MENU_SCRATCH->state.list.confirm_choice;
 
     MENU_SCRATCH->hp_before = viewer.hp;
     MENU_SCRATCH->mp_before = viewer.mp;
@@ -63,7 +63,7 @@ void menu_equip_recalc_stats(void)
     MENU_SCRATCH->state.list.messages = messages;
     MENU_SCRATCH->state.list.ids = ids;
     MENU_SCRATCH->state.list.count = count;
-    MENU_SCRATCH->state.list.confirm_choice = unkA;
+    MENU_SCRATCH->state.list.confirm_choice = saved_choice;
 }
 
 /* The candidate list of one slot: pages through it, equips the shown id
