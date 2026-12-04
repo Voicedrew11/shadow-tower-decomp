@@ -4,7 +4,7 @@
  * ST.EXE's effect_update (game/effect/effect_update.c): the same kinds from
  * 0x30 up, hitting the owner's opponent instead of making ST's attack
  * requests.
- * Part of VS.EXE object vs.effect_spawn_run (src/units/vs/effect_spawn_run.c).
+ * Part of VS.EXE object vs.effect_spawn_run (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

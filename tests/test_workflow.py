@@ -99,9 +99,9 @@ class ManifestTests(unittest.TestCase):
                 body.write_text('int sample(void) { return 2; }\n')
                 self.assertNotEqual(before, progress.input_hash(unit, manifest))
 
-    def test_delink_edge_depends_on_shared_fragments(self) -> None:
+    def test_delink_edge_depends_on_listed_sources(self) -> None:
         manifest = load_manifest()
-        units = [unit for unit in manifest.units if unit.unit == "st.render"]
+        units = [unit for unit in manifest.units if unit.unit == "vs.anim_set"]
         self.assertTrue(units)
         self.assertIn("src/game/anim/anim_list.c", graph._fragment_inputs(units))
 

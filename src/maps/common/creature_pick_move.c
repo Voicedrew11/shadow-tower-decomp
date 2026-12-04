@@ -1,11 +1,21 @@
 /*
- * creature_pick_move, the map handler 23 FDAT overlays share (WIP; shared
- * fragment).
- * Each of those overlays' map unit includes it at its place in the run; the
+ * creature_pick_move, the map handler 23 FDAT overlays share (WIP). Each of
+ * those overlays' main unit lists this file at its place in the run; the
  * claim is FDAT_002.BIN's address and the other overlays bind by name. Its
- * switch table is the last entry of the overlay's read-only run, so the
- * including unit's RODATA() claim covers it.
+ * switch table is the last entry of the overlay's read-only run, so the main
+ * unit's RODATA() claim (in the map's header.c) covers it.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <psyq/libc.h>
+#include <game/cd/cd.h>
+#include <game/anim/anim.h>
+#include <game/sound/sound.h>
+#include <game/ui/hud.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 /*
  * After the entry's move and script pick, sets the heading it turns to and

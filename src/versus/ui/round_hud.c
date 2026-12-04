@@ -22,6 +22,11 @@
 #include <versus/menu/menu.h>
 #include <versus/core/pad.h>
 
+/* The module's constants, then its switch tables. */
+RODATA(0x8001142c, 0x148)
+/* model_draw_part_at's default NCCS colour (128, 128, 128). */
+SDATA(0x800632dc, 0x4)
+
 /*
  * A full-screen semi-transparent overlay.
  */

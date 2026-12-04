@@ -1,9 +1,6 @@
 /*
- * FDAT_042.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), then its map handlers through its
- * own move picker. One object, because the picker's switch table is
- * 8-aligned after creature_run_script_command's in the same read-only run.
+ * FDAT_042.BIN: the map's handlers. Part of object fdat_042.main, after the
+ * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -18,30 +15,6 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
-
-void map_update_events();
-void map_restore_progress();
-void map_pick_creature_move();
-void map_step_creature();
-
-const FdatHeader fdat_header = {
-    0x9,
-    {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_pick_creature_move, map_step_creature, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x3c,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
 
 /* The scene state: -1 armed, 0 idle. */
 DATA(0x801ed96c, 0x4, ".bss")

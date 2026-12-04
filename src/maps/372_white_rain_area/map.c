@@ -1,9 +1,6 @@
 /*
- * FDAT_372.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), then its map handlers through its
- * own move picker. One object, because the picker's switch table is
- * 8-aligned after creature_run_script_command's in the same read-only run.
+ * FDAT_372.BIN: the map's handlers. Part of object fdat_372.main, after the
+ * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -21,30 +18,6 @@
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 #include <maps/fdat_372.h>
-
-void map_restore_progress();
-void map_update_events();
-void map_pick_creature_move();
-void map_talk_on_player_death();
-
-const FdatHeader fdat_header = {
-    0x2a,
-    {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_talk_on_player_death, map_hook_none, map_hook_none,
-        map_pick_creature_move, creature_step_script, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x5d,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
 
 /* The scene state: 0 pending, 0xff done (flag 20). */
 DATA(0x801eda3c, 0x4, ".bss")
@@ -157,29 +130,5 @@ void map_pick_creature_move(void)
         dx = x + vis_records[e->block].heading_bias_x;
         dz = z + vis_records[e->block].heading_bias_z;
         e->unk5A = ratan2(dz, dx);
-    }
-}
-
-void map_pick_creature_move(void);
-#define FDAT_PICK_MOVE map_pick_creature_move
-
-#include "../common/creature_step_script.c"
-
-/* In area 1, while flag 20 is clear, hands table A entry 32 to its exit once
- * its record's stream counter has started. */
-ADDRESS(0x801ed9b4, 0x88)
-void map_talk_on_player_death(void)
-{
-    Creature *e;
-    CreatureType *r;
-
-    e = &vis_table_a.entries[32];
-    r = &vis_table_a.types[5];
-
-    if (game_progress.talk_counts[r->talk_id] != 0
-        && !(game_progress.event_flags.word >> 20 & 1) && vis_table_a.zone == 1) {
-        game_progress.talk_counts[r->talk_id] = 2;
-        e->flags |= 0x2000000;
-        creature_force_talk(e, 1, 1);
     }
 }

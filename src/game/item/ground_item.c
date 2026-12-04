@@ -2,16 +2,32 @@
  * Ground items (table C): clearing the table and the item model slots,
  * the picked-up records, loading an area's items, finding the item in
  * reach, picking it up, and the per-frame update.
- * Part of ST.EXE object st.objects_ground_items (src/units/st/objects_ground_items.c).
+ * ST.EXE object st.ground_item.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
 #include <LIBGTE.H>
+#include <psyq/libc.h>
 #include <game/core/data.h>
+#include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
 #include <game/area/area.h>
+#include <game/world/lighting.h>
+#include <game/player/player.h>
+#include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
+#include <kf/lib/null.h>
+#include <game/menu/menu.h>
 #include <INLINE_C.H>
+
+/* Draws the HUD (src/game/world/world_frame.c, declared void in game/ui/hud.h,
+ * which this object does not include). Retail's calls here see it, as
+ * object.c's do, as a function returning a word. */
+int world_render_frame(VECTOR *pos, SVECTOR *rot);
+
+RODATA(0x80012738, 0x14)
 
 /* Frees every table C entry and clears the group counts and id bits. */
 ADDRESS(0x80052ca4, 0x6c)

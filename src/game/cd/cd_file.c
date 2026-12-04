@@ -17,6 +17,8 @@
 #include <game/core/scratch.h>
 #include <game/core/funcs.h>
 
+SDATA(0x80087ecc, 0xb)
+
 /* Root counter 3 interval: 60000 vertical-sync ticks with target 1. */
 #define TICK_TARGET 60000
 

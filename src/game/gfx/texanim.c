@@ -2,7 +2,7 @@
  * Texture animation: per-area slots that animate a VRAM rectangle, stepping
  * through frames stacked below it or rotating its CLUT colours, advanced once
  * a frame by texanim_update.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

@@ -1,7 +1,7 @@
 /*
  * The loading screen: finds \LOAD02.TIM;1, shows it under a dark translucent
  * quad, ends it and steps it once a frame.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <sys/types.h>

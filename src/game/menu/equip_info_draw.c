@@ -3,7 +3,7 @@
  * attribute table with its bars, the figure page, and the item and magic
  * pages. ui_draw_cell_grid, a general cell grid drawer, sits among them.
  * Uses NEW_PRIM from <game/ui/prim_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

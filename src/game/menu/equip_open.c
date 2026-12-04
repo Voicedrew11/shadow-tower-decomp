@@ -1,7 +1,7 @@
 /*
  * ST.EXE: saving and restoring the VRAM the equip screen draws over (WIP
  * module). Its own translation unit: its RECT literals
- * (.sdata 0x800880e4..0x8008810c) repeat src/units/st/menu.c's {896, 256, 64, 256}
+ * (.sdata 0x800880e4..0x8008810c) repeat st.menu's {896, 256, 64, 256}
  * and {896, 0, 64, 256} instead of merging with them.
  */
 #include <kf/lib/address.h>
@@ -17,6 +17,8 @@
 #include <game/cd/cd.h>
 #include <game/core/funcs.h>
 #include <game/save/card.h>
+
+SDATA(0x800880e4, 0x28)
 
 /*
  * Shrinks the packet buffers and stores the two VRAM areas the screens

@@ -1,13 +1,22 @@
 /*
  * Frame buffers: beginning a frame (packet and ordering-table swap), the flip,
  * drawing the ordering tables, ending a frame, and the VRAM clear.
- * Part of VS.EXE object vs.cd_queue_gfx (src/units/vs/cd_queue_gfx.c).
+ * VS.EXE object vs.frame.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/null.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBETC.H>
+#include <LIBCD.H>
+#include <game/cd/cd.h>
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
+
+/* The VRAM clear's RECT initializer: an 8-byte constant, so .sdata under -G8. */
+SDATA(0x80063258, 0x8)
 
 ADDRESS(0x8001d1b8, 0xe0)
 void gfx_begin_frame(void)

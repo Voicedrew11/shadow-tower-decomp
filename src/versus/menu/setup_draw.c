@@ -11,6 +11,12 @@
 #include <versus/menu/menu.h>
 #include <versus/core/funcs.h>
 
+/* menu_vs_setup_draw_notice's box widths. */
+RODATA(0x80011290, 0x18)
+/* The red and light text colours: 4-byte initializers, so .sdata under
+ * -G8 (the light one is merged across the three dialogs). */
+SDATA(0x800632c8, 0x8)
+
 /* A two-choice dialog: its caption and the two choices, the chosen one red
  * (page 5, or page 1 when round_count is 1). */
 ADDRESS(0x80022f14, 0x200)

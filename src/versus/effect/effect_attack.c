@@ -2,15 +2,21 @@
  * A fighter's attack: the effects each attack kind spawns from the fighter's
  * facing, or the direct hit. VS's form of ST.EXE's effect_spawn_attack
  * (game/effect/effect_attack.c).
- * Part of VS.EXE object vs.fighter_control (src/units/vs/fighter_control.c).
+ * Part of VS.EXE object vs.fighter_control (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
 #include <LIBGTE.H>
+#include <game/effect/effect.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
+#include <versus/core/pad.h>
 #include <versus/core/funcs.h>
+
+/* The object's switch tables (this file's and fighter_control.c's). */
+RODATA(0x80011588, 0x33c)
 
 void effect_random_offset(SVECTOR *offset, VECTOR *out, VECTOR *pos, short dy, short height);
 void effect_jitter_offset(SVECTOR *off, VECTOR *out, VECTOR *base);

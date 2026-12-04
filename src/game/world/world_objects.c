@@ -3,7 +3,7 @@
  * area sounds and shadows), ground items, effects and placement objects
  * through model_draw, and records which models they need for the syncs in
  * model_load.c.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

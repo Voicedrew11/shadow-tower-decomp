@@ -14,7 +14,6 @@
 #include <game/world/vis.h>
 #include <game/save/save.h>
 
-
 /* Clears the counts: each byte (count and flag) whole, which lets the
  * compiler reverse the loop (one store, no reads). */
 ADDRESS(0x80055990, 0x2c)

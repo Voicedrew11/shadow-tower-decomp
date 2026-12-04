@@ -4,18 +4,25 @@
  * after the menu, opening and closing a menu screen (card_screen_open and
  * card_screen_close), and menu_main_run. Drawn by menu_main_draw
  * (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * ST.EXE object st.menu_main.
  */
 #include <kf/lib/address.h>
+#include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
+#include <psyq/kernel.h>
+#include <psyq/libc.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
+#include <LIBETC.H>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
 #include <game/core/scratch.h>
+#include <game/world/vis.h>
+#include <game/effect/effect.h>
 #include <game/menu/menu.h>
 #include <game/ui/hud.h>
 #include <game/area/area.h>
@@ -23,9 +30,13 @@
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
+#include <game/player/stats.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>
 #include <game/save/save.h>
+#include <game/item/item.h>
+
+SDATA(0x800880a4, 0x8)
 
 ADDRESS(0x80058c04, 0x20)
 void menu_store_screen(void)

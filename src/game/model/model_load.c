@@ -3,7 +3,7 @@
  * the load callbacks (texture offsets, heap block states), the archive
  * loaders (a creature's models with its sound bank), and the per-frame syncs
  * that load the models the world passes need and release the rest.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

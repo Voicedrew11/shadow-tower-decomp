@@ -2,7 +2,7 @@
  * The arrange items page in its icon view (the storage grids and the
  * hands), menu_arrange_icons_run, with its own cursor macros. Drawn by
  * menu_arrange_icons_draw (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

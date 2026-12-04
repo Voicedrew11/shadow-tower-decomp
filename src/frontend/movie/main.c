@@ -24,6 +24,10 @@
 #include <LIBPAD.H>
 #include <psyq/libc.h>
 
+RODATA(0x80011000, 0x110)
+JUMPTABLES(0x80011110, 0x1c)
+SDATA(0x800328a0, 0x34)
+
 /* PSX.EXE's next-program byte and the mailbox bytes after it (see src/boot/main.c). */
 #define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
 #define MAILBOX_BYTE_1 ((u8 *)0x800103f1)

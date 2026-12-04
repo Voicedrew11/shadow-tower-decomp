@@ -2,7 +2,7 @@
  * VRAM and TIM images: clear_vram and tim_load_images, which uploads a
  * buffer of packed TIM images. Two neighbours the object keeps here:
  * pause_screen_draw and placements_expand (the placement object records).
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -121,3 +121,8 @@ int tim_load_images(u_long *buf, u_long size)
     }
     return done - (u_char *)buf;
 }
+
+/* Unreferenced: the module's last .sdata word (0x80088014), after the menu
+ * text's literals and before the effect module's. */
+DATA(0x80088014, 0x4, ".sdata")
+static u32 DAT_80088014 = 0;

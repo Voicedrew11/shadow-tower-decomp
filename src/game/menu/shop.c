@@ -2,7 +2,7 @@
  * The shops: opening one (texture page, messages), restoring the texture
  * page, and shop_run, the buy, trade and repair lists. Drawn by shop_draw
  * (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from scripts.kf.fragments import fragment_include, fragment_includes
+from scripts.kf.fragments import fragment_include, fragment_includes, joined_first
 from scripts.kf.paths import REPO
 from scripts.kf.retail import read_tsv, write_tsv
 
@@ -94,6 +94,22 @@ SDATA_RE = re.compile(
 )
 
 
+def _range_at(kind: str) -> re.Pattern[str]:
+    return re.compile(
+        rf'^\s*{kind}_AT\(\s*"([A-Z0-9_]+)"\s*,\s*(0x[0-9A-Fa-f]+)\s*,\s*(0x[0-9A-Fa-f]+|[0-9]+)\s*\)\s*'
+        r"(?:/\*.*\*/\s*)?$"
+    )
+
+
+# The image-qualified forms: a source several images compile claims each
+# image's range with its own line, as ADDRESS_AT() does for functions; a
+# unit sees only its image's (group 1 is the image, 2 the address, 3 the size).
+RODATA_AT_RE = _range_at("RODATA")
+JUMPTABLES_AT_RE = _range_at("JUMPTABLES")
+SDATA_AT_RE = _range_at("SDATA")
+RANGE_AT_RES = {RODATA_RE: RODATA_AT_RE, JUMPTABLES_RE: JUMPTABLES_AT_RE, SDATA_RE: SDATA_AT_RE}
+
+
 @dataclass(frozen=True)
 class IncludeEdge:
     """One implementation include: INCLUDER's LINE pulls in the fragment TARGET."""
@@ -162,28 +178,48 @@ def source_lines(source: Path, parents: tuple[Path, ...] = (), *,
             yield text, source, line
 
 
-def _scan_range_claims(source: Path, pattern: re.Pattern[str]) -> tuple[RodataClaim, ...]:
+def _scan_range_claims(source: Path, pattern: re.Pattern[str],
+                       image: str | None = None) -> tuple[RodataClaim, ...]:
     claims: list[RodataClaim] = []
+    at = RANGE_AT_RES[pattern]
     for index, text in enumerate(source.read_text(encoding="utf-8").splitlines()):
         match = pattern.match(text)
         if match is not None:
             claims.append(RodataClaim(int(match.group(1), 16), int(match.group(2), 0), index + 1))
+            continue
+        match = at.match(text)
+        if match is not None and image is not None and match.group(1) == image:
+            claims.append(RodataClaim(int(match.group(2), 16), int(match.group(3), 0), index + 1))
     return tuple(claims)
 
 
-def scan_rodata_claims(source: Path) -> tuple[RodataClaim, ...]:
-    """Return the RODATA() claims of one source in file order."""
-    return _scan_range_claims(source, RODATA_RE)
+def scan_rodata_claims(source: Path, image: str | None = None) -> tuple[RodataClaim, ...]:
+    """Return the RODATA() claims of one source in file order, with IMAGE's
+    RODATA_AT() ones (IMAGE is the image token, such as "ST")."""
+    return _scan_range_claims(source, RODATA_RE, image)
 
 
-def scan_jumptable_claims(source: Path) -> tuple[RodataClaim, ...]:
-    """Return the JUMPTABLES() claims of one source in file order."""
-    return _scan_range_claims(source, JUMPTABLES_RE)
+def scan_jumptable_claims(source: Path, image: str | None = None) -> tuple[RodataClaim, ...]:
+    """Return the JUMPTABLES() claims of one source in file order (with IMAGE's
+    JUMPTABLES_AT() ones)."""
+    return _scan_range_claims(source, JUMPTABLES_RE, image)
 
 
-def scan_sdata_claims(source: Path) -> tuple[RodataClaim, ...]:
-    """Return the SDATA() small-data literal claims of one source in file order."""
-    return _scan_range_claims(source, SDATA_RE)
+def scan_sdata_claims(source: Path, image: str | None = None) -> tuple[RodataClaim, ...]:
+    """Return the SDATA() small-data literal claims of one source in file order
+    (with IMAGE's SDATA_AT() ones)."""
+    return _scan_range_claims(source, SDATA_RE, image)
+
+
+def _range_claim_image(text: str) -> tuple[bool, str | None]:
+    """Whether TEXT is a range claim line, and the image an _AT form names."""
+    if RODATA_RE.match(text) or SDATA_RE.match(text) or JUMPTABLES_RE.match(text):
+        return True, None
+    for at in RANGE_AT_RES.values():
+        match = at.match(text)
+        if match is not None:
+            return True, match.group(1)
+    return False, None
 
 
 def _definition_after(lines: list[str], index: int) -> str:
@@ -244,6 +280,8 @@ def scan_source(
     *,
     include_dirs: tuple[Path, ...] = (),
     shared_fragments: frozenset[Path] = frozenset(),
+    range_source: Path | None = None,
+    image: str | None = None,
 ) -> tuple[tuple[Claim, ...], tuple[DataClaim, ...]]:
     """Return function and data claims in file order.
 
@@ -254,27 +292,35 @@ def scan_source(
     DATA_AT() provides the corresponding per-image address for one shared
     global definition.
 
-    A fragment that one unit includes (private) may claim data with plain
-    DATA(), like the unit source: the definition is compiled once. A fragment
-    several units include defines its state once per includer, so its data
-    claims must name their image with DATA_AT(). One source cannot tell how
-    many units include a fragment; the manifest passes the shared ones (resolved
-    paths) as SHARED_FRAGMENTS. Range claims (RODATA/JUMPTABLES/SDATA) are
-    per object and stay in the unit source.
+    A source that one unit compiles may claim data with plain DATA(): the
+    definition is compiled once. A source several units compile (in units of
+    different images) defines its state once per unit, so its data claims must
+    name their image with DATA_AT(). One source cannot tell how many units list
+    it; the manifest passes the shared ones (resolved paths) as
+    SHARED_FRAGMENTS. Range claims (RODATA/JUMPTABLES/SDATA) are
+    per object and stay in the unit's first source, RANGE_SOURCE (default
+    SOURCE itself, or the first source a generated unity SOURCE includes). An
+    image-qualified range claim (RODATA_AT() and the like) is checked only
+    for IMAGE (the image token, such as "ST"); another image's line belongs
+    to that image's unit.
     """
     located = list(source_lines(source, include_dirs=include_dirs))
     lines = [text for text, _path, _line in located]
+    if range_source is None:
+        range_source = joined_first(source) or source
+    unit_image = image  # the claim loops below rebind `image`
     claims: list[Claim] = []
     data_claims: list[DataClaim] = []
     index = 0
     total = len(lines)
     while index < total:
         text = lines[index]
-        if ((RODATA_RE.match(text) or SDATA_RE.match(text) or JUMPTABLES_RE.match(text))
-                and located[index][1] != source):
-            raise ValueError(f'{located[index][1]}:{located[index][2]}: fragments must not '
-                             'own rodata, jump tables or sdata literals; range claims stay '
-                             'in the unit source')
+        is_range, range_image = _range_claim_image(text)
+        if (is_range and (range_image is None or range_image == unit_image)
+                and located[index][1].resolve() != range_source.resolve()):
+            raise ValueError(f'{located[index][1]}:{located[index][2]}: range claims '
+                             '(rodata, jump tables, sdata literals) describe the whole object '
+                             "and stay in the unit's first source")
         plain = CLAIM_RE.match(text)
         at = ADDRESS_AT_RE.match(text)
         if at is None and (DATA_AT_RE.match(text) is not None
@@ -305,11 +351,11 @@ def scan_source(
                 )
             for image, va, size, line, section in run:
                 _text, owner, owner_line = located[line - 1]
-                # A shared fragment's state is defined once per including unit,
-                # so its claims must name their image, as its functions' do.
-                if owner != source and image is None and owner.resolve() in shared_fragments:
-                    raise ValueError(f'{owner}:{owner_line}: shared fragments own data only '
-                                     'through image-qualified DATA_AT claims')
+                # A source several units compile defines its state once per
+                # unit, so its claims must name their image, as its functions' do.
+                if image is None and owner.resolve() in shared_fragments:
+                    raise ValueError(f'{owner}:{owner_line}: a source several units compile '
+                                     'owns data only through image-qualified DATA_AT claims')
                 data_claims.append(DataClaim(va, size, name, owner_line, section, image,
                                              owner if owner != source else None))
             continue

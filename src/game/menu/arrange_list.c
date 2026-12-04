@@ -4,7 +4,7 @@
  * the loop, closing and menu_arrange_list_run. Starts with cd_queue_busy,
  * a CD ring query retail links here. Defines GRID and RANGE_CLEAR; ST and
  * PAD come from <game/menu/equip_arrange_local.h>.
- * Part of ST.EXE object st.menu_equip_arrange (src/units/st/menu_equip_arrange.c).
+ * Part of ST.EXE object st.menu_equip_arrange (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

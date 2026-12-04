@@ -2,7 +2,7 @@
  * Player damage: the screen shake, taking damage, hits and hits in a
  * radius. Carries the shake offsets and the three area overlay words this
  * object allocates (see the comment at the data).
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

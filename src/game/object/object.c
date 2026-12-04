@@ -4,11 +4,11 @@
  * keys, the viewer-in-rectangle tests, moving a child entry, and the
  * debris pieces an entry breaks into. fade_run_frames and
  * world_shift_position are strays retail links among them.
- * Part of ST.EXE object st.objects_ground_items (src/units/st/objects_ground_items.c).
+ * Part of ST.EXE object st.objects (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <kf/lib/bool.h>
+#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
@@ -20,6 +20,19 @@
 #include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
+#include <kf/lib/null.h>
+#include <game/menu/menu.h>
+#include <INLINE_C.H>
+#include <kf/lib/bool.h>
+
+RODATA(0x800125d0, 0x168)
+
+/* src/game/area/area_load.c, as this object's calls pass the arguments
+ * (promoted; the definition takes u8 a0..a4, s8 f0..f2 and u8 f3..f5).
+ * ST_AREA_REQUEST_LOAD_OLD_STYLE (config/units.toml) leaves the u8
+ * prototype out of the headers. */
+KF_VALUELESS_S32 area_request_load(int a0, int a1, int a2, int a3, int a4, int f0, int f1, int f2,
+                                   int f3, int f4, int f5);
 
 /* Draws the HUD (src/game/world/world_frame.c, declared void in game/ui/hud.h,
  * which this object does not include). Retail's calls here saw it without a

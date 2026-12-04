@@ -1,10 +1,6 @@
 /*
- * FDAT_462.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), the scene reset it shares with the
- * other three shop overlays (src/maps/common/map_enter_shop.c) and its
- * shopkeeper handlers. One object, so that its two scene words are consecutive
- * statics after the code.
+ * FDAT_462.BIN: the map's handlers. Part of object fdat_462.main, after the
+ * shared map_enter_shop.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -22,43 +18,6 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-/* A word no handler touches; it keeps the scene words four bytes off the code. */
-DATA(0x801ed9a0, 0x4, ".bss")
-static int fdat_801ed8c0;
-
-/* The visit state: 0 until the shopkeeper's line is picked (map_enter_shop clears it). */
-DATA(0x801ed9a4, 0x4, ".bss")
-static int fdat_801ed8c4;
-
-/* Which line the shopkeeper says, by the viewer's state (see map_pick_shopkeeper_line). */
-DATA(0x801ed9a8, 0x4, ".bss")
-static int fdat_801ed9a8;
-
-void map_enter_shop();
-void map_pick_shopkeeper_line();
-void map_run_shop_visit();
-
-const FdatHeader fdat_header = {
-    0x33,
-    {
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_enter_shop, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_pick_shopkeeper_line, map_run_shop_visit, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x66,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
-
-#include "../common/map_enter_shop.c"
 
 void SsSetSerialVol(short s_num, short voll, short volr);
 void player_enter_frozen_state(void);

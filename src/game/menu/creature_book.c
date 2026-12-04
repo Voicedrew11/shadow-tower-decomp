@@ -2,7 +2,7 @@
  * The creature book page: the grid of the kinds met, with their pictures,
  * and the detail page of one. Drawn by menu_creature_book_draw
  * (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

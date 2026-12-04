@@ -3,17 +3,19 @@
  * an item for it and a magic, the screen loop and menu_equip_run; then
  * func_80065020 (unreferenced). Carries equip_saved_list_cursor and the
  * SLOT macro; EQ and PAD come from <game/menu/equip_arrange_local.h>.
- * Part of ST.EXE object st.menu_equip_arrange (src/units/st/menu_equip_arrange.c).
+ * Part of ST.EXE object st.menu_equip_arrange (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
+#include <game/effect/effect.h>
 #include <game/ui/text.h>
 #include <game/menu/menu.h>
 #include <game/world/vis.h>
@@ -21,9 +23,17 @@
 #include <game/save/card.h>
 #include <game/sound/sound.h>
 #include <game/core/funcs.h>
+#include <psyq/kernel.h>
+#include <LIBETC.H>
+#include <LIBSN.H>
+#include <psyq/libc.h>
+#include <game/menu/arrange_list.h>
 #include <game/input/pad.h>
 #include <game/menu/menu_main.h>
 #include <game/menu/equip_arrange_local.h>
+
+RODATA(0x80013880, 0xf4)
+SDATA(0x8008810c, 0x20)
 
 /* The list's scroll top (sp->scroll) and cursor offset (sp->cursor), saved
  * while the magic sub-list is open. */

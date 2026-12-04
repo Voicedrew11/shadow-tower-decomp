@@ -29,6 +29,9 @@
 #include <game/gfx/tim.h>
 #include <game/model/model_slots.h>
 
+RODATA(0x80011f18, 0x39b)
+SDATA(0x80088064, 0x38)
+
 /* A tentative definition, so that ASPSX reaches it through $gp; st.player
  * allocates it. */
 u8 *overlay_area_hooks;

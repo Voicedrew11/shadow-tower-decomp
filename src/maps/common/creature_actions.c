@@ -1,8 +1,20 @@
 /*
- * The first ten of the 21 functions every FDAT overlay starts with (shared
- * fragment), included in place by each overlay's main source. The claims
- * are FDAT_002.BIN's addresses.
+ * The first ten of the 21 functions every FDAT overlay starts with. Each
+ * overlay's main unit lists this file after the map's handler table
+ * (header.c). The claims are FDAT_002.BIN's addresses; the other overlays
+ * bind by name.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <psyq/libc.h>
+#include <game/cd/cd.h>
+#include <game/anim/anim.h>
+#include <game/sound/sound.h>
+#include <game/ui/hud.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 /* Clears the entry's contact_hit. */
 ADDRESS(0x801eb7ac, 0x8)

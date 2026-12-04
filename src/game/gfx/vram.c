@@ -1,9 +1,13 @@
 /*
  * Shared by ST.EXE and VS.EXE: VRAM block move and roll. The two images link
- * byte-identical copies; src/units/st/effect_spawn.c and
- * src/units/vs/effect_spawn_run.c include this fragment at their place in each
- * run.
+ * byte-identical copies: ST.EXE as an object of its own (st.vram, between
+ * the effect mover and the per-kind update), VS.EXE inside vs.effect_spawn_run.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <LIBGPU.H>
 
 ADDRESS_AT("ST", 0x80038438, 0x2c)
 ADDRESS_AT("VS", 0x80033470, 0x2c)

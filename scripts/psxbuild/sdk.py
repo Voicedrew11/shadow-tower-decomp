@@ -186,7 +186,7 @@ def dos_text(path: Path) -> None:
     path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
 
 
-# A cpp line marker and its file name: `# 12 "src/units/st/../../game/x.c" 2`.
+# A cpp line marker and its file name: `# 12 "build/gen/tu/st/../../../../src/game/x.c" 2`.
 LINE_MARKER_RE = re.compile(rb'^(#[ \t]*(?:line[ \t]+)?[0-9]+[ \t]+")((?:[^"\\\n]|\\.)*)(")', re.M)
 
 
@@ -196,9 +196,10 @@ def normalize_line_markers(preprocessed: bytes) -> bytes:
     cc1 copies these names into the assembly's `.file` directives, which are
     debug information only: ASPSX writes them to the object's debug records,
     and PSYLINK sends those to the .SYM file, never into a linked image. A
-    fragment a unit wrapper reaches through `#include "../../game/x.c"` would
-    otherwise be named `src/units/st/../../game/x.c`; the normalized
-    `src/game/x.c` keeps the names short (see ASPSX_FILE_NAME_LIMIT). Every
+    source a joined unit's generated file (`build/gen/tu/st/x.c`) reaches
+    through `#include "../../../../src/game/x.c"` would otherwise be named
+    `build/gen/tu/st/../../../../src/game/x.c`; the normalized `src/game/x.c`
+    keeps the names short (see ASPSX_FILE_NAME_LIMIT). Every
     other byte of the preprocessed text stays as cpp wrote it.
     """
     def normal(match: re.Match[bytes]) -> bytes:

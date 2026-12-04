@@ -1,7 +1,7 @@
 /*
  * The memory card screen's drawing: the checking message, the port choice, the
  * format prompt and the file list (which reads text.c's clip statics).
- * Part of VS.EXE object vs.ui (src/units/vs/ui.c).
+ * Part of VS.EXE object vs.ui (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

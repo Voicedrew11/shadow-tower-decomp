@@ -1,22 +1,33 @@
 /*
  * Warps: player_warp fades out, loads the target area and places the
  * viewer there; the warp to the save point and the warp back. Its calls
- * of area_request_load use the wrapper's promoted declaration.
- * Part of ST.EXE object st.objects_ground_items (src/units/st/objects_ground_items.c).
+ * of area_request_load use the promoted declaration below.
+ * ST.EXE object st.player_warp.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
+#include <game/gfx/gfx.h>
 #include <game/area/area.h>
 #include <game/world/lighting.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
 #include <game/core/funcs.h>
 #include <game/world/vis.h>
+#include <kf/lib/null.h>
 #include <game/menu/menu.h>
+#include <INLINE_C.H>
+
+/* src/game/area/area_load.c, as this object's calls pass the arguments
+ * (promoted; the definition takes u8 a0..a4, s8 f0..f2 and u8 f3..f5).
+ * ST_AREA_REQUEST_LOAD_OLD_STYLE (config/units.toml) leaves the u8
+ * prototype out of the headers. */
+KF_VALUELESS_S32 area_request_load(int a0, int a1, int a2, int a3, int a4, int f0, int f1, int f2,
+                                   int f3, int f4, int f5);
 
 /* Fades out, loads `to`'s area and places the viewer there, then fades in;
  * `keep` skips re-collecting the visible sources and the light reset. */

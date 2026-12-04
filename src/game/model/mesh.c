@@ -5,7 +5,7 @@
  * small helpers the object keeps here: model_offset_textures, the area
  * geometry setters (world_set_area_geometry), mesh_nclip_triangle and
  * lighting_load_gte, which blends the GTE lighting.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

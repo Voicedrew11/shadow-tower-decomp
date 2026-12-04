@@ -1,8 +1,14 @@
 /*
  * Shared by ST.EXE and VS.EXE: per-vertex sum and count-prefixed vertex list
- * copy. The two images link byte-identical copies; src/units/st/render.c and
- * src/versus/anim/anim_vertices.c include this fragment at their place in each run.
+ * copy.
+ * The two images link byte-identical copies: ST.EXE compiles it as an object
+ * of its own (st.vertices), VS.EXE compiles it as vs.vertices.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <game/anim/anim.h>
 
 /* dst = a + b, per vertex. */
 ADDRESS_AT("ST", 0x80033b00, 0x7c)

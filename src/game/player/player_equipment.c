@@ -2,16 +2,41 @@
  * Player stats and equipment: resetting and recalculating the stats from
  * the equipment bonuses, HP and MP changes, item durability and its
  * warning, and wear on held items and armour.
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
+#include <stdarg.h>
+#include <kf/lib/null.h>
 #include <RAND.H>
+#include <LIBGTE.H>
+#include <LIBGPU.H>
+#include <LIBETC.H>
+#include <INLINE_C.H>
 #include <psyq/libc.h>
+#include <game/cd/cd.h>
+#include <game/anim/anim.h>
 #include <game/core/data.h>
+#include <game/effect/effect.h>
 #include <game/core/funcs.h>
+#include <game/gfx/gfx.h>
+#include <game/ui/hud.h>
+#include <game/world/lighting.h>
+#include <game/menu/menu.h>
 #include <game/player/player.h>
+#include <game/core/scratch.h>
+#include <game/sound/sound.h>
 #include <game/world/vis.h>
+#include <game/gfx/tim.h>
+#include <game/save/card.h>
+#include <game/item/item.h>
+#include <game/menu/menu_main.h>
+
+RODATA(0x80011c7c, 0x29c)
+SDATA(0x8008802c, 0x10)
+SDATA(0x80088040, 0x10)
+SDATA(0x80088054, 0x10)
 
 ADDRESS(0x8003cae4, 0xa4)
 void player_reset_stats(void)

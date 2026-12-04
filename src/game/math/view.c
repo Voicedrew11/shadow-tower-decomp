@@ -9,7 +9,6 @@
 #include <game/gfx/gfx.h>
 #include <game/core/scratch.h>
 
-
 /*
  * Returns nonzero when the scratchpad position lies inside the wedge in
  * front of the viewer's position (opening with its pitch, facing its yaw)

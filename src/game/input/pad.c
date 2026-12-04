@@ -13,6 +13,8 @@
 #include <game/core/funcs.h>
 #include <game/player/player.h>
 
+RODATA(0x80012854, 0x1c)
+
 ADDRESS(0x8005738c, 0x30)
 void pad_update_action_mask(void)
 {

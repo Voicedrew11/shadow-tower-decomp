@@ -20,6 +20,8 @@
 #include <game/player/player.h>
 #include <game/sound/sound.h>
 
+RODATA(0x80012870, 0x60)
+
 ADDRESS(0x8005850c, 0x28)
 void sound_stop(s16 voice, int sound)
 {

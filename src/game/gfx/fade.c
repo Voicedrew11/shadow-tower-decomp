@@ -3,7 +3,7 @@
  * depth), the area entry fade, and the two fade channels, drawn additive and
  * subtractive and fed by fade_add_color. Uses OPAQUE from
  * <game/gfx/quad_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

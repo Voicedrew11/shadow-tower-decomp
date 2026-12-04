@@ -2,9 +2,10 @@
  * Menu text: the text clip window statics, the glyph and text printers and the
  * number printers. card_list_draw.c reads the clip statics defined here;
  * NEW_PRIM, which ui_draw.c uses too, comes from <versus/ui/prim_local.h>.
- * Part of VS.EXE object vs.ui (src/units/vs/ui.c).
+ * Part of VS.EXE object vs.ui (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -13,6 +14,11 @@
 #include <versus/menu/menu.h>
 #include <versus/save/card.h>
 #include <versus/ui/prim_local.h>
+
+/* card_draw_file_list's fighter picture table (the object's constant pool) and
+ * its two RECT initializers (8 bytes each, so .sdata under -G8). */
+RODATA(0x8001117c, 0xc0)
+SDATA(0x80063260, 0x10)
 
 /* The text clip window (ST.EXE's text_clip_left..text_clip_dropped). */
 DATA(0x80063390, 0x2, ".sbss")

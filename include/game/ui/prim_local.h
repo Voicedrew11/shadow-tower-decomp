@@ -1,6 +1,5 @@
 /*
- * ST.EXE's packet primitive macros, private to object st.render
- * (src/units/st/render.c): src/game/ui/hud.c, text.c and ui_draw.c and
+ * ST.EXE's packet primitive macros, private to object st.render: src/game/ui/hud.c, text.c and ui_draw.c and
  * src/game/menu/equip_info_draw.c take their primitives with them.
  */
 #ifndef ST_PRIM_LOCAL_H

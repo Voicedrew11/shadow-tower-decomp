@@ -2,7 +2,7 @@
  * Screen-space textured quads: one drawn at once from the frame's work area,
  * one added to the current ordering table. OPAQUE, which fade.c uses too,
  * comes from <game/gfx/quad_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

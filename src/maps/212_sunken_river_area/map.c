@@ -1,9 +1,6 @@
 /*
- * FDAT_212.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), then its map handlers through the
- * shared creature_pick_move. One object, because creature_pick_move's switch table
- * is 8-aligned after creature_run_script_command's in the same read-only run.
+ * FDAT_212.BIN: the map's handlers. Part of object fdat_212.main, after the
+ * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -22,29 +19,6 @@
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 #include <game/model/model_load.h>
-
-void map_restore_progress();
-void map_update_events();
-void map_use_key_on_object();
-
-const FdatHeader fdat_header = {
-    0x1a,
-    {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_use_key_on_object, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, creature_step_script, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x4d,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
 
 /* Set once key item 0x114 unlocks table B entry 46 (0x2e), which carries
  * table C item 28. */
@@ -182,40 +156,4 @@ void map_use_key_on_object(int event)
         else if (id == 2)
             fdat_801edcd8 = 1;
     }
-}
-
-#include "../common/creature_pick_move.c"
-#include "../common/creature_step_script.c"
-
-/* Slides table C item 28 (`which` 0) or 29 0x200 along z (horizontal),
- * 24 a frame while its model is loaded. */
-ADDRESS(0x801edbd0, 0x104)
-void map_slide_ground_item(int which)
-{
-    int step = 24;
-    GroundItem *item;
-    ItemType *kind;
-    int end;
-
-    if (which == 0)
-        item = &vis_table_c.entries[28];
-    else
-        item = &vis_table_c.entries[29];
-    item->state = GROUND_ITEM_SCRIPTED;
-    kind = &vis_table_c.types[item->item];
-    end = item->position.vz + 0x200;
-    item->depth_bias -= 12;
-    for (;;) {
-        StAnimFile *file;
-
-        if (item->position.vz == end)
-            break;
-        anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
-        if (file != NULL)
-            item->position.vz += step;
-        if (item->position.vz > end)
-            item->position.vz = end;
-        world_run_frame(NULL, NULL, 0);
-    }
-    play_unlock_sound();
 }

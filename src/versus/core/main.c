@@ -3,7 +3,7 @@
  * graphics start-up, the round camera, the round's frame and loop, loading the
  * match resources, the end-of-match screens and main. Uses PACKET_WORDS,
  * ANIM_MODEL and MODEL_PARTS from <versus/core/main_local.h>.
- * Part of VS.EXE object vs.main (src/units/vs/main.c).
+ * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

@@ -3,7 +3,7 @@
  * and world_draw, which sets up the scratchpad, builds and culls the visible
  * list, transforms the parts and runs the far and near passes. Uses
  * PART_VERTEX from <game/world/world_draw_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

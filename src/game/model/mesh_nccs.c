@@ -1,7 +1,7 @@
 /*
  * Mesh part drawers without depth cueing (NCCS/NCCT): the four face kinds and
  * mesh_draw_part_nccs, the counterpart of mesh_draw_part in mesh.c.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

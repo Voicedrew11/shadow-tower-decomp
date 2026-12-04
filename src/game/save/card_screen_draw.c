@@ -4,7 +4,7 @@
  * which draws one per page bit inside its panel. menu_draw_background, used
  * by the other menu screens, sits among them. card_draw_file_list uses the
  * text clip window statics from ui/text.c.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

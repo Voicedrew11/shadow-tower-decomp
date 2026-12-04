@@ -3,7 +3,7 @@
  * gouraud quads and gradients, arrows, the menu backdrop, panels and
  * windows. talk_draw_overlay (the talk picture fade) sits among them. Uses
  * NEW_PRIM from <game/ui/prim_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

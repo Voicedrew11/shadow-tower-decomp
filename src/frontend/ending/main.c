@@ -21,6 +21,9 @@
 #include <LIBSND.H>
 #include <psyq/libc.h>
 
+RODATA(0x80011000, 0xd0)
+SDATA(0x8002fd18, 0x14)
+
 /* PSX.EXE's next-program byte and the mailbox byte after it (see src/boot/main.c). */
 #define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
 #define MAILBOX_BYTE_1 ((u8 *)0x800103f1)

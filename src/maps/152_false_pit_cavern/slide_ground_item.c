@@ -1,6 +1,7 @@
 /*
- * FDAT_152.BIN: its last handler (WIP module; a unit of its own until its
- * neighbours in the run are exact).
+ * FDAT_152.BIN: the handlers retail links after the shared
+ * creature_step_script.c. Object fdat_152.map_slide_ground_item, a
+ * translation unit of its own.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

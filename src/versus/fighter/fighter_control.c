@@ -3,7 +3,7 @@
  * slides, walk starts) and fighter_update, which reads the pad and starts or
  * chains attacks. -G8: the pad words the moves test are $gp-relative .sbss
  * statics.
- * Part of VS.EXE object vs.fighter_control (src/units/vs/fighter_control.c).
+ * Part of VS.EXE object vs.fighter_control (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

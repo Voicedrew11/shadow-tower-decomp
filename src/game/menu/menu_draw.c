@@ -3,7 +3,7 @@
  * and button config. Each page restarts the frame, draws its text, numbers
  * and icons with the primitives of ui/text.c and ui/ui_draw.c, frames itself
  * with ui_draw_window and darkens the world behind it (PAGE_END).
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

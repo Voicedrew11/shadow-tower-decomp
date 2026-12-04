@@ -2,7 +2,7 @@
  * The equip info page, menu_equip_info_run. Starts with
  * fade_screen_to_black, a stray retail links here. Drawn by
  * menu_equip_info_draw (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

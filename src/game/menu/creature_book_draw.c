@@ -2,7 +2,7 @@
  * The creature book: the grid page (five cells per row, three rows shown,
  * the selected entry's number and name and the cell images), the entry page
  * and menu_creature_book_draw.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

@@ -23,6 +23,8 @@
 #include <game/world/lighting.h>
 #include <game/effect/effect.h>
 
+SDATA(0x80087ec4, 0x8)
+
 /* PSX.EXE program table indices. */
 #define PROGRAM_TITLE 1
 #define PROGRAM_END 4

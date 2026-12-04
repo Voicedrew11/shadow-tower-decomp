@@ -2,7 +2,7 @@
  * The attribute totals the menu pages show: totalling the attribute rows
  * from the viewer's figures and equipment, and recomputing the derived
  * figures (or copying them into the viewer).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

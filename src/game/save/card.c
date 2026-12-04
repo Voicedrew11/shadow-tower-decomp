@@ -2,7 +2,7 @@
  * Memory card access for the menu screens: the card events, directory
  * reads and probes, choosing the port and the file, block reads and
  * writes, loading, saving and formatting.
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

@@ -1,7 +1,7 @@
 /*
- * VS.EXE: clip key lookup, ST.EXE's (src/game/anim/anim_find_key.c, shared
- * with src/game/anim/anim.c), VS's second copy of anim_register and its
- * vertex-animation slot release (WIP module).
+ * VS.EXE: VS's second copy of anim_register and its vertex-animation slot
+ * release. VS.EXE object vs.anim_slots, after the shared clip key lookup
+ * (src/game/anim/anim_find_key.c, object vs.anim_find_key).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -22,8 +22,6 @@
 /* The file's mesh model and part headers. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
 #define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
-
-#include "../../game/anim/anim_find_key.c"
 
 ADDRESS(0x80027fec, 0x3c)
 void anim_register(u16 id, StAnimFile *file)

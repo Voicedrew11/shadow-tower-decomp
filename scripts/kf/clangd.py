@@ -1,10 +1,11 @@
 """Generate Clang editor commands from the reconstruction manifest.
 
 Every C unit source gets one ``compile_commands.json`` entry. Every
-implementation fragment a unit source includes (``scripts/kf/fragments.py``)
-gets one too: the unit's arguments plus ``-include`` of a generated prefix
-header, ``build/clangd/prefix/<fragment>.h``, holding the includer text before
-the fragment's ``#include`` (quoted includes made absolute, ``#line`` markers
+listed source of a joined unit (``sources`` in ``config/units.toml``, compiled
+through a generated unity file, ``scripts/kf/fragments.py``) gets one too: the
+unit's arguments plus ``-include`` of a generated prefix header,
+``build/clangd/prefix/<source>.h``, holding the unit text before the source's
+``#include`` (quoted includes made absolute, ``#line`` markers
 keeping locations in the real files). A fragment opened alone in an editor so
 sees every declaration, macro and static the compiler saw before it.
 

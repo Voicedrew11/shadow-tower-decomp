@@ -70,52 +70,62 @@
   falsification, when an independently evidenced source fact moved code toward
   retail. The final kept source must be humane and must not regress a banked
   function.
-- Code lives by program and subsystem in ordinary `.c` fragments:
+- Code lives by program and subsystem in ordinary `.c` files:
   `src/boot/` (PSX), `src/frontend/<program>/` (STR, TITLE, OPTXT, END),
   `src/game/<subsystem>/` (ST), `src/versus/<subsystem>/` (VS) and
   `src/maps/{common,NNN_<area>}/` (FDAT). Headers mirror it under
   `include/{game,versus,maps,frontend}/`. Each `config/units.toml` unit (one
-  retail object) is `src/units/<image key>/<unit suffix>.c`: a wrapper with the
-  object's head comment, headers, range claims and the `#include`s of its
-  fragments in link order, or a data-only placement unit
+  retail object) names its code: `source = "..."`, one file that is the
+  object, or `sources = [...]`, the files of an object retail linked as one
+  translation unit and that cannot be cut (kf compiles a generated unity file
+  of quoted includes, `build/gen/tu/`; a comment above the `[[unit]]` block
+  says why the object stays whole). Units that hold no code, only storage
+  placement, are `src/units/<image key>/<unit suffix>.c`
   (`src/units/README.md`).
+- No file includes a `.c` (or `.inc`) file: an object that can be cut is
+  cut into translation units of its own, linked in retail order; one that
+  cannot is a `sources` list. A compile-time switch an object was built with
+  is a unit `defines` entry, never a `#define` in one file for another.
 - A function is claimed where its body is: `ADDRESS(0xVA, body_size)` (see
-  `include/kf/lib/address.h`) above its definition in the fragment, spelling
-  labelled functions and data by their curated identities. Claims ascend
-  through the unit's include order, and a unit owns the whole contiguous run
-  between its first and last claim. A new function goes into the fragment
-  that holds its address neighbours, at its address position. Module
-  boundaries stay WIP because contiguity alone does not prove the original
-  file boundary.
+  `include/kf/lib/address.h`) above its definition, spelling labelled
+  functions and data by their curated identities. Claims ascend through the
+  unit's code (a `sources` list in order), and a unit owns the whole
+  contiguous run between its first and last claim. A new function goes into
+  the file that holds its address neighbours, at its address position.
+  Module boundaries stay WIP because contiguity alone does not prove the
+  original file boundary.
 - Range claims (`RODATA()`, `JUMPTABLES()`, `SDATA()`) cover a whole object
-  and live only in its wrapper. A fragment one unit includes may define data
-  under plain `DATA()`; a fragment the units of several images include is
-  shared verbatim and owns data only through image-qualified `DATA_AT()`
-  (functions: one `ADDRESS_AT()` per image, or plain claims bound by name).
-- Name a fragment for what it holds, by behaviour (`game/cd/cd_request.c`,
+  and live only in its unit's first source; a file several images compile
+  spells them per image (`RODATA_AT("ST", va, size)`), and a unit reads only
+  its own image's line. A file one unit compiles may define data under plain
+  `DATA()`; a file the units of several images compile is shared verbatim
+  and owns data only through image-qualified `DATA_AT()` (functions: one
+  `ADDRESS_AT()` per image, or plain claims bound by name).
+- Name a file for what it holds, by behaviour (`game/cd/cd_request.c`,
   `game/menu/shop_draw.c`), never by address; an extra overlay object is
   `maps/NNN_<area>/<what>.c`. Repo-relative paths stay within ASPSX's
   252-character file-name limit.
-- A file is a unit source or a fragment, never both; every `src/**/*.c` is
-  listed or included (no orphans); a unit includes a fragment once, and an
-  image compiles a fragment in at most one unit. `kf configure` enforces all
-  three.
-- Keep a fragment's header list to what it uses: `kf layout trim-includes`
+- Every `src/**/*.c` is listed by a unit (no orphans); a unit lists a file
+  once, and an image compiles a file in at most one unit. `kf configure`
+  enforces these and the no-C-include rule.
+- Keep a file's header list to what it uses: `kf layout trim-includes`
   drops unused lines that add no token (`--effective`, which also drops
   token-bearing ones, is experimental and not applied). A macro that
-  several fragments share (of one object, or of two objects that each keep
+  several files share (of one object, or of two objects that each keep
   a copy of the code, such as an ST object and its VS port) lives in a
   private header,
   `include/<area>/<subsystem>/<topic>_local.h` next to the subsystem's
   public header: guarded, macros only, its head comment lists the objects
-  and fragments allowed to include it, which include it last. A static
-  stays in the fragment that defines it (a global would become COMMON and
-  move).
-- Moving code between fragments or wrappers must not change one token:
-  `kf layout snapshot --ref HEAD` before and `kf layout verify` after is the
-  fast check, then the full build and image hashes. `kf try --function NAME`
-  compiles the unit that holds NAME and compares that function alone;
-  `kf clangd` gives every fragment its unit's compile context for editors.
+  and files allowed to include it, which include it last. A static
+  stays in the file that defines it (a global would become COMMON and
+  move), so its users stay in one unit.
+- Moving code between files or regrouping a `sources` list must not change
+  one token: `kf layout snapshot --ref HEAD` before and `kf layout verify`
+  after is the fast check, then the full build and image hashes. Cutting an
+  object into new units changes the token streams, so the image hashes
+  decide. `kf try --function NAME` compiles the unit that holds NAME and
+  compares that function alone; `kf clangd` gives every listed file its
+  unit's compile context for editors.
 - `config/units.toml` lists units in linked (ascending address) order per
   image and carries no addresses; a function's address lives only in its
   claim.

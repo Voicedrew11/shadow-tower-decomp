@@ -12,6 +12,9 @@
 #include <versus/core/buffer.h>
 #include <versus/core/scratch.h>
 
+/* fighter_draw_guard_flash's switch table. */
+RODATA(0x80011574, 0x14)
+
 /* Projects the current part's vertices: RTPT in threes, the first group
  * ahead of the loop so each pass stores one group and starts the next, then
  * RTPS for the rest. */

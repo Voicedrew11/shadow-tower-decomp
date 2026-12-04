@@ -1,7 +1,7 @@
 /*
  * XA music and sound banks: the CD audio mixing volume, cueing an XA channel
  * of the music file, and opening a sound bank.
- * Part of VS.EXE object vs.main (src/units/vs/main.c).
+ * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <sys/types.h>

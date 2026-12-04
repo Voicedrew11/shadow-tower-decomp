@@ -1,6 +1,6 @@
 /*
  * The yes/no dialogs: end game, game over and the save prompt.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

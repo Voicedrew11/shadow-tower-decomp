@@ -3,7 +3,7 @@
  * texture animation, lighting, HUD, fades, the equipment models, the world,
  * the visible lists, the object passes and the talk overlay);
  * world_run_frame, and storing and restoring the screen behind a menu.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

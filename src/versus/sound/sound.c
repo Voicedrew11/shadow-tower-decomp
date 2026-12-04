@@ -1,7 +1,7 @@
 /*
  * Sound effects: libsnd start-up, playing a tone, and the fighters' animation-
  * keyed sounds.
- * Part of VS.EXE object vs.main (src/units/vs/main.c).
+ * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

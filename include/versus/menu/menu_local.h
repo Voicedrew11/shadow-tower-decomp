@@ -1,6 +1,5 @@
 /*
- * VS.EXE's setup screens' pad shorthands, private to object vs.menu
- * (src/units/vs/menu.c): src/versus/menu/setup.c and item_request.c.
+ * VS.EXE's setup screens' pad shorthands, private to object vs.menu: src/versus/menu/setup.c and item_request.c.
  */
 #ifndef VS_MENU_LOCAL_H
 #define VS_MENU_LOCAL_H

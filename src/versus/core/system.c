@@ -2,7 +2,7 @@
  * System glue: decoding the two pads (held, newly pressed, repeat), clearing
  * pad input, the root counter 2 and vsync interrupt handlers, and the debug
  * display pan.
- * Part of VS.EXE object vs.main (src/units/vs/main.c).
+ * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

@@ -2,7 +2,7 @@
  * Moving the current effect: the attack move and the two step-backs. VS's
  * copies of ST.EXE's game/effect/effect_move.c functions; the VRAM pair that
  * follows in this object is the shared game/gfx/vram.c.
- * Part of VS.EXE object vs.effect_spawn_run (src/units/vs/effect_spawn_run.c).
+ * Part of VS.EXE object vs.effect_spawn_run (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <sys/types.h>

@@ -1,17 +1,21 @@
 /*
  * Effect movement helpers for the per-kind update: accelerate, home in on a
  * target, fire a projectile request, attack while moving and step back.
- * Part of ST.EXE object st.effect_spawn (src/units/st/effect_spawn.c).
+ * ST.EXE object st.effect_move.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
+#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
+#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
 #include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
+#include <LIBGPU.H>
+#include <game/anim/anim.h>
 
 /*
  * Adds `accel` (scaled by vector_scale) to the current effect's velocity,

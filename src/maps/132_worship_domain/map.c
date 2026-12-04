@@ -1,9 +1,6 @@
 /*
- * FDAT_132.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), then its map handlers through the
- * shared creature_pick_move. One object, because creature_pick_move's switch table
- * is 8-aligned after creature_run_script_command's in the same read-only run.
+ * FDAT_132.BIN: the map's handlers. Part of object fdat_132.main, after the
+ * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -19,28 +16,6 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void map_restore_progress();
-void map_update_events();
-
-const FdatHeader fdat_header = {
-    0x12,
-    {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, creature_step_script, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x45,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
 
 /* 0xff once record 2's stream counter reached 1 (or entry 48 was hit). */
 DATA(0x801eda30, 0x4, ".bss")
@@ -125,6 +100,3 @@ void map_update_events(void)
         game_progress.event_flags.word |= 0x800000;
     }
 }
-
-#include "../common/creature_pick_move.c"
-#include "../common/creature_step_script.c"

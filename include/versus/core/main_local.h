@@ -1,6 +1,5 @@
 /*
- * VS.EXE's start-up module macros, private to object vs.main
- * (src/units/vs/main.c): src/versus/core/main.c and src/versus/gfx/tim.c.
+ * VS.EXE's start-up module macros, private to object vs.main: src/versus/core/main.c and src/versus/gfx/tim.c.
  */
 #ifndef VS_MAIN_LOCAL_H
 #define VS_MAIN_LOCAL_H

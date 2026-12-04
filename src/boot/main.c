@@ -8,6 +8,8 @@
 #include <kf/lib/types.h>
 #include <psyq/kernel.h>
 
+RODATA(0x80010000, 0x68)
+
 /*
  * 0x800103f0-0x800103f8 lie just past PSX.EXE's linked bss, inside its load
  * window and below the 0x80011000 load address of the other programs. Only

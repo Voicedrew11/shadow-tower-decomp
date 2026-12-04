@@ -4,7 +4,7 @@
  * 6x12 or 7x10 half-width cell layout. The text clip window statics are also
  * used by card_draw_file_list (save/card_screen_draw.c). NEW_PRIM and
  * NEW_PRIM_NEXT come from <game/ui/prim_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

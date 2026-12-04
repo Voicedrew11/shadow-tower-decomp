@@ -2,7 +2,7 @@
  * Memory card event handling, the card screen and the match banking. ST.EXE
  * links the same routines (unreconstructed there). match_award_requested_item
  * uses this object's merged "O" literal.
- * Part of VS.EXE object vs.menu (src/units/vs/menu.c).
+ * Part of VS.EXE object vs.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

@@ -1,16 +1,30 @@
 /*
- * creature_step_script, the map handler 19 FDAT overlays share (WIP; shared
- * fragment). Each of those overlays' map unit includes it at its place in
- * the run; the claim is FDAT_002.BIN's address and the other overlays bind
- * by name.
+ * creature_step_script, the map handler 19 FDAT overlays share (WIP). Each
+ * of those overlays compiles it as an object of its own (unit
+ * fdat_NNN.creature_step_script); the claim is FDAT_002.BIN's address and
+ * the other overlays bind by name.
  *
  * It calls the overlay's move picker: creature_pick_move where the overlay has
- * that shared body, else the overlay's own variant, which the including
- * source names by defining FDAT_PICK_MOVE first.
+ * that shared body, else the overlay's own variant (map_pick_creature_move,
+ * a global of its map.c), which the unit names with its
+ * FDAT_PICK_MOVE define (config/units.toml).
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <psyq/libc.h>
+#include <game/cd/cd.h>
+#include <game/anim/anim.h>
+#include <game/sound/sound.h>
+#include <game/ui/hud.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
+
 #ifndef FDAT_PICK_MOVE
 #define FDAT_PICK_MOVE creature_pick_move
 #endif
+void FDAT_PICK_MOVE(void);
 
 /*
  * Steps the entry's script frame; when the step leaves the frame range

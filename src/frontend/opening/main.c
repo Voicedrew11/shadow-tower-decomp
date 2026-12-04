@@ -24,6 +24,10 @@
  * it is small data here and every access is an absolute lui pair. */
 #include <frontend/opening/state.h>
 
+RODATA(0x80011000, 0xe8)
+JUMPTABLES(0x800110e8, 0x1c)
+SDATA(0x8001f7a4, 0x1c)
+
 /* PSX.EXE's next-program byte and the mailbox byte after it (see src/boot/main.c). */
 #define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
 #define MAILBOX_BYTE_1 ((u8 *)0x800103f1)

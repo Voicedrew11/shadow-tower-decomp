@@ -1,6 +1,6 @@
 /*
  * ST.EXE graphics state at 0x8015d090 (world_state) and the functions of
- * src/game/math/view.c and of st.render's fragments (src/units/st/render.c).
+ * src/game/math/view.c and of st.render's sources.
  * Unmodeled ranges stay opaque;
  * address-derived names stay until behaviour is proven.
  */

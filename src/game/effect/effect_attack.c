@@ -13,6 +13,8 @@
 #include <game/player/player.h>
 #include <game/world/vis.h>
 
+RODATA(0x800122b4, 0x31c)
+
 /* Entry e attacks with effect kind `kind` from pos. */
 ADDRESS(0x8004cee8, 0x874)
 void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)

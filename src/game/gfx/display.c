@@ -3,7 +3,7 @@
  * 640x240 and 640x480 modes, the double-buffered ordering tables and packet
  * buffers, the begin / flip / draw / end sequence of a frame and the camera
  * matrices.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

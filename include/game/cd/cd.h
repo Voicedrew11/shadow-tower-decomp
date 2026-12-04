@@ -134,7 +134,7 @@ typedef struct {
      * 7 EQUIP, 8 TALKMSG; 9..11 are never opened */
     StArchive archives[ST_ARCHIVES];
     CdlFILE loading_file; /* \LOAD02.TIM;1, searched by loading_screen_find_file, read by loading_screen_show */
-    u_long *load_cursor; /* 0xa84: load cursor into cd_file_buffer, which follows this block (src/units/st/menu.c) */
+    u_long *load_cursor; /* 0xa84: load cursor into cd_file_buffer, which follows this block (st.menu) */
 } StCdState;
 
 KF_RETAIL_LAYOUT(StCdRequestRingStride, sizeof(((StCdState *)0)->requests[0]) == 0x34);

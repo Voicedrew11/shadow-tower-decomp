@@ -1,5 +1,5 @@
 /*
- * ST.EXE's quad macro, private to object st.render (src/units/st/render.c):
+ * ST.EXE's quad macro, private to object st.render:
  * src/game/gfx/quad.c and fade.c.
  */
 #ifndef ST_QUAD_LOCAL_H

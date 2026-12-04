@@ -1,9 +1,16 @@
 /*
  * Shared by ST.EXE and VS.EXE: node list key lookup, insertion, removal, the
- * node command interpreter and the block runner. The two images link byte-
- * identical copies; src/units/st/render.c and src/versus/anim/anim_set.c include this
- * fragment at their place in each run.
+ * node command interpreter and the block runner.
+ * The two images link byte-identical copies: ST.EXE compiles it as an object
+ * of its own (st.anim_list), VS.EXE lists it in vs.anim_set.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <game/anim/anim.h>
+
+RODATA_AT("ST", 0x800114a8, 0x24)
 
 ADDRESS_AT("ST", 0x800347ac, 0x4c)
 ADDRESS_AT("VS", 0x80023a54, 0x4c)

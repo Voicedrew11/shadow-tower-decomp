@@ -1,8 +1,15 @@
 /*
  * Shared by ST.EXE and VS.EXE: animation record and list composition. The
- * two images link byte-identical copies; src/game/anim/anim_set.c and
- * src/versus/anim/anim_set.c include this fragment at their place in each run.
+ * two images link byte-identical copies: ST.EXE compiles it as an object of
+ * its own (st.anim_compose), VS.EXE lists it in vs.anim_set.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <game/anim/anim.h>
+#include <INLINE_C.H>
+#include <game/core/scratch.h>
 
 /*
  * rec->composed_matrix = the GTE's current matrix (the parent's) times rec->local_matrix,

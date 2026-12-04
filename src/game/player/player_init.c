@@ -3,7 +3,7 @@
  * player_init, stopping and resetting the motion, and the arc and range
  * distance queries. Ends with tim_load_images_at, a TIM loader retail links
  * here.
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

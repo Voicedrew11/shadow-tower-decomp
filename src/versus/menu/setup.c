@@ -6,7 +6,7 @@
  * team (creature select) screen: parked slots, picking up, swapping and
  * removing a slot, its loop and run. PAD, PRESSED and REPEAT, which
  * item_request.c uses too, come from <versus/menu/menu_local.h>.
- * Part of VS.EXE object vs.menu (src/units/vs/menu.c).
+ * Part of VS.EXE object vs.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -22,7 +22,28 @@
 #include <versus/sound/sound.h>
 #include <versus/core/funcs.h>
 #include <MALLOC.H>
+#include <MEMORY.H>
+#include <LIBAPI.H>
+#include <psyq/kernel.h>
+#include <psyq/libc.h>
+#include <versus/core/buffer.h>
 #include <versus/menu/menu_local.h>
+
+/* Whether each player's memory card holds a usable save, read and set
+ * $gp-relative in this object (main reads them absolutely): these tentative
+ * definitions merge into vs.sbss_save_loaded's, which a first-linked
+ * object allocates at the end of the first .sbss run. */
+u8 save_loaded_1p;
+u8 save_loaded_2p;
+
+/* The object's constants, then its switch table. */
+RODATA(0x80011110, 0x6c)
+
+/* The load's RECT initializer: 8 bytes, so .sdata under -G8. */
+SDATA(0x8006323c, 0x8)
+/* The card path pieces ("bu", "0:", "0:*", "*") and a two-byte SJIS digit:
+ * short literals, so .sdata under -G8. */
+SDATA(0x80063244, 0x13)
 
 int cd_read_member(int archive, int member, u_long *buf);
 void *copy_words(void *dst, void *src, int count);

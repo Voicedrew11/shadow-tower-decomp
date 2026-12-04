@@ -2,7 +2,7 @@
  * Visibility: the visible map block list built from the viewer's vis sources,
  * the view planes and range culling, and the per-frame visible lists of
  * creatures (table A), area objects (table B) and ground items (table C).
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

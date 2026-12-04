@@ -2,7 +2,7 @@
  * Drawing the equipment screen: the frame, the cursor, the item panel,
  * the slot list, the magic list, the backdrop and menu_equip_draw. Uses
  * EQ from <game/menu/equip_arrange_local.h>.
- * Part of ST.EXE object st.menu_equip_arrange (src/units/st/menu_equip_arrange.c).
+ * Part of ST.EXE object st.menu_equip_arrange (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

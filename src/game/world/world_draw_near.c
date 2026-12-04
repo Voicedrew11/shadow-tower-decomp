@@ -4,7 +4,7 @@
  * tint callbacks. world_project_parts is one of the decomp's two non-exact
  * functions. PART_VERTEX, which world_draw_far.c uses too, comes from
  * <game/world/world_draw_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

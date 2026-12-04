@@ -2,7 +2,7 @@
  * 2D drawing for the menus: rectangle outlines and fills, images, draw modes,
  * gouraud quads and gradients, arrows, panels and windows, and the menu
  * backgrounds (high and low resolution).
- * Part of VS.EXE object vs.ui (src/units/vs/ui.c).
+ * Part of VS.EXE object vs.ui (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

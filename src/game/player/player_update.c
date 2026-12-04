@@ -2,7 +2,7 @@
  * The per-frame player update and its states: swapping hand items, the
  * hands update, examining, the normal, hurt and frozen states, and freeing
  * the animations for the menu.
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

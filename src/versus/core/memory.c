@@ -2,12 +2,16 @@
  * Memory helpers: word and halfword copies and the malloc wrappers. Retail
  * opens the object with loading_screen_step, the loading display's frame step,
  * which stays here (too small to split off, plan 3.5).
- * Part of VS.EXE object vs.cd_read (src/units/vs/cd_read.c).
+ * VS.EXE object vs.memory.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
 #include <MALLOC.H>
+#include <LIBETC.H>
+#include <LIBCD.H>
+#include <game/cd/cd.h>
 #include <versus/core/data.h>
 #include <versus/core/funcs.h>
 

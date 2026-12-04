@@ -1,6 +1,5 @@
 /*
- * VS.EXE's packet primitive macro, private to object vs.ui
- * (src/units/vs/ui.c): src/versus/ui/text.c and ui_draw.c take their
+ * VS.EXE's packet primitive macro, private to object vs.ui: src/versus/ui/text.c and ui_draw.c take their
  * primitives with it.
  */
 #ifndef VS_PRIM_LOCAL_H

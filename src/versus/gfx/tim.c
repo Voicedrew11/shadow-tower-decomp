@@ -3,7 +3,7 @@
  * pages or at given positions, offsetting a fighter model's texture pages and
  * setting its semi-transparency. Uses ANIM_MODEL and MODEL_PARTS from
  * <versus/core/main_local.h>.
- * Part of VS.EXE object vs.main (src/units/vs/main.c).
+ * Part of VS.EXE object vs.main (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

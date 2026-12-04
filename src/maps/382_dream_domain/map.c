@@ -1,9 +1,6 @@
 /*
- * FDAT_382.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), then its map handlers through its
- * own move picker. One object, because the picker's switch table is
- * 8-aligned after creature_run_script_command's in the same read-only run.
+ * FDAT_382.BIN: the map's handlers. Part of object fdat_382.main, after the
+ * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -20,43 +17,6 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-/* 1 when entries 0..2 and 32 stand (flags 21..23). */
-DATA(0x801edafc, 0x4, ".bss")
-static int fdat_801edafc;
-
-/* 0xff once the scene ran (record 1's stream counter 2). */
-DATA(0x801edb00, 0x4, ".bss")
-static int fdat_801edb00;
-
-/* Table A entry 32 beaten: 0, 1 this visit, 0xff gone (flag 24). */
-DATA(0x801edb04, 0x4, ".bss")
-static int fdat_801edb04;
-
-void map_restore_progress();
-void map_update_events();
-void map_pick_creature_move();
-void map_step_creature();
-void map_talk_on_player_death();
-
-const FdatHeader fdat_header = {
-    0x2b,
-    {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_talk_on_player_death, map_hook_none, map_hook_none,
-        map_pick_creature_move, map_step_creature, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x5e,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
 
 /* Sets up the area: with flags 21..23 all set entries 0..2 and 32 stand
  * (scene word 1), else they wait; flag 24 and record 1's stream counter

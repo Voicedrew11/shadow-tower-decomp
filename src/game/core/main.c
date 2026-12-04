@@ -26,6 +26,8 @@
 #include <game/ui/hud.h>
 #include <game/world/lighting.h>
 
+SDATA(0x80087ec0, 0x4)
+
 /* Top of the heap: main RAM (KSEG0) less the 8 KB stack and 8 more bytes
  * (0x801fdff8). */
 #define HEAP_TOP ((u8 *)(0x80000000 + KF_MAIN_RAM_BYTES - 0x2008))

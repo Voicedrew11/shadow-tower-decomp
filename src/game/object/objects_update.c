@@ -2,7 +2,7 @@
  * The per-frame table B pass: objects_update runs every area object by
  * its kind (doors, switches and the rest). Carries
  * object_sequence_push and the SOUND, START and SWAP_RECORDS macros.
- * Part of ST.EXE object st.objects_ground_items (src/units/st/objects_ground_items.c).
+ * Part of ST.EXE object st.objects (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

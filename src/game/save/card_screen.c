@@ -2,7 +2,7 @@
  * The memory card save/load screen, card_screen_run: port choice, probe,
  * format offer, directory, file choice and the transfer. Drawn by
  * card_screen_draw (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

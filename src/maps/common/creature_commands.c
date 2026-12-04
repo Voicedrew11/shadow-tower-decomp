@@ -1,10 +1,21 @@
 /*
- * creature_run_script_command and creature_choose_action, the 11th and 12th of the 21 functions
- * every FDAT overlay starts with (WIP; shared fragment). Each overlay's unit
- * includes it after its handler table, whose second part is creature_run_script_command's
- * switch table; the claims are FDAT_002.BIN's addresses and the other
- * overlays bind by name.
+ * creature_run_script_command and creature_choose_action, the 11th and 12th of
+ * the 21 functions every FDAT overlay starts with (WIP). Each overlay's main
+ * unit lists this file after creature_actions.c; its switch table follows
+ * the handler table in the overlay's read-only run. The claims are
+ * FDAT_002.BIN's addresses; the other overlays bind by name.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <psyq/libc.h>
+#include <game/cd/cd.h>
+#include <game/anim/anim.h>
+#include <game/sound/sound.h>
+#include <game/ui/hud.h>
+#include <game/sound/xa.h>
+#include <maps/fdat.h>
 
 /* A hit window of a script: frame `f` is passed during this step. */
 #define FDAT_PASSES(e, f) \

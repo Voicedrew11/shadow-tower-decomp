@@ -1,5 +1,5 @@
 /*
- * ST.EXE player state functions (st.player's fragments in src/game/player/): the
+ * ST.EXE player state functions (st.player's sources in src/game/player/): the
  * viewer block's hit points, status timers, equipment bonuses and
  * durability, damage and its screen shake, the equipment model and item
  * slots, and the equipment effects. The viewer block itself is game/core/data.h's

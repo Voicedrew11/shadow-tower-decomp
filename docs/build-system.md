@@ -47,8 +47,8 @@ it exits non-zero and lists every failed (or blocked) edge.
 ## Unit manifest and ADDRESS() claims
 
 `config/units.toml` is the only source-enrolment mechanism. A unit has a stable
-ID, an image from `config/images.toml`, a source `src/units/<image key>/<unit suffix>.c`
-(see [wrappers and fragments](#wrappers-and-fragments)), and a named complete
+ID, an image from `config/images.toml`, its code (one `source` file, or an ordered `sources` list when retail linked
+several files as one object; see [unit sources](#unit-sources)), and a named complete
 profile. It carries no address: every function a source reconstructs claims
 its retail address in the source itself, directly above the definition,
 
@@ -71,8 +71,8 @@ binding rules are structural, in the spirit of Gruntz's `RVA()`:
 - a unit explicitly marked `scope = "vendored"` may claim only provider-owned
   functions. It remains in objdiff as a strict source-verification unit, but
   every function must stay exactly 100% and none enters progress or banking;
-- claims ascend by address through the unit's source as cpp pastes it (its
-  fragments at their include points), and a unit owns every admitted
+- claims ascend by address through the unit's code as cpp reads it (a
+  joined unit's listed files in order), and a unit owns every admitted
   function between its first and last claim, so a unit is a contiguous
   run of the linked image (address-order incrementalism);
 - units are listed in ascending address order within each image, so the
@@ -205,53 +205,61 @@ auxiliary sizeof query. That query supplies inspection metadata only: neither
 its table nor `DATA()` expectations alter the actual native object. The reader
 never appends `.size`, `.type`, or allocation directives to game assembly.
 
-### Wrappers and fragments
+### Unit sources
 
-A unit's source is the retail object; the code is arranged for readers. Each
-unit source under `src/units/` is either a wrapper (head comment, header
-list, range claims, head/tail data, then `#include "../../game/cd/cd_file.c"`
-lines for its code fragments in link order) or a data-only placement unit
-([src/units/README.md](../src/units/README.md)). Fragments are ordinary `.c`
-files under `src/boot`, `src/frontend`, `src/game`, `src/versus` and
-`src/maps`, with their own `#include`s of the headers they use (each guarded
-or macro-only, so after the wrapper's list they add no tokens), and no
-include guard of their own. A macro shared by several fragments (of one
-object, or of an ST object and its VS port) lives in a guarded, macro-only private header next to the subsystem's public
+A unit is the retail object; the code is arranged for readers. A unit names
+its code in `config/units.toml`: `source = "src/game/cd/cd_file.c"` when the
+object is one file, or an ordered `sources = [...]` list when retail linked
+the code of several files as one object that cannot be cut (each such unit
+says why in a comment above its `[[unit]]` block). The build compiles a list
+as one translation unit: kf writes a unity file,
+`build/gen/tu/<image key>/<unit suffix>.c`, whose only lines are quoted
+`#include`s of the listed files in order, and that generated file is the
+unit's compiled source for every tool (`Unit.source`; CMake's unity builds
+work the same way). Units that hold no code, only storage placement, keep
+their whole source under `src/units/<image key>/`
+([src/units/README.md](../src/units/README.md)).
+
+Every source is an ordinary `.c` file under `src/boot`, `src/frontend`,
+`src/game`, `src/versus`, `src/maps` or `src/units`, with its own `#include`s
+of the headers it uses (each guarded or macro-only, so in a joined unit a
+later file's header lines add no tokens). No file includes C text. A macro
+shared by several files (of one object, or of an ST object and its VS port)
+lives in a guarded, macro-only private header next to the subsystem's public
 one (`include/game/ui/prim_local.h`; see
 [include/README.md](../include/README.md)). `kf layout trim-includes` drops a
-fragment's header lines that Clang finds unused and whose removal leaves
-every including unit's tokens unchanged; `--effective` (also lines that bring
+file's header lines that Clang finds unused and whose removal leaves every
+compiling unit's tokens unchanged; `--effective` (also lines that bring
 declarations) is experimental and not applied.
-cpp resolves a quoted include relative to the including file, and
-`scripts/kf/model.py` follows the same quoted `.c` includes to read claims, so
-a function's claim sits above its definition in the fragment.
 
 The manifest loader enforces the shape:
 
-- a unit's source path is `src/units/<image key>/<unit suffix>.c`;
-- a file is a unit source or a fragment, never both, and every `src/**/*.c`
-  is one of them (an orphan fails `kf configure`);
-- a unit includes a fragment once, and an image compiles a fragment in at
-  most one of its units (a second copy would define it twice in one program);
-- `RODATA()`, `JUMPTABLES()` and `SDATA()` describe the whole object and are
-  refused in a fragment;
-- a fragment that one unit includes may claim data with plain `DATA()`, as
-  its definitions compile once; a fragment included by units of several
-  images owns data only through image-qualified `DATA_AT()`;
-- repo-relative source and fragment paths stay within ASPSX's 252-character
-  file-name limit ([the toolchain page](toolchain.md)).
+- no file under `src/` includes a `.c` or `.inc` file;
+- a unit lists a file once, and an image compiles a file in at most one of
+  its units (a second copy would define it twice in one program);
+- every `src/**/*.c` is listed by some unit (an orphan fails `kf configure`);
+- `RODATA()`, `JUMPTABLES()` and `SDATA()` describe the whole object and sit
+  in the unit's first listed source; a file several images compile spells
+  them per image (`RODATA_AT("ST", ...)`), and a unit reads only its own
+  image's line;
+- a file that one unit compiles may claim data with plain `DATA()`, as its
+  definitions compile once; a file compiled by units of several images owns
+  data only through image-qualified `DATA_AT()`;
+- repo-relative source paths stay within ASPSX's 252-character file-name
+  limit ([the toolchain page](toolchain.md)).
 
-Moving code between fragments, or regrouping fragments, must leave the
+Moving code between files, or regrouping a unit's list, must leave the
 preprocessed token stream of every unit unchanged (line markers aside, which
-only reach debug records). `kf layout snapshot --ref HEAD` stores each unit's
+only reach debug records), unless the objects themselves change, which the
+image hashes then decide. `kf layout snapshot --ref HEAD` stores each unit's
 normalized tokens under `build/layout/snapshot` and `kf layout verify`
 reports the first differing token per unit and where it now comes from; it is
 the fast check before the full build and the image hashes. `kf try --function
-NAME` finds the unit and fragment that hold NAME (`build/gen/bindings.tsv`)
-and compares that function alone; `kf hypotheses` edits disposable copies of
-the fragment that holds the function. `kf clangd` writes one
-`compile_commands.json` entry per unit source and per fragment, the fragment's
-with its unit's flags and an `-include` of the wrapper text that precedes it
+NAME` finds the unit and file that hold NAME (`build/gen/bindings.tsv`) and
+compares that function alone; `kf hypotheses` edits disposable copies of the
+file that holds the function. `kf clangd` writes one `compile_commands.json`
+entry per unit source and per listed file of a joined unit, the latter with
+its unit's flags and an `-include` of the unit text that precedes it
 (`build/clangd/prefix/`), so an editor sees the context the compiler sees.
 
 ## Incremental graph
@@ -261,14 +269,14 @@ with its unit's flags and an `-include` of the wrapper text that precedes it
 Compilation and delinking keep separate image outputs. Comparison synchronizes
 every image into `build/objdiff/objdiff.json` and one native `report.json`;
 `--image` scopes verification and status to the selected image. Objdiff names
-each unit `<image key>/<unit suffix>` (`st/render`), the same path as its
-source under `src/units/`, while inventories, relocations, and progress
+each unit `<image key>/<unit suffix>` (`st/render`) after its `units.toml`
+ID, while inventories, relocations, and progress
 identities remain keyed by image.
 
 The graph tracks retail executables, curated TSVs, source files, transitive
-repo-local headers and fragments, manifest profiles, analysis scripts, and a
+repo-local headers, manifest profiles, analysis scripts, and a
 generated toolchain identity. The delink edge also depends on the manifest,
-the unit sources and the fragments they include, because module target
+the unit sources (every listed file of a joined unit), because module target
 objects are carved from their claims. Target objects, reconstruction objects, TSVs, projects,
 and empty reports are written only when content changes. Removing a unit
 prunes its orphan base object at configure time.
@@ -339,32 +347,36 @@ written atomically and only when it changes. README generation never changes
 
 Shadow Tower's FDAT overlays repeat a common set of functions in every entry,
 and VS.EXE carries copies of some ST.EXE code. Shared code is written once,
-as a fragment, and every image that links it includes it at its place in
-that image's contiguous run, from at most one unit per image. There are two
-ways to give its functions their per-image addresses.
+as an ordinary `.c` file, and every image that links it compiles it at its
+place in that image's contiguous run, from at most one unit per image: as a
+unit's whole `source`, or as one entry of a unit's `sources` list. There are
+two ways to give its functions their per-image addresses.
 
 **Image-qualified claims.** Each definition stacks one claim per image,
 `ADDRESS_AT("ST", ...)` then `ADDRESS_AT("VS", ...)`, and data uses
-`DATA_AT()` the same way. VS.EXE's copies of ST.EXE's animation node-list and
-VRAM helpers work like this: seven `src/game/anim/` fragments, which
-`src/game/anim/anim.c` and `anim_set.c` include for ST and the
-`src/versus/anim/` fragments include for VS, and `src/game/gfx/vram.c`, which the `st.effect_spawn` and
-`vs.effect_spawn_run` wrappers include between two of their fragments. The
+`DATA_AT()` the same way; a range claim of a shared file is spelled per image
+too (`RODATA_AT("ST", ...)`), and each unit reads only its own image's line.
+VS.EXE's copies of ST.EXE's animation node-list and VRAM helpers work like
+this: seven `src/game/anim/` files, which ST.EXE compiles as objects of their
+own (`st.anim_list`, `st.vertices`, ...) and VS.EXE as objects of its own or
+listed in `vs.anim_set`, and `src/game/gfx/vram.c` (`st.vram`; listed in
+`vs.effect_spawn_run`). The
 run must be contiguous and in the same order in every image, and its text is
 shared verbatim, so every name it spells must be the same identity in both
 images. VS copies whose callees or globals carry address-derived
 (image-specific) names, or whose structures have VS layouts, stay separate
 code under `src/versus/`.
 
-**Binding by name.** The fragment carries the plain `ADDRESS()` claims of
-its first image, and the other images' units set `bind = "name"`:
+**Binding by name.** The shared file carries the plain `ADDRESS()` claims
+of its first image, and the other images' units set `bind = "name"`:
 
 ```toml
 [[unit]]
-unit = "fdat_012.main"
-image = "FDAT_012.BIN"
-source = "src/units/fdat_012/main.c"
+unit = "fdat_142.creature_step_script"
+image = "FDAT_142.BIN"
+source = "src/maps/common/creature_step_script.c"
 profile = "probe-gcc272cdk-o2-g0"
+defines = ["FDAT_PICK_MOVE=map_pick_creature_move"]
 bind = "name"
 ```
 
@@ -373,36 +385,45 @@ bind = "name"
   the definition name, so addresses stay image-qualified. The claimed size
   must still equal that image's body size; a size mismatch means the images
   do not share the body and the difference has to be expressed in source.
-  The wrapper's `RODATA()`, `JUMPTABLES()` and `SDATA()` ranges belong to
-  its one image and are not name-bound.
+  A unit's `RODATA()`, `JUMPTABLES()` and `SDATA()` ranges (in its first
+  source) belong to its one image and are not name-bound.
 - `defines` adds `-DNAME` (or `-DNAME=value`) to the preprocessor run for
   that unit only. Use it for constants that provably differ between the
-  images, not to fork whole bodies silently. Every `VS.EXE` unit defines
+  images, not to fork whole bodies silently, and for a switch a retail
+  object was compiled with (`st.objects` and `st.player_warp` define
+  `ST_AREA_REQUEST_LOAD_OLD_STYLE`); a file never defines a macro for
+  another file to read. Every `VS.EXE` unit defines
   `VS_EXE`: VS reads the ST headers (`include/game/`) for their types, and a
   VS port of an ST function shares its name, so where the port's signature
   differs the ST header hides the ST prototype with `#ifndef VS_EXE`.
 
 The FDAT overlays bind by name, with `FDAT_002.BIN`'s addresses in the
-fragments ([src/maps/README.md](../src/maps/README.md)). The 21 functions
+shared files ([src/maps/README.md](../src/maps/README.md)). The 21 functions
 every overlay starts with sit at different addresses in seven of the 36
 overlays and carry one identity name in all of them; they are the
-`src/maps/common/` fragments `creature_actions.c` (the first ten),
+`src/maps/common/` files `creature_actions.c` (the first ten),
 `creature_commands.c` (`creature_run_script_command` and
 `creature_choose_action`) and `creature_scenes.c` (the last nine). Each
-overlay's main object, `fdat_nnn.main`, is `src/maps/NNN_<area>/map.c`: its
-handler table, those three fragments, then the area's own handlers. Its
-wrapper claims the one `RODATA()` run that holds the handler table and
-`creature_run_script_command`'s switch table.
+overlay's main object, `fdat_nnn.main`, is a joined unit: its first source,
+`src/maps/NNN_<area>/header.c`, holds the handler table and the one
+`RODATA()` run that covers it and `creature_run_script_command`'s switch
+table; then come those three common files and, in link order, the area's
+own handlers (`map.c`) and the shared handlers that fall among them. The
+object cannot be cut: a handler table has no code and no data
+identity of its own, the switch tables follow the object's constants, and
+nine overlays (and the four shops) start with state their later handlers
+use.
 
-Handlers that several overlays share are fragments named after the
-function. `creature_pick_move.c` (23 overlays) is included where it falls in
-each overlay's run; its switch table is the last entry of the overlay's
-read-only run, inside the wrapper's `RODATA()` claim.
-`creature_step_script.c` (19 overlays) calls the overlay's move picker: the
+Handlers that several overlays share are files named after the function.
+`creature_pick_move.c` (23 overlays) is listed where it falls in each
+overlay's main object; its switch table is the last entry of the overlay's
+read-only run, inside the main object's `RODATA()` claim.
+`creature_step_script.c` (19 overlays) is an object of its own,
+`fdat_nnn.creature_step_script`, and calls the overlay's move picker: the
 shared `creature_pick_move` in 15 of them and an overlay's own variant in
-four, which the including source names by defining `FDAT_PICK_MOVE` before
-the include. `map_enter_shop.c` is the first own handler of the four shop
-overlays. An overlay's extra objects, `fdat_nnn.map_<what>` (for example
+four, which the unit names with `defines = ["FDAT_PICK_MOVE=..."]`.
+`map_enter_shop.c` is the first own handler of the four shop overlays. An
+overlay's extra objects, `fdat_nnn.map_<what>` (for example
 `fdat_012.map_step_creature`), hold more of its own handlers, each a
 contiguous run, in `src/maps/NNN_<area>/<what>.c`.
 

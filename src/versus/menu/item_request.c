@@ -2,7 +2,7 @@
  * The item request screen: whether a player's save lacks an item the other
  * save has, and the request list the player picks it from. Uses PAD, PRESSED
  * and REPEAT from <versus/menu/menu_local.h>.
- * Part of VS.EXE object vs.menu (src/units/vs/menu.c).
+ * Part of VS.EXE object vs.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>

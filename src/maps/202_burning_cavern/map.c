@@ -1,9 +1,6 @@
 /*
- * FDAT_202.BIN as one translation unit (WIP module): its handler table,
- * the 21 functions every overlay starts with (src/maps/common/creature_actions.c,
- * creature_commands.c, creature_scenes.c), then its map handlers through the
- * shared creature_pick_move. One object, because creature_pick_move's switch table
- * is 8-aligned after creature_run_script_command's in the same read-only run.
+ * FDAT_202.BIN: the map's handlers. Part of object fdat_202.main, after the
+ * shared creature_scenes.c.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -19,36 +16,6 @@
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
-
-/* A word no handler touches; it keeps the scene word four bytes off the code. */
-DATA(0x801eda04, 0x4, ".bss")
-static int fdat_801eda04;
-
-/* 0xff once door 33 of table B is open. */
-DATA(0x801eda08, 0x4, ".bss")
-static int fdat_801eda08;
-
-void map_restore_progress();
-void map_update_switch_objects();
-
-const FdatHeader fdat_header = {
-    0x19,
-    {
-        map_hook_none, map_update_switch_objects, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, creature_step_script, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-    },
-    0x4c,
-};
-
-#include "../common/creature_actions.c"
-#include "../common/creature_commands.c"
-#include "../common/creature_scenes.c"
 
 /* Sets up the area by door 33: once it is open, retires every table B entry
  * of records 0x29, 0x2b and 0x94; the lighting of area 20 unless flag 18 is
@@ -138,6 +105,3 @@ void map_update_switch_objects(void)
             lighting.area_mode[20] = 0x22;
     }
 }
-
-#include "../common/creature_pick_move.c"
-#include "../common/creature_step_script.c"

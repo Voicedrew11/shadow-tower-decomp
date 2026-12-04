@@ -2,7 +2,7 @@
  * The player's hands: loading magic and equipment models into the hand
  * slots, starting hand actions and casts, launch vectors and magic shots,
  * and the per-hand cast and action updates.
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

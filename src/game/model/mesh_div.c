@@ -2,7 +2,7 @@
  * Subdividing mesh part drawers: each face kind split into smaller primitives
  * before it is drawn, with its two tint callbacks, and mesh_div_draw_part.
  * model_draw picks these with flag 0x40.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>

@@ -1,8 +1,8 @@
 /*
- * VS.EXE: keyframe vertex arithmetic (WIP module). The sum, the vertex
- * list copy and the list additions are ST.EXE's (src/game/anim/vertices.c
- * and anim_vertex_list.inc, shared with src/game/anim/anim.c); the difference is
- * VS's copy of ST's vertices_sub, the indexed list lookup VS's own.
+ * VS.EXE: the per-vertex difference, VS's copy of ST.EXE's vertices_sub
+ * (src/game/anim/anim.c). VS.EXE object vs.anim_vertices; the shared sum
+ * and list copy (src/game/anim/vertices.c, vertex_list.c) and the indexed
+ * list lookup (skip_list.c) follow as objects of their own.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -28,35 +28,4 @@ void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count)
         to++;
         from++;
     }
-}
-
-#include "../../game/anim/vertices.c"
-
-#include "../../game/anim/vertex_list.c"
-
-/*
- * The entry `index` of a count-prefixed list of three-halfword entries,
- * where an entry -32768 followed by a halfword skips that many indices;
- * NULL when the index is skipped or past the end.
- */
-ADDRESS(0x80027eb4, 0x7c)
-short *func_80027eb4(short *list, int index)
-{
-    int i = 0;
-    int count = *list++;
-
-    while (count--) {
-        if (*list == -32768) {
-            list++;
-            i += *list++;
-            if (index < i)
-                return NULL;
-        } else {
-            if (i == index)
-                return list;
-            i++;
-            list += 3;
-        }
-    }
-    return NULL;
 }

@@ -20,7 +20,7 @@ StAnimBlock	8	4	cmds	u_long[1]	candidate	asm;src/game/anim/anim_list.c st.anim	t
 StAnimFile	0	4	size	u_long	candidate	asm;src/game/anim/anim.c st.anim	bytes, header included
 StAnimFile	4	2	animated	u16	candidate	asm;src/game/anim/anim_set.c st.anim_set	0 for a model without animation (anim_prepare_any)
 StAnimFile	6	2	node_count	u16	candidate	asm;src/game/anim/anim_set.c st.anim_set;src/game/anim/anim.c st.render	skeletal node count; 0 selects anim_prepare (model_draw)
-StAnimFile	8	4	model	u_long	candidate	asm;src/game/anim/anim.c st.anim;src/units/st/render.c st.render	offset of the mesh model
+StAnimFile	8	4	model	u_long	candidate	asm;src/game/anim/anim.c st.anim;src/game/world/render.c st.render	offset of the mesh model
 StAnimFile	12	4	frames	u_long	candidate	asm;src/game/anim/anim.c st.anim	offset of the keyframe offset table (skeletal: the node id table)
 StAnimFile	16	4	clips	u_long	candidate	asm;src/game/anim/anim.c st.anim	offset of the clip offset table (skeletal: the node records)
 StAnimFile	20	4	skeletal_clips	u_long	candidate	asm;src/game/anim/anim_set.c st.anim_set	skeletal files: offset of the clip offset table
@@ -75,7 +75,7 @@ StCdPayload	0	8	image	RECT	candidate	asm;ST.EXE 0x800460c0/0x800460e4/0x800461e0
 StCdPayload	0	8	bank	StCdBankPayload	candidate	asm;ST.EXE 0x80058bbc/0x80058bc0/0x80058bcc	Bank interpretation of the same eight bytes; signed slot/member then buffer pointer.
 StEffectDef	0	1	unk0	u8	opaque	include/game/effect/effect.h	no supported meaning yet
 StEffectDef	1	1	unk1	u8	opaque	include/game/effect/effect.h	no supported meaning yet
-StEffectDef	2	2	mp_cost	u16	candidate	asm;src/units/st/menu_equip_arrange.c st.menu_equip_arrange;src/units/st/player.c st.player	magic point cost, shown by the equipment screen and taken by the cast
+StEffectDef	2	2	mp_cost	u16	candidate	asm;src/game/menu/equip_draw.c st.menu_equip_arrange;src/game/player/player_hands.c st.player	magic point cost, shown by the equipment screen and taken by the cast
 StEffectDef	4	6	physical_damage	u16[3]	candidate	asm;include/game/effect/effect.h	physical damage terms
 StEffectDef	10	12	element_damage	u16[6]	candidate	asm;include/game/effect/effect.h	element damage terms
 StEffectDef	22	2	hit_effect	u16	candidate	asm;include/game/effect/effect.h	effect on hit

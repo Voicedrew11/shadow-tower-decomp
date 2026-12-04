@@ -1042,7 +1042,7 @@ def _classification(slot: Slot, value: int, writes: list[Write], uses: list[Use]
 
 
 def _directives_only(path: Path) -> bool:
-    """An unreferenced include wrapper contributes no C declarations to audit."""
+    """A file of directives only (a joined unit's generated file) declares nothing to audit."""
     body = re.sub(r'/\*.*?\*/|//[^\n]*', '', path.read_text(), flags=re.DOTALL)
     return all(not line.strip() or line.lstrip().startswith('#')
                for line in body.splitlines())
