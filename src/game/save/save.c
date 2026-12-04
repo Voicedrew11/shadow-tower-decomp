@@ -15,6 +15,7 @@
 #include <game/menu/menu.h>
 #include <game/save/save.h>
 #include <kf/lib/countof.h>
+#include <game/area/area_ids.h>
 
 #define BIT(i) (1 << ((i) % 32))
 
@@ -39,42 +40,42 @@ void save_reset_new_game(void)
     game_progress.vs_lineup[0] = -1;
     game_progress.vs_lineup[1] = -1;
     game_progress.vs_lineup[2] = -1;
-    lighting.area_mode[0] = 0x11;
-    lighting.area_mode[40] = 0x11;
-    lighting.area_mode[41] = 0x11;
-    lighting.area_mode[4] = 0x11;
-    lighting.area_mode[5] = 0x41;
-    lighting.area_mode[1] = 0x41;
-    lighting.area_mode[6] = 0x41;
-    lighting.area_mode[11] = 0x41;
-    lighting.area_mode[27] = 0x41;
-    lighting.area_mode[12] = 0x41;
-    lighting.area_mode[28] = 0x41;
-    lighting.area_mode[15] = 0x41;
-    lighting.area_mode[33] = 0x41;
-    lighting.area_mode[3] = 0x22;
-    lighting.area_mode[20] = 0x22;
-    lighting.area_mode[24] = 0x22;
-    lighting.area_mode[18] = 0x22;
-    lighting.area_mode[10] = 0x41;
-    lighting.area_mode[21] = 0x41;
-    lighting.area_mode[32] = 0x41;
-    lighting.area_mode[37] = 0x11;
-    lighting.area_mode[9] = 0x22;
-    lighting.area_mode[8] = 0x41;
-    lighting.area_mode[13] = 0x41;
-    lighting.area_mode[38] = 0x41;
-    lighting.area_mode[2] = 0x41;
-    lighting.area_mode[17] = 0x41;
-    lighting.area_mode[25] = 0x41;
-    lighting.area_mode[26] = 0x41;
-    lighting.area_mode[14] = 0x41;
-    lighting.area_mode[23] = 0x41;
-    lighting.area_mode[30] = 0x11;
-    lighting.area_mode[44] = 0x11;
-    lighting.area_mode[45] = 0x11;
-    lighting.area_mode[46] = 0x11;
-    lighting.area_mode[47] = 0x11;
+    lighting.area_mode[AREA_SHADOW_TOWER_START] = 0x11;
+    lighting.area_mode[AREA_SHADOW_TOWER_FIRE_WATER] = 0x11;
+    lighting.area_mode[AREA_SHADOW_TOWER_VOID_GATE] = 0x11;
+    lighting.area_mode[AREA_SOLITARY_REGION] = 0x11;
+    lighting.area_mode[AREA_HIDDEN_REGION] = 0x41;
+    lighting.area_mode[AREA_CURSED_REGION] = 0x41;
+    lighting.area_mode[AREA_FORGOTTEN_REGION] = 0x41;
+    lighting.area_mode[AREA_ROTTING_CAVERN] = 0x41;
+    lighting.area_mode[AREA_POISONOUS_CAVERN] = 0x41;
+    lighting.area_mode[AREA_QUAKING_CAVERN] = 0x41;
+    lighting.area_mode[AREA_STONE_CAVERN] = 0x41;
+    lighting.area_mode[AREA_FALSE_PIT_CAVERN] = 0x41;
+    lighting.area_mode[AREA_HOSTILE_ROCK_CAVERN] = 0x41;
+    lighting.area_mode[AREA_PHOENIX_CAVE] = 0x22;
+    lighting.area_mode[AREA_BURNING_CAVERN] = 0x22;
+    lighting.area_mode[AREA_MOLTEN_CAVERN] = 0x22;
+    lighting.area_mode[AREA_ASHEN_CAVERN] = 0x22;
+    lighting.area_mode[AREA_IMPURE_POOL_AREA] = 0x41;
+    lighting.area_mode[AREA_SUNKEN_RIVER_AREA] = 0x41;
+    lighting.area_mode[AREA_WATERY_LABYRINTH_AREA] = 0x41;
+    lighting.area_mode[AREA_WHITE_RAIN_AREA] = 0x11;
+    lighting.area_mode[AREA_GLOOMY_DOMAIN] = 0x22;
+    lighting.area_mode[AREA_BEWILDERMENT_DOMAIN] = 0x41;
+    lighting.area_mode[AREA_WORSHIP_DOMAIN] = 0x41;
+    lighting.area_mode[AREA_DREAM_DOMAIN] = 0x41;
+    lighting.area_mode[AREA_FALSE_EYE_AREA] = 0x41;
+    lighting.area_mode[AREA_SCREECHING_AREA] = 0x41;
+    lighting.area_mode[AREA_DARK_CASTLE_LAYER] = 0x41;
+    lighting.area_mode[AREA_UNDEAD_LAYER] = 0x41;
+    lighting.area_mode[AREA_LINGERING_CURSE_LAYER] = 0x41;
+    lighting.area_mode[AREA_GATE_OF_THE_DEAD] = 0x41;
+    lighting.area_mode[AREA_VOID] = 0x11;
+    lighting.area_mode[AREA_SHOP_BUY] = 0x11;
+    lighting.area_mode[AREA_SHOP_HEALING_POTION] = 0x11;
+    lighting.area_mode[AREA_SHOP_MAGIC_POTION] = 0x11;
+    lighting.area_mode[AREA_SHOP_REPAIR] = 0x11;
     game_progress.warp_back_request = 0;
     inventory.shop_ids[0] = 268;
     inventory.shop_stock[0] = 3;

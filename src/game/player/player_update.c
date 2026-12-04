@@ -299,7 +299,7 @@ void player_update(void)
                             heap_free(file);
                         }
                     }
-                    i = 128;
+                    i = MODEL_ITEM_SLOTS;
                     while (i--) {
                         anim_get_file(i + MODEL_SLOT_ITEMS, &file);
                         if (file) {
