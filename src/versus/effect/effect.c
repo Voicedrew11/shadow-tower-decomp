@@ -12,15 +12,13 @@
 
 /* effect_emit for the current effect. */
 ADDRESS(0x80032228, 0x3c)
-void effect_emit_current(u_long flags, int arg, VECTOR *pos)
-{
+void effect_emit_current(u_long flags, int arg, VECTOR *pos) {
     effect_emit(flags, vs_effects.cur->flags, vs_effects.def, arg, pos);
 }
 
 /* effect_emit_current from a point behind the current effect along its velocity. */
 ADDRESS(0x80032264, 0x8c)
-void effect_emit_behind(u_long flags)
-{
+void effect_emit_behind(u_long flags) {
     StEffect *e = vs_effects.cur;
     VECTOR pos;
 
@@ -32,24 +30,25 @@ void effect_emit_behind(u_long flags)
 
 /* A free effect slot, or NULL. */
 ADDRESS(0x800322f0, 0x44)
-StEffect *effect_alloc(void)
-{
+StEffect *effect_alloc(void) {
     StEffect *e = vs_effects.slots;
     u16 i;
 
     i = ST_EFFECT_SLOTS;
     do {
-        if (e->flags == ST_EFFECT_FREE)
+        if (e->flags == ST_EFFECT_FREE) {
             return e;
+        }
+
         e++;
     } while (--i);
+
     return NULL;
 }
 
 /* Slot presets. */
 ADDRESS(0x80032334, 0x38)
-void effect_preset_1(StEffect *e, s16 a, s16 scale, u8 b)
-{
+void effect_preset_1(StEffect *e, s16 a, s16 scale, u8 b) {
     e->draw_mode = 1;
     e->part = 128;
     e->unk9 = 52;
@@ -60,8 +59,7 @@ void effect_preset_1(StEffect *e, s16 a, s16 scale, u8 b)
 }
 
 ADDRESS(0x8003236c, 0x38)
-void effect_preset_5(StEffect *e, s16 a, s16 scale, u8 b)
-{
+void effect_preset_5(StEffect *e, s16 a, s16 scale, u8 b) {
     e->draw_mode = 5;
     e->part = 128;
     e->unk9 = 51;
@@ -72,8 +70,7 @@ void effect_preset_5(StEffect *e, s16 a, s16 scale, u8 b)
 }
 
 ADDRESS(0x800323a4, 0x60)
-void effect_preset_14(StEffect *e, s16 a, s16 yaw, int height)
-{
+void effect_preset_14(StEffect *e, s16 a, s16 yaw, int height) {
     e->draw_mode = 14;
     e->part = 128;
     e->draw_flags = 5;

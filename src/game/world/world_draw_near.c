@@ -4,7 +4,7 @@
  * tint callbacks. world_project_parts is one of the decomp's two non-exact
  * functions. PART_VERTEX, which world_draw_far.c uses too, comes from
  * <game/world/world_draw_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -18,6 +18,7 @@
 #include <game/core/scratch.h>
 #include <game/model/mesh.h>
 #include <game/world/vis.h>
+#include <game/world/world.h>
 #include <game/world/world_draw_local.h>
 
 /*
@@ -26,8 +27,7 @@
  * an SVECTOR, rotated with RTV0TR, and the result scaled back up.
  */
 ADDRESS(0x8001cb88, 0x270)
-void world_transform_parts(VECTOR *trans)
-{
+void world_transform_parts(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     int i;
@@ -39,16 +39,17 @@ void world_transform_parts(VECTOR *trans)
         sp->y = (rec->cell_y << 12) + ((rec->y_offset - 128) << 7);
         sp->z = rec->cell_z << 12;
         sp->x = sp->x - viewer.position.vx;
-        sp->y = sp->y - (viewer.position.vy + viewer.bob_offset + viewer.unk2D2);
+        sp->y = sp->y - (viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust);
         sp->z = sp->z - viewer.position.vz;
         sp->part_shift = 0;
-        while (sp->x > 32767 || sp->x < -32768 || sp->y > 32767 || sp->y < -32768
-               || sp->z > 32767 || sp->z < -32768) {
+        while (sp->x > 32767 || sp->x < -0x8000 || sp->y > 32767 || sp->y < -0x8000 ||
+                sp->z > 32767 || sp->z < -0x8000) {
             sp->x >>= 1;
             sp->y >>= 1;
             sp->z >>= 1;
             sp->part_shift++;
         }
+
         sp->part_offset.vx = sp->x;
         sp->part_offset.vy = sp->y;
         sp->part_offset.vz = sp->z;
@@ -62,6 +63,7 @@ void world_transform_parts(VECTOR *trans)
             sp->part_pos.vy <<= 1;
             sp->part_pos.vz <<= 1;
         }
+
         trans[i].vx = sp->part_pos.vx;
         trans[i].vy = sp->part_pos.vy;
         trans[i].vz = sp->part_pos.vz;
@@ -74,7 +76,7 @@ void world_transform_parts(VECTOR *trans)
  * the lighting's near/far depths (ScratchPad.depth_cue_near/depth_cue_far).
  */
 /*
- * Not exact (same size, same instructions): retail keeps the unk38 copy
+ * Not exact (same size, same instructions): retail keeps the part_vertex_start copy
  * (`lw v0,52(t0)` ... `sw v0,56(t0)`) behind the two vertex pointer stores;
  * here sched1 lifts it above the header->vertices load, which swaps v0/v1
  * in between. In the sched1 trace the copy's store has priority 4 (a load
@@ -104,8 +106,7 @@ void world_transform_parts(VECTOR *trans)
  * memory or register rule that gives it for these addresses.
  */
 ADDRESS(0x8001cdf8, 0x42c)
-void world_project_parts(VECTOR *trans)
-{
+void world_project_parts(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     MeshVertex *out;
@@ -119,9 +120,9 @@ void world_project_parts(VECTOR *trans)
         sp->turn = rec->turn & 3;
         gte_SetRotMatrix(&world_state.view_quarter_turns[sp->turn]);
         gte_SetTransVector(&trans[i]);
-        sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-        sp->vertices = sp->part_vertices = sp->model + 12 + sp->header->vertices;
-        sp->unk38 = sp->vertex_out;
+        sp->header = MODEL_PARTS(sp->model) + rec->part;
+        sp->vertices = sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+        sp->part_vertex_start = sp->vertex_out;
         n = sp->header->n_vertices / 3;
         out = (MeshVertex *)sp->vertex_out;
         in = (SVECTOR *)sp->part_vertices;
@@ -131,26 +132,34 @@ void world_project_parts(VECTOR *trans)
             gte_stsxy3(&out[0].sxy, &out[1].sxy, &out[2].sxy);
             gte_stsz3(&out[0].z, &out[1].z, &out[2].z);
             if (sp->depth_cue_near != sp->depth_cue_far) {
-                out[0].p = ((out[0].z - sp->depth_cue_near) << 12) / (sp->depth_cue_far - sp->depth_cue_near);
-                out[1].p = ((out[1].z - sp->depth_cue_near) << 12) / (sp->depth_cue_far - sp->depth_cue_near);
-                out[2].p = ((out[2].z - sp->depth_cue_near) << 12) / (sp->depth_cue_far - sp->depth_cue_near);
+                out[0].p = ((out[0].z - sp->depth_cue_near) << 12) /
+                           (sp->depth_cue_far - sp->depth_cue_near);
+                out[1].p = ((out[1].z - sp->depth_cue_near) << 12) /
+                           (sp->depth_cue_far - sp->depth_cue_near);
+                out[2].p = ((out[2].z - sp->depth_cue_near) << 12) /
+                           (sp->depth_cue_far - sp->depth_cue_near);
             } else {
                 out[0].p = 0;
                 out[1].p = 0;
                 out[2].p = 0;
             }
+
             if (out[0].p < 0) {
                 out[0].p = 0;
             }
+
             if (out[1].p < 0) {
                 out[1].p = 0;
             }
+
             if (out[2].p < 0) {
                 out[2].p = 0;
             }
+
             out += 3;
             in += 3;
         }
+
         n = sp->header->n_vertices % 3;
         while (n--) {
             gte_ldv0(in);
@@ -158,47 +167,52 @@ void world_project_parts(VECTOR *trans)
             gte_stsxy(&out->sxy);
             gte_stsz(&out->z);
             if (sp->depth_cue_near != sp->depth_cue_far) {
-                out->p = ((out->z - sp->depth_cue_near) << 12) / (sp->depth_cue_far - sp->depth_cue_near);
+                out->p = ((out->z - sp->depth_cue_near) << 12) /
+                         (sp->depth_cue_far - sp->depth_cue_near);
             } else {
                 out->p = 0;
             }
+
             if (out->p > 4065) {
                 out->p = 4065;
             }
+
             if (out->p < 0) {
                 out->p = 0;
             }
+
             out++;
             in++;
         }
+
         sp->part_vertex_count += sp->header->n_vertices;
-        sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+        sp->vertex_out =
+                (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
     }
 }
 
 ADDRESS(0x8001d224, 0x40)
-void world_ft3_tint_a(CVECTOR *rgb)
-{
+void world_ft3_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001d264, 0x44)
-void world_ft3_tint_b(CVECTOR *rgb)
-{
+void world_ft3_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001d2a8, 0x838)
-void world_draw_ft3_near(VECTOR *trans)
-{
+void world_draw_ft3_near(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     DIVPOLYGON3 div;
     void (*tint)(CVECTOR *);
@@ -219,18 +233,20 @@ void world_draw_ft3_near(VECTOR *trans)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = world_ft3_tint_b;
     }
+
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (!(rec->draw_flags & 3)) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceFT3 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceFT3 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             n = sp->header->n_ft3;
             sp->part_faces += n;
             while ((t = n, n = n - 1, t)) {
@@ -245,26 +261,32 @@ void world_draw_ft3_near(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy3_gt3(sp->prim);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000) {
+
+                if (sp->opz > 16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000) {
                         div.ndiv = 2;
@@ -272,6 +294,7 @@ void world_draw_ft3_near(VECTOR *trans)
                             div.ndiv = 3;
                         }
                     }
+
                     div.pih = 320;
                     div.piv = 240;
                     div.clut = MESH_WORD_HI(face->uv0_clut);
@@ -279,8 +302,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -295,6 +318,7 @@ void world_draw_ft3_near(VECTOR *trans)
                         tint(&div.r1.c);
                         tint(&div.r2.c);
                     }
+
                     gte_SetRotMatrix(&world_state.view_quarter_turns[sp->turn]);
                     gte_SetTransVector(&trans[i]);
                     div.rgbc = sp->part_rgb;
@@ -322,6 +346,7 @@ void world_draw_ft3_near(VECTOR *trans)
                     if (sp->prim_end < (u_long *)(p + 1)) {
                         return;
                     }
+
                     sp->prim = (u_long *)(p + 1);
                     sp->part_prims++;
                     gte_ldv0(sp->normals + face->normal);
@@ -329,8 +354,8 @@ void world_draw_ft3_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -348,37 +373,39 @@ void world_draw_ft3_near(VECTOR *trans)
                         tint((CVECTOR *)&p->r1);
                         tint((CVECTOR *)&p->r2);
                     }
+
                     face++;
                 }
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
 
 ADDRESS(0x8001dae0, 0x40)
-void world_ft4_tint_a(CVECTOR *rgb)
-{
+void world_ft4_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001db20, 0x44)
-void world_ft4_tint_b(CVECTOR *rgb)
-{
+void world_ft4_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001db64, 0x9b8)
-void world_draw_ft4_near(VECTOR *trans)
-{
+void world_draw_ft4_near(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     DIVPOLYGON4 div;
     void (*tint)(CVECTOR *);
@@ -400,18 +427,20 @@ void world_draw_ft4_near(VECTOR *trans)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = world_ft4_tint_b;
     }
+
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (!(rec->draw_flags & 3)) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceFT4 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceFT4 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             face = (MeshFaceFT4 *)((u8 *)face + sp->header->n_ft3 * sizeof(MeshFaceFT3));
             n = sp->header->n_ft4;
             sp->part_faces += n;
@@ -432,36 +461,45 @@ void world_draw_ft4_near(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy0(&((POLY_GT4 *)sp->prim)->x3);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 if (sp->z_max < v3->z) {
                     sp->z_max = v3->z;
                 }
+
                 if (v3->z < sp->near_z) {
                     sp->near_z = v3->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000 || sp->opz2 < -0x4000) {
+
+                if (sp->opz > 16384 || sp->opz2 < -16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000 || sp->opz2 < -0x8000) {
                         div.ndiv = 2;
                     }
+
                     div.pih = 320;
                     div.piv = 240;
                     div.clut = MESH_WORD_HI(face->uv0_clut);
@@ -469,8 +507,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_ldv0(sp->normals + face->normal);
                     gte_ldrgb(&sp->part_rgb);
                     gte_nccs();
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     gte_strgb(&div.r0.c);
@@ -489,6 +527,7 @@ void world_draw_ft4_near(VECTOR *trans)
                         tint(&div.r2.c);
                         tint(&div.r3.c);
                     }
+
                     gte_SetRotMatrix(&world_state.view_quarter_turns[sp->turn]);
                     gte_SetTransVector(&trans[i]);
                     div.rgbc = sp->part_rgb;
@@ -521,6 +560,7 @@ void world_draw_ft4_near(VECTOR *trans)
                     if (sp->prim_end < (u_long *)(p + 1)) {
                         return;
                     }
+
                     sp->prim = (u_long *)(p + 1);
                     sp->part_prims++;
                     gte_ldv0(sp->normals + face->normal);
@@ -528,8 +568,8 @@ void world_draw_ft4_near(VECTOR *trans)
                     gte_nccs();
                     *(u_long *)&p->u0 = face->uv0_clut;
                     *(u_long *)&p->u1 = face->uv1_tpage;
-                    gte_strgb(&sp->unk2C.rgb);
-                    gte_ldrgb(&sp->unk2C.rgb);
+                    gte_strgb(&sp->nclip_v0.rgb);
+                    gte_ldrgb(&sp->nclip_v0.rgb);
                     gte_lddp(v0->p);
                     gte_dpcs();
                     *(u_short *)&p->u2 = face->uv2;
@@ -552,37 +592,39 @@ void world_draw_ft4_near(VECTOR *trans)
                         tint((CVECTOR *)&p->r2);
                         tint((CVECTOR *)&p->r3);
                     }
+
                     face++;
                 }
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
 
 ADDRESS(0x8001e51c, 0x40)
-void world_gt3_tint_a(CVECTOR *rgb)
-{
+void world_gt3_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001e55c, 0x44)
-void world_gt3_tint_b(CVECTOR *rgb)
-{
+void world_gt3_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001e5a0, 0x888)
-void world_draw_gt3_near(VECTOR *trans)
-{
+void world_draw_gt3_near(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     DIVPOLYGON3 div;
     void (*tint)(CVECTOR *);
@@ -602,18 +644,20 @@ void world_draw_gt3_near(VECTOR *trans)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = world_gt3_tint_b;
     }
+
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (!(rec->draw_flags & 3)) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceGT3 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceGT3 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             face = (MeshFaceGT3 *)((u8 *)face + sp->header->n_ft3 * sizeof(MeshFaceFT3));
             face = (MeshFaceGT3 *)((u8 *)face + sp->header->n_ft4 * sizeof(MeshFaceFT4));
             n = sp->header->n_gt3;
@@ -631,26 +675,32 @@ void world_draw_gt3_near(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy3_gt3(sp->prim);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000) {
+
+                if (sp->opz > 16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000) {
                         div.ndiv = 2;
@@ -658,6 +708,7 @@ void world_draw_gt3_near(VECTOR *trans)
                             div.ndiv = 3;
                         }
                     }
+
                     div.pih = 320;
                     div.piv = 240;
                     div.clut = MESH_WORD_HI(face->uv0_clut);
@@ -680,6 +731,7 @@ void world_draw_gt3_near(VECTOR *trans)
                         tint(&div.r1.c);
                         tint(&div.r2.c);
                     }
+
                     gte_SetRotMatrix(&world_state.view_quarter_turns[sp->turn]);
                     gte_SetTransVector(&trans[i]);
                     div.rgbc = sp->part_rgb;
@@ -707,6 +759,7 @@ void world_draw_gt3_near(VECTOR *trans)
                     if (sp->prim_end < (u_long *)(p + 1)) {
                         return;
                     }
+
                     sp->prim = (u_long *)(p + 1);
                     sp->part_prims++;
                     gte_ldrgb(&sp->part_rgb);
@@ -732,37 +785,39 @@ void world_draw_gt3_near(VECTOR *trans)
                         tint((CVECTOR *)&p->r1);
                         tint((CVECTOR *)&p->r2);
                     }
+
                     face++;
                 }
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
 
 ADDRESS(0x8001ee28, 0x40)
-void world_gt4_tint_a(CVECTOR *rgb)
-{
+void world_gt4_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001ee68, 0x44)
-void world_gt4_tint_b(CVECTOR *rgb)
-{
+void world_gt4_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001eeac, 0xaa8)
-void world_draw_gt4_near(VECTOR *trans)
-{
+void world_draw_gt4_near(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     DIVPOLYGON4 div;
     MapBlock *rec;
@@ -783,18 +838,20 @@ void world_draw_gt4_near(VECTOR *trans)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = world_gt4_tint_b;
     }
+
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (!(rec->draw_flags & 3)) {
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
-            sp->header = (MeshHeader *)(sp->model + 12) + rec->part;
-            sp->part_vertices = sp->model + 12 + sp->header->vertices;
-            sp->normals = sp->model + 12 + sp->header->normals;
-            face = (MeshFaceGT4 *)(sp->model + 12 + sp->header->faces);
+            sp->header = MODEL_PARTS(sp->model) + rec->part;
+            sp->part_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
+            sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+            face = (MeshFaceGT4 *)(sp->model + MODEL_HEADER_SIZE + sp->header->faces);
             face = (MeshFaceGT4 *)((u8 *)face + sp->header->n_ft3 * sizeof(MeshFaceFT3));
             face = (MeshFaceGT4 *)((u8 *)face + sp->header->n_ft4 * sizeof(MeshFaceFT4));
             face = (MeshFaceGT4 *)((u8 *)face + sp->header->n_gt3 * sizeof(MeshFaceGT3));
@@ -818,32 +875,40 @@ void world_draw_gt4_near(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy0(&((POLY_GT4 *)sp->prim)->x3);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 if (sp->z_max < v3->z) {
                     sp->z_max = v3->z;
                 }
+
                 if (v3->z < sp->near_z) {
                     sp->near_z = v3->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000 || sp->opz2 < -0x4000) {
+
+                if (sp->opz > 16384 || sp->opz2 < -16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000 || sp->opz2 < -0x8000) {
                         div.ndiv = 2;
@@ -851,6 +916,7 @@ void world_draw_gt4_near(VECTOR *trans)
                             div.ndiv = 3;
                         }
                     }
+
                     div.pih = 320;
                     div.piv = 240;
                     div.clut = MESH_WORD_HI(face->uv0_clut);
@@ -878,6 +944,7 @@ void world_draw_gt4_near(VECTOR *trans)
                         tint(&div.r2.c);
                         tint(&div.r3.c);
                     }
+
                     gte_SetRotMatrix(&world_state.view_quarter_turns[sp->turn]);
                     gte_SetTransVector(&trans[i]);
                     div.rgbc = sp->part_rgb;
@@ -910,6 +977,7 @@ void world_draw_gt4_near(VECTOR *trans)
                     if (sp->prim_end < (u_long *)(p + 1)) {
                         return;
                     }
+
                     sp->prim = (u_long *)(p + 1);
                     sp->part_prims++;
                     gte_ldrgb(&sp->part_rgb);
@@ -941,10 +1009,13 @@ void world_draw_gt4_near(VECTOR *trans)
                         tint((CVECTOR *)&p->r2);
                         tint((CVECTOR *)&p->r3);
                     }
+
                     face++;
                 }
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * 8);
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }

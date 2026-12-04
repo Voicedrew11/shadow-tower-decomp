@@ -8,13 +8,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/data.h>
-#include <game/menu/equip.h>
-#include <game/menu/arrange_list.h>
-#include <game/menu/menu.h>
 
 /* Unreferenced (layout evidence only). */
 DATA(0x801e0d20, 0x8, ".bss")

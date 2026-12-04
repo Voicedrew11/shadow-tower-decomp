@@ -1,0 +1,5 @@
+# Commits that only reformat; git blame --ignore-revs-file .git-blame-ignore-revs (GitHub reads
+# this file by name). A hash here must be the commit as merged.
+
+# style: format src/ and include/ with tools/format.py
+dc359963a5278f233859e2a24c75843682151b3e

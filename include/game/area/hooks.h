@@ -1,6 +1,8 @@
 #ifndef ST_AREA_HOOKS_H
 #define ST_AREA_HOOKS_H
 
+#include <kf/lib/offsetof.h>
+
 /* One handler slot. The slots have their own signatures (noted per slot
  * below; most take nothing), and one empty handler (area_hook_none,
  * map_hook_none) fills slots of every signature, so the table stores each
@@ -16,7 +18,7 @@ typedef void (*AreaHook)(void);
  * (overlay_area_hooks). The value sources of each called slot are listed in
  * config/retail/indirect_pointers.tsv. */
 typedef struct {
-    AreaHook examine;   /* 0x00: the examine action, (position, facing) (player_examine) */
+    AreaHook examine; /* 0x00: the examine action, (position, facing) (player_examine) */
     AreaHook frame; /* 0x04: per frame (area_run_frame_hook) */
     AreaHook unk08;
     AreaHook unk0C;
@@ -24,7 +26,8 @@ typedef struct {
     AreaHook loaded; /* 0x14: called once the area is loaded (area_load_update) */
     AreaHook item_added; /* 0x18: item id rose by one, (id) (item_add) */
     AreaHook unk1C;
-    AreaHook load_object; /* 0x20: a table B entry kind objects_load does not know, (entry, record) */
+    AreaHook
+            load_object; /* 0x20: a table B entry kind objects_load does not know, (entry, record) */
     AreaHook update_object; /* 0x24: a table B entry kind objects_update does not handle */
     AreaHook unk28;
     AreaHook unk2C;
@@ -33,11 +36,11 @@ typedef struct {
     AreaHook player_died; /* 0x34: the player died (player_update) */
     AreaHook unk38;
     AreaHook unk3C;
-    AreaHook creature_pick_move; /* 0x40: per table A entry, every fourth frame (creatures_update) */
+    AreaHook
+            creature_pick_move; /* 0x40: per table A entry, every fourth frame (creatures_update) */
     AreaHook creature_step_script; /* 0x44: per table A entry, every frame */
     AreaHook unk48[14];
 } AreaHooks;
 
-typedef char AreaHooksSize[sizeof(AreaHooks) == 0x80 ? 1 : -1];
-
+KF_RETAIL_LAYOUT(AreaHooksSize, sizeof(AreaHooks) == 0x80);
 #endif

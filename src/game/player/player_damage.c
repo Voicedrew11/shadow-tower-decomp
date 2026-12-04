@@ -2,7 +2,7 @@
  * Player damage: the screen shake, taking damage, hits and hits in a
  * radius. Carries the shake offsets and the three area overlay words this
  * object allocates (see the comment at the data).
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -11,14 +11,16 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
-#include <game/core/funcs.h>
 #include <game/player/player.h>
 #include <game/world/vis.h>
+#include <game/input/pad.h>
+#include <game/player/stats.h>
+#include <game/math/math.h>
+#include <game/sound/sound_ids.h>
 
 /* The screen shake offsets player_update_shake adds to the view angles. */
 DATA(0x800881d0, 0x4, ".sbss")
 static short shake[2];
-
 /*
  * The area module's overlay pointers (st.area_load sets both from
  * overlay_area_start) and the unreferenced word before them: retail allocates
@@ -36,11 +38,11 @@ u8 *overlay_load_target[1];
 
 /* Steps the screen shake started by player_take_damage. */
 ADDRESS(0x8003d594, 0x1f4)
-void player_update_shake(void)
-{
+void player_update_shake(void) {
     if (viewer.shake_timer < 0) {
         return;
     }
+
     if (viewer.shake_timer % 3 == 0) {
         shake[0] = (rand() - 16384) >> ((30 - viewer.shake_timer) / 5 + 5);
         shake[1] = (rand() - 16384) >> ((30 - viewer.shake_timer) / 5 + 5);
@@ -48,32 +50,38 @@ void player_update_shake(void)
         shake[0] >>= 1;
         shake[1] >>= 1;
     }
+
     if (shake[0] < -2 || shake[0] > 2) {
         viewer.shake_pitch += shake[0];
     }
+
     if (shake[1] < -2 || shake[1] > 2) {
         viewer.shake_roll += shake[1];
     }
+
     if (viewer.shake_pitch > 2048 && viewer.shake_pitch < 4032) {
         viewer.shake_pitch = 4032;
     }
+
     if (viewer.shake_pitch > 64 && viewer.shake_pitch < 2048) {
         viewer.shake_pitch = 64;
     }
+
     if (viewer.shake_roll > 2048 && viewer.shake_roll < 4032) {
         viewer.shake_roll = 4032;
     }
+
     if (viewer.shake_roll > 64 && viewer.shake_roll < 2048) {
         viewer.shake_roll = 64;
     }
+
     viewer.shake_timer--;
 }
 
 /* Takes `damage` hit points, pushes the viewer away from `from` and starts
  * the red fade and the screen shake. */
 ADDRESS(0x8003d788, 0x458)
-void player_take_damage(int damage, int flags, long *from)
-{
+void player_take_damage(int damage, int flags, long *from) {
     SVECTOR dir;
     SVECTOR push;
     int hp;
@@ -87,26 +95,32 @@ void player_take_damage(int damage, int flags, long *from)
     if (viewer.state == VIEWER_STATE_DYING || damage == 0) {
         return;
     }
+
     player_wear_armour(damage, flags);
     hp = viewer.hp - damage;
     if (hp <= 0) {
         hp = 0;
     }
+
     viewer.hp = hp;
     PLAYER_CLAMP_HP();
     scaled = (damage << 12) / viewer.max_hp;
     if (scaled > 950) {
         scaled = 950;
     }
+
     reach = scaled >> 2;
     if (from) {
-        vector_to_angles(viewer.position.vx - from[0], viewer.position.vy - from[1], viewer.position.vz - from[2], &dir);
+        vector_to_angles(viewer.position.vx - from[0], viewer.position.vy - from[1],
+                viewer.position.vz - from[2], &dir);
         if (reach < 80) {
             reach = 80;
         }
+
         if (reach > 450) {
             reach = 450;
         }
+
         vector_from_angles(&dir, &push);
         vector_scale(reach, &push);
         if (push.vy > 200) {
@@ -117,26 +131,32 @@ void player_take_damage(int damage, int flags, long *from)
     } else {
         push.vx = push.vy = push.vz = 0;
     }
+
     time = (1300 - (scaled >> 1)) >> 2;
     if (time < 71) {
         time = 70;
     }
+
     if (viewer.impact_resistance) {
         viewer.shake_timer = (damage * 5000 / viewer.max_hp + 500) / viewer.impact_resistance;
     } else {
         viewer.shake_timer = 30;
     }
+
     if (viewer.shake_timer < 0) {
         viewer.shake_timer = -1;
     }
+
     if (viewer.shake_timer > 30) {
         viewer.shake_timer = 30;
     }
+
     pad_vibrate(damage * 255 / viewer.max_hp);
     amount = damage * 255 / viewer.max_hp + 32;
     if (amount > 128) {
         amount = 128;
     }
+
     random = rand();
     shake_amount = amount - 16384;
     shake_amount += random;
@@ -184,6 +204,7 @@ void player_take_damage(int damage, int flags, long *from)
             dir.vz = -scaled;
             break;
         }
+
         dir.vy = 0;
         player_enter_hurt_state(&push, &dir, time, damage);
     }
@@ -195,8 +216,7 @@ void player_take_damage(int damage, int flags, long *from)
  * damage values into hit points through the defence values.
  */
 ADDRESS(0x8003dbe0, 0xa08)
-void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
-{
+void player_hit(u16 *damage, u16 scale, u16 effect, long *from) {
     u16 bonus[6];
     int physical;
     int elemental;
@@ -230,18 +250,23 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
         case STATUS_DARK:
         case STATUS_SLOW:
         case STATUS_CURSED:
-            resist = (u16)(viewer.physical_base / 20) + viewer.attributes[13] * 3 / 80 + viewer.element_defence[5] * 60 / 255;
+            resist = (u16)(viewer.physical_base / 20) + viewer.attributes[13] * 3 / 80 +
+                     viewer.element_defence[5] * 60 / 255;
             if (101 - resist < rand() * 100 / 32768) {
                 goto limits;
             }
+
             break;
         case STATUS_POISON:
-            resist = (u16)(viewer.physical_base / 20) + viewer.attributes[12] * 3 / 80 + viewer.element_defence[2] * 60 / 255;
+            resist = (u16)(viewer.physical_base / 20) + viewer.attributes[12] * 3 / 80 +
+                     viewer.element_defence[2] * 60 / 255;
             if (101 - resist < rand() * 100 / 32768) {
                 goto limits;
             }
+
             break;
         }
+
         switch (effect) {
         case STATUS_SLOW:
             if (!(viewer.status_flags & STATUS_SLOW)) {
@@ -254,6 +279,7 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
                 viewer.timers.halves[3][0] = 20;
                 viewer.timers.halves[3][1] = 300;
             }
+
             break;
         case STATUS_PARALYZE_1:
         case STATUS_PARALYZE_2:
@@ -270,6 +296,7 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
                 viewer.timers.halves[1][0] = 20;
                 viewer.timers.halves[1][1] = 75;
             }
+
             break;
         case 32:
         case 64:
@@ -282,6 +309,7 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
                 viewer.timers.halves[2][0] = 20;
                 viewer.timers.halves[2][1] = 600;
             }
+
             break;
         case 512:
             player_add_hp(-(rand() / 256));
@@ -298,6 +326,7 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
                 viewer.timers.halves[4][0] = 20;
                 viewer.timers.halves[4][1] = 6000;
             }
+
             break;
         case STATUS_POISON_1:
         case STATUS_POISON_2:
@@ -311,6 +340,7 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
                         if (viewer.status_flags & STATUS_POISON_2) {
                             viewer.status_flags |= STATUS_POISON_3;
                         }
+
                         if (viewer.status_flags & STATUS_POISON_1) {
                             viewer.status_flags |= STATUS_POISON_2;
                         }
@@ -321,12 +351,14 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
                     viewer.status_flags |= STATUS_POISON_1;
                 }
             }
+
             break;
         case STATUS_FLOOR_HIT:
             viewer.status_flags |= STATUS_FLOOR_HIT;
             if (viewer.frame_count % 40 == 0) {
                 sound_play(SOUND_FLOOR_DAMAGE, 128);
             }
+
             viewer.yellow_fade = 3500;
             viewer.yellow_fade_step = 128;
             break;
@@ -335,7 +367,8 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
             viewer.shield_lowering = 1;
             break;
         }
-    limits:
+
+limits:
         limit300 = 300;
         limit75 = 75;
         limit600 = 600;
@@ -350,16 +383,20 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
         if (limit300 < viewer.timers.halves[3][1]) {
             viewer.timers.halves[3][1] = limit300;
         }
+
         if (limit75 < viewer.timers.halves[1][1]) {
             viewer.timers.halves[1][1] = limit75;
         }
+
         if (limit600 < viewer.timers.halves[2][1]) {
             viewer.timers.halves[2][1] = limit600;
         }
+
         if (limit0 < viewer.timers.halves[0][1]) {
             viewer.timers.halves[0][1] = limit0;
         }
     }
+
     if (viewer.shield_raised != 0 && viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE) {
         attack = viewer.armour_defence + viewer.shield_defence;
         shield = &vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_HAND]];
@@ -371,6 +408,7 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
         attack = viewer.armour_defence;
         magic = viewer.magic_defence;
     }
+
     k = attack ? attack : 1;
     for (i = 0; i < 3; i++, damage++) {
         if (*damage) {
@@ -378,38 +416,45 @@ void player_hit(u16 *damage, u16 scale, u16 effect, long *from)
             physical += d * 32500 / (k * (650 - d));
         }
     }
+
     for (i = 0; i < 6; i++, damage++, defence++, extra++) {
         if (*damage == 0) {
             continue;
         }
+
         d = *damage;
         if ((viewer.status_flags & STATUS_FIRE_WARD) && i == 0) {
             d >>= 2;
         }
+
         if ((viewer.status_flags & STATUS_ACID_WARD) && i == 3) {
             d >>= 2;
         }
+
         if ((viewer.status_flags & STATUS_POISON_WARD) && i == 2) {
             continue;
         }
+
         k = magic + *defence + *extra;
         if (k == 0) {
             k = 1;
         }
+
         v = d * 32500 / (k * (650 - d));
         if (i != 2 && v == 0) {
             v = 1;
         }
+
         elemental += v;
     }
+
     player_take_damage((physical + elemental) * scale >> 12, effect, from);
 }
 
 /* Hits the viewer with `damage` when it is within `range` of `pos`, scaled
  * down with the distance. */
 ADDRESS(0x8003e5e8, 0x14c)
-void player_hit_in_radius(u16 *damage, u16 effect, long *pos, int min, int range, int kind)
-{
+void player_hit_in_radius(u16 *damage, u16 effect, long *pos, int min, int range, int kind) {
     int d;
 
     if (kind == 0x8000) {
@@ -418,7 +463,8 @@ void player_hit_in_radius(u16 *damage, u16 effect, long *pos, int min, int range
         if (viewer.position.vy > pos[1]) {
             d = -9999999;
         } else {
-            d = vector_sphere_distance((VECTOR *)pos, range, (VECTOR *)&viewer.position.vx, 256, 1000);
+            d = vector_sphere_distance(
+                    (VECTOR *)pos, range, (VECTOR *)&viewer.position.vx, 256, 1000);
         }
     } else {
         d = player_distance_within(pos[0], pos[1], pos[2], range, kind);
@@ -426,6 +472,7 @@ void player_hit_in_radius(u16 *damage, u16 effect, long *pos, int min, int range
             d = -9999999;
         }
     }
+
     if (d >= min) {
         player_hit(damage, 4096 - (d << 12) / range, effect, pos);
     }

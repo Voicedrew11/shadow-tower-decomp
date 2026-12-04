@@ -3,6 +3,8 @@
 
 /* Modern checking keeps enum domains; the retail C view keeps their ABI. */
 #if defined(__cplusplus) && __cplusplus >= 202002L
+/* C++ for the modern type check: tools/format.py formats C, so it skips this block. */
+/* clang-format off */
 #define KF_MODERN_TYPES 1
 #define KF_ENUM_BEGIN(name, storage) enum class name : storage {
 #define KF_ENUM_END(name) }; using enum name;
@@ -104,10 +106,15 @@ constexpr Storage kf_enum_value(KfEnumStorage<Enum, Storage> value)
 #define KF_ENUM_DECODE(type, value) kf_enum_decode<type>(value)
 #define KF_ENUM_ENCODE(storage, value) kf_enum_encode<storage>(value)
 #define KF_ENUM_VALUE(value) kf_enum_value(value)
+/* clang-format on */
 #else
 #define KF_MODERN_TYPES 0
-#define KF_ENUM_BEGIN(name, storage) typedef storage name; enum {
-#define KF_ENUM_END(name) };
+#define KF_ENUM_BEGIN(name, storage) \
+    typedef storage name;            \
+    enum {
+#define KF_ENUM_END(name) \
+    }                     \
+    ;
 #define KF_ENUM_PROMOTED(name) __typeof__(+((name)0))
 #define KF_ENUM_STORAGE(name, storage) storage
 #define KF_ENUM_PARAM(name, storage) storage

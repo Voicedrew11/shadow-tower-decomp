@@ -1,15 +1,16 @@
 /*
- * Shared by ST.EXE and VS.EXE: node list initialisation. The two images link
- * byte-identical copies; src/units/st/render.c and src/versus/anim/anim_set.c include
- * this fragment at their place in each run.
+ * Shared by ST.EXE and VS.EXE: node list initialisation.
+ * The two images link byte-identical copies: ST.EXE compiles it as an object
+ * of its own (st.anim_list_init), VS.EXE lists it in vs.anim_set.
  */
+#include <kf/lib/address.h>
+#include <game/anim/anim.h>
 
 /* Links `count` nodes to their 0x50-byte records (and those to their
  * 0x28-byte ones) and starts the set's list empty. */
 ADDRESS_AT("ST", 0x800346dc, 0x84)
 ADDRESS_AT("VS", 0x800239d0, 0x84)
-void anim_list_init(StAnimSet *set, int count)
-{
+void anim_list_init(StAnimSet *set, int count) {
     StAnimNode *node = set->nodes;
     StAnimRecord *rec = set->records;
     StAnimSubRecord *sub = set->sub_records;

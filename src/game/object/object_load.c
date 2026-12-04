@@ -8,13 +8,14 @@
 #include <game/core/data.h>
 #include <game/core/memory.h>
 #include <game/world/vis.h>
+#include <game/object/object.h>
+#include <kf/lib/countof.h>
 
 /* Each entry takes its record, position and parameters from the file; the
  * record's kind (byte 0) sets its state, unknown kinds go to the area's
  * handler. */
 ADDRESS(0x8004eebc, 0x680)
-void objects_load(u8 *src)
-{
+void objects_load(u8 *src) {
     AreaObject *e;
     AreaObjectType *rec;
     int now;
@@ -34,10 +35,12 @@ void objects_load(u8 *src)
         table->push_x = 0;
     }
     for (i = 239; i != -1; i--) {
-        if (*(u16 *)(src + 4) == 0xffff)
+        if (*(u16 *)(src + 4) == 0xffff) {
             e->type = 0xffff;
-        else
+        } else {
             e->type = *(u16 *)(src + 4);
+        }
+
         e->kind = OBJECT_KIND_NONE;
         if (e->type != 0xffff) {
             u16 parameter = *(u16 *)(src + 14);
@@ -52,9 +55,9 @@ void objects_load(u8 *src)
             e->rotation.vx = 0;
             e->block = parameter;
             yaw = *(u16 *)(src + 6);
-            e->scale.vz = 0x1000;
-            e->scale.vy = 0x1000;
-            e->scale.vx = 0x1000;
+            e->scale.vz = 4096;
+            e->scale.vy = 4096;
+            e->scale.vx = 4096;
             e->rotation.vy = yaw & 0xfff;
             rec = &vis_table_b.types[e->type];
             e->visibility = 0;
@@ -68,11 +71,12 @@ void objects_load(u8 *src)
             } else {
                 e->height = rec->height;
             }
+
             e->position.vx = src[0] * 4096 + *(s16 *)(src + 8);
             e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
             e->position.vz = src[2] * 4096 + *(s16 *)(src + 12);
-            copy_words(e->params.words, (u32 *)(src + 16), 2);
-            fill_words(e->kind_data.words, 0xff, 2);
+            copy_words(e->params.words, (src + 16), WORD_COUNT(e->params.words));
+            fill_words(e->kind_data.words, 0xff, WORD_COUNT(e->kind_data.words));
             kind = rec->kind;
             switch (kind) {
             case OBJECT_KIND_DOOR:
@@ -82,48 +86,59 @@ void objects_load(u8 *src)
                     u8 t = vis_records[e->params.door.block_b + n].part;
 
                     vis_records[e->params.door.block_b + n].part =
-                        vis_records[e->params.door.block_a + n].part;
+                            vis_records[e->params.door.block_a + n].part;
                     vis_records[e->params.door.block_a + n].part = t;
                 }
+
                 e->kind = rec->kind;
-                if (!(e->params.door.unk49 & 0x80))
-                    e->anim = e->params.door.unk49;
-                else
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE)) {
+                    e->anim = e->params.door.mode;
+                } else {
                     e->anim = 0;
-                state = e->params.door.unk49;
-                if (state == 0xfc || state == 0xfa || state == 0xf9)
-                    e->state = 0;
-                else if (state == 0xf8)
+                }
+
+                state = e->params.door.mode;
+                if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN ||
+                        state == DOOR_MODE_AUTO) {
+                    e->state = DOOR_STATE_SHUT;
+                } else if (state == 0xf8) {
                     e->state = 11;
-                else
-                    e->state = 0;
+                } else {
+                    e->state = DOOR_STATE_SHUT;
+                }
+
                 break;
             case OBJECT_KIND_GATE:
             case OBJECT_KIND_ITEM_GATE:
                 e->kind = kind;
-                if (!(e->params.door.unk49 & 0x80))
-                    e->anim = e->params.door.unk49;
-                else
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE)) {
+                    e->anim = e->params.door.mode;
+                } else {
                     e->anim = 0;
-                state = e->params.door.unk49;
-                if (state == 0xfe)
+                }
+
+                state = e->params.door.mode;
+                if (state == 0xfe) {
                     e->state = 4;
-                else if (state == 0xfd)
+                } else if (state == 0xfd) {
                     e->state = 5;
-                else if (state == 0xfc || state == 0xfa || state == 0xf9)
-                    e->state = 0;
-                else if (state == 0xfb) {
+                } else if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN ||
+                           state == DOOR_MODE_AUTO) {
+                    e->state = DOOR_STATE_SHUT;
+                } else if (state == 0xfb) {
                     e->visibility = 2;
                     e->state = 9;
-                } else if (state == 0xf8)
+                } else if (state == 0xf8) {
                     e->state = 11;
-                else
-                    e->state = 0;
+                } else {
+                    e->state = DOOR_STATE_SHUT;
+                }
+
                 e->kind_data.part.h50 = 0;
                 break;
             case OBJECT_KIND_GROUP_GATE:
                 e->kind = OBJECT_KIND_GROUP_GATE;
-                e->state = 0;
+                e->state = DOOR_STATE_SHUT;
                 e->anim_frame = 0;
                 e->anim = 0;
                 break;
@@ -146,21 +161,22 @@ void objects_load(u8 *src)
                 e->kind = OBJECT_KIND_SEQUENCE;
                 e->unk01 = 0;
                 if ((e->params.words[0] & 0xffffff) == 0xffffff) {
-                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 0x800;
+                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 2048;
                     e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
-                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 0x800;
+                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 2048;
                     e->kind_data.b[2] = 127;
                     e->kind_data.b[1] = 127;
                     e->kind_data.b[0] = 127;
                 } else {
-                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 0x800;
+                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 2048;
                     e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
-                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 0x800;
+                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 2048;
                     e->kind_data.b[0] = e->params.b[0] - (u8)(src[0] - 64);
                     e->kind_data.b[1] = e->params.b[1] - (u8)(src[1] - 64);
                     e->kind_data.b[2] = e->params.b[2] - (u8)(src[2] - 64);
                     e->params.b[7] -= *(s16 *)(src + 10) / 128;
                 }
+
                 break;
             case OBJECT_KIND_WARP:
             case OBJECT_KIND_WALK_IN_WARP:
@@ -197,6 +213,7 @@ void objects_load(u8 *src)
                 break;
             }
         }
+
         src += 24;
         e++;
     }

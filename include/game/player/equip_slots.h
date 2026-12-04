@@ -14,27 +14,27 @@
 #ifndef ST_EQUIP_SLOTS_H
 #define ST_EQUIP_SLOTS_H
 
-#define EQUIP_SLOT_RIGHT_RING 0       /* message 911 "r ring" */
-#define EQUIP_SLOT_RIGHT_BRACELET 1   /* 908 "r brac" */
-#define EQUIP_SLOT_GLOVES 2           /* 902 "gloves" */
-#define EQUIP_SLOT_RIGHT_HAND 3       /* 904 "r hand": the weapon, model slot 0 */
-#define EQUIP_SLOT_RIGHT_RESERVE 4    /* 905 "r resr": model slot 2, swapped with the hand */
-#define EQUIP_SLOT_QUICK_1 5          /* quick item 1 */
-#define EQUIP_SLOT_RIGHT_MAGIC 6      /* 912 "r mag": an effect kind 0..17 */
-#define EQUIP_SLOT_AMULET 7           /* 910 "amulet" */
-#define EQUIP_SLOT_HELMET 8           /* 900 "helmet" */
-#define EQUIP_SLOT_ARMOR 9            /* 901 "armor" */
-#define EQUIP_SLOT_BOOTS 10           /* 903 "boots" */
-#define EQUIP_SLOT_QUICK_3 11         /* quick item 3 */
-#define EQUIP_SLOT_LEFT_MAGIC 12      /* 914 "l mag": an effect kind 0..17 */
-#define EQUIP_SLOT_LEFT_RING 13       /* 913 "l ring" */
-#define EQUIP_SLOT_LEFT_BRACELET 14   /* 909 "l brac" */
-#define EQUIP_SLOT_GLOVES_MIRROR 15   /* not listed: set with EQUIP_SLOT_GLOVES */
-#define EQUIP_SLOT_LEFT_HAND 16       /* 906 "l hand": the shield, model slot 1 */
-#define EQUIP_SLOT_LEFT_RESERVE 17    /* 907 "l resr": model slot 3, swapped with the hand */
-#define EQUIP_SLOT_QUICK_5 18         /* quick item 5 */
-#define EQUIP_SLOT_QUICK_2 19         /* quick item 2 */
-#define EQUIP_SLOT_QUICK_4 20         /* quick item 4 */
+#define EQUIP_SLOT_RIGHT_RING 0 /* message 911 "r ring" */
+#define EQUIP_SLOT_RIGHT_BRACELET 1 /* 908 "r brac" */
+#define EQUIP_SLOT_GLOVES 2 /* 902 "gloves" */
+#define EQUIP_SLOT_RIGHT_HAND 3 /* 904 "r hand": the weapon, model slot 0 */
+#define EQUIP_SLOT_RIGHT_RESERVE 4 /* 905 "r resr": model slot 2, swapped with the hand */
+#define EQUIP_SLOT_QUICK_1 5 /* quick item 1 */
+#define EQUIP_SLOT_RIGHT_MAGIC 6 /* 912 "r mag": an effect kind 0..17 */
+#define EQUIP_SLOT_AMULET 7 /* 910 "amulet" */
+#define EQUIP_SLOT_HELMET 8 /* 900 "helmet" */
+#define EQUIP_SLOT_ARMOR 9 /* 901 "armor" */
+#define EQUIP_SLOT_BOOTS 10 /* 903 "boots" */
+#define EQUIP_SLOT_QUICK_3 11 /* quick item 3 */
+#define EQUIP_SLOT_LEFT_MAGIC 12 /* 914 "l mag": an effect kind 0..17 */
+#define EQUIP_SLOT_LEFT_RING 13 /* 913 "l ring" */
+#define EQUIP_SLOT_LEFT_BRACELET 14 /* 909 "l brac" */
+#define EQUIP_SLOT_GLOVES_MIRROR 15 /* not listed: set with EQUIP_SLOT_GLOVES */
+#define EQUIP_SLOT_LEFT_HAND 16 /* 906 "l hand": the shield, model slot 1 */
+#define EQUIP_SLOT_LEFT_RESERVE 17 /* 907 "l resr": model slot 3, swapped with the hand */
+#define EQUIP_SLOT_QUICK_5 18 /* quick item 5 */
+#define EQUIP_SLOT_QUICK_2 19 /* quick item 2 */
+#define EQUIP_SLOT_QUICK_4 20 /* quick item 4 */
 
 #define EQUIP_SLOTS 21
 

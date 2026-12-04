@@ -1,11 +1,14 @@
 /*
- * creature_pick_move, the map handler 23 FDAT overlays share (WIP; shared
- * fragment).
- * Each of those overlays' map unit includes it at its place in the run; the
+ * creature_pick_move, the map handler 23 FDAT overlays share (WIP). Each of
+ * those overlays' main unit lists this file at its place in the run; the
  * claim is FDAT_002.BIN's address and the other overlays bind by name. Its
- * switch table is the last entry of the overlay's read-only run, so the
- * including unit's RODATA() claim covers it.
+ * switch table is the last entry of the overlay's read-only run, so the main
+ * unit's RODATA() claim (in the map's header.c) covers it.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <LIBGTE.H>
+#include <maps/fdat.h>
 
 /*
  * After the entry's move and script pick, sets the heading it turns to and
@@ -14,8 +17,7 @@
  * The first heading uses a -1024 phase; the second passes unk5A directly.
  */
 ADDRESS(0x801ed4a0, 0x244)
-void creature_pick_move(void)
-{
+void creature_pick_move(void) {
     Creature *e = vis_table_a.current;
     u16 wall;
     int d;
@@ -24,8 +26,10 @@ void creature_pick_move(void)
     short dx;
     short dz;
 
-    if (e->script_state == 0xf0 || e->script_state == 0)
+    if (e->script_state == 0xf0 || e->script_state == 0) {
         return;
+    }
+
     creature_choose_action();
     creature_pick_weighted_script();
     switch (e->action) {
@@ -35,11 +39,13 @@ void creature_pick_move(void)
             e->unk5A = e->target_heading = (e->player_heading + 2048) & 0xfff;
         } else {
             d = (((e->player_heading + 2048) & 0xfff) - wall + 1024) & 0xfff;
-            if (d < 1024 || d > 3072)
+            if (d < 1024 || d > 3072) {
                 e->unk5A = e->target_heading = (wall + 3072) & 0xfff;
-            else
+            } else {
                 e->unk5A = e->target_heading = (wall + 1024) & 0xfff;
+            }
         }
+
         break;
     case 2:
     case 4:
@@ -51,8 +57,11 @@ void creature_pick_move(void)
         e->unk5A = e->target_heading = e->rotation.vy;
         break;
     }
-    if (e->action != CREATURE_ACTION_TURN_AWAY)
+
+    if (e->action != CREATURE_ACTION_TURN_AWAY) {
         e->wall_heading = 0x7fff;
+    }
+
     if (vis_records[e->block].heading_bias_x != 0 || vis_records[e->block].heading_bias_z != 0) {
         x = rcos(e->target_heading - 1024) >> 5;
         z = rsin(e->target_heading - 1024) >> 5;

@@ -7,7 +7,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 
 DATA(0x8018ef60, 0x2da0, ".bss")
 u8 DAT_8018ef60[0x2da0];

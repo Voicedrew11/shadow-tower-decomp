@@ -19,7 +19,7 @@
 
 /*
  * Per-image retail claim for a function that one source reconstructs into more
- * than one linked program. A shared fragment (src/game/gfx/vram.c) precedes each
+ * than one linked program. A shared source (src/game/gfx/vram.c) precedes each
  * definition with one ADDRESS_AT() per image it appears in, spelling that
  * image's start address and retail body size:
  *
@@ -100,5 +100,18 @@
  *     SDATA(0x8006d6a4, 0xb)
  */
 #define SDATA(va, size)
+
+/*
+ * The image-qualified forms, for a source several images compile (each image
+ * its own object): one line per image, as ADDRESS_AT() for functions. A unit
+ * keeps its own image's line and ignores the others; the claim still sits in
+ * the unit's first listed source. Where that source is not the first of
+ * another image's unit, that unit ignores the line:
+ *
+ *     RODATA_AT("ST", 0x800114a8, 0x24)
+ */
+#define RODATA_AT(image, va, size)
+#define JUMPTABLES_AT(image, va, size)
+#define SDATA_AT(image, va, size)
 
 #endif

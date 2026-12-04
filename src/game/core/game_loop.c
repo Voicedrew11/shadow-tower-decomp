@@ -6,22 +6,34 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
-#include <psyq/kernel.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBETC.H>
 #include <LIBSND.H>
-#include <LIBPAD.H>
 #include <game/core/memory.h>
 #include <game/core/data.h>
 #include <game/core/main.h>
 #include <game/gfx/gfx.h>
-#include <game/core/funcs.h>
 #include <game/cd/cd.h>
-#include <game/ui/hud.h>
 #include <game/world/lighting.h>
 #include <game/effect/effect.h>
+#include <game/area/area.h>
+#include <game/save/save.h>
+#include <game/menu/menu_main.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/item/item.h>
+#include <game/ui/loading_screen.h>
+#include <game/menu/menu.h>
+#include <game/input/pad.h>
+#include <game/player/player.h>
+#include <game/sound/sound.h>
+#include <game/save/card.h>
+#include <game/world/world.h>
+
+SDATA(0x80087ec4, 0x8)
 
 /* PSX.EXE program table indices. */
 #define PROGRAM_TITLE 1
@@ -43,8 +55,7 @@
 s32 game_exit_request;
 
 ADDRESS(0x80014a30, 0x2cc)
-void game_loop(void)
-{
+void game_loop(void) {
     u8 program;
 
     cd_init();
@@ -63,7 +74,7 @@ void game_loop(void)
     lighting_build_matrices();
     SsSetMVol(127, 127);
     if (*MAILBOX_BYTE_1 == MAILBOX_CONTINUE) {
-        RECT rect = {0, 0, 320, 480};
+        RECT rect = { 0, 0, 320, 480 };
 
         ClearImage(&rect, 0, 0, 0);
         card_screen_open(0, 0);
@@ -84,10 +95,11 @@ void game_loop(void)
     } else {
         game_load_start_file();
     }
+
     lighting_start();
     area_load_current_blocking();
     player_reset_motion();
-    heap_init(model_heap, 0x56400);
+    heap_init(model_heap, 353280);
     loading_screen_end();
     pad_enable();
     pad_clear_input();
@@ -111,8 +123,10 @@ void game_loop(void)
         image_stream_update();
         sound_bank_transfer_body();
         world_render_frame(&a, &b);
-        if (game_exit_request == 0)
+        if (game_exit_request == 0) {
             continue;
+        }
+
         VSync(10);
         fade_run_frames(2, 0, 4096, 128);
         VSync(10);
@@ -129,8 +143,10 @@ void game_loop(void)
         default:
             continue;
         }
+
         break;
     }
+
     *NEXT_PROGRAM_BYTE = program;
     *MAILBOX_BYTE_1 = 0;
     *MAILBOX_BYTE_2 = 0;

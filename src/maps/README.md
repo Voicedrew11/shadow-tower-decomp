@@ -8,19 +8,29 @@ creatures' and objects' handlers through it, so the overlay never needs symbols 
 resident program's side beyond the ones it calls.
 
 Every overlay is linked from one or more retail objects (`config/units.toml`, image
-`FDAT_nnn.BIN`): `fdat_nnn.main` and, in a few overlays, extra objects (`fdat_012.map_step_creature`
-...). As everywhere in `src/`, each object has a thin wrapper in `units/fdat_nnn/` with its range
-claims, and the code lives here:
+`FDAT_nnn.BIN`): `fdat_nnn.main`, `fdat_nnn.creature_step_script` in 19 overlays and, in a few,
+extra objects (`fdat_012.map_step_creature` ...). Their code lives here:
 
 - `common/`: the code every overlay (or a group of them) compiles from the same source: the 21
   creature functions each overlay starts with (`creature_actions.c`, `creature_commands.c`,
   `creature_scenes.c`), the shared map handlers `creature_pick_move.c` and
   `creature_step_script.c`, and the four shops' `map_enter_shop.c`. They carry FDAT_002.BIN's
   addresses; the other overlays bind them by name.
-- `NNN_<area>/map.c`: overlay NNN's main object: its handler table and leading data, the
-  `common/` fragments included at their retail positions, then the area's own handlers.
+- `NNN_<area>/header.c`: the first source of overlay NNN's main object: its handler table, the
+  object's `RODATA()` claim and, in some overlays, state its handlers share. `fdat_nnn.main` lists
+  it, the three common creature files, then the area's handlers (`map.c`) and the shared handlers
+  among them, in link order: one translation unit, since retail's object cannot be cut (the
+  table has no code or data identity of its own, and the switch tables follow the object's
+  constants).
+- `NNN_<area>/map.c`: the area's own handlers in the main object.
 - `NNN_<area>/<what>.c`: an extra object of that overlay, named from its unit
   (`fdat_012.map_step_creature` -> `012_cursed_region/step_creature.c`).
+
+The declarations are in `include/maps/`: `fdat.h` declares the common code and the handlers several
+overlays define with one type (`map_restore_progress`, `map_update_events`, ...), each overlay's own;
+`fdat_nnn.h` declares overlay nnn's other functions and the words one of its units defines and a
+later one reads. The overlay's files include its `fdat_nnn.h`; `header.c` takes the handler table's
+entries from these headers.
 
 ## Which overlay is which area
 

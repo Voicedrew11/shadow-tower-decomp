@@ -4,16 +4,10 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <psyq/libc.h>
 #include <game/world/vis.h>
-#include <game/ui/hud.h>
 #include <game/menu/menu.h>
-#include <game/world/lighting.h>
-#include <game/sound/xa.h>
-#include <maps/fdat.h>
+#include <maps/fdat_012.h>
 
 /* Not exact (size-exact; the first block's registers and, from them, its
  * order): retail keeps the 1 of the two bytes[] stores and then the record
@@ -21,8 +15,8 @@
  * three sit at the top instead of after the collision load. No load has to
  * be held in place: sched2 lifts every load as far as its register allows.
  * The block is the plain statements in this order,
- *     e->flags &= ~0x2000000; e->command = 0x80; e->anim = 9;
- *     e->anim_step = 0x40; e->move_mode = 8; e->collision_tests &= ~0x80;
+ *     e->flags &= ~CREATURE_FLAG_TALKS; e->command = 0x80; e->anim = 9;
+ *     e->anim_step = 64; e->move_mode = 8; e->collision_tests &= ~0x80;
  *     e->status.bytes[0] = 1; e->status.bytes[3] = 1;
  *     r = &vis_table_a.types[e->type]; e->anim_frame = 0; e->vertical_speed = 0;
  * and it comes out as retail's, instruction for instruction, once two of its
@@ -52,12 +46,11 @@
  * as a parameter compile like the literal. */
 /*
  * Starts the entry's fall (animation 9) and, once its record's stream
- * counter is 4, adds table C item 0x10a at its place to the drop slots
+ * counter is 4, adds table C item 266 at its place to the drop slots
  * 48..63 (the oldest drops out when all 16 are used).
  */
 ADDRESS(0x801eda38, 0x1b4)
-void map_start_creature_fall(Creature *e)
-{
+void map_start_creature_fall(Creature *e) {
     GroundItem *c;
     CreatureType *r;
     u16 info;
@@ -70,7 +63,7 @@ void map_start_creature_fall(Creature *e)
     range = e->flags;
     e->command = 0x80;
     e->anim = 9;
-    e->anim_step = 0x40;
+    e->anim_step = 64;
     e->move_mode = 8;
     collision = e->collision_tests;
     record = 1;
@@ -80,10 +73,12 @@ void map_start_creature_fall(Creature *e)
     r = &vis_table_a.types[record];
     e->anim_frame = 0;
     e->vertical_speed = 0;
-    e->flags = range & ~0x2000000;
+    e->flags = range & ~CREATURE_FLAG_TALKS;
     e->collision_tests = collision & ~0x80;
-    if (game_progress.talk_counts[r->talk_id] != 4)
+    if (game_progress.talk_counts[r->talk_id] != 4) {
         return;
+    }
+
     if (vis_table_c.ground_item_counts[3] == 16) {
         c = &vis_table_c.entries[48];
         i = 15;
@@ -95,6 +90,7 @@ void map_start_creature_fall(Creature *e)
         c = &vis_table_c.entries[48 + vis_table_c.ground_item_counts[3]];
         vis_table_c.ground_item_counts[3]++;
     }
+
     c->item = ITEM_CUNES;
     c->block = e->block;
     c->anim_slot.slot = NULL;

@@ -1,11 +1,12 @@
 /*
  * Warps: player_warp fades out, loads the target area and places the
  * viewer there; the warp to the save point and the warp back. Its calls
- * of area_request_load use the wrapper's promoted declaration.
- * Part of ST.EXE object st.objects_ground_items (src/units/st/objects_ground_items.c).
+ * of area_request_load use the promoted view (game/area/area.h).
+ * ST.EXE object st.player_warp.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/core/data.h>
@@ -14,15 +15,18 @@
 #include <game/world/lighting.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/input/pad.h>
+#include <game/sound/sound.h>
+#include <game/area/area_ids.h>
 
 /* Fades out, loads `to`'s area and places the viewer there, then fades in;
  * `keep` skips re-collecting the visible sources and the light reset. */
 ADDRESS(0x80052894, 0x390)
-void player_warp(StWarp *to, int keep_arg)
-{
+void player_warp(StWarp *to, int keep_arg) {
     u8 keep = keep_arg;
     AreaObject *e = vis_table_b.entries;
     StEffect *f;
@@ -34,31 +38,37 @@ void player_warp(StWarp *to, int keep_arg)
     int j;
 
     for (i = 240; i != 0; i--) {
-        if (e->kind == OBJECT_KIND_WARP)
+        if (e->kind == OBJECT_KIND_WARP) {
             e->kind_data.b[0] = 1;
+        }
+
         e++;
     }
+
     x = to->x;
     y = to->y;
     z = to->z;
     play_warp_sound();
-    fade_run_frames(2, 0, 0x1000, 0x100);
+    fade_run_frames(2, 0, 4096, 256);
     area = to->area;
     do {
         cd_wait_frame();
         area_load_update();
     } while (area_state.loading != 0);
+
     viewer.view_rot.vy = to->yaw;
     viewer.view_rot.vx = 0;
     if (area != area_state.loaded_area) {
-        area_request_load(area, area, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
+        area_request_load(area, area, area, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
     } else {
-        area_request_load(0xff, 0xff, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
+        area_request_load(AREA_KEEP, AREA_KEEP, area, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
         viewer.update_all_spawns = 1;
         creatures_bind_previous_zone();
-        vis_table_a.zone_history[0] = vis_table_a.zone_history[1] = vis_table_a.zone_history[2] = vis_table_a.zone_history[3] = 0xff;
+        vis_table_a.zone_history[0] = vis_table_a.zone_history[1] = vis_table_a.zone_history[2] =
+                vis_table_a.zone_history[3] = 0xff;
         vis_table_a.prev_zone = 0xff;
     }
+
     viewer.state = VIEWER_STATE_NORMAL;
     viewer.shake_roll = 0;
     viewer.shake_yaw = 0;
@@ -86,41 +96,45 @@ void player_warp(StWarp *to, int keep_arg)
         f->flags = ST_EFFECT_FREE;
         f++;
     }
+
     do {
         cd_wait_frame();
         area_load_update();
     } while (area_state.loading != 0);
+
     if (!keep) {
         vis_lists.n_sources = 0;
         vis_collect_sources((VECTOR *)&viewer.position.vx, NULL, NULL);
-        if (vis_lists.n_sources)
+        if (vis_lists.n_sources) {
             viewer.block_record = &vis_records[vis_lists.sources[0]];
+        }
+
         creatures_update();
     }
-    fade_run_frames(2, 0x1000, 0x1000, 0);
+
+    fade_run_frames(2, 4096, 4096, 0);
     cd_wait_idle();
     play_warp_sound();
-    fade_run_frames(2, 0x1000, 0, -0x100);
+    fade_run_frames(2, 4096, 0, -256);
     if (!keep) {
-        area_request_load(0xff, 0xff, 0xff, area, area, 127, 127, 127, 0, 0, 0);
+        area_request_load(AREA_KEEP, AREA_KEEP, AREA_KEEP, area, area, 127, 127, 127, 0, 0, 0);
         lighting_clear_requests();
     }
+
     pad_clear_input();
     player_enter_normal_state();
 }
 
 /* Warps to viewer.save_point. */
 ADDRESS(0x80052c24, 0x38)
-void player_warp_to_save_point(void)
-{
+void player_warp_to_save_point(void) {
     player_warp(&viewer.save_point, 0);
     viewer.save_warp_request = 0;
 }
 
 /* Warps to viewer.warp_return keeping the current sources. */
 ADDRESS(0x80052c5c, 0x48)
-void player_warp_back(void)
-{
+void player_warp_back(void) {
     viewer.state = VIEWER_STATE_SCRIPTED;
     player_update_durability_warning();
     player_warp(&viewer.warp_return, 1);

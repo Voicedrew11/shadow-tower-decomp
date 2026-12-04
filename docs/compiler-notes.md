@@ -1174,7 +1174,7 @@ Two functions of 1,934 are not exact at this point; the last known condition
 for each:
 
 - **ST `world_project_parts` (`0x8001cdf8`)**, same size and instructions.
-  Retail keeps the `unk38` copy (`lw v0,52(t0)` ... `sw v0,56(t0)`) behind the
+  Retail keeps the `part_vertex_start` copy (`lw v0,52(t0)` ... `sw v0,56(t0)`) behind the
   two vertex pointer stores; sched1 here lifts it above the `header->vertices`
   load, which swaps `v0`/`v1` between them. With retail's sched1 order
   local-alloc gives every register by itself, but only while the offset, the

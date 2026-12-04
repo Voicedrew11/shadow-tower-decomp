@@ -50,7 +50,7 @@ ran under the HX DOS extender. The DOS builds give the same output:
 
 Debug file names: cc1 turns cpp's line markers into `.file` directives
 (the full name for the main source and before each function, naming the
-unit source or fragment that holds it; a basename at every other file
+unit source or listed file that holds it; a basename at every other file
 switch), and ASPSX 2.79D records each as `C:\NAME` behind a one-byte length
 in the object's debug records, which PSYLINK sends to the `.SYM` file only.
 A name over 252 characters wraps that length and leaves an object `lnk.py`

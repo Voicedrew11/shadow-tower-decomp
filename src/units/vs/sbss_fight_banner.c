@@ -14,11 +14,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <versus/core/data.h>
-#include <versus/core/main.h>
-#include <versus/save/card.h>
-#include <versus/sound/sound.h>
 
 /* Unreferenced (layout evidence only). */
 DATA(0x80063318, 0x4, ".sbss")

@@ -2,13 +2,11 @@
  * ST.EXE: view-cone proximity test (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/core/data.h>
-#include <game/gfx/gfx.h>
 #include <game/core/scratch.h>
-
+#include <game/math/math.h>
 
 /*
  * Returns nonzero when the scratchpad position lies inside the wedge in
@@ -16,8 +14,7 @@
  * and closer than 12 units (of 2048).
  */
 ADDRESS(0x80016554, 0x324)
-int view_point_in_near_cone(void)
-{
+int view_point_in_near_cone(void) {
     ScratchPad *sp = SCRATCHPAD;
     int pitch = viewer.rotation.vx;
     int yaw = viewer.rotation.vy + 1024;
@@ -29,10 +26,12 @@ int view_point_in_near_cone(void)
     int px, pz, py;
     int e1, e2;
 
-    if (pitch > 2048)
+    if (pitch > 2048) {
         half = 4096 - pitch;
-    else
+    } else {
         half = pitch;
+    }
+
     half = half * 584 / 1024 + 512;
     cos0 = rcos(yaw);
     sin0 = rsin(yaw);
@@ -62,9 +61,12 @@ int view_point_in_near_cone(void)
     pz = (sp->point_z - viewer.position.vz) / 2048 + cz;
     e1 = a1 * px - b1 * pz + c1;
     e2 = a2 * px - b2 * pz + c2;
-    if (e1 > 0 || e2 < 0)
+    if (e1 > 0 || e2 < 0) {
         return 0;
+    }
+
     rsin(pitch);
     py = (sp->point_y - viewer.position.vy) / 2048;
+
     return (px - cx) * (px - cx) + (pz - cz) * (pz - cz) + py * py < 145;
 }

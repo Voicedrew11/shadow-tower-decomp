@@ -1,4 +1,4 @@
-"""kf layout trim-includes: Clang usage plus the token check decide a fragment's headers."""
+"""kf layout trim-includes: Clang usage plus the token check decide a file's headers."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from scripts.kf.fragments import write_joined
 from scripts.kf.manifest import Manifest, Profile, Unit
 from scripts.kf.trim_includes import remove_lines, run, spelled_identifiers
 
@@ -24,15 +25,17 @@ cc1_flags = []
 [[unit]]
 unit = "st.split"
 image = "ST.EXE"
-source = "src/units/st/split.c"
+sources = ["src/game/one.c", "src/game/two.c"]
 profile = "p"
 
 [[unit]]
 unit = "st.whole"
 image = "ST.EXE"
-source = "src/units/st/whole.c"
+source = "src/game/three.c"
 profile = "p"
 """
+
+JOINED = "build/gen/tu/st/split.c"
 
 FILES = {
     "config/units.toml": UNITS_TOML,
@@ -42,28 +45,26 @@ FILES = {
     "include/umbrella.h": "#ifndef UMBRELLA_H\n#define UMBRELLA_H\n#include <gamma.h>\n#endif\n",
     "include/call_local.h": "#ifndef CALL_LOCAL_H\n#define CALL_LOCAL_H\n"
                             "#define CALL() alpha()\n#endif\n",
-    # A split unit: the wrapper includes every header, then its fragments.
-    "src/units/st/split.c": "#include <alpha.h>\n#include <beta.h>\n#include <gamma.h>\n"
-                            "#include <call_local.h>\n\n"
-                            '#include "../../game/one.c"\n#include "../../game/two.c"\n',
-    # Uses alpha() only through CALL(); BETA appears in a comment and a string.
+    # The first source of a joined unit. Uses alpha() only through CALL();
+    # BETA appears in a comment and a string.
     "src/game/one.c": "#include <alpha.h>\n#include <beta.h>\n#include <gamma.h>\n"
                       "#include <call_local.h>\n\n"
                       "/* BETA */\nint one(void) { const char *s = \"BETA\"; return CALL(); }\n",
-    # gamma_t reaches it through the umbrella it lists.
+    # The second: gamma_t reaches it through the umbrella it lists, which
+    # one.c's gamma.h already brought, so every line is neutral here.
     "src/game/two.c": "#include <umbrella.h>\n#include <beta.h>\n\ngamma_t two;\n",
-    # A moved-whole unit: the fragment's own includes are the real ones.
-    "src/units/st/whole.c": '#include "../../game/three.c"\n',
+    # A unit of one file: its includes are the real ones.
     "src/game/three.c": "#include <alpha.h>\n#include <gamma.h>\n#include <beta.h>\n\n"
                         "gamma_t three;\n",
 }
 
 
-def manifest() -> Manifest:
+def manifest(root: Path) -> Manifest:
+    write_joined(root, JOINED, ["src/game/one.c", "src/game/two.c"])
     profile = Profile("p", "c", "gcc272cdk-native", "O2", 0, "2.79", ())
     return Manifest({"p": profile}, (
-        Unit("st.split", "ST.EXE", "src/units/st/split.c", "p", ()),
-        Unit("st.whole", "ST.EXE", "src/units/st/whole.c", "p", ()),
+        Unit("st.split", "ST.EXE", JOINED, "p", ()),
+        Unit("st.whole", "ST.EXE", "src/game/three.c", "p", ()),
     ))
 
 
@@ -89,28 +90,28 @@ class TrimIncludesTests(unittest.TestCase):
 
     def test_check_reports_and_writes_nothing(self) -> None:
         with mock.patch("builtins.print"):
-            self.assertEqual(run(repo=self.root, check=True, jobs=1, manifest=manifest()), 1)
+            self.assertEqual(run(repo=self.root, check=True, jobs=1, manifest=manifest(self.root)), 1)
         self.assertEqual(self.text("src/game/one.c"), FILES["src/game/one.c"])
 
     def test_neutral_unused_lines_go(self) -> None:
         with mock.patch("builtins.print"):
-            self.assertEqual(run(repo=self.root, jobs=1, manifest=manifest()), 0)
-        # alpha.h stays for the macro body's alpha(); beta.h and gamma.h go.
+            self.assertEqual(run(repo=self.root, jobs=1, manifest=manifest(self.root)), 0)
+        # alpha.h stays for the macro body's alpha(); the macro-only beta.h
+        # goes. gamma.h is unused in one.c but brings the typedef the unit
+        # reads first here, so dropping it would move tokens: it stays.
         self.assertEqual(self.text("src/game/one.c").split("\n\n")[0],
-                         "#include <alpha.h>\n#include <call_local.h>")
+                         "#include <alpha.h>\n#include <gamma.h>\n#include <call_local.h>")
         self.assertEqual(self.text("src/game/two.c").split("\n\n")[0], "#include <umbrella.h>")
-        # In the moved-whole unit alpha.h brings a declaration and stays; the
+        # In the one-file unit alpha.h brings a declaration and stays; the
         # macro-only beta.h adds no token and goes.
         self.assertEqual(self.text("src/game/three.c").split("\n\n")[0],
                          "#include <alpha.h>\n#include <gamma.h>")
-        # Wrappers are unit sources, never trimmed.
-        self.assertEqual(self.text("src/units/st/split.c"), FILES["src/units/st/split.c"])
         with mock.patch("builtins.print"):
-            self.assertEqual(run(repo=self.root, check=True, jobs=1, manifest=manifest()), 0)
+            self.assertEqual(run(repo=self.root, check=True, jobs=1, manifest=manifest(self.root)), 0)
 
     def test_effective_drops_lines_that_bring_tokens(self) -> None:
         with mock.patch("builtins.print"):
-            run(repo=self.root, jobs=1, effective=True, manifest=manifest(),
+            run(repo=self.root, jobs=1, effective=True, manifest=manifest(self.root),
                 fragments=["src/game/three.c"])
         self.assertEqual(self.text("src/game/three.c").split("\n\n")[0], "#include <gamma.h>")
         self.assertEqual(self.text("src/game/one.c"), FILES["src/game/one.c"])

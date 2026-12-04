@@ -12,10 +12,10 @@
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 
-/* The file's mesh model, part headers and part vertex arrays. */
+/* The file's mesh model and part vertex arrays. */
 #define ANIM_MODEL(file) ((u8 *)(file) + (file)->model)
-#define MODEL_PARTS(model) ((MeshHeader *)((model) + 12))
-#define PART_VERTICES(model, part) ((SVECTOR *)((model) + (MODEL_PARTS(model)[part].vertices + 12)))
+#define PART_VERTICES(model, part) \
+    ((SVECTOR *)((model) + (MODEL_PARTS(model)[part].vertices + MODEL_HEADER_SIZE)))
 
 /*
  * Vertex `index` of fighter `id`'s model: of part `part` & 0x7f when `part`
@@ -23,8 +23,7 @@
  * 1 (and a zero vector) when the model is missing.
  */
 ADDRESS(0x80028d94, 0x238)
-int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out)
-{
+int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out) {
     StAnimFile *file = (StAnimFile *)shared_buffer.fighter[id].file;
     u8 *model;
     SVECTOR *verts;
@@ -33,11 +32,13 @@ int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out)
         out->vz = 0;
         out->vy = 0;
         out->vx = 0;
+
         return 1;
     }
+
     model = ANIM_MODEL(file);
     if (part >= 128) {
-    part_vertex:
+part_vertex:
         verts = PART_VERTICES(model, part & 0x7f);
         *out = verts[index];
     } else if (file->animated == 0) {
@@ -68,5 +69,6 @@ int anim_get_vertex(int id, int part, int frame, int index, SVECTOR *out)
         out->vy = a.vy + ((d.vy * frac) >> 12);
         out->vz = a.vz + ((d.vz * frac) >> 12);
     }
+
     return 0;
 }

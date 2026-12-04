@@ -2,7 +2,7 @@
  * The memory card save/load screen, card_screen_run: port choice, probe,
  * format offer, directory, file choice and the transfer. Drawn by
  * card_screen_draw (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -10,7 +10,6 @@
 #include <game/core/memory.h>
 #include <game/core/data.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/sound/sound.h>
 #include <game/save/card.h>
 #include <game/input/pad.h>
@@ -27,8 +26,7 @@
  * 0 when the port choice is cancelled, else 1 after the result message.
  */
 ADDRESS(0x80062c28, 0x450)
-int card_screen_run(int arg)
-{
+int card_screen_run(int arg) {
     MenuScratch *sp = MENU_SCRATCH;
     int result;
     u8 *buf;
@@ -41,8 +39,10 @@ int card_screen_run(int arg)
     card_screen_draw();
     sp->mode <<= 1;
 select:
-    if (card_choose_port() == 0)
+    if (card_choose_port() == 0) {
         return 0;
+    }
+
     sp->mode <<= 1;
     card_screen_draw();
     card_screen_draw();
@@ -55,10 +55,12 @@ select:
             sp->mode >>= 2;
             goto select;
         }
+
         if (result == -1) {
             sp->mode <<= 4;
             goto done;
         }
+
         sp->state.half[1] = 1;
         card_screen_draw();
         card_screen_draw();
@@ -67,6 +69,7 @@ select:
             sp->mode <<= 4;
             goto done;
         }
+
         sp->mode <<= 1;
     } else {
         if (sp->card->status == 2) {
@@ -74,36 +77,45 @@ select:
             sp->mode <<= 5;
             goto done;
         }
+
         sp->mode <<= 2;
     }
+
     card_read_directory(sp->port);
     if (sp->card->status != 0) {
-        if (sp->card->status == 4)
+        if (sp->card->status == 4) {
             sp->state.half[0] = MSG_CARD_NO_DATA;
-        else if (sp->card->status == 5)
+        } else if (sp->card->status == 5) {
             sp->state.half[0] = MSG_CARD_NO_ROOM;
+        }
+
         sp->mode <<= 3;
         goto done;
     }
+
     result = card_read_file_headers();
     if (result == 0) {
         sp->state.half[0] = MSG_CARD_NO_DATA;
         sp->mode <<= 3;
         goto done;
     }
+
     if (result == -1) {
         sp->mode <<= 3;
         goto done;
     }
+
     result = card_choose_file();
     if (result == 0) {
         sp->mode >>= 3;
         goto select;
     }
+
     if (result == -1) {
         sp->mode <<= 3;
         goto done;
     }
+
     sp->state.half[0] = 0;
     sp->mode <<= 1;
     card_screen_draw();
@@ -114,34 +126,43 @@ select:
         sp->mode <<= 2;
         goto done;
     }
+
     if (sp->card->status == 2) {
         sp->state.half[0] = MSG_CARD_NOT_INSERTED;
         sp->mode <<= 2;
         goto done;
     }
+
     buf = (u8 *)mem_alloc(7686);
     if (buf == NULL) {
         sp->mode <<= 2;
         goto done;
     }
+
     if (sp->mode & 0xff00) {
         save_pack_data((StSaveData *)buf, sp->save_fresh);
         result = card_save_game(buf);
     } else {
         result = card_load_game(buf);
-        if (result)
+        if (result) {
             save_unpack_data((StSaveData *)buf);
+        }
     }
+
     mem_free(buf);
     if (result == 0) {
-        if (sp->state.half[0] == 0)
-            if (sp->mode & 0xff00)
+        if (sp->state.half[0] == 0) {
+            if (sp->mode & 0xff00) {
                 sp->state.half[0] = MSG_CARD_SAVE_FAILED;
-            else
+            } else {
                 sp->state.half[0] = MSG_CARD_LOAD_FAILED;
+            }
+        }
+
         sp->mode <<= 2;
         goto done;
     }
+
     sp->mode <<= 1;
 done:
     card_screen_draw();
@@ -149,26 +170,33 @@ done:
     if (sp->mode & 0x80) {
         while (PRESSED_NOW == 0)
             ;
+
         play_cancel_sound();
         pad_state.pressed = 0;
         sp->mode = 2;
         goto select;
     }
+
     if (sp->mode & 0x8000) {
         while (PRESSED_NOW == 0)
             ;
+
         play_cancel_sound();
         pad_state.pressed = 0;
         sp->mode = 0x200;
         goto select;
     }
+
     if (sp->mode & 0xff00) {
         while (PRESSED_NOW == 0)
             ;
+
         play_cancel_sound();
         pad_state.pressed = 0;
     }
+
     viewer.card_screen_done = 1;
     pad_clear_input();
+
     return 1;
 }

@@ -6,8 +6,6 @@
 #define ST_XA_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <game/world/vis.h>
 
 /*
  * The XA stream lengths in units of two sectors (xa_stream_finished
@@ -21,10 +19,4 @@ extern u32 xa_stream_lengths[48][6];
 void xa_ready_callback(u8 intr, u8 *result);
 /* The channel travels as a word; playback uses its low byte. */
 void xa_start_stream(u8 file, int channel);
-int xa_stream_finished(void);
-void xa_stop_stream(void);
-void talk_load_image(int id, int full);
-void creature_talk(Creature *e, int fixed, int arg2);
-void talk_show_message(int id);
-
 #endif

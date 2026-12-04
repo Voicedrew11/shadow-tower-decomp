@@ -9,9 +9,10 @@
 #define VS_MESH_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
+#include <game/model/mesh.h>
 
 typedef struct {
     CVECTOR rgb;
@@ -46,20 +47,40 @@ typedef struct {
  * parts and its record count. */
 typedef struct {
     u8 unk0[0x10];
-    u_long faces;        /* 0x10 */
-    u_long n_faces;      /* 0x14 */
+    u32 faces; /* 0x10 */
+    u32 n_faces; /* 0x14 */
     u8 unk18[0x10];
 } VsModelPart;
 
-typedef char VsModelPartSize[sizeof(VsModelPart) == 0x28 ? 1 : -1];
+KF_LAYOUT(VsModelPartSize, sizeof(VsModelPart) == 0x28);
 
 /* The tag word before each face record: the record's length in words
  * and its GPU code. */
 typedef struct {
     u_long unk0 : 8;
     u_long len : 8;
-    u_long unk2 : 8;     /* byte 2 */
+    u_long unk2 : 8; /* byte 2 */
     u_long code : 8;
 } VsFaceTag;
 
+/* src/versus/model/mesh.c */
+void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot);
+void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot);
+void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot);
+void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot);
+void mesh_draw_f3(int count, VsFaceF3 *face, u_long *ot);
+void mesh_draw_f4(int count, VsFaceF4 *face, u_long *ot);
+void mesh_draw_g3(int count, VsFaceG3 *face, u_long *ot);
+void mesh_draw_g4(int count, VsFaceG4 *face, u_long *ot);
+void mesh_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot);
+void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot);
+void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot);
+void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot);
+void mesh_draw_f3_nccs(int count, VsFaceF3 *face, u_long *ot);
+void mesh_draw_f4_nccs(int count, VsFaceF4 *face, u_long *ot);
+void mesh_draw_g3_nccs(int count, VsFaceG3 *face, u_long *ot);
+void mesh_draw_g4_nccs(int count, VsFaceG4 *face, u_long *ot);
+void mesh_draw_part_nccs(int part_arg);
+/* src/versus/model/model_mirror.c */
+void model_draw_mirrored(void);
 #endif

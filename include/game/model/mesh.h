@@ -12,7 +12,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/gfx/gfx.h>
 #include <game/anim/anim.h>
 
@@ -26,8 +25,8 @@
  * word-aligned members.
  */
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -36,8 +35,8 @@ typedef struct {
 } MeshFaceFT3;
 
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -48,8 +47,8 @@ typedef struct {
 } MeshFaceFT4;
 
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -59,8 +58,8 @@ typedef struct {
 } MeshFaceGT3;
 
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -80,18 +79,23 @@ typedef struct {
  * ModelPart views the same 40-byte records from 12 bytes later (its
  * retail code addresses them that way). */
 typedef struct {
-    u_long vertices;     /* 0x00: model-space vertex array offset */
-    u_long n_vertices;   /* 0x04: its vertex count (8 bytes each once transformed) */
-    u_long normals;      /* 0x08 */
+    u32 vertices; /* 0x00: model-space vertex array offset */
+    u32 n_vertices; /* 0x04: its vertex count (8 bytes each once transformed) */
+    u32 normals; /* 0x08 */
     u8 unk0c[4];
-    u_long faces;        /* 0x10 */
+    u32 faces; /* 0x10 */
     u8 unk14[4];
-    u_short n_ft3;       /* 0x18 */
-    u_short n_gt3;       /* 0x1a */
-    u_short n_ft4;       /* 0x1c */
-    u_short n_gt4;       /* 0x1e */
+    u_short n_ft3; /* 0x18 */
+    u_short n_gt3; /* 0x1a */
+    u_short n_ft4; /* 0x1c */
+    u_short n_gt4; /* 0x1e */
     u8 unk20[8];
 } MeshHeader;
+
+/* A model file: a 12-byte header, then its MeshHeader array; part offsets
+ * (vertices, normals, faces) count from the end of that header. */
+#define MODEL_HEADER_SIZE 12
+#define MODEL_PARTS(model) ((MeshHeader *)((u8 *)(model) + MODEL_HEADER_SIZE))
 
 /* Links a primitive of `len` words into an OT entry, writing both words
  * whole. The halves are also used apart, with a GTE command between them to
@@ -127,7 +131,9 @@ void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags);
 void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 #endif
+
 void mesh_draw_part(u_short part, u_int flags);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags);
@@ -136,17 +142,12 @@ void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 void mesh_draw_part_nccs(u_short part, u_int flags);
 #endif
+
 void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags);
 void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags);
 void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 void mesh_div_draw_part(u_short part, u_int flags);
-
-/* The world renderers (src/game/world/world_draw_near.c, src/game/world/world_draw_far.c). */
-void world_transform_parts(VECTOR *trans);
-void world_project_parts(VECTOR *trans);
-void world_draw(void);
-
 /*
  * The model renderers (src/game/model/model_draw.c). A model block (a
  * world_state.model_files slot) is a StAnimFile (game/anim/anim.h): its part data is
@@ -155,12 +156,35 @@ void world_draw(void);
  */
 
 void player_draw_equipment_model(u8 slot);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void model_draw_list(u8 flags, SVECTOR *rot);
 #endif
-void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale, StAnimState *anim,
-                MATRIX *view, u16 part, u16 arg8, short light, short unused10, u8 flags,
-                int z);
 
+void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale,
+        StAnimState *anim, MATRIX *view, u16 part, u16 arg8, short light, short unused10, u8 flags,
+        int z);
+/* src/game/model/mesh.c */
+void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
+void func_80017c5c(u16 index, void *p);
+void world_set_area_geometry(u16 index, void *p);
+u_char *mesh_vertex_at(u16 offset);
+void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2);
+void lighting_load_gte(u32 t, int flags);
+void mesh_ft4_tint_a(CVECTOR *rgb);
+void mesh_ft4_tint_b(CVECTOR *rgb);
+void mesh_gt3_tint_a(CVECTOR *rgb);
+void mesh_gt3_tint_b(CVECTOR *rgb);
+void mesh_gt4_tint_a(CVECTOR *rgb);
+void mesh_gt4_tint_b(CVECTOR *rgb);
+/* src/game/model/mesh_div.c */
+void mesh_div_ft3_tint_a(CVECTOR *rgb);
+void mesh_div_ft3_tint_b(CVECTOR *rgb);
+void mesh_div_ft4_tint_a(CVECTOR *rgb);
+void mesh_div_ft4_tint_b(CVECTOR *rgb);
+void mesh_div_gt3_tint_a(CVECTOR *rgb);
+void mesh_div_gt3_tint_b(CVECTOR *rgb);
+void mesh_div_gt4_tint_a(CVECTOR *rgb, int depth);
+void mesh_div_gt4_tint_b(CVECTOR *rgb, int depth);
 #endif

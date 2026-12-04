@@ -3,40 +3,42 @@
  * the load callbacks (texture offsets, heap block states), the archive
  * loaders (a creature's models with its sound bank), and the per-frame syncs
  * that load the models the world passes need and release the rest.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
 #include <game/core/scratch.h>
-#include <game/core/funcs.h>
 #include <game/anim/anim.h>
 #include <game/world/vis.h>
 #include <LIBSND.H>
 #include <game/model/model_load.h>
-#include <game/world/world_objects.h>
+#include <game/sound/sound.h>
+#include <game/area/area_ids.h>
 
 ADDRESS(0x80023208, 0x80)
-u16 object_model_slot(u16 id)
-{
-    if (id < 300)
+u16 object_model_slot(u16 id) {
+    if (id < 300) {
         return id + 256;
-    if (area_state.loading == 1 && area_state.tables_loaded == 1 && area_state.request_area != 0xff)
+    }
+
+    if (area_state.loading == 1 && area_state.tables_loaded == 1 &&
+            area_state.request_area != AREA_KEEP) {
         return area_state.request_area * 32 + 256 + id;
+    }
+
     return area_state.loaded_area * 32 + 256 + id;
 }
 
 ADDRESS(0x80023288, 0x100)
-void creature_model_loaded(StAnimFile *file)
-{
-    DVECTOR a[4] = {{0, 0}, {64, 0}, {128, 0}, {192, 0}};
-    DVECTOR b[4] = {{0, 0}, {0, 3}, {0, 6}, {0, 9}};
+void creature_model_loaded(StAnimFile *file) {
+    DVECTOR a[4] = { { 0, 0 }, { 64, 0 }, { 128, 0 }, { 192, 0 } };
+    DVECTOR b[4] = { { 0, 0 }, { 0, 3 }, { 0, 6 }, { 0, 9 } };
     u8 n = heap_get_tag(file);
 
     model_offset_textures((Model *)((u8 *)file + file->model), &a[n], &b[n], 0);
@@ -44,25 +46,51 @@ void creature_model_loaded(StAnimFile *file)
 }
 
 ADDRESS(0x80023388, 0xe8)
-void creature_tim_loaded(u_long *tim)
-{
-    DVECTOR a[4] = {{0, 0}, {64, 0}, {128, 0}, {192, 0}};
-    DVECTOR b[4] = {{0, 0}, {0, 3}, {0, 6}, {0, 9}};
+void creature_tim_loaded(u_long *tim) {
+    DVECTOR a[4] = { { 0, 0 }, { 64, 0 }, { 128, 0 }, { 192, 0 } };
+    DVECTOR b[4] = { { 0, 0 }, { 0, 3 }, { 0, 6 }, { 0, 9 } };
     u8 n = heap_get_tag(tim);
 
     tim_load_images_at(tim, &a[n], &b[n], 0);
 }
 
 ADDRESS(0x80023470, 0x194)
-void item_model_loaded(StAnimFile *file)
-{
+void item_model_loaded(StAnimFile *file) {
     DVECTOR a[16] = {
-        {0, 0},   {0, 32},   {0, 64},   {0, 96},   {0, 128},  {0, 160},  {0, 192},  {0, 224},
-        {64, 0},  {64, 32},  {64, 64},  {64, 96},  {64, 128}, {64, 160}, {64, 192}, {64, 224},
+        { 0, 0 },
+        { 0, 32 },
+        { 0, 64 },
+        { 0, 96 },
+        { 0, 128 },
+        { 0, 160 },
+        { 0, 192 },
+        { 0, 224 },
+        { 64, 0 },
+        { 64, 32 },
+        { 64, 64 },
+        { 64, 96 },
+        { 64, 128 },
+        { 64, 160 },
+        { 64, 192 },
+        { 64, 224 },
     };
     DVECTOR b[16] = {
-        {0, 0}, {0, 1}, {0, 2},  {0, 3},  {0, 4},  {0, 5},  {0, 6},  {0, 7},
-        {0, 8}, {0, 9}, {0, 10}, {0, 11}, {0, 12}, {0, 13}, {0, 14}, {0, 15},
+        { 0, 0 },
+        { 0, 1 },
+        { 0, 2 },
+        { 0, 3 },
+        { 0, 4 },
+        { 0, 5 },
+        { 0, 6 },
+        { 0, 7 },
+        { 0, 8 },
+        { 0, 9 },
+        { 0, 10 },
+        { 0, 11 },
+        { 0, 12 },
+        { 0, 13 },
+        { 0, 14 },
+        { 0, 15 },
     };
     u8 n = heap_get_tag(file);
 
@@ -71,15 +99,42 @@ void item_model_loaded(StAnimFile *file)
 }
 
 ADDRESS(0x80023604, 0x184)
-void item_tim_loaded(u_long *tim)
-{
+void item_tim_loaded(u_long *tim) {
     DVECTOR a[16] = {
-        {0, 0},   {0, 32},   {0, 64},   {0, 96},   {0, 128},  {0, 160},  {0, 192},  {0, 224},
-        {64, 0},  {64, 32},  {64, 64},  {64, 96},  {64, 128}, {64, 160}, {64, 192}, {64, 224},
+        { 0, 0 },
+        { 0, 32 },
+        { 0, 64 },
+        { 0, 96 },
+        { 0, 128 },
+        { 0, 160 },
+        { 0, 192 },
+        { 0, 224 },
+        { 64, 0 },
+        { 64, 32 },
+        { 64, 64 },
+        { 64, 96 },
+        { 64, 128 },
+        { 64, 160 },
+        { 64, 192 },
+        { 64, 224 },
     };
     DVECTOR b[16] = {
-        {0, 0}, {0, 1}, {0, 2},  {0, 3},  {0, 4},  {0, 5},  {0, 6},  {0, 7},
-        {0, 8}, {0, 9}, {0, 10}, {0, 11}, {0, 12}, {0, 13}, {0, 14}, {0, 15},
+        { 0, 0 },
+        { 0, 1 },
+        { 0, 2 },
+        { 0, 3 },
+        { 0, 4 },
+        { 0, 5 },
+        { 0, 6 },
+        { 0, 7 },
+        { 0, 8 },
+        { 0, 9 },
+        { 0, 10 },
+        { 0, 11 },
+        { 0, 12 },
+        { 0, 13 },
+        { 0, 14 },
+        { 0, 15 },
     };
     u8 n = heap_get_tag(tim);
 
@@ -87,8 +142,7 @@ void item_tim_loaded(u_long *tim)
 }
 
 ADDRESS(0x80023788, 0x20)
-void object_model_loaded(StAnimFile *file)
-{
+void object_model_loaded(StAnimFile *file) {
     heap_set_state(file, ST_BLOCK_USED);
 }
 
@@ -101,9 +155,9 @@ void object_model_loaded(StAnimFile *file)
  * Keep these as distinct paths so no second VAB-field cursor spans the loop.
  */
 ADDRESS(0x800237a8, 0x244)
+
 #ifndef __cplusplus
-void creature_model_load(archive, index, slot, tag)
-int archive;
+void creature_model_load(archive, index, slot, tag) int archive;
 int index;
 u16 slot;
 u8 tag;
@@ -112,6 +166,7 @@ u8 tag;
  * (C keeps the old-style form, which retail's register allocation needs). */
 void creature_model_load(int archive, int index, int slot, int tag)
 #endif
+
 {
     StVabSlot *self;
     StVabSlot *p;
@@ -123,19 +178,27 @@ void creature_model_load(int archive, int index, int slot, int tag)
 
     second = cd_archive_member_size(archive, index + 1);
     size = cd_archive_member_size(archive, index);
-    if (size < second)
+    if (size < second) {
         size = second;
+    }
+
     data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot]);
-    if (data == NULL)
+    if (data == NULL) {
         return;
+    }
+
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot);
     heap_set_tag(data, tag);
-    if (second != 0)
+    if (second != 0) {
         cd_queue_read_member(archive, index + 1, data, (StCdDone)creature_tim_loaded);
+    }
+
     cd_queue_read_member(archive, index, data, (StCdDone)creature_model_loaded);
-    if (cd_archive_member_size(archive, index + 2) == 0)
+    if (cd_archive_member_size(archive, index + 2) == 0) {
         return;
+    }
+
     bank = index / 5;
     self = &sound_state.slots[8 + bank];
     p = &sound_state.slots[8 + bank % 4];
@@ -144,19 +207,25 @@ void creature_model_load(int archive, int index, int slot, int tag)
             p = self + 4;
             continue;
         }
+
         if (p->block != NULL) {
-            while (p->block[2] == ST_BLOCK_LOADING)
+            while (p->block[2] == ST_BLOCK_LOADING) {
                 cd_wait_frame();
+            }
+
             SsVabClose(p->vab);
             p->vab = -1;
             p->block = NULL;
         }
+
         p += 4;
     }
-    if (self->block == NULL)
+
+    if (self->block == NULL) {
         sound_bank_load(archive, index + 2, bank + 8);
-    else if (self->block[2] == 1)
+    } else if (self->block[2] == 1) {
         self->block[2] = 2;
+    }
 }
 
 /*
@@ -164,9 +233,9 @@ void creature_model_load(int archive, int index, int slot, int tag)
  * world_state.model_files[slot - 16].
  */
 ADDRESS(0x800239ec, 0xd0)
+
 #ifndef __cplusplus
-void creature_second_model_load(archive, index, slot, tag)
-int archive;
+void creature_second_model_load(archive, index, slot, tag) int archive;
 int index;
 u16 slot;
 u8 tag;
@@ -175,6 +244,7 @@ u8 tag;
  * (C keeps the old-style form, which retail's register allocation needs). */
 void creature_second_model_load(int archive, int index, int slot, int tag)
 #endif
+
 {
     int member;
     u32 size;
@@ -182,11 +252,15 @@ void creature_second_model_load(int archive, int index, int slot, int tag)
 
     member = index + 4;
     size = cd_archive_member_size(archive, member);
-    if (size == 0)
+    if (size == 0) {
         return;
+    }
+
     data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot - 16]);
-    if (data == NULL)
+    if (data == NULL) {
         return;
+    }
+
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot - 16);
     heap_set_tag(data, tag);
@@ -195,9 +269,9 @@ void creature_second_model_load(int archive, int index, int slot, int tag)
 
 /* Loads members `index` and `index + 1` of `archive` into one heap block (the larger size). */
 ADDRESS(0x80023abc, 0x108)
+
 #ifndef __cplusplus
-void item_model_load(archive, index, slot, tag)
-int archive;
+void item_model_load(archive, index, slot, tag) int archive;
 int index;
 u16 slot;
 u8 tag;
@@ -206,6 +280,7 @@ u8 tag;
  * (C keeps the old-style form, which retail's register allocation needs). */
 void item_model_load(int archive, int index, int slot, int tag)
 #endif
+
 {
     u32 second;
     u32 size;
@@ -213,11 +288,15 @@ void item_model_load(int archive, int index, int slot, int tag)
 
     second = cd_archive_member_size(archive, index + 1);
     size = cd_archive_member_size(archive, index);
-    if (size < second)
+    if (size < second) {
         size = second;
+    }
+
     data = (u8 *)heap_alloc(model_heap, size, &world_state.model_files[slot]);
-    if (data == NULL)
+    if (data == NULL) {
         return;
+    }
+
     heap_set_state(data, ST_BLOCK_LOADING);
     heap_set_slot(data, slot);
     heap_set_tag(data, tag);
@@ -226,11 +305,11 @@ void item_model_load(int archive, int index, int slot, int tag)
 }
 
 ADDRESS(0x80023bc4, 0xa8)
-void object_model_load(int archive, int index, int slot)
-{
+void object_model_load(int archive, int index, int slot) {
     u8 *data;
 
-    data = (u8 *)heap_alloc(model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
+    data = (u8 *)heap_alloc(
+            model_heap, cd_archive_member_size(archive, index), &world_state.model_files[slot]);
     if (data != NULL) {
         heap_set_state(data, ST_BLOCK_LOADING);
         heap_set_slot(data, slot);
@@ -239,8 +318,7 @@ void object_model_load(int archive, int index, int slot)
 }
 
 ADDRESS(0x80023c6c, 0x26c)
-void creature_models_sync(int archive, int first, int slot, int count)
-{
+void creature_models_sync(int archive, int first, int slot, int count) {
     ScratchPad *sp = SCRATCHPAD;
     u8 *flags = sp->model_needed_cur;
     int end = count + first;
@@ -266,32 +344,38 @@ void creature_models_sync(int archive, int first, int slot, int count)
                     heap_set_state(a, ST_BLOCK_USED);
                 }
             }
+
             if (b == NULL) {
                 creature_second_model_load(archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
             } else if (heap_get_state(b) == ST_BLOCK_RELEASABLE) {
                 if (heap_get_tag(b) != sp->vram_tags[slot & 0xf]) {
                     heap_free(b);
-                    creature_second_model_load(archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
+                    creature_second_model_load(
+                            archive, i * 5, (u16)slot, sp->vram_tags[slot & 0xf]);
                 } else {
                     heap_set_state(b, ST_BLOCK_USED);
                 }
             }
         } else {
-            if (a != NULL && heap_get_state(a) != ST_BLOCK_LOADING)
+            if (a != NULL && heap_get_state(a) != ST_BLOCK_LOADING) {
                 heap_set_state(a, ST_BLOCK_RELEASABLE);
-            if (b != NULL && heap_get_state(b) != ST_BLOCK_LOADING)
+            }
+
+            if (b != NULL && heap_get_state(b) != ST_BLOCK_LOADING) {
                 heap_set_state(b, ST_BLOCK_RELEASABLE);
+            }
+
             vslot = &sound_state.slots[i + 8];
             vab = vslot->block;
-            if (vab != NULL && vab[2] == 1)
+            if (vab != NULL && vab[2] == 1) {
                 vab[2] = 2;
+            }
         }
     }
 }
 
 ADDRESS(0x80023ed8, 0x12c)
-void item_models_sync(int archive, int first, int slot, int count)
-{
+void item_models_sync(int archive, int first, int slot, int count) {
     u8 *flags = SCRATCHPAD->model_needed_cur;
     int end = count + first;
     int i;
@@ -300,10 +384,11 @@ void item_models_sync(int archive, int first, int slot, int count)
     for (i = first; i < end; i++, slot++) {
         p = world_state.model_files[slot];
         if (*flags++) {
-            if (p == NULL)
+            if (p == NULL) {
                 item_model_load(archive, i * 2, (u16)slot, vis_table_c.model_slots[slot - 588]);
-            else if (heap_get_state(p) == ST_BLOCK_RELEASABLE)
+            } else if (heap_get_state(p) == ST_BLOCK_RELEASABLE) {
                 heap_set_state(p, ST_BLOCK_USED);
+            }
         } else if (p != NULL && heap_get_state(p) != ST_BLOCK_LOADING) {
             heap_set_state(p, ST_BLOCK_RELEASABLE);
         }
@@ -311,8 +396,7 @@ void item_models_sync(int archive, int first, int slot, int count)
 }
 
 ADDRESS(0x80024004, 0x1cc)
-void object_models_sync(int archive, int first, int slot, int count)
-{
+void object_models_sync(int archive, int first, int slot, int count) {
     u8 *flags = SCRATCHPAD->model_needed_cur;
     int end = count + first;
     int i;
@@ -323,28 +407,34 @@ void object_models_sync(int archive, int first, int slot, int count)
     for (i = first; i < end; i++, slot++) {
         p = world_state.model_files[slot];
         if (*flags++) {
-            if (p == NULL)
+            if (p == NULL) {
                 object_model_load(archive, i * 3, slot);
-            else if (heap_get_state(p) == ST_BLOCK_RELEASABLE)
+            } else if (heap_get_state(p) == ST_BLOCK_RELEASABLE) {
                 heap_set_state(p, ST_BLOCK_USED);
+            }
+
             if (cd_archive_member_size(archive, i * 3 + 1)) {
                 vslot = &sound_state.slots[i + 24];
                 if (vslot->block == NULL) {
                     sound_bank_load(archive, i * 3 + 1, i + 24);
                 } else {
                     vab = vslot->block;
-                    if (vab[2] == 2)
+                    if (vab[2] == 2) {
                         vab[2] = 1;
+                    }
                 }
             }
         } else {
-            if (p != NULL && heap_get_state(p) != ST_BLOCK_LOADING)
+            if (p != NULL && heap_get_state(p) != ST_BLOCK_LOADING) {
                 heap_set_state(p, ST_BLOCK_RELEASABLE);
+            }
+
             vslot = &sound_state.slots[i + 24];
             if (vslot->block != NULL) {
                 vab = vslot->block;
-                if (vab[2] == 1)
+                if (vab[2] == 1) {
                     vab[2] = 2;
+                }
             }
         }
     }

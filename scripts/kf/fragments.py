@@ -1,18 +1,26 @@
-"""Implementation fragments: repository C text a unit source includes in place.
+"""Unit sources: the C files one retail object compiles from.
 
-A unit source (``config/units.toml``) may include other repository files with
-quoted ``#include`` lines. A ``.c`` or ``.inc`` target is an implementation
-fragment: it is compiled only as part of its includer, at the include's
-position, and may itself include further fragments. Paths here are
-repository-relative POSIX strings; preprocessor conditions are not
-interpreted (no fragment include sits inside one).
+A ``config/units.toml`` unit names one source file (``source``), or an
+ordered list of them (``sources``) when the retail object cannot be cut into
+separate objects. The build compiles such a list as one translation unit: kf
+writes a generated unity file, ``build/gen/tu/<image key>/<unit suffix>.c``,
+whose only lines are quoted ``#include``s of the listed sources in order, and
+that file is the unit's compiled source for every tool (``Unit.source``).
+The listed files are the unit's parts; tools that follow the generated
+file's includes (claims, editor prefixes, the audits) reach them as cpp does.
+
+No file under ``src/`` includes C text: the manifest refuses a quoted
+``#include`` of a ``.c`` or ``.inc`` file there (``fragment_includes``).
+Paths here are repository-relative POSIX strings; preprocessor conditions
+are not interpreted.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+import os
 import posixpath
 import re
 
@@ -26,15 +34,18 @@ QUOTED_INCLUDE_RE = re.compile(
     r'^\s*#\s*include\s+"([^"\n]+)"\s*(?:/\*.*?\*/\s*)*(?:(?://|/\*).*)?$')
 FRAGMENT_SUFFIXES = (".c", ".inc")
 HEADER_ROOTS = ("include/", "vendor/include/")
+# Where the build writes the unity file of a unit with several sources.
+JOINED_ROOT = "build/gen/tu"
 
 
 @dataclass(frozen=True)
 class Inclusion:
-    """One fragment and the include chain that reaches it.
+    """One part of a translation unit and the include chain that reaches it.
 
-    ``chain`` runs from the unit source down: each entry is an includer and
-    the 1-based line of its ``#include`` of the next file (the last entry's
-    include names ``fragment``).
+    ``chain`` runs from the compiled source down: each entry is an includer
+    and the 1-based line of its ``#include`` of the next file (the last
+    entry's include names ``fragment``). For a joined unit the chain is the
+    generated unity file and the line that includes the part.
     """
 
     fragment: str
@@ -48,15 +59,20 @@ def resolve(includer: str, target: str) -> str:
 
 def is_header(path: str) -> bool:
     """A project header lives under include/ or vendor/include/; any other
-    included repository file is implementation text (a fragment)."""
+    included repository file is C text (a joined unit's part)."""
     return path.startswith(HEADER_ROOTS)
 
 
 def is_transient(path: str) -> bool:
     """A dot-file (or dot-directory) path is a tool's transient copy, such as
-    the `.kf-hyp-*` fragment copies kf hypotheses writes beside the originals;
+    the `.kf-hyp-*` source copies kf hypotheses writes beside the originals;
     it is never project source."""
     return any(part.startswith(".") for part in path.split("/"))
+
+
+def is_joined(path: str) -> bool:
+    """Whether PATH is a generated unity file (a joined unit's compiled source)."""
+    return path.startswith(JOINED_ROOT + "/")
 
 
 def quoted_include(line: str) -> str | None:
@@ -66,7 +82,7 @@ def quoted_include(line: str) -> str | None:
 
 
 def fragment_include(line: str) -> str | None:
-    """The name a quoted ``#include`` of a fragment (``.c``/``.inc``) includes,
+    """The name a quoted ``#include`` of C text (``.c``/``.inc``) includes,
     or None for any other line (headers included)."""
     name = quoted_include(line)
     return name if name is not None and name.endswith(FRAGMENT_SUFFIXES) else None
@@ -80,18 +96,62 @@ def quoted_includes(text: str) -> list[tuple[int, str]]:
 
 
 def fragment_includes(text: str) -> list[tuple[int, str]]:
-    """``(line, target)`` for every quoted ``#include`` of a fragment, in text order."""
+    """``(line, target)`` for every quoted ``#include`` of C text, in text order."""
     return [(number, name)
             for number, line in enumerate(text.splitlines(), 1)
             if (name := fragment_include(line)) is not None]
 
 
-def inclusions(source: str, read: Callable[[str], str | None]) -> tuple[Inclusion, ...]:
-    """Every fragment ``source`` reaches, depth first in text order.
+def joined_path(image_key: str, unit: str) -> str:
+    """The generated unity file of unit UNIT (``<key>.<suffix>``) of image IMAGE_KEY."""
+    suffix = unit[len(image_key) + 1:] if unit.startswith(f"{image_key}.") else unit
+    return f"{JOINED_ROOT}/{image_key}/{suffix}.c"
 
-    ``read`` returns a repository file's text, or None when it does not
-    exist. Targets outside the repository, headers and missing files are not
-    fragments; a cyclic include is skipped (the manifest reports it).
+
+def joined_text(path: str, sources: Sequence[str]) -> str:
+    """The unity file PATH that compiles SOURCES, in order, as one unit.
+
+    Each source is included relative to the generated file, so cpp's line
+    markers name it (after `normalize_line_markers`) by its repository path.
+    """
+    directory = posixpath.dirname(path)
+    lines = ["/* Generated by kf from config/units.toml: the sources of one",
+             " * translation unit, in link order. Do not edit. */"]
+    lines += [f'#include "{posixpath.relpath(source, directory)}"' for source in sources]
+    return "\n".join(lines) + "\n"
+
+
+def joined_first(path: Path) -> Path | None:
+    """The first listed source of the unity file PATH, or None when PATH is
+    not a generated unity file (or names none)."""
+    if path.parent.parent.name != "tu" or path.parent.parent.parent.name != "gen" or not path.is_file():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        name = quoted_include(line)
+        if name is not None:
+            return (path.parent / name).resolve()
+    return None
+
+
+def write_joined(root: Path, path: str, sources: Sequence[str]) -> Path:
+    """Write the unity file PATH under ROOT (only when its text changes)."""
+    target = root / path
+    text = joined_text(path, sources)
+    if not target.is_file() or target.read_text(encoding="utf-8") != text:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary = target.with_name(f".{target.name}.{os.getpid()}.tmp")
+        temporary.write_text(text, encoding="utf-8")
+        temporary.replace(target)
+    return target
+
+
+def inclusions(source: str, read: Callable[[str], str | None]) -> tuple[Inclusion, ...]:
+    """Every C file ``source`` includes, depth first in text order.
+
+    For a joined unit's unity file these are its listed sources; a project
+    source includes none. ``read`` returns a repository file's text, or None
+    when it does not exist. Targets outside the repository, headers and
+    missing files are skipped, as is a cyclic include.
     """
     found: list[Inclusion] = []
     texts: dict[str, str | None] = {}
@@ -130,14 +190,13 @@ def tree_files(root: Path) -> list[str]:
                   and not is_transient(relative := file.relative_to(root).as_posix()))
 
 
-def orphans(root: Path, unit_sources, fragments) -> list[str]:
-    """The src/ C files (``tree_files``) that are neither a unit source nor a
-    fragment some unit reaches."""
-    known = {*unit_sources, *fragments}
+def orphans(root: Path, listed) -> list[str]:
+    """The src/ C files (``tree_files``) that no unit lists."""
+    known = set(listed)
     return [path for path in tree_files(root) if path not in known]
 
 
 def reachable(sources, read: Callable[[str], str | None]) -> set[str]:
-    """The fragments any of ``sources`` reaches."""
+    """The parts any of ``sources`` reaches (the listed files of joined units)."""
     return {inclusion.fragment for source in sources
             for inclusion in inclusions(source, read)}

@@ -161,14 +161,14 @@ class FragmentDiscoveryTests(unittest.TestCase):
         self.assertEqual([item.fragment for item in inclusions("src/a.c", reader(files))],
                          ["src/b.c"])
 
-    def test_orphans_are_src_c_files_nobody_reaches(self) -> None:
+    def test_orphans_are_src_files_no_unit_lists(self) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)
             for name in ("src/units/st/a.c", "src/game/b.c", "src/game/.kf-hyp-1-b.c",
                          "src/lib/old.inc", "src/game/notes.h"):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 (root / name).write_text("")
-            self.assertEqual(orphans(root, {"src/units/st/a.c"}, {"src/game/b.c"}),
+            self.assertEqual(orphans(root, {"src/units/st/a.c", "src/game/b.c"}),
                              ["src/lib/old.inc"])
 
 

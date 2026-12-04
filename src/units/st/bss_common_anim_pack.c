@@ -7,12 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/data.h>
 #include <game/area/area.h>
-#include <game/core/memory.h>
 
 DATA(0x8009b088, 0x1800, ".bss")
 u8 common_anim_pack[0x1800];

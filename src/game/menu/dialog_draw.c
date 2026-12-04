@@ -1,6 +1,6 @@
 /*
  * The yes/no dialogs: end game, game over and the save prompt.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -10,8 +10,7 @@
 #include <game/ui/text.h>
 
 ADDRESS(0x8002cd98, 0xec)
-void menu_end_game_draw_dialog(void)
-{
+void menu_end_game_draw_dialog(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
     ui_draw_text(MESSAGE(MSG_END_GAME_PROMPT), 76, 92, &sp->style[0]);
@@ -23,12 +22,12 @@ void menu_end_game_draw_dialog(void)
         ui_draw_text(MESSAGE(MSG_END_GAME_YES), 121, 136, &sp->style[0]);
         ui_draw_text(MESSAGE(MSG_END_GAME_NO), 189, 136, &sp->style[2]);
     }
+
     ui_draw_window(40, 80, 240, 80);
 }
 
 ADDRESS(0x8002ce84, 0x74)
-void menu_end_game_draw(void)
-{
+void menu_end_game_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
     gfx_begin_frame();
@@ -44,18 +43,19 @@ void menu_end_game_draw(void)
 }
 
 ADDRESS(0x8002cef8, 0x1b8)
-void menu_game_over_draw(void)
-{
+void menu_game_over_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
-    short x[2] = {16, 10};
+    short x[2] = { 16, 10 };
 
     gfx_begin_frame();
     sp->style[0].b = sp->style[0].g = sp->style[0].r = 96;
     sp->style[0].cd = 49;
-    if (sp->blink_phase < 16)
+    if (sp->blink_phase < 16) {
         sp->blink_level = 8 - sp->blink_phase;
-    else
+    } else {
         sp->blink_level = sp->blink_phase - 24;
+    }
+
     sp->cursor_color.r = (u8)sp->blink_level * 4 + 96;
     sp->cursor_color.g = (u8)sp->blink_level * 2 + 48;
     sp->cursor_color.b = 0;
@@ -74,8 +74,7 @@ void menu_game_over_draw(void)
 }
 
 ADDRESS(0x8002d0b0, 0x12c)
-void menu_save_prompt_draw(void)
-{
+void menu_save_prompt_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
     gfx_begin_frame();
@@ -92,6 +91,7 @@ void menu_save_prompt_draw(void)
         ui_draw_text(MESSAGE(MSG_SAVE_YES), 127, 152, &sp->style[0]);
         ui_draw_text(MESSAGE(MSG_SAVE_NO), 183, 152, &sp->style[2]);
     }
+
     ui_draw_window(72, 100, 176, 80);
     gfx_flip();
     gfx_draw_ot();

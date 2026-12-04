@@ -3,18 +3,20 @@
  * matrices, colours, back colour and depth-cue ranges, the environment grid
  * and selection, and lighting_update, which picks and blends the current
  * environment each frame.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * ST.EXE object st.lighting.
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
+#include <game/model/mesh.h>
 #include <game/world/lighting.h>
+#include <game/math/math.h>
+#include <game/area/area_ids.h>
 
 /* Fills the environments from the defaults. */
 ADDRESS(0x80032058, 0x114)
-void lighting_load_defaults(void)
-{
+void lighting_load_defaults(void) {
     StLightInit *init = lighting_defaults;
     StLight *light = lighting.light;
     int i = 64;
@@ -28,13 +30,13 @@ void lighting_load_defaults(void)
         init++;
         light++;
     }
+
     lighting.rebuild_matrices = 1;
 }
 
 /* Derives every environment's light matrices 0..3 from matrix 0. */
 ADDRESS(0x8003216c, 0xa4)
-void lighting_build_matrices(void)
-{
+void lighting_build_matrices(void) {
     StLight *light;
     int i;
 
@@ -48,25 +50,23 @@ void lighting_build_matrices(void)
             lighting_quarter_turn_matrix(light, &light->light[3], 3);
             light++;
         }
+
         lighting.rebuild_matrices = 0;
     }
 }
 
 ADDRESS(0x80032210, 0x34)
-void lighting_blend_matrix(StLightInit *init, StLight *light, short t)
-{
+void lighting_blend_matrix(StLightInit *init, StLight *light, short t) {
     matrix_lerp(&light->light[0], &init->light, &light->light[0], t);
 }
 
 ADDRESS(0x80032244, 0x38)
-void lighting_blend_color(StLightInit *init, StLight *light, short t)
-{
+void lighting_blend_color(StLightInit *init, StLight *light, short t) {
     matrix_lerp(&light->color, &init->color, &light->color, t);
 }
 
 ADDRESS(0x8003227c, 0x7c)
-void lighting_blend_back(StLightInit *init, StLight *light, short t)
-{
+void lighting_blend_back(StLightInit *init, StLight *light, short t) {
     light->back.r = math_lerp(light->back.r, init->back.r, t);
     light->back.g = math_lerp(light->back.g, init->back.g, t);
     light->back.b = math_lerp(light->back.b, init->back.b, t);
@@ -74,20 +74,20 @@ void lighting_blend_back(StLightInit *init, StLight *light, short t)
 
 /* Blends depth_cue_near, keeping depth_cue_far at least 4096 beyond it. */
 ADDRESS(0x800322f8, 0x60)
-void lighting_blend_near(StLightInit *init, StLight *light, short t)
-{
+void lighting_blend_near(StLightInit *init, StLight *light, short t) {
     light->depth_cue_near = math_lerp(light->depth_cue_near, init->depth_cue_near, t);
-    if (light->depth_cue_near > light->depth_cue_far - 4096)
+    if (light->depth_cue_near > light->depth_cue_far - 4096) {
         light->depth_cue_far = light->depth_cue_near + 4096;
+    }
 }
 
 /* Blends depth_cue_far, keeping depth_cue_near at least 4096 below it. */
 ADDRESS(0x80032358, 0x60)
-void lighting_blend_far(StLightInit *init, StLight *light, short t)
-{
+void lighting_blend_far(StLightInit *init, StLight *light, short t) {
     light->depth_cue_far = math_lerp(light->depth_cue_far, init->depth_cue_far, t);
-    if (light->depth_cue_far < light->depth_cue_near + 4096)
+    if (light->depth_cue_far < light->depth_cue_near + 4096) {
         light->depth_cue_near = light->depth_cue_far - 4096;
+    }
 }
 
 /*
@@ -96,8 +96,7 @@ void lighting_blend_far(StLightInit *init, StLight *light, short t)
  * 8 depth_cue_near, 0x10 depth_cue_far.
  */
 ADDRESS(0x800323b8, 0x178)
-void lighting_blend(int flags, StLightInit *init, short t)
-{
+void lighting_blend(int flags, StLightInit *init, short t) {
     StLight *light;
     int i;
 
@@ -107,8 +106,10 @@ void lighting_blend(int flags, StLightInit *init, short t)
             lighting_blend_matrix(init, light, t);
             light++;
         }
+
         lighting.rebuild_matrices = 1;
     }
+
     if (flags & 2) {
         light = lighting.light;
         for (i = 0; i < 48; i++) {
@@ -116,6 +117,7 @@ void lighting_blend(int flags, StLightInit *init, short t)
             light++;
         }
     }
+
     if (flags & 4) {
         light = lighting.light;
         for (i = 0; i < 48; i++) {
@@ -123,6 +125,7 @@ void lighting_blend(int flags, StLightInit *init, short t)
             light++;
         }
     }
+
     if (flags & 8) {
         light = lighting.light;
         for (i = 0; i < 48; i++) {
@@ -130,6 +133,7 @@ void lighting_blend(int flags, StLightInit *init, short t)
             light++;
         }
     }
+
     if (flags & 0x10) {
         light = lighting.light;
         for (i = 0; i < 48; i++) {
@@ -142,9 +146,9 @@ void lighting_blend(int flags, StLightInit *init, short t)
 /* Blends a back colour (no part when any component is 255) and the two
  * depth-cue depths (none when 0xffff) into the environments. */
 ADDRESS(0x80032530, 0x94)
+
 #ifndef __cplusplus
-void lighting_blend_back_ranges(r, g, b, depth_cue_near, depth_cue_far, t)
-u8 r;
+void lighting_blend_back_ranges(r, g, b, depth_cue_near, depth_cue_far, t) u8 r;
 u8 g;
 u8 b;
 int depth_cue_near;
@@ -155,6 +159,7 @@ short t;
  * (C keeps the old-style form, which retail's register allocation needs). */
 void lighting_blend_back_ranges(int r, int g, int b, int depth_cue_near, int depth_cue_far, int t)
 #endif
+
 {
     StLightInit init;
     int flags = 0;
@@ -165,28 +170,30 @@ void lighting_blend_back_ranges(int r, int g, int b, int depth_cue_near, int dep
         init.back.g = g;
         init.back.b = b;
     }
+
     if (depth_cue_near != 0xffff) {
         init.depth_cue_near = depth_cue_near;
         flags |= 8;
     }
+
     if (depth_cue_far != 0xffff) {
         init.depth_cue_far = depth_cue_far;
         flags |= 0x10;
     }
+
     lighting_blend(flags, &init, t);
 }
 
 /* Blends a colour matrix and a light matrix (none when any element is
  * 0x7fff) into the environments. */
 ADDRESS(0x800325c4, 0x1b0)
-void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t)
-{
+void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t) {
     StLightInit init;
     int flags = 0;
 
     if (color.m[0][0] != 0x7fff && color.m[1][0] != 0x7fff && color.m[2][0] != 0x7fff &&
-        color.m[0][1] != 0x7fff && color.m[1][1] != 0x7fff && color.m[2][1] != 0x7fff &&
-        color.m[0][2] != 0x7fff && color.m[1][2] != 0x7fff && color.m[2][2] != 0x7fff) {
+            color.m[0][1] != 0x7fff && color.m[1][1] != 0x7fff && color.m[2][1] != 0x7fff &&
+            color.m[0][2] != 0x7fff && color.m[1][2] != 0x7fff && color.m[2][2] != 0x7fff) {
         flags = 2;
         init.color.m[0][0] = color.m[0][0];
         init.color.m[1][0] = color.m[1][0];
@@ -198,9 +205,10 @@ void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t)
         init.color.m[1][2] = color.m[1][2];
         init.color.m[2][2] = color.m[2][2];
     }
+
     if (matrix.m[0][0] != 0x7fff && matrix.m[0][1] != 0x7fff && matrix.m[0][2] != 0x7fff &&
-        matrix.m[1][0] != 0x7fff && matrix.m[1][1] != 0x7fff && matrix.m[1][2] != 0x7fff &&
-        matrix.m[2][0] != 0x7fff && matrix.m[2][1] != 0x7fff && matrix.m[2][2] != 0x7fff) {
+            matrix.m[1][0] != 0x7fff && matrix.m[1][1] != 0x7fff && matrix.m[1][2] != 0x7fff &&
+            matrix.m[2][0] != 0x7fff && matrix.m[2][1] != 0x7fff && matrix.m[2][2] != 0x7fff) {
         flags |= 1;
         init.light.m[0][0] = matrix.m[0][0];
         init.light.m[0][1] = matrix.m[0][1];
@@ -212,12 +220,14 @@ void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t)
         init.light.m[2][1] = matrix.m[2][1];
         init.light.m[2][2] = matrix.m[2][2];
     }
+
     lighting_blend(flags, &init, t);
 }
 
 /* The grid environment of the lowest row flag (0x10..0x80) and the lowest
  * column flag (1..4). */
 ADDRESS(0x80032774, 0x8c)
+
 #ifndef __cplusplus
 int lighting_grid_index(flags)
 u8 flags;
@@ -226,24 +236,29 @@ u8 flags;
  * (C keeps the old-style form, which retail's register allocation needs). */
 int lighting_grid_index(int flags)
 #endif
+
 {
     int row = 0;
     int column = 0;
 
-    if (flags & 0x10)
+    if (flags & 0x10) {
         row = 0;
-    else if (flags & 0x20)
+    } else if (flags & 0x20) {
         row = 1;
-    else if (flags & 0x40)
+    } else if (flags & 0x40) {
         row = 2;
-    else if (flags & 0x80)
+    } else if (flags & 0x80) {
         row = 3;
-    if (flags & 1)
+    }
+
+    if (flags & 1) {
         column = 0;
-    else if (flags & 2)
+    } else if (flags & 2) {
         column = 1;
-    else if (flags & 4)
+    } else if (flags & 4) {
         column = 2;
+    }
+
     return row * 3 + column;
 }
 
@@ -253,9 +268,9 @@ int lighting_grid_index(int flags)
  * blend start and lighting_update blends toward the selection.
  */
 ADDRESS(0x80032800, 0x86c)
+
 #ifndef __cplusplus
-void lighting_select(rows, columns, blend)
-u8 rows;
+void lighting_select(rows, columns, blend) u8 rows;
 u8 columns;
 int blend;
 #else
@@ -263,6 +278,7 @@ int blend;
  * (C keeps the old-style form, which retail's register allocation needs). */
 void lighting_select(int rows, int columns, int blend)
 #endif
+
 {
     int row;
     int column;
@@ -270,58 +286,70 @@ void lighting_select(int rows, int columns, int blend)
     u8 flags;
 
     row = 0;
-    for (bits = rows; !(bits & 0x10); row++)
+    for (bits = rows; !(bits & 0x10); row++) {
         bits >>= 1;
+    }
+
     column = 0;
-    for (bits = columns; !(bits & 1); column++)
+    for (bits = columns; !(bits & 1); column++) {
         bits >>= 1;
+    }
+
     world_state.next_render_mode = rows | columns;
     if (!blend) {
         world_state.render_mode = rows | columns;
         world_state.selected_light = row * 3 + column;
+
         return;
     }
+
     if (!(world_state.light_blend & 0x80)) {
-        if (world_state.render_mode & 2) {
-            if (world_state.render_mode & 0x10)
+        if (MESH_MODE & MESH_TINT_A) {
+            if (MESH_MODE & MESH_TINT_SLOW) {
                 *world_state.light = lighting.light[12];
-            else if (world_state.render_mode & 0x20)
+            } else if (world_state.render_mode & 0x20) {
                 *world_state.light = lighting.light[13];
-            else if (world_state.render_mode & 0x40)
+            } else if (world_state.render_mode & 0x40) {
                 *world_state.light = lighting.light[15];
-            else if (world_state.render_mode & 0x80)
+            } else if (world_state.render_mode & 0x80) {
                 *world_state.light = lighting.light[17];
-        } else if (world_state.render_mode & 4) {
-            if (world_state.render_mode & 0x20)
+            }
+        } else if (MESH_MODE & MESH_TINT_B) {
+            if (world_state.render_mode & 0x20) {
                 *world_state.light = lighting.light[14];
-            else if (world_state.render_mode & 0x40)
+            } else if (world_state.render_mode & 0x40) {
                 *world_state.light = lighting.light[16];
-            else if (world_state.render_mode & 0x80)
+            } else if (world_state.render_mode & 0x80) {
                 *world_state.light = lighting.light[18];
+            }
         } else {
             *world_state.light = lighting.light[lighting_grid_index(world_state.render_mode)];
         }
     }
+
     world_state.selected_light = row * 3 + column;
     world_state.light_to = &lighting.light[world_state.selected_light];
     flags = world_state.next_render_mode;
     if (flags & 2) {
-        if (flags & 0x10)
+        if (flags & 0x10) {
             world_state.light_to = &lighting.light[12];
-        else if (flags & 0x20)
+        } else if (flags & 0x20) {
             world_state.light_to = &lighting.light[13];
-        else if (flags & 0x40)
+        } else if (flags & 0x40) {
             world_state.light_to = &lighting.light[15];
-        else if (flags & 0x80)
+        } else if (flags & 0x80) {
             world_state.light_to = &lighting.light[17];
+        }
     } else if (flags & 4) {
-        if (flags & 0x20)
+        if (flags & 0x20) {
             world_state.light_to = &lighting.light[14];
-        else if (flags & 0x40)
+        } else if (flags & 0x40) {
             world_state.light_to = &lighting.light[16];
-        else if (flags & 0x80)
+        } else if (flags & 0x80) {
             world_state.light_to = &lighting.light[18];
+        }
     }
+
     *world_state.light_from = *world_state.light;
     world_state.render_mode = 0;
     world_state.light_blend = 0x80;
@@ -330,8 +358,7 @@ void lighting_select(int rows, int columns, int blend)
 /* Points the current and blend-start environments at their table slots
  * and selects the current area's environment without blending. */
 ADDRESS(0x8003306c, 0x84)
-void lighting_start(void)
-{
+void lighting_start(void) {
     u8 mode;
 
     world_state.light = &lighting.light[43];
@@ -348,8 +375,7 @@ void lighting_start(void)
 }
 
 ADDRESS(0x800330f0, 0x20)
-void lighting_clear_requests(void)
-{
+void lighting_clear_requests(void) {
     lighting.force_first_column = 0;
     lighting.row_request = 0;
     lighting.column_request = 0;
@@ -369,8 +395,7 @@ void lighting_clear_requests(void)
  * current environment over 64 steps.
  */
 ADDRESS(0x80033110, 0x8b4)
-void lighting_update(void)
-{
+void lighting_update(void) {
     u8 mode;
     u8 columns;
     int rows;
@@ -380,11 +405,13 @@ void lighting_update(void)
     mode = lighting.area_mode[area_state.area];
     columns = mode & 0xf;
     rows = mode & 0xf0;
-    if (area_state.area == 25 || area_state.area == 26 || area_state.area == 14 ||
-        area_state.area == 23) {
+    if (area_state.area == AREA_DARK_CASTLE_LAYER || area_state.area == AREA_UNDEAD_LAYER ||
+            area_state.area == AREA_LINGERING_CURSE_LAYER ||
+            area_state.area == AREA_GATE_OF_THE_DEAD) {
         lighting.force_first_column = 0;
         lighting.row_request &= ~0x20;
     }
+
     if (viewer.equipment_light < 0) {
         lighting.column_request |= 1;
         lighting.row_request |= 4;
@@ -392,21 +419,28 @@ void lighting_update(void)
         lighting.column_request |= 1;
         lighting.row_request |= 0x10;
     }
-    if (lighting.paused == 1)
-        return;
-    if (lighting.paused == 2) {
-        lighting.paused = 0;
+
+    if (lighting.paused == 1) {
         return;
     }
+
+    if (lighting.paused == 2) {
+        lighting.paused = 0;
+
+        return;
+    }
+
     if (area_state.area != lighting.last_area) {
         lighting.entry_step = 1;
         lighting.last_area = area_state.area;
         world_state.light_blend = 0;
     }
+
     if (lighting.entry_step == 2 && viewer.state == VIEWER_STATE_SHOP) {
         lighting.column_request = 0;
         lighting.row_request = 0;
     }
+
     if (lighting.force_first_column) {
         columns = 1;
         lighting.force_first_column = 0;
@@ -419,16 +453,19 @@ void lighting_update(void)
     } else {
         columns = 1;
     }
+
     if (lighting.row_request) {
-        if (lighting.row_request & 0xe0)
+        if (lighting.row_request & 0xe0) {
             rows = 16;
-        else if (lighting.row_request & 0xf)
+        } else if (lighting.row_request & 0xf) {
             rows = 64;
-        else if (lighting.area_mode[area_state.area] & 0x10)
+        } else if (lighting.area_mode[area_state.area] & 0x10) {
             rows = 16;
-        else
+        } else {
             rows = 32;
+        }
     }
+
     if (columns != lighting.columns || rows != lighting.rows) {
         if (lighting.entry_step == 2) {
             lighting_select(rows, columns, 0);
@@ -440,10 +477,13 @@ void lighting_update(void)
             lighting.rows = rows;
         }
     }
-    if (lighting.entry_step == 1 && (short)area_state.load_step >= 7)
+
+    if (lighting.entry_step == 1 && (short)area_state.load_step >= 7) {
         lighting.entry_step = 2;
-    else if (lighting.entry_step == 2)
+    } else if (lighting.entry_step == 2) {
         lighting.entry_step = 0;
+    }
+
     lighting.row_request = 0;
     lighting.column_request = 0;
     if (world_state.light_blend & 0x80) {
@@ -453,6 +493,7 @@ void lighting_update(void)
             world_state.render_mode = world_state.next_render_mode;
             *world_state.light = lighting.light[world_state.selected_light];
         }
+
         world_state.light->depth_cue_near = LIGHT_BLEND(depth_cue_near, 64 - t);
         world_state.light->depth_cue_far = LIGHT_BLEND(depth_cue_far, 64 - t);
         s = 64 - t;
@@ -472,6 +513,7 @@ void lighting_update(void)
     } else {
         *world_state.light = lighting.light[world_state.selected_light];
     }
+
     world_state.range_near = world_state.light->depth_cue_near - 1024;
     world_state.range_mid = 4096;
 }

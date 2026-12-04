@@ -2,7 +2,7 @@
  * The player's hands: loading magic and equipment models into the hand
  * slots, starting hand actions and casts, launch vectors and magic shots,
  * and the per-hand cast and action updates.
- * Part of ST.EXE object st.player (src/units/st/player.c).
+ * Part of ST.EXE object st.player (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -18,21 +18,22 @@
 #include <game/anim/anim.h>
 #include <game/core/data.h>
 #include <game/effect/effect.h>
-#include <game/core/funcs.h>
 #include <game/gfx/gfx.h>
 #include <game/ui/hud.h>
 #include <game/player/player.h>
 #include <game/core/scratch.h>
 #include <game/world/vis.h>
+#include <game/creature/creature.h>
+#include <game/math/math.h>
+#include <game/effect/effect_kinds.h>
 
 /* Loads item `id`'s parts and textures into item slot `slot` (0xffff:
  * empty), freeing the slot's old effects. */
 ADDRESS(0x8003ee38, 0x2f4)
-void player_load_magic(u16 id, u8 slot)
-{
+void player_load_magic(u16 id, u8 slot) {
     u8 item = 255;
-    DVECTOR pix[2] = {{0, 0}, {64, 0}};
-    DVECTOR clut[2] = {{0, 0}, {0, 6}};
+    DVECTOR pix[2] = { { 0, 0 }, { 64, 0 } };
+    DVECTOR clut[2] = { { 0, 0 }, { 0, 6 } };
     StEffect *rec;
     int i;
     u8 *p;
@@ -43,6 +44,7 @@ void player_load_magic(u16 id, u8 slot)
     if (id != 0xffff) {
         item = id;
     }
+
     if (viewer.magic_ids[slot] != 255) {
         rec = effects.slots;
         i = ST_EFFECT_SLOTS;
@@ -52,17 +54,20 @@ void player_load_magic(u16 id, u8 slot)
             if (side != ST_EFFECT_FREE) {
                 side &= 0x20;
                 if ((side != 0) == slot) {
-                    if (rec->kind < 44) {
+                    if (rec->kind < EFFECT_KIND_BOW_SHOT_0) {
                         rec->flags = ST_EFFECT_FREE;
                     }
+
                     if (rec->kind >= 170 && rec->kind < 180) {
                         rec->flags = ST_EFFECT_FREE;
                     }
                 }
             }
+
             rec++;
         }
     }
+
     viewer.magic_ids[slot] = item;
     if (item != 255) {
         viewer.magic_defs[slot] = &effects.defs[item];
@@ -77,14 +82,17 @@ void player_load_magic(u16 id, u8 slot)
                 world_state.model_files[part] = (StAnimFile *)p;
                 model_offset_textures((Model *)(p + ((u_long *)p)[2]), &pix[slot], &clut[slot], 0);
             }
+
             p += size;
             part++;
         }
+
         cd_read_member(ARCHIVE_FDAT, item * 4 + 741, cd_file_buffer);
         tim_load_images_at(cd_file_buffer, &pix[slot], &clut[slot], 0);
         DrawSync(0);
         sound_bank_load(ARCHIVE_FDAT, item * 4 + 742, slot + 6);
     }
+
     viewer.magic_gauge_delay = 30;
     viewer.magic_gauge = 0;
     viewer.cast_gauge = 0;
@@ -97,10 +105,9 @@ void player_load_magic(u16 id, u8 slot)
 /* Loads equipment `id`'s model and textures into model slot `slot` (0xffff:
  * empty); a two-handed model (31..34) also fills the paired slot. */
 ADDRESS(0x8003f12c, 0x3c0)
-void player_load_equipment_model(u16 id, u8 slot, u8 reload)
-{
-    DVECTOR pix[4] = {{0, 0}, {64, 0}, {0, 128}, {64, 128}};
-    DVECTOR clut[4] = {{0, 0}, {0, 2}, {0, 4}, {0, 6}};
+void player_load_equipment_model(u16 id, u8 slot, u8 reload) {
+    DVECTOR pix[4] = { { 0, 0 }, { 64, 0 }, { 0, 128 }, { 64, 128 } };
+    DVECTOR clut[4] = { { 0, 0 }, { 0, 2 }, { 0, 4 }, { 0, 6 } };
     ScratchPad *sp;
     ItemType *item;
     u8 model;
@@ -118,6 +125,7 @@ void player_load_equipment_model(u16 id, u8 slot, u8 reload)
     } else {
         model = 255;
     }
+
     viewer.weapon_gauge_delay = 15;
     viewer.weapon_gauge = 0;
     viewer.swing_gauge = 0;
@@ -126,11 +134,13 @@ void player_load_equipment_model(u16 id, u8 slot, u8 reload)
         tim_load_images_at(cd_file_buffer, &pix[slot], &clut[slot], 0);
         DrawSync(0);
     }
+
     viewer.slot_model_ids[slot] = model;
     if (model >= 31 && model <= 34) {
         paired = 1;
         other = model + 29;
     }
+
     if (model != 255) {
         viewer.slot_model_info[slot] = &equipment_model_placements[model];
         if (paired) {
@@ -146,14 +156,17 @@ void player_load_equipment_model(u16 id, u8 slot, u8 reload)
             anim_register(slot + 32, viewer.slot_model_files[slot]);
             model_offset_textures((Model *)sp->model, &pix[slot], &clut[slot], 1);
         }
+
         cd_read_member(ARCHIVE_FDAT, model * 4 + 485, cd_file_buffer);
         tim_load_images_at(cd_file_buffer, &pix[slot], &clut[slot], 0);
         DrawSync(0);
         sound_bank_load(ARCHIVE_FDAT, model * 4 + 486, viewer.slot_sounds[slot] - 22);
     }
+
     if (slot < 2) {
         viewer.action_timers.halves[slot] = -1;
     }
+
     viewer.slot_anims[slot].slot = NULL;
     viewer.action_recoil = 0;
     viewer.shield_lowering = 0;
@@ -166,21 +179,24 @@ void player_load_equipment_model(u16 id, u8 slot, u8 reload)
 
 /* Starts model slot `slot`'s action animation when it is idle. */
 ADDRESS(0x8003f4ec, 0x184)
-void player_start_hand_action(u8 value, u8 slot)
-{
+void player_start_hand_action(u8 value, u8 slot) {
     if (slot == 0) {
         if (viewer.action_timers.halves[0] != -1) {
             return;
         }
+
         if (viewer.action_timers.halves[1] >= 2048 && !viewer.shield_lowering) {
             return;
         }
+
         if (viewer.slot_model_ids[0] == 255) {
             return;
         }
+
         if (viewer.timers.halves[1][0] != 0) {
             return;
         }
+
         viewer.slot_anim_ids[0] = value;
         viewer.action_timers.halves[0] = 0;
         viewer.action_started = 1;
@@ -192,15 +208,19 @@ void player_start_hand_action(u8 value, u8 slot)
         if (viewer.action_timers.halves[slot] != -1 || viewer.action_timers.halves[0] != -1) {
             return;
         }
+
         if (viewer.cast_request[slot] != -1 || viewer.cast_request[0] != -1) {
             return;
         }
+
         if (viewer.slot_model_ids[slot] == 255) {
             return;
         }
+
         if (viewer.timers.halves[1][0] != 0) {
             return;
         }
+
         pad_state.pressed &= ~pad_state.buttons[PAD_ACTION_LEFT_HAND];
         viewer.slot_anim_ids[slot] = value;
         viewer.action_timers.halves[slot] = 0;
@@ -212,13 +232,14 @@ void player_start_hand_action(u8 value, u8 slot)
 
 /* Starts item slot `slot`'s use when both model slots are idle. */
 ADDRESS(0x8003f670, 0x94)
-void player_start_cast(u8 unused, u8 slot)
-{
+void player_start_cast(u8 unused, u8 slot) {
     Viewer *v;
 
+    (void)unused;
     v = &viewer;
     if (*(s32 *)v->cast_request == -1 && v->action_timers.word == -1 && v->magic_ids[slot] != 255 &&
-        !(v->status_flags & STATUS_PARALYZE_2) && (!v->blocks_magic || v->timers.halves[12][0] != 0)) {
+            !(v->status_flags & STATUS_PARALYZE_2) &&
+            (!v->blocks_magic || v->timers.halves[12][0] != 0)) {
         v->cast_request[slot] = 0;
         v->cast_gauge = v->magic_gauge;
         v->magic_gauge = 0;
@@ -232,8 +253,7 @@ void player_start_cast(u8 unused, u8 slot)
  * viewer's facing when `rot` is null).
  */
 ADDRESS(0x8003f704, 0x20c)
-int player_get_launch_vector(int length, VECTOR *pos, SVECTOR *dir, SVECTOR *rot, int slot)
-{
+int player_get_launch_vector(int length, VECTOR *pos, SVECTOR *dir, SVECTOR *rot, int slot) {
     if (pos) {
         gte_SetRotMatrix(&viewer.camera_matrix);
         gte_ldv0(&viewer.shot_offsets[slot]);
@@ -243,6 +263,7 @@ int player_get_launch_vector(int length, VECTOR *pos, SVECTOR *dir, SVECTOR *rot
         pos->vy += viewer.position.vy;
         pos->vz += viewer.position.vz;
     }
+
     if (rot) {
         if (dir) {
             MATRIX m;
@@ -268,6 +289,7 @@ int player_get_launch_vector(int length, VECTOR *pos, SVECTOR *dir, SVECTOR *rot
         gte_stsv(dir);
         vector_scale(length, dir);
     }
+
     return 0;
 }
 
@@ -277,8 +299,7 @@ int player_get_launch_vector(int length, VECTOR *pos, SVECTOR *dir, SVECTOR *rot
  * `kind`, so kind lives in its home slot: retail reads its low byte back
  * (lbu 128(sp)) for each effect request. */
 ADDRESS(0x8003f910, 0x714)
-void player_fire_magic_shot(int kind, int slot, ...)
-{
+void player_fire_magic_shot(int kind, int slot, ...) {
     VECTOR pos;
     VECTOR pos2;
     SVECTOR rot;
@@ -303,7 +324,7 @@ void player_fire_magic_shot(int kind, int slot, ...)
         goto shoot;
     case EFFECT_KIND_CORROSIVE_ELEMENTS:
         speed = 2048;
-    shoot:
+shoot:
         rot.vx = viewer.camera_rot.vx;
         rot.vy = viewer.camera_rot.vy;
         rot.vz = viewer.camera_rot.vz;
@@ -321,6 +342,7 @@ void player_fire_magic_shot(int kind, int slot, ...)
             effect_spawn(10, side | 0x42, kind, &pos, &dir, 1024, &viewer.rotation);
             viewer.shot_offsets[slot].vx += 1024;
         }
+
         break;
     case EFFECT_KIND_BLAZE:
         length = 256;
@@ -366,7 +388,7 @@ void player_fire_magic_shot(int kind, int slot, ...)
         length = 320;
         turn = 0;
         speed = 1024;
-    spray:
+spray:
         rot.vx = viewer.camera_rot.vx;
         rot.vy = viewer.camera_rot.vy + turn;
         rot.vz = viewer.camera_rot.vz;
@@ -380,7 +402,8 @@ void player_fire_magic_shot(int kind, int slot, ...)
     case EFFECT_KIND_BOW_SHOT_1:
     case EFFECT_KIND_BOW_SHOT_2:
     case EFFECT_KIND_BOW_SHOT_3:
-        anim_get_vertex(32, viewer.slot_anim_ids[0], viewer.slot_model_info[0]->hit_time, viewer.slot_model_info[0]->shot_vertex, &dir);
+        anim_get_vertex(32, viewer.slot_anim_ids[0], viewer.slot_model_info[0]->hit_time,
+                viewer.slot_model_info[0]->shot_vertex, &dir);
         sp->model_t[0] = viewer.slot_model_info[slot]->pos_x;
         sp->model_t[1] = viewer.slot_model_info[slot]->pos_y;
         sp->model_t[2] = viewer.slot_model_info[slot]->pos_z;
@@ -403,7 +426,8 @@ void player_fire_magic_shot(int kind, int slot, ...)
         gte_ldv0(&dir);
         gte_rt();
         gte_stlvnl(&pos);
-        anim_get_vertex(32, viewer.slot_anim_ids[0], viewer.slot_model_info[0]->hit_time, viewer.slot_model_info[0]->rotation.pad, &dir);
+        anim_get_vertex(32, viewer.slot_anim_ids[0], viewer.slot_model_info[0]->hit_time,
+                viewer.slot_model_info[0]->rotation.pad, &dir);
         sp->model_t[0] = viewer.slot_model_info[slot]->pos_x;
         sp->model_t[1] = viewer.slot_model_info[slot]->pos_y;
         sp->model_t[2] = viewer.slot_model_info[slot]->pos_z;
@@ -433,8 +457,9 @@ void player_fire_magic_shot(int kind, int slot, ...)
         } else {
             vector_scale(viewer.swing_gauge * 1024 / 5120, &dir);
         }
+
         pos.vx = pos2.vx;
-        pos.vy = pos2.vy + viewer.bob_offset + viewer.unk2D2;
+        pos.vy = pos2.vy + viewer.bob_offset + viewer.eye_height_adjust;
         pos.vz = pos2.vz;
         effect_spawn(10, side | 0x42, kind, &pos, &dir, &rot, viewer.swing_gauge);
         break;
@@ -443,8 +468,7 @@ void player_fire_magic_shot(int kind, int slot, ...)
 
 /* Per hand: starts the queued magic, or recovers the second bar. */
 ADDRESS(0x80040024, 0x288)
-void player_update_cast(u8 hand)
-{
+void player_update_cast(u8 hand) {
     ItemType *item;
     int active;
     int rate = 36;
@@ -453,45 +477,59 @@ void player_update_cast(u8 hand)
         if (hand) {
             if (viewer.equipment[EQUIP_SLOT_LEFT_RING] != EQUIP_NONE) {
                 item = &vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_RING]];
-                if (item->durability)
+                if (item->durability) {
                     player_cast_magic(viewer.magic_ids[hand], hand);
+                }
             }
         } else {
             if (viewer.equipment[EQUIP_SLOT_RIGHT_RING] != EQUIP_NONE) {
                 item = &vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_RING]];
-                if (item->durability)
+                if (item->durability) {
                     player_cast_magic(viewer.magic_ids[0], 0);
+                }
             }
         }
+
         viewer.cast_request[hand] = -1;
+
         return;
     }
+
     active = 0;
     if (viewer.equipment[EQUIP_SLOT_RIGHT_RING] != EQUIP_NONE) {
         item = &vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_RING]];
-        if (item->durability)
+        if (item->durability) {
             active = viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] != EQUIP_NONE;
+        }
     }
+
     if (viewer.equipment[EQUIP_SLOT_LEFT_RING] != EQUIP_NONE) {
         item = &vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_RING]];
-        if (item->durability && viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] != EQUIP_NONE)
+        if (item->durability && viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] != EQUIP_NONE) {
             active = 1;
+        }
     }
+
     if (!viewer.blocks_magic || viewer.timers.halves[12][0] != 0) {
-        if (!active)
+        if (!active) {
             return;
+        }
+
         if (viewer.magic_gauge_delay == 0) {
-            viewer.magic_gauge += (viewer.attributes[8] / (viewer.attributes[8] + 1000) * rate + 36) << 1;
-            if (viewer.magic_gauge > 5120)
+            viewer.magic_gauge += (viewer.attributes[8] / (viewer.attributes[8] + 1000) * rate + 36)
+                                  << 1;
+            if (viewer.magic_gauge > 5120) {
                 viewer.magic_gauge = 5120;
+            }
         } else {
             viewer.magic_gauge_delay--;
         }
     } else {
-        if (viewer.magic_gauge - 128 > 0)
+        if (viewer.magic_gauge - 128 > 0) {
             viewer.magic_gauge -= 128;
-        else
+        } else {
             viewer.magic_gauge = 0;
+        }
     }
 }
 
@@ -511,8 +549,7 @@ void player_update_cast(u8 hand)
  * The unused locals stand for stack retail reserves and never touches:
  * 24 bytes after sv, 32 after v and 8 after p. */
 ADDRESS(0x800402ac, 0xc58)
-void player_update_hand_action(u8 hand)
-{
+void player_update_hand_action(u8 hand) {
     EquipmentModel *rec;
     SVECTOR sv;
     VECTOR unused1;
@@ -539,30 +576,37 @@ void player_update_hand_action(u8 hand)
     switch (viewer.slot_model_ids[hand]) {
     case 36 ... 54: {
         int cost;
+
         if (viewer.hand_rot_x != 0) {
             viewer.hand_rot_x >>= 1;
         }
+
         if (viewer.hand_rot_z != 0) {
             viewer.hand_rot_z >>= 1;
         }
+
         if (viewer.hand_rot_y != 0) {
             viewer.hand_rot_y -= viewer.hand_rot_y / 20;
         }
+
         if (viewer.action_timers.halves[hand] == -1) {
             break;
         }
+
         cost = rec->action_step;
         cost += cost * viewer.attributes[1] / 1600;
         if (viewer.action_timers.halves[hand ^ 1] != -1) {
             viewer.shield_lowering = 1;
         }
+
         if (viewer.shield_lowering) {
             viewer.action_timers.halves[hand] -= cost;
         } else if ((!(pad_state.held & pad_state.buttons[PAD_ACTION_RIGHT_HAND]) && hand == 0) ||
                    (!(pad_state.held & pad_state.buttons[PAD_ACTION_LEFT_HAND]) && hand != 0)) {
             viewer.action_timers.halves[hand] -= cost;
             viewer.shield_raised = 0;
-        } else if (viewer.action_timers.halves[hand + 2] - cost < viewer.action_timers.halves[hand] &&
+        } else if (viewer.action_timers.halves[hand + 2] - cost <
+                           viewer.action_timers.halves[hand] &&
                    viewer.action_timers.halves[hand] <= viewer.action_timers.halves[hand + 2]) {
             viewer.shield_raised = 1;
             sv.vx = 0;
@@ -591,11 +635,13 @@ void player_update_hand_action(u8 hand)
                     if (d > 2048) {
                         d -= 4096;
                     }
+
                     if (d < -2048) {
                         d += 4096;
                     }
                 }
             }
+
             if (d != 0xffff) {
                 viewer.hand_rot_y += (d - viewer.hand_rot_y) / 4;
             }
@@ -604,6 +650,7 @@ void player_update_hand_action(u8 hand)
         } else {
             viewer.action_timers.halves[hand] += cost;
         }
+
         if ((u16)viewer.action_timers.halves[hand] > 4095) {
             viewer.action_timers.halves[hand] = -1;
             viewer.shield_lowering = 0;
@@ -611,10 +658,12 @@ void player_update_hand_action(u8 hand)
             viewer.hand_rot_y = 0;
             viewer.hand_rot_z = 0;
         }
+
         break;
     }
     case 31 ... 34: {
         int cost;
+
         if (viewer.action_timers.halves[hand] != -1) {
             cost = rec->action_step;
             cost += cost * viewer.attributes[1] / 1600;
@@ -624,7 +673,8 @@ void player_update_hand_action(u8 hand)
                 } else {
                     viewer.action_timers.halves[hand] += cost;
                     if (viewer.action_timers.halves[hand] > viewer.action_timers.halves[hand + 2] &&
-                        viewer.action_timers.halves[hand] <= viewer.action_timers.halves[hand + 2] + cost) {
+                            viewer.action_timers.halves[hand] <=
+                                    viewer.action_timers.halves[hand + 2] + cost) {
                         kind = viewer.slot_model_ids[hand] + 13;
                         sound_play((viewer.slot_sounds[hand] - 24) / 2 + 22, 128);
                         viewer.action_timers.halves[hand] -= cost;
@@ -632,12 +682,14 @@ void player_update_hand_action(u8 hand)
                         viewer.action_timers.halves[hand] += cost;
                     }
                 }
-            } else if ((!(pad_state.held & pad_state.buttons[PAD_ACTION_RIGHT_HAND]) && hand == 0) ||
+            } else if ((!(pad_state.held & pad_state.buttons[PAD_ACTION_RIGHT_HAND]) &&
+                               hand == 0) ||
                        (!(pad_state.held & pad_state.buttons[PAD_ACTION_LEFT_HAND]) && hand != 0)) {
                 viewer.bow_released = 1;
                 viewer.swing_gauge = viewer.weapon_gauge;
                 viewer.weapon_gauge = 0;
-            } else if (viewer.action_timers.halves[hand + 2] - cost < viewer.action_timers.halves[hand] &&
+            } else if (viewer.action_timers.halves[hand + 2] - cost <
+                               viewer.action_timers.halves[hand] &&
                        viewer.action_timers.halves[hand] <= viewer.action_timers.halves[hand + 2]) {
                 inc = 96;
                 inc += viewer.attributes[1] * inc / 800;
@@ -650,46 +702,55 @@ void player_update_hand_action(u8 hand)
                 viewer.bow_released = 0;
             } else {
                 {
-                int gain = 96;
-                gain += viewer.attributes[1] * gain / 800;
-                viewer.weapon_gauge += gain;
+                    int gain = 96;
+
+                    gain += viewer.attributes[1] * gain / 800;
+                    viewer.weapon_gauge += gain;
                 }
                 if (viewer.weapon_gauge > 5120) {
                     viewer.weapon_gauge = 5120;
                 }
+
                 viewer.action_timers.halves[hand] += cost;
                 if (viewer.action_timers.halves[hand] > viewer.action_sound_time[hand] - cost &&
-                    viewer.action_timers.halves[hand] <= viewer.action_sound_time[hand]) {
+                        viewer.action_timers.halves[hand] <= viewer.action_sound_time[hand]) {
                     sound_play(viewer.slot_sounds[hand], 128);
                     player_wear_item(1, &viewer.equipment[EQUIP_SLOT_RIGHT_HAND]);
                 }
             }
+
             if ((u16)viewer.action_timers.halves[hand] > 4095) {
                 viewer.action_timers.halves[hand] = -1;
                 viewer.action_recoil = 0;
                 viewer.bow_released = 0;
             }
+
             viewer.action_timers.halves[hand ^ 1] = viewer.action_timers.halves[hand];
         } else {
             viewer.weapon_gauge_delay = 0;
         }
+
         break;
     }
     case 0 ... 30: {
         int cost;
         int max;
         PadState *pad;
+
         if (viewer.action_timers.halves[hand] != -1) {
             do {
                 cost = rec->action_step;
                 cost += cost * viewer.attributes[1] / 1600;
             } while (0);
+
             pad = &pad_state;
             max = rec->sound_time;
             if (pad->pressed & pad->buttons[PAD_ACTION_RIGHT_HAND]) {
                 pad->pressed &= ~pad->buttons[PAD_ACTION_RIGHT_HAND];
             }
-            if (viewer.action_recoil && !(viewer.action_timers.halves[hand + 2] - cost < viewer.action_timers.halves[hand])) {
+
+            if (viewer.action_recoil && !(viewer.action_timers.halves[hand + 2] - cost <
+                                                viewer.action_timers.halves[hand])) {
                 viewer.action_timers.halves[hand] -= cost;
             } else if (viewer.action_started) {
                 viewer.swing_gauge = viewer.weapon_gauge;
@@ -698,8 +759,9 @@ void player_update_hand_action(u8 hand)
             } else {
                 viewer.action_timers.halves[hand] += cost;
             }
+
             if (viewer.action_sound_time[hand] - cost < viewer.action_timers.halves[hand] &&
-                viewer.action_timers.halves[hand] <= viewer.action_sound_time[hand]) {
+                    viewer.action_timers.halves[hand] <= viewer.action_sound_time[hand]) {
                 sound_play(viewer.slot_sounds[hand], 128);
                 if (viewer.action_sound_time[hand] >= max) {
                     viewer.action_sound_time[hand] = 5000;
@@ -707,31 +769,41 @@ void player_update_hand_action(u8 hand)
                     viewer.action_sound_time[hand] = viewer.action_sound_time[hand];
                 }
             }
+
             if (viewer.slot_model_ids[hand] < 36 || viewer.slot_model_ids[hand] > 254) {
-                if (viewer.action_timers.halves[hand + 2] - cost < viewer.action_timers.halves[hand] &&
-                    viewer.action_timers.halves[hand] <= viewer.action_timers.halves[hand + 2]) {
+                if (viewer.action_timers.halves[hand + 2] - cost <
+                                viewer.action_timers.halves[hand] &&
+                        viewer.action_timers.halves[hand] <=
+                                viewer.action_timers.halves[hand + 2]) {
                     int side;
+
                     e = vis_table_a.entries;
                     best = -1;
                     hit = NULL;
                     hr = 0;
                     dmg = 0;
                     reach = viewer.slot_model_info[hand]->reach;
-                    for (vis_table_a.current_index = 0; vis_table_a.current_index < 64; vis_table_a.current_index++, e++) {
+                    for (vis_table_a.current_index = 0; vis_table_a.current_index < 64;
+                            vis_table_a.current_index++, e++) {
                         if (e->spawn_chance != 255) {
                             creature_set_current(e);
-                            if (e->state == CREATURE_STATE_ACTIVE && e->status.bytes[3] != 1 && e->hp != 0 &&
-                                (side = creature_test_player_aim(e, reach)) != 0 && e->player_dist_sq < best) {
+                            if (e->state == CREATURE_STATE_ACTIVE && e->status.bytes[3] != 1 &&
+                                    e->hp != 0 &&
+                                    (side = creature_test_player_aim(e, reach)) != 0 &&
+                                    e->player_dist_sq < best) {
                                 best = e->player_dist_sq;
                                 hit = e;
                                 hr = side;
                             }
                         }
                     }
+
                     if (hit != NULL) {
-                        dmg = creature_take_damage(hit, hr, viewer.swing_gauge, viewer.weapon_attack, 0);
+                        dmg = creature_take_damage(
+                                hit, hr, viewer.swing_gauge, viewer.weapon_attack, 0);
                         hud_queue_damage_number(dmg);
                     }
+
                     if (hr != 0 && dmg != -1) {
                         def = &vis_table_a.types[hit->type];
                         if (dmg * 4 < def->max_hp) {
@@ -741,12 +813,14 @@ void player_update_hand_action(u8 hand)
                         } else if (dmg < def->max_hp) {
                             viewer.weapon_wear += 1;
                         }
+
                         if (viewer.weapon_wear >= 7) {
                             viewer.weapon_wear -= 7;
                             player_wear_item(1, &viewer.equipment[EQUIP_SLOT_RIGHT_HAND]);
                         }
                     }
                 }
+
                 if ((u16)viewer.action_timers.halves[hand] > 4095) {
                     viewer.action_timers.halves[hand] = -1;
                     viewer.action_recoil = 0;
@@ -758,10 +832,11 @@ void player_update_hand_action(u8 hand)
                 if (viewer.weapon_gauge_delay == 0) {
                     inc = 96;
                     inc += viewer.attributes[1] / (viewer.attributes[1] + 1000) * inc;
-                    if (viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE
-                        && viewer.action_timers.halves[1] >= 0) {
+                    if (viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE &&
+                            viewer.action_timers.halves[1] >= 0) {
                         inc >>= 1;
                     }
+
                     viewer.weapon_gauge += inc * 2;
                     if (viewer.weapon_gauge > 5120) {
                         viewer.weapon_gauge = 5120;
@@ -771,6 +846,7 @@ void player_update_hand_action(u8 hand)
                 }
             }
         }
+
         break;
     }
     case 255: /* no item: an empty out-of-range label; with it GCC dispatches
@@ -783,8 +859,7 @@ void player_update_hand_action(u8 hand)
  * points cover the cost: per-magic cast timers and launch offsets, then
  * the hand's item wears unless the magic is 44..47. */
 ADDRESS(0x80040f04, 0x24c)
-void player_cast_magic(u8 magic, u8 hand)
-{
+void player_cast_magic(u8 magic, u8 hand) {
     StEffectDef *rec;
     int cost;
     SVECTOR unused;
@@ -792,11 +867,13 @@ void player_cast_magic(u8 magic, u8 hand)
     if (viewer.shot_magic[hand] != 255 || magic == 255) {
         return;
     }
+
     rec = &effects.defs[magic];
     cost = rec->mp_cost;
     if (viewer.mp < cost) {
         return;
     }
+
     viewer.mp -= cost;
     viewer.shot_magic[hand] = magic;
     switch (magic) {
@@ -849,7 +926,7 @@ void player_cast_magic(u8 magic, u8 hand)
         viewer.shot_offsets[hand].vx = 0;
         viewer.shot_offsets[hand].vy = 200;
         viewer.shot_offsets[hand].vz = 0;
-    fire:
+fire:
         viewer.shot_countdown[hand] = 1;
         break;
     case EFFECT_KIND_BOW_SHOT_0:
@@ -861,6 +938,7 @@ void player_cast_magic(u8 magic, u8 hand)
         viewer.shot_interval[hand] = 1;
         break;
     }
+
     viewer.magic_defs[hand] = rec;
     switch (magic) {
     case EFFECT_KIND_BOW_SHOT_0:

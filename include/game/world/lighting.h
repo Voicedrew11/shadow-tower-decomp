@@ -35,26 +35,20 @@ typedef struct {
     u8 rebuild_matrices; /* 0x02: set when the light matrices need rebuilding */
     u8 column_request;
     u8 row_request;
-    u8 columns;          /* 0x05: column flags last applied */
-    u8 rows;             /* 0x06: row flags last applied */
-    u8 last_area;        /* 0x07: area last seen */
+    u8 columns; /* 0x05: column flags last applied */
+    u8 rows; /* 0x06: row flags last applied */
+    u8 last_area; /* 0x07: area last seen */
     u8 entry_step;
     u8 force_first_column;
     u8 paused;
     u8 unkB;
-    s16 area_mode[48];   /* 0x0c */
-    StLight light[64];   /* 0x6c */
+    s16 area_mode[48]; /* 0x0c */
+    StLight light[64]; /* 0x6c */
 } StLighting;
 
 extern StLighting lighting;
-
 /* The 64 default environments in the load image (0x8007f78c). */
 extern StLightInit lighting_defaults[64];
-
-/* Not reconstructed yet (0x80049aac..0x8004a888). */
-void lighting_quarter_turn_matrix(StLight *light, StLightMatrix *out, int index);
-int math_lerp(int from, int to, int t);
-void matrix_lerp(StLightMatrix *a, StLightMatrix *b, StLightMatrix *out, short t);
 
 /* src/game/world/lighting.c */
 void lighting_load_defaults(void);
@@ -65,5 +59,12 @@ void lighting_select(int rows, int columns, int blend);
 void lighting_start(void);
 void lighting_clear_requests(void);
 void lighting_update(void);
-
+void lighting_blend_matrix(StLightInit *init, StLight *light, short t);
+void lighting_blend_color(StLightInit *init, StLight *light, short t);
+void lighting_blend_back(StLightInit *init, StLight *light, short t);
+void lighting_blend_near(StLightInit *init, StLight *light, short t);
+void lighting_blend_far(StLightInit *init, StLight *light, short t);
+/* Old-style definition; its promoted prototype. */
+void lighting_blend_back_ranges(int r, int g, int b, int depth_cue_near, int depth_cue_far, int t);
+void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t);
 #endif

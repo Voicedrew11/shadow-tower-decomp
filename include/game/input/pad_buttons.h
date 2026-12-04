@@ -39,16 +39,16 @@
 #define PAD_ACTION_LOOK_DOWN 7
 #define PAD_ACTION_RIGHT_HAND 8
 #define PAD_ACTION_LEFT_HAND 9
-#define PAD_ACTION_EVENT 10       /* examine, take, use */
-#define PAD_ACTION_MAGIC_MENU 11  /* opens and cancels the quick items; twice opens the pause menu */
+#define PAD_ACTION_EVENT 10 /* examine, take, use */
+#define PAD_ACTION_MAGIC_MENU 11 /* opens and cancels the quick items; twice opens the pause menu */
 #define PAD_ACTIONS 12
 
 /* pad_state.combo: two actions pressed in a row (pad_read). */
 #define PAD_COMBO_NONE 0
-#define PAD_COMBO_MENU 1          /* magic/menu, magic/menu: the pause menu */
-#define PAD_COMBO_SWAP_RIGHT 2    /* event, right hand: swap with the reserve */
-#define PAD_COMBO_SWAP_LEFT 3     /* event, left hand */
-#define PAD_COMBO_CAST_RIGHT 4    /* magic/menu, right hand: cast */
-#define PAD_COMBO_CAST_LEFT 5     /* magic/menu, left hand */
+#define PAD_COMBO_MENU 1 /* magic/menu, magic/menu: the pause menu */
+#define PAD_COMBO_SWAP_RIGHT 2 /* event, right hand: swap with the reserve */
+#define PAD_COMBO_SWAP_LEFT 3 /* event, left hand */
+#define PAD_COMBO_CAST_RIGHT 4 /* magic/menu, right hand: cast */
+#define PAD_COMBO_CAST_LEFT 5 /* magic/menu, left hand */
 
 #endif

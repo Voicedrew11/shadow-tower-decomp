@@ -14,7 +14,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
 

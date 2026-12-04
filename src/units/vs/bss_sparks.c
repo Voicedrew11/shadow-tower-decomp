@@ -7,10 +7,7 @@
  * (buckets 154 and 167), so it starts an object of its own.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
 #include <versus/core/data.h>
-#include <versus/effect/effect.h>
 
 DATA(0x801c4a58, 0x9c40, ".bss")
 VsSpark sparks[2000];

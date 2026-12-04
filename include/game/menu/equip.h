@@ -7,7 +7,6 @@
 #define ST_EQUIP_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
 
 /* The magic sub-list (opened from the ring slots): a bit word per id from
  * 196, the number of entries listed and the entries (effect definition
@@ -15,7 +14,7 @@
 typedef struct {
     u32 *bits;
     s32 count;
-    u8 entries[0x10];
+    u8 entries[16];
 } EquipMagicList;
 
 /*
@@ -28,24 +27,21 @@ typedef struct {
  * addresses it apart from this block).
  */
 typedef struct {
-    s32 shown_id;        /* 0x00: id shown, -1 for none */
-    s32 loaded_id;       /* 0x04: id whose image is loaded */
-    s32 list_index;      /* 0x08: index in the list, -1 for none */
-    s32 input_hold;      /* 0x0c: frames the paging input stays cleared */
-    u16 *slot;           /* 0x10: the viewer.equipment slot being changed */
+    s32 shown_id; /* 0x00: id shown, -1 for none */
+    s32 loaded_id; /* 0x04: id whose image is loaded */
+    s32 list_index; /* 0x08: index in the list, -1 for none */
+    s32 input_hold; /* 0x0c: frames the paging input stays cleared */
+    u16 *slot; /* 0x10: the viewer.equipment slot being changed */
     u8 unk14[0xc];
 } EquipMenuState;
 
 /* 0x801e0d08: the slot sub-list. menu_equip_open allocates its 144-byte bit
  * table (src/game/menu/equip_open.c) and menu_equip_close frees it. */
 extern EquipMagicList equip_magic_list;
-
 /* The equipment ids menu_equip_open records (viewer.equipment[3], [4], [16],
  * [17], [6], [12]) for menu_equip_close to compare. */
 extern u16 equip_menu_saved_ids[6];
-
 extern EquipMenuState equip_menu_state;
-
 /* 0x8008092c: per effect definition id (the magic sub-list's entries), the
  * number of its name message counted from 916; 255 for none (load data,
  * owner unknown). */
@@ -56,7 +52,6 @@ void menu_equip_pick_item(void);
 int menu_equip_pick_slot(int *sel);
 void menu_equip_pick_magic(void);
 void menu_equip_loop(void);
-void menu_equip_run(void);
 void func_80065020(void);
 void menu_equip_draw_frame(void);
 void menu_equip_draw_cursor(void);
@@ -65,5 +60,11 @@ void menu_equip_draw_slots(void);
 void menu_equip_draw_magic_list(void);
 void menu_equip_draw_backdrop(void);
 void menu_equip_draw(void);
-
+/* src/game/menu/equip.c */
+void menu_equip_run(void);
+/* src/game/menu/equip_open.c */
+void menu_equip_save_vram(void);
+void menu_equip_restore_vram(void);
+void menu_equip_open(void);
+void menu_equip_close(void);
 #endif

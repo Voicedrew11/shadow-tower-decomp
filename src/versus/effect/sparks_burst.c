@@ -2,12 +2,12 @@
  * VS.EXE: starting a burst of hit-spark particles (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
 
 /*
  * Starts up to 200 free particles at fighter n's hit radius on the side
@@ -15,8 +15,7 @@
  * whose x and z speeds are both 48 or more is dropped again.
  */
 ADDRESS(0x8002d738, 0x260)
-void sparks_start_burst(int n)
-{
+void sparks_start_burst(int n) {
     VsFighter *f = &shared_buffer.fighter[n];
     VsFighter *o = &shared_buffer.fighter[1 - n];
     VsSpark *rec = sparks;
@@ -41,17 +40,21 @@ void sparks_start_burst(int n)
             vz = (rand() & 0x7f) - 63;
             vx = rec->velocity.vx;
             rec->velocity.vz = vz;
-            if (vx >= 48 && (vz >= 48 || vz < -47))
+            if (vx >= 48 && (vz >= 48 || vz < -47)) {
                 rec->life = 0;
-            else if (vx < -47) {
-                if ((short)vz >= 48)
+            } else if (vx < -47) {
+                if ((short)vz >= 48) {
                     rec->life = 0;
-                else if ((short)vz < -47)
+                } else if ((short)vz < -47) {
                     rec->life = 0;
+                }
             }
-            if (++count == 200)
+
+            if (++count == 200) {
                 break;
+            }
         }
+
         rec++;
     }
 }

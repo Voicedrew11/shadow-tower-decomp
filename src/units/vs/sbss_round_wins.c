@@ -12,11 +12,8 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <versus/core/data.h>
 #include <versus/core/main.h>
-#include <versus/save/card.h>
-#include <versus/sound/sound.h>
 
 DATA(0x80063370, 0x4, ".sbss")
 s32 round_wins[1];

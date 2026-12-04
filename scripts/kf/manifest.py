@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import re
 import tomllib
-from collections import Counter
 from dataclasses import dataclass, replace
 from pathlib import Path
 
 from scripts.kf.delink import Datum, Function, Module, _ranges, load_catalog
+from scripts.kf.fragments import fragment_includes, joined_path, write_joined
 from scripts.kf.fragments import orphans as tree_orphans
 from scripts.kf.model import (
     Claim,
@@ -16,7 +16,6 @@ from scripts.kf.model import (
     DataIdentity,
     data_identities,
     identity_names,
-    include_edges,
     scan_jumptable_claims,
     scan_rodata_claims,
     scan_sdata_claims,
@@ -35,12 +34,8 @@ LANGUAGE_SUFFIXES = {
     "assembly": {".s", ".asm"},
 }
 
-# Unit sources live at src/units/<image key>/<unit suffix>.c, so the path is
-# the unit name (layout stages 2-4 moved every unit there).
-REQUIRE_UNIT_WRAPPERS = True
-UNIT_WRAPPER_ROOT = "src/units"
-# Every src/**/*.c (and older *.inc) is a unit source or a fragment a unit
-# includes. Stage 2 deleted the two files that predated the rule.
+# Every src/**/*.c (and older *.inc) is listed by a unit. Stage 2 of the
+# layout work deleted the two files that predated the rule.
 LEGACY_ORPHANS: frozenset[str] = frozenset()
 
 
@@ -74,7 +69,12 @@ C_COMPILERS = ("gcc272cdk-native", "gcc260-native", "gcc257-native", "gcc241-kit
 
 @dataclass(frozen=True)
 class Unit:
-    """One reconstructed translation unit: a source and its claimed objects.
+    """One reconstructed translation unit: its sources and claimed objects.
+
+    ``source`` is the file the compiler reads: the one listed source, or for
+    a joined unit (several ``sources`` in config/units.toml) the generated
+    unity file that includes them (``scripts.kf.fragments``). ``sources``
+    are the listed project files in order.
 
     Function claims ascend by address and cover a contiguous retail run. A
     data-only unit has no function claims and does not enter the code ledger.
@@ -98,9 +98,18 @@ class Unit:
     # A data-only unit listed with `link = "last"` links after the image's
     # code units although its first datum precedes them.
     linked_last: bool = False
+    # The listed project sources, in order; empty means (source,).
+    sources: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "sdata", _ranges(self.sdata))
+        if not self.sources:
+            object.__setattr__(self, "sources", (self.source,))
+
+    @property
+    def joined(self) -> bool:
+        """Whether the unit compiles several listed sources as one unit."""
+        return len(self.sources) > 1
 
     def owned_ranges(self) -> tuple[tuple[str, int, int], ...]:
         """The anonymous load ranges the unit claims: (kind, va, size)."""
@@ -539,64 +548,53 @@ def _check_link_order(path: Path, name: str, image: str, start: int, first: bool
         )
 
 
-def _relative(path: Path) -> str:
+def _relative(path: Path, root: Path = REPO) -> str:
     try:
-        return path.resolve().relative_to(REPO.resolve()).as_posix()
+        return path.resolve().relative_to(root.resolve()).as_posix()
     except ValueError:
         return str(path)
 
 
-def _fragment_users(path: Path, rows: list[tuple[str, str, Path]]) -> dict[Path, list[str]]:
-    """Map each fragment (resolved) to the units that include it, in manifest order.
+def _source_users(path: Path, rows: list[tuple[str, str, tuple[Path, ...]]],
+                  root: Path = REPO) -> dict[Path, list[str]]:
+    """Map each listed source (resolved) to the units that list it, in manifest order.
 
-    ROWS are (unit, image, source) for the C units whose source exists. A file
-    is a unit source or a fragment, never both; a unit includes a fragment
-    once; and an image compiles a fragment in at most one of its units (a
-    second copy would define its functions and data twice in one program).
+    ROWS are (unit, image, listed sources) for the C units whose sources
+    exist. No listed source includes C text (a `.c`/`.inc` file): a unit's
+    files are its `sources` list, joined by the build. A unit lists a file
+    once, and an image compiles a file in at most one of its units (a second
+    copy would define its functions and data twice in one program).
     """
-    sources = {source.resolve(): name for name, _image, source in rows}
     users: dict[Path, list[str]] = {}
     per_image: dict[tuple[Path, str], list[str]] = {}
-    for name, image, source in rows:
-        first: dict[Path, str] = {}
-        for edge in include_edges(source):
-            target = edge.target.resolve()
-            where = f"{_relative(edge.includer)}:{edge.line}"
-            if target in sources:
+    for name, image, sources in rows:
+        seen: set[Path] = set()
+        for source in sources:
+            target = source.resolve()
+            for line, included in fragment_includes(source.read_text(encoding="utf-8")):
                 raise ValueError(
-                    f"{where}: {_relative(target)} is the source of unit "
-                    f"{sources[target]!r} and a fragment of unit {name!r}; a file is "
-                    "one or the other")
-            if target in first:
-                raise ValueError(f"{where}: unit {name!r} includes {_relative(target)} "
-                                 f"again (first at {first[target]})")
-            first[target] = where
+                    f"{_relative(source, root)}:{line}: includes the C file {included!r}; "
+                    "a source never includes C text: list the files in the unit's "
+                    "`sources` instead")
+            if target in seen:
+                raise ValueError(f"{path}: unit {name!r} lists {_relative(source, root)} twice")
+            seen.add(target)
             users.setdefault(target, []).append(name)
             per_image.setdefault((target, image), []).append(name)
     for (target, image), names in per_image.items():
         if len(names) > 1:
             raise ValueError(
-                f"{path}: fragment {_relative(target)} is included by {len(names)} {image} "
-                f"units ({', '.join(names)}); a fragment has at most one includer per image")
+                f"{path}: {_relative(target, root)} is listed by {len(names)} {image} "
+                f"units ({', '.join(names)}); an image compiles a source in one unit")
     return users
 
 
-def _check_wrapper_path(path: Path, name: str, image: str, source: Path, *,
-                        require: bool | None = None) -> None:
-    """A unit source is named src/units/<image key>/<suffix>.c.
-
-    REQUIRE (default REQUIRE_UNIT_WRAPPERS) applies the rule to every unit;
-    otherwise only to sources already under src/units/ (a test manifest
-    with sources elsewhere)."""
-    if require is None:
-        require = REQUIRE_UNIT_WRAPPERS
-    key = image_key(image)
-    stem = name[len(key) + 1:] if name.startswith(f"{key}.") else name
-    expected = f"{UNIT_WRAPPER_ROOT}/{key}/{stem}{source.suffix}"
-    if not (require or source.as_posix().startswith(f"{UNIT_WRAPPER_ROOT}/")):
-        return
-    if source.as_posix() != expected:
-        raise ValueError(f"{path}: unit {name!r} source {source.as_posix()} must be {expected}")
+def _listed(row: dict) -> list[str]:
+    """The files a [[unit]] row lists: its `sources`, or its one `source`."""
+    if "sources" in row:
+        value = row["sources"]
+        return [str(item) for item in value] if isinstance(value, list) else []
+    return [str(row["source"])] if "source" in row else []
 
 
 def _check_path_lengths(paths: list[str]) -> None:
@@ -607,15 +605,14 @@ def _check_path_lengths(paths: list[str]) -> None:
                          f"name limit: {', '.join(long)}")
 
 
-def _check_source_tree(unit_sources: set[str], fragments: set[str], root: Path = REPO) -> None:
-    """Every src/**/*.c (and *.inc) is a unit source or an included fragment."""
+def _check_source_tree(listed: set[str], root: Path = REPO) -> None:
+    """Every src/**/*.c (and *.inc) is listed by a unit."""
     # Dot files are disposable copies (kf hypotheses) and never units.
-    orphans = [path for path in tree_orphans(root, unit_sources, fragments)
-               if path not in LEGACY_ORPHANS]
+    orphans = [path for path in tree_orphans(root, listed) if path not in LEGACY_ORPHANS]
     if orphans:
         raise ValueError(
-            f"no unit lists or includes {', '.join(orphans)}; every src/ C file is a "
-            "config/units.toml source or a fragment a unit includes")
+            f"no unit lists {', '.join(orphans)}; every src/ C file is a "
+            "config/units.toml source")
 
 
 def load(
@@ -648,24 +645,22 @@ def load(
     if not isinstance(raw_units, list):
         raise ValueError(f"{path}: [[unit]] entries must be an array of tables")
 
-    source_users = Counter(Path(str(row.get("source", ""))) for row in raw_units
-                           if isinstance(row, dict))
-    # Fragments first: a fragment's data rule depends on how many units include it.
-    c_rows = []
+    # The files each unit lists, first: a file's data rule depends on how
+    # many units list it.
+    listed_rows = []
     for row in raw_units:
         if not isinstance(row, dict):
             continue
-        row_source = Path(str(row.get("source", "")))
-        if (row_source.suffix.lower() == ".c" and not row_source.is_absolute()
-                and ".." not in row_source.parts and (REPO / row_source).is_file()):
-            c_rows.append((str(row.get("unit", "")), str(row.get("image", "")).upper(),
-                           REPO / row_source))
-    fragment_users = _fragment_users(path, c_rows)
+        files = [Path(str(item)) for item in _listed(row)]
+        if all(item.suffix.lower() == ".c" and not item.is_absolute() and ".." not in item.parts
+               and (REPO / item).is_file() for item in files) and files:
+            listed_rows.append((str(row.get("unit", "")), str(row.get("image", "")).upper(),
+                                tuple(REPO / item for item in files)))
+    source_users = _source_users(path, listed_rows)
     shared_fragments = frozenset(
-        fragment for fragment, users in fragment_users.items() if len(users) > 1)
-    fragment_paths = {_relative(fragment) for fragment in fragment_users}
-    _check_path_lengths(sorted({*(_relative(source) for _name, _image, source in c_rows),
-                                *fragment_paths}))
+        source for source, users in source_users.items() if len(users) > 1)
+    listed_paths = {_relative(source) for source in source_users}
+    _check_path_lengths(sorted(listed_paths))
     catalog = load_catalog(config_dir)
     identities = identity_names(config_dir)
     vendored_names = {
@@ -683,9 +678,11 @@ def load(
     for index, row in enumerate(raw_units, 1):
         if not isinstance(row, dict):
             raise ValueError(f"{path}: unit #{index} is not a table")
-        required = {"unit", "image", "source", "profile"}
-        optional = {"bind", "defines", "scope", "link"}
+        required = {"unit", "image", "profile"}
+        optional = {"bind", "defines", "scope", "link", "source", "sources"}
         missing = required - set(row)
+        if ("source" in row) == ("sources" in row):
+            missing.add("source|sources")
         extra = set(row) - required - optional
         if "va" in extra:
             raise ValueError(
@@ -707,9 +704,15 @@ def load(
         profile_name = str(row["profile"])
         if profile_name not in profiles:
             raise ValueError(f"{path}: unit {name!r} references unknown profile {profile_name!r}")
-        source = Path(str(row["source"]))
-        if source.is_absolute() or ".." in source.parts:
+        files = [Path(str(item)) for item in _listed(row)]
+        if "sources" in row and (not isinstance(row["sources"], list) or len(files) < 2):
+            raise ValueError(f"{path}: unit {name!r} sources must list two or more files "
+                             "(one file is `source`)")
+        if any(item.is_absolute() or ".." in item.parts for item in files):
             raise ValueError(f"{path}: unit {name!r} source must be repo-relative")
+        joined = len(files) > 1
+        source = Path(joined_path(image_key(image), name)) if joined else files[0]
+        first_path = REPO / files[0]
         source_path = REPO / source
         profile = profiles[profile_name]
         scope = str(row.get("scope", "decomp"))
@@ -717,17 +720,19 @@ def load(
             raise ValueError(
                 f"{path}: unit {name!r} scope must be 'decomp' or 'vendored'"
             )
-        if source.suffix.lower() not in LANGUAGE_SUFFIXES[profile.language]:
+        if any(item.suffix.lower() not in LANGUAGE_SUFFIXES[profile.language]
+               for item in files):
             raise ValueError(
                 f"{path}: unit {name!r} source suffix does not match {profile.language}"
             )
-        # The layout rule is the repository's; a test manifest is exempt.
-        _check_wrapper_path(path, name, image, source,
-                            require=REQUIRE_UNIT_WRAPPERS and check_tree)
-        if not source_path.is_file():
+        missing_files = [item for item in files if not (REPO / item).is_file()]
+        if missing_files:
             if require_sources:
-                raise ValueError(f"{path}: unit {name!r} source is missing: {source}")
+                raise ValueError(f"{path}: unit {name!r} source is missing: "
+                                 f"{', '.join(item.as_posix() for item in missing_files)}")
             continue
+        if joined:
+            write_joined(REPO, source.as_posix(), [item.as_posix() for item in files])
         stale = stale_address_names(
             source_path,
             image,
@@ -754,12 +759,15 @@ def load(
                 "(NAME or NAME=value)"
             )
         defines = tuple(raw_defines)
-        claims, data_claims = scan_source(source_path, shared_fragments=shared_fragments)
-        rodata_claims = scan_rodata_claims(source_path)
-        jumptable_claims = scan_jumptable_claims(source_path)
-        sdata_claims = scan_sdata_claims(source_path)
-        _check_together_read_only(source, image, jumptable_claims)
         image_token = image_key(image).upper()
+        claims, data_claims = scan_source(source_path, shared_fragments=shared_fragments,
+                                          range_source=first_path, image=image_token)
+        # Range claims describe the whole object: they live in its first source
+        # (a source several images list spells them per image, RODATA_AT()).
+        rodata_claims = scan_rodata_claims(first_path, image_token)
+        jumptable_claims = scan_jumptable_claims(first_path, image_token)
+        sdata_claims = scan_sdata_claims(first_path, image_token)
+        _check_together_read_only(source, image, jumptable_claims)
         data_claims = tuple(
             claim for claim in data_claims
             if claim.image is None or claim.image == image_token
@@ -786,7 +794,8 @@ def load(
             # own source that includes a shared fragment (src/maps/common/)
             # whose functions sit at other addresses in other images. Its
             # ranges then belong to that one image.
-            if (rodata_claims or jumptable_claims or sdata_claims) and source_users[source] > 1:
+            if ((rodata_claims or jumptable_claims or sdata_claims)
+                    and len(source_users.get(first_path.resolve(), ())) > 1):
                 raise ValueError(
                     f"{source}: RODATA()/JUMPTABLES()/SDATA() ranges are image-specific; "
                     f"unit {name!r} cannot bind them by name"
@@ -826,6 +835,7 @@ def load(
                 jumptables,
                 link == "first",
                 link == "last",
+                tuple(item.as_posix() for item in files),
             )
         )
         for ordinal, (claim, function) in enumerate(zip(claims, functions)):
@@ -853,7 +863,7 @@ def load(
                 "ordinal": ordinal,
             })
     if check_tree:
-        _check_source_tree({source.as_posix() for source in source_users}, fragment_paths)
+        _check_source_tree(listed_paths)
     if write_bindings_file:
         write_bindings(binding_rows)
     return Manifest(profiles, tuple(units))

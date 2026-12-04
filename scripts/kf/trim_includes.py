@@ -1,10 +1,10 @@
 """`kf layout trim-includes`: drop the header includes a fragment does not use.
 
-A fragment (``scripts/kf/fragments.py``) starts with the headers it was cut
-with: for a split unit's fragment, the subset of the wrapper's header list
-stage 3 copied in. In the unit build those lines expand to nothing (the
-wrapper already included the guarded header), so the token check alone cannot
-say whether the fragment needs them. Two questions decide a line:
+A listed source of a joined unit (``sources`` in ``config/units.toml``)
+starts with the headers it was cut with, a copy of its object's header list.
+In the unit build those lines expand to nothing when an earlier source of the
+unit already included the guarded header, so the token check alone cannot
+say whether the file needs them. Two questions decide a line:
 
 *Used* (Clang, per including unit): the unit is parsed as ``kf literals``
 parses it (retail C flags, the unit's defines, detailed preprocessing record).
@@ -28,8 +28,8 @@ afterwards. ``--effective`` also drops unused lines that do bring tokens (the
 fragment's real includes, as in a moved-whole unit); that changes the
 declarations cc1 sees and needs the full build gate (image hashes,
 per-function scores, no new cc1 warnings). It is a lead, not a result: the
-usage test sees neither the names a nested fragment (``maps/common/*.c``)
-needs from its includer's headers nor the types a kept header needs from a
+usage test sees neither the names a listed source (``maps/common/*.c``)
+needs from the headers of the sources before it nor the types a kept header needs from a
 dropped one; on the stage 6 tree it left 73 of the 219 units failing to
 compile, so it was not applied.
 """
@@ -46,7 +46,7 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from scripts.kf.fragments import fragment_include, inclusions
+from scripts.kf.fragments import fragment_include, inclusions, is_joined
 from scripts.kf.manifest import Manifest, Unit, load as load_manifest
 from scripts.kf.paths import REPO
 
@@ -163,7 +163,7 @@ def _reader(repo: Path):
 
 
 def analyse_unit(unit: Unit, repo: Path, sdk: Path) -> dict[tuple[str, int], LineVerdict]:
-    """Used/unused for every header include line of the fragments UNIT reaches."""
+    """Used/unused for every header include line of the files UNIT compiles."""
     from pylibclang import cindex  # type: ignore[import-not-found]
 
     ck = cindex.CursorKind
@@ -194,8 +194,10 @@ def analyse_unit(unit: Unit, repo: Path, sdk: Path) -> dict[tuple[str, int], Lin
     graph = HeaderGraph(directories)
     read = _reader(repo)
     verdicts: dict[tuple[str, int], LineVerdict] = {}
-    for inclusion in inclusions(unit.source, read):
-        fragment = inclusion.fragment
+    # A joined unit's files are those its unity file lists; any other unit is its source.
+    files = ([inclusion.fragment for inclusion in inclusions(unit.source, read)]
+             if is_joined(unit.source) else [unit.source])
+    for fragment in files:
         path = (repo / fragment).resolve()
         text = read(fragment) or ""
         lines = header_lines(text, fragment)
@@ -335,9 +337,10 @@ def run(*, repo: Path = REPO, units: list[str] | None = None,
     if effective:
         drops = unused
     else:
-        specs = {unit.name: unit for unit in read_units(repo)}
         with tempfile.TemporaryDirectory(prefix="kf-trim-") as scratch:
-            checker = TokenCheck(scratch_tree(repo, Path(scratch)), specs)
+            tree = scratch_tree(repo, Path(scratch))
+            # read_units writes the joined units' unity files into the scratch tree.
+            checker = TokenCheck(tree, {unit.name: unit for unit in read_units(tree)})
             for fragment, lines in unused.items():
                 including = sorted({name for line in lines
                                     for name in verdicts[(fragment, line)].units})

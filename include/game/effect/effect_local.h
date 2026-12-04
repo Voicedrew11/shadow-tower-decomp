@@ -10,8 +10,8 @@
 #define SCALE(e, s) (e)->scale.vx = (e)->scale.vy = (e)->scale.vz = (s)
 
 /* The attack's reach, and the same as its height. */
-#define REACH(e, r)                                                            \
-    (e)->reach = (r);                                                           \
+#define REACH(e, r)   \
+    (e)->reach = (r); \
     (e)->attack_height = (r) | 0x80000000
 
 #endif

@@ -2,7 +2,7 @@
  * The creature book page: the grid of the kinds met, with their pictures,
  * and the detail page of one. Drawn by menu_creature_book_draw
  * (st.render).
- * Part of ST.EXE object st.menu (src/units/st/menu.c).
+ * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
@@ -15,10 +15,11 @@
 #include <game/core/data.h>
 #include <game/gfx/gfx.h>
 #include <game/menu/menu.h>
-#include <game/core/funcs.h>
 #include <game/sound/sound.h>
 #include <game/menu/menu_main.h>
 #include <game/input/pad.h>
+#include <game/gfx/tim.h>
+#include <kf/lib/countof.h>
 #include <game/menu/menu_local.h>
 
 /*
@@ -32,13 +33,12 @@
  * retail rematerialises the -1 in the reload register at the test.
  */
 ADDRESS(0x8005c7fc, 0xa60)
-void menu_creature_book_run(void)
-{
+void menu_creature_book_run(void) {
     MenuScratch *sp = MENU_SCRATCH;
-    DVECTOR image = {896, 448};
-    DVECTOR clut = {544, 502};
-    DVECTOR detail = {960, 446};
-    DVECTOR detail_clut = {560, 498};
+    DVECTOR image = { 896, 448 };
+    DVECTOR clut = { 544, 502 };
+    DVECTOR detail = { 960, 446 };
+    DVECTOR detail_clut = { 560, 498 };
     u8 unused[64];
     u32 *bits;
     u32 bit;
@@ -48,13 +48,12 @@ void menu_creature_book_run(void)
     int first;
     int shown = -1;
     int used;
-
     int n;
     int i;
 
     menu_show_loading_screen();
-    sp->state.book.names = (MenuMessages *)mem_alloc(21504);
-    sp->state.book.entries = (CreatureBookEntry *)mem_alloc(6644);
+    sp->state.book.names = (MenuMessages *)mem_alloc(sizeof(MenuMessages));
+    sp->state.book.entries = (CreatureBookEntry *)mem_alloc(151 * sizeof(CreatureBookEntry));
     sp->state.book.cell_tex[0].vx = 640;
     sp->state.book.cell_tex[0].vy = 144;
     sp->state.book.cell_tex[1].vx = 640;
@@ -98,24 +97,30 @@ void menu_creature_book_run(void)
             bit = 1;
             bits++;
         }
-        if (*bits & bit)
+
+        if (*bits & bit) {
             sp->state.book.kinds[sp->state.book.count++] = i;
+        }
+
         bit <<= 1;
         n++;
     }
+
     sp->state.book.rows = sp->state.book.count / 5;
     sp->state.book.last = sp->state.book.count % 5;
     sp->scroll = sp->state.book.rows - 2;
-    if (sp->scroll < 0)
+    if (sp->scroll < 0) {
         sp->scroll = 0;
+    }
+
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, p);
-    copy_words((u32 *)&menu_messages, (p + 1), 5376);
+    copy_words(&menu_messages, (p + 1), WORD_COUNT(MenuMessages));
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     p = CD_BUFFER;
     cd_read_member(ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words((u32 *)sp->state.book.names, (p + 1), 5376);
+    copy_words(sp->state.book.names, (p + 1), WORD_COUNT(MenuMessages));
     p = (u_long *)((u8 *)p + (*p + 4));
     tim_load_images_at(p + 1, &sp->image_vram[2], &sp->image_vram[3], 1);
     cd_read_member(ARCHIVE_STAT, STAT_BACKGROUND, CD_BUFFER);
@@ -125,23 +130,28 @@ void menu_creature_book_run(void)
     tim_load_images_at(CD_BUFFER, &image, &clut, 1);
     DrawSync(0);
     cd_read_member(ARCHIVE_CRT, 400, CD_BUFFER);
-    copy_words((u32 *)sp->state.book.entries, CD_BUFFER, 1661);
+    copy_words(sp->state.book.entries, CD_BUFFER, 151 * WORD_COUNT(CreatureBookEntry));
     cd_state.load_cursor = CD_BUFFER;
     n = 15;
-    if (sp->state.book.count < 16)
+    if (sp->state.book.count < 16) {
         n = sp->state.book.count;
+    }
+
     used = 0;
     for (i = 0; i < n; i++) {
         int k = sp->scroll * 5 + i;
 
         if (k < sp->state.book.count) {
-            if (used + 0x2800 > 0x12000) {
+            if (used + 10240 > 73728) {
                 DrawSync(0);
                 cd_state.load_cursor = CD_BUFFER;
                 used = 0;
             }
+
             {
-                int size = cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k], cd_state.load_cursor) << 11;
+                int size =
+                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k], cd_state.load_cursor)
+                        << 11;
 
                 tim_load_images_at(cd_state.load_cursor, &sp->state.book.cell_tex[k % 15], NULL, 1);
                 used += size;
@@ -149,6 +159,7 @@ void menu_creature_book_run(void)
             }
         }
     }
+
     clear_vram();
     DrawSync(0);
     gfx_setup_640x240();
@@ -165,63 +176,79 @@ void menu_creature_book_run(void)
                 pad_state.pressed = 0;
                 break;
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_RIGHT) {
                 play_cursor_sound();
                 pad_state.pressed_repeat = 0;
-                if (col < 4)
+                if (col < 4) {
                     sp->cursor++;
+                }
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
                 play_cursor_sound();
                 pad_state.pressed_repeat = 0;
-                if (col != 0)
+                if (col != 0) {
                     sp->cursor--;
+                }
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_UP) {
                 play_cursor_sound();
                 if (pad_state.held & PAD_BUTTON_SQUARE) {
                     sp->scroll -= 3;
-                    if (sp->scroll < 0)
+                    if (sp->scroll < 0) {
                         sp->scroll = 0;
+                    }
                 } else if (row > 0) {
                     sp->cursor -= 5;
                 } else if (sp->scroll > 0) {
                     sp->scroll--;
                 }
+
                 pad_state.pressed_repeat = 0;
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_DOWN) {
                 play_cursor_sound();
                 if (pad_state.held & PAD_BUTTON_SQUARE) {
                     if (sp->state.book.rows > 2) {
                         sp->scroll += 3;
-                        if (sp->scroll > sp->state.book.rows - 2)
+                        if (sp->scroll > sp->state.book.rows - 2) {
                             sp->scroll = sp->state.book.rows - 2;
+                        }
                     }
                 } else if (sp->scroll + row < sp->state.book.rows) {
-                    if (row < 2)
+                    if (row < 2) {
                         sp->cursor += 5;
-                    else if (sp->scroll <= sp->state.book.rows - 3)
+                    } else if (sp->scroll <= sp->state.book.rows - 3) {
                         sp->scroll++;
+                    }
                 }
+
                 pad_state.pressed_repeat = 0;
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_R1) {
                 play_cursor_sound();
                 pad_state.pressed_repeat = 0;
                 sp->scroll -= 3;
-                if (sp->scroll < 0)
+                if (sp->scroll < 0) {
                     sp->scroll = 0;
+                }
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_R2) {
                 play_cursor_sound();
                 pad_state.pressed_repeat = 0;
                 if (sp->state.book.rows > 2) {
                     sp->scroll += 3;
-                    if (sp->scroll > sp->state.book.rows - 2)
+                    if (sp->scroll > sp->state.book.rows - 2) {
                         sp->scroll = sp->state.book.rows - 2;
+                    }
                 }
             }
+
             if (pad_state.pressed & (PAD_BUTTON_TRIANGLE | PAD_BUTTON_CROSS)) {
                 int k;
 
@@ -230,17 +257,18 @@ void menu_creature_book_run(void)
                 k = sp->scroll * 5 + sp->cursor;
                 if (k < sp->state.book.count) {
                     if (k != shown) {
-                        u_long *p = CD_BUFFER;
+                        u_long *file = CD_BUFFER;
 
-
-                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k] + 200, p);
-                        tim_load_images_at(p + 1, &sp->state.book.image, NULL, 1);
-                        p = (u_long *)((u8 *)p + (*p + 4));
-                        tim_load_images_at(p + 1, &detail, &detail_clut, 1);
+                        cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k] + 200, file);
+                        tim_load_images_at(file + 1, &sp->state.book.image, NULL, 1);
+                        file = (u_long *)((u8 *)file + (*file + 4));
+                        tim_load_images_at(file + 1, &detail, &detail_clut, 1);
                     }
+
                     sp->mode = 2;
                 }
             }
+
             if (sp->scroll != first) {
                 int count;
                 int k;
@@ -252,21 +280,24 @@ void menu_creature_book_run(void)
                     count = (first - sp->scroll) * 5;
                     k = sp->scroll * 5;
                 }
+
                 cd_state.load_cursor = CD_BUFFER;
                 used = 0;
                 for (i = 0; i < count; i++, k++) {
                     if (k < sp->state.book.count) {
-                        if (used + 0x2800 > 0x12000) {
+                        if (used + 10240 > 73728) {
                             DrawSync(0);
                             cd_state.load_cursor = CD_BUFFER;
                             used = 0;
                         }
-                        {
-                            int size =
-                                cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k],
-                                    cd_state.load_cursor) << 11;
 
-                            tim_load_images_at(cd_state.load_cursor, &sp->state.book.cell_tex[k % 15], NULL, 1);
+                        {
+                            int size = cd_read_member(ARCHIVE_CRT, sp->state.book.kinds[k],
+                                               cd_state.load_cursor)
+                                       << 11;
+
+                            tim_load_images_at(cd_state.load_cursor,
+                                    &sp->state.book.cell_tex[k % 15], NULL, 1);
                             used += size;
                             cd_state.load_cursor = (u_long *)((u8 *)cd_state.load_cursor + size);
                         }
@@ -278,10 +309,12 @@ void menu_creature_book_run(void)
             pad_state.pressed = 0;
             sp->mode = 1;
         }
+
         frame_rate_update();
         menu_creature_book_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
     }
+
     mem_free(sp->state.book.names);
     mem_free(sp->state.book.kinds);
     mem_free(sp->state.book.entries);

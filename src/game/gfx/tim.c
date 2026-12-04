@@ -2,32 +2,28 @@
  * VRAM and TIM images: clear_vram and tim_load_images, which uploads a
  * buffer of packed TIM images. Two neighbours the object keeps here:
  * pause_screen_draw and placements_expand (the placement object records).
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGPU.H>
-#include <psyq/libc.h>
 #include <game/gfx/gfx.h>
 #include <LIBETC.H>
 #include <RAND.H>
 #include <game/gfx/tim.h>
-#include <game/menu/menu.h>
 #include <game/ui/text.h>
 
 /* Clears the 640x480 VRAM area from the origin to black. */
 ADDRESS(0x80031cfc, 0x54)
-void clear_vram(void)
-{
-    RECT r = {0, 0, 640, 480};
+void clear_vram(void) {
+    RECT r = { 0, 0, 640, 480 };
 
     ClearImage(&r, 0, 0, 0);
 }
 
 ADDRESS(0x80031d50, 0x94)
-void pause_screen_draw(void)
-{
+void pause_screen_draw(void) {
     gfx_begin_frame();
     gfx_flip();
     menu_draw_backdrop();
@@ -41,8 +37,7 @@ void pause_screen_draw(void)
  * unk3. An id of 0xffff marks an empty record.
  */
 ADDRESS(0x80031de4, 0x118)
-void placements_expand(StPlacement *src)
-{
+void placements_expand(StPlacement *src) {
     PlacedObject *dst = placement_objects.objects;
     int i = 128;
     u16 id;
@@ -61,6 +56,7 @@ void placements_expand(StPlacement *src)
         } else {
             dst->model = 0xffff;
         }
+
         dst++;
         src++;
     }
@@ -72,8 +68,7 @@ void placements_expand(StPlacement *src)
  * complete images; it stops at the first truncated or inconsistent one.
  */
 ADDRESS(0x80031efc, 0x15c)
-int tim_load_images(u_long *buf, u_long size)
-{
+int tim_load_images(u_long *buf, u_long size) {
     u_char *p = (u_char *)buf;
     u_char *done = (u_char *)buf;
 
@@ -81,43 +76,64 @@ int tim_load_images(u_long *buf, u_long size)
         TimHeader *tim;
         TimBlock *block;
         u_long *pixels;
-        int bytes;
+        u_long bytes;
 
-        if (size < p - (u_char *)buf + sizeof(TimHeader))
+        if (size < p - (u_char *)buf + sizeof(TimHeader)) {
             break;
+        }
+
         tim = (TimHeader *)p;
         p += sizeof(TimHeader);
         if (tim->flag & 8) {
             u_long *clut;
 
             block = (TimBlock *)p;
-            if (size < p - (u_char *)buf + sizeof(TimBlock))
+            if (size < p - (u_char *)buf + sizeof(TimBlock)) {
                 break;
+            }
+
             p += sizeof(TimBlock);
             bytes = block->w * block->h * 2;
-            if (block->bnum != bytes + sizeof(TimBlock))
+            if (block->bnum != bytes + sizeof(TimBlock)) {
                 break;
-            if (size < p - (u_char *)buf + bytes)
+            }
+
+            if (size < p - (u_char *)buf + bytes) {
                 break;
+            }
+
             clut = (u_long *)p;
             p += bytes;
             VSync(0);
             LoadImage((RECT *)&block->x, clut);
         }
+
         block = (TimBlock *)p;
-        if (size < p - (u_char *)buf + sizeof(TimBlock))
+        if (size < p - (u_char *)buf + sizeof(TimBlock)) {
             break;
+        }
+
         p += sizeof(TimBlock);
         bytes = block->w * block->h * 2;
-        if (block->bnum != bytes + sizeof(TimBlock))
+        if (block->bnum != bytes + sizeof(TimBlock)) {
             break;
-        if (size < p - (u_char *)buf + bytes)
+        }
+
+        if (size < p - (u_char *)buf + bytes) {
             break;
+        }
+
         pixels = (u_long *)p;
         p += bytes;
         VSync(0);
         LoadImage((RECT *)&block->x, pixels);
         done = p;
     }
+
     return done - (u_char *)buf;
 }
+
+/* Unreferenced: the module's last .sdata word (0x80088014), after the menu
+ * text's literals and before the effect module's. */
+DATA(0x80088014, 0x4, ".sdata")
+static u32 DAT_80088014 __attribute__((unused)) = 0;

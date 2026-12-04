@@ -2,7 +2,7 @@
  * Screen-space textured quads: one drawn at once from the frame's work area,
  * one added to the current ordering table. OPAQUE, which fade.c uses too,
  * comes from <game/gfx/quad_local.h>.
- * Part of ST.EXE object st.render (src/units/st/render.c).
+ * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
@@ -13,15 +13,16 @@
 
 /* Builds a textured quad in the current frame's work area and draws it at once. */
 ADDRESS(0x80020ea8, 0x124)
-void quad_draw_now(int x0, int y0, int x1, int y1, u8 u, u8 v, u8 w, u8 h,
-                   u8 semi, u16 tpage, u16 clut, u8 r, u8 g, u8 b)
-{
+void quad_draw_now(int x0, int y0, int x1, int y1, u8 u, u8 v, u8 w, u8 h, u8 semi, u16 tpage,
+        u16 clut, u8 r, u8 g, u8 b) {
     POLY_FT4 *p;
 
-    if (world_state.frame >= 2)
+    if (world_state.frame >= 2) {
         p = (POLY_FT4 *)world_state.packet_base + 4;
-    else
+    } else {
         p = (POLY_FT4 *)world_state.packet_base + world_state.frame * 4;
+    }
+
     setRGB0(p, r, g, b);
     p->tpage = tpage;
     p->clut = clut;
@@ -31,16 +32,17 @@ void quad_draw_now(int x0, int y0, int x1, int y1, u8 u, u8 v, u8 w, u8 h,
     p->y0 = p->y1 = y0;
     p->y2 = p->y3 = y1;
     setPolyFT4(p);
-    if (semi != OPAQUE)
+    if (semi != OPAQUE) {
         setSemiTrans(p, 1);
+    }
+
     DrawPrim(p);
 }
 
 /* Allocates a textured quad from the primitive buffer and links it to the OT. */
 ADDRESS(0x80020fcc, 0x128)
-void quad_add(int x0, int y0, int x1, int y1, int u, int v, int w, int h,
-                   u8 semi, int tpage, int clut, int r, int g, int b)
-{
+void quad_add(int x0, int y0, int x1, int y1, int u, int v, int w, int h, u8 semi, int tpage,
+        int clut, int r, int g, int b) {
     POLY_FT4 *p;
 
     p = (POLY_FT4 *)world_state.packet->cur;
@@ -54,7 +56,9 @@ void quad_add(int x0, int y0, int x1, int y1, int u, int v, int w, int h,
     p->y0 = p->y1 = y0;
     p->y2 = p->y3 = y1;
     setPolyFT4(p);
-    if (semi != OPAQUE)
+    if (semi != OPAQUE) {
         setSemiTrans(p, 1);
+    }
+
     addPrim(world_state.ot_cur, p);
 }

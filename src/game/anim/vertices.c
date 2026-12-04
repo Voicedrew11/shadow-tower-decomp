@@ -1,14 +1,18 @@
 /*
  * Shared by ST.EXE and VS.EXE: per-vertex sum and count-prefixed vertex list
- * copy. The two images link byte-identical copies; src/units/st/render.c and
- * src/versus/anim/anim_vertices.c include this fragment at their place in each run.
+ * copy.
+ * The two images link byte-identical copies: ST.EXE compiles it as an object
+ * of its own (st.vertices), VS.EXE compiles it as vs.vertices.
  */
+#include <kf/lib/address.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <game/anim/anim.h>
 
 /* dst = a + b, per vertex. */
 ADDRESS_AT("ST", 0x80033b00, 0x7c)
 ADDRESS_AT("VS", 0x80027ce0, 0x7c)
-void vertices_add(SVECTOR *dst, SVECTOR *a, SVECTOR *b, int count)
-{
+void vertices_add(SVECTOR *dst, SVECTOR *a, SVECTOR *b, int count) {
     while (count--) {
         dst->vx = a->vx + b->vx;
         dst->vy = a->vy + b->vy;
@@ -23,8 +27,7 @@ void vertices_add(SVECTOR *dst, SVECTOR *a, SVECTOR *b, int count)
  * halfword, then SVECTORs). */
 ADDRESS_AT("ST", 0x80033b7c, 0x60)
 ADDRESS_AT("VS", 0x80027d5c, 0x60)
-void vertex_list_copy(short *dst, short *src)
-{
+void vertex_list_copy(short *dst, short *src) {
     int count;
 
     count = *src;

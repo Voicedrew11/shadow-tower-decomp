@@ -1,8 +1,12 @@
 /*
- * Shared by ST.EXE and VS.EXE: clip key lookup. The two images link byte-
- * identical copies; src/units/st/render.c and src/versus/anim/anim_slots.c include this
- * fragment at their place in each run.
+ * Shared by ST.EXE and VS.EXE: clip key lookup.
+ * The two images link byte-identical copies: ST.EXE compiles it as an object
+ * of its own (st.anim_find_key), VS.EXE compiles it as vs.anim_find_key.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <game/anim/anim.h>
 
 /*
  * Finds the key of `clip` that `frame` falls in: stores its index and the
@@ -11,8 +15,7 @@
  */
 ADDRESS_AT("ST", 0x80033cfc, 0xbc)
 ADDRESS_AT("VS", 0x80027f30, 0xbc)
-StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *frac)
-{
+StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *frac) {
     StAnimKey *k = NULL;
     int i = 0;
     int end = 0;
@@ -35,13 +38,16 @@ StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *f
             f = ((frame - start) << 12) / length;
             goto found;
         }
+
         start = end;
         i++;
     }
+
     i--;
     f = 4096;
 found:
     *key = i;
     *frac = f;
+
     return k;
 }

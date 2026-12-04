@@ -11,5 +11,4 @@ void game_shutdown(void);
 int text_read_number(u8 **cursor, int digits);
 void game_load_start_file(void);
 void game_loop(void);
-
 #endif

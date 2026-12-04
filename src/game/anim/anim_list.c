@@ -1,23 +1,33 @@
 /*
  * Shared by ST.EXE and VS.EXE: node list key lookup, insertion, removal, the
- * node command interpreter and the block runner. The two images link byte-
- * identical copies; src/units/st/render.c and src/versus/anim/anim_set.c include this
- * fragment at their place in each run.
+ * node command interpreter and the block runner.
+ * The two images link byte-identical copies: ST.EXE compiles it as an object
+ * of its own (st.anim_list), VS.EXE lists it in vs.anim_set.
  */
+#include <kf/lib/address.h>
+#include <kf/lib/types.h>
+#include <sys/types.h>
+#include <LIBGTE.H>
+#include <game/anim/anim.h>
+
+RODATA_AT("ST", 0x800114a8, 0x24)
 
 ADDRESS_AT("ST", 0x800347ac, 0x4c)
 ADDRESS_AT("VS", 0x80023a54, 0x4c)
-StAnimNode *anim_list_find_key(StAnimList *list, int key)
-{
+StAnimNode *anim_list_find_key(StAnimList *list, int key) {
     StAnimNode *node = list->nodes;
     int i;
 
     for (i = 0; i < list->count; i++, node++) {
-        if (key == node->key)
+        if (key == node->key) {
             break;
+        }
     }
-    if (i == list->count)
+
+    if (i == list->count) {
         return NULL;
+    }
+
     return node;
 }
 
@@ -26,20 +36,24 @@ StAnimNode *anim_list_find_key(StAnimList *list, int key)
  * transform; NULL when the list is full. */
 ADDRESS_AT("ST", 0x800347f8, 0x130)
 ADDRESS_AT("VS", 0x80023aa0, 0x130)
-StAnimNode *anim_list_add(StAnimList *list, int key)
-{
+StAnimNode *anim_list_add(StAnimList *list, int key) {
     StAnimNode *node = list->nodes;
     int i;
 
     for (i = 0; i < list->count; i++, node++) {
-        if (node->key == -1)
+        if (node->key == -1) {
             break;
+        }
     }
+
     if (i >= list->count) {
-        if (i >= list->capacity)
+        if (i >= list->capacity) {
             return NULL;
+        }
+
         node = &list->nodes[list->count++];
     }
+
     node->key = key;
     node->flags = 0;
     node->record->parent = NULL;
@@ -58,47 +72,55 @@ StAnimNode *anim_list_add(StAnimList *list, int key)
     node->part = 0xffff;
     node->kind = 0;
     node->unkB = 0;
+
     return node;
 }
 
 /* Releases the node of `key` (its key stays until it is reused). */
 ADDRESS_AT("ST", 0x80034928, 0x64)
 ADDRESS_AT("VS", 0x80023bd0, 0x64)
-StAnimNode *anim_list_remove(StAnimList *list, int key)
-{
+StAnimNode *anim_list_remove(StAnimList *list, int key) {
     StAnimNode *node = list->nodes;
     int i;
 
     for (i = 0; i < list->count; i++, node++) {
-        if (node->key == key)
+        if (node->key == key) {
             break;
+        }
     }
+
     if (i < list->count) {
         node->part = 0xffff;
         node->kind = 0;
         node->unkB = 0;
+
         return node;
     }
+
     return NULL;
 }
 
 /* The index of `id` among the first set[1] words of `ids`, or 0xffff. */
 ADDRESS_AT("ST", 0x8003498c, 0x44)
 ADDRESS_AT("VS", 0x80023c34, 0x44)
-u16 anim_id_index(u_long *set, u_long *ids, u_long id)
-{
+u16 anim_id_index(u_long *set, u_long *ids, u_long id) {
     int count = set[1];
     int i = 0;
 
     while (count > 0) {
-        if (id == *ids)
+        if (id == *ids) {
             break;
+        }
+
         i++;
         count--;
         ids++;
     }
-    if (count == 0)
+
+    if (count == 0) {
         return 0xffff;
+    }
+
     return i;
 }
 
@@ -110,14 +132,13 @@ u16 anim_id_index(u_long *set, u_long *ids, u_long id)
  */
 ADDRESS_AT("ST", 0x800349d0, 0x498)
 ADDRESS_AT("VS", 0x80023c78, 0x498)
-u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table, u_long *set)
-{
+u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table, u_long *set) {
     u_long unused[6];
     StAnimNode scratch_node;
     MATRIX scratch_matrix;
     StAnimSubRecord scratch_sub;
     u_long word = cmd[0];
-    long *p = (long *)(cmd + 1);
+    s32 *p = (s32 *)(cmd + 1);
     int key = word & 0xffff;
     int op = (word >> 16) & 0xf;
     int flags = (word >> 20) & 0xf;
@@ -138,6 +159,7 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
         m = &rec->local_matrix;
         rec->composed = 0;
     }
+
     switch (op) {
     case 0:
         node->flags = (node->flags & p[0]) | p[1];
@@ -151,17 +173,20 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
                 sub->rot.vz += p[2] / 360;
                 p += 3;
             }
+
             if (flags & 4) {
                 sub->scale.vx = sub->scale.vx * ((short *)p)[0] / 4096;
                 sub->scale.vy = sub->scale.vy * ((short *)p)[1] / 4096;
                 sub->scale.vz = sub->scale.vz * ((short *)p)[2] / 4096;
                 p += 2;
             }
+
             if (flags & 8) {
                 sub->trans.vx += p[0];
                 sub->trans.vy += p[1];
                 sub->trans.vz += p[2];
             }
+
             RotMatrix(&sub->rot, m);
             ScaleMatrix(m, &sub->scale);
             TransMatrix(m, &sub->trans);
@@ -174,15 +199,19 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
                 p += 3;
                 RotMatrix(&sub->rot, m);
             }
+
             if (flags & 4) {
                 sub->scale.vx = ((short *)p)[0];
                 sub->scale.vy = ((short *)p)[1];
                 sub->scale.vz = ((short *)p)[2];
                 p += 2;
-                if (!(flags & 2))
+                if (!(flags & 2)) {
                     RotMatrix(&sub->rot, m);
+                }
+
                 ScaleMatrix(m, &sub->scale);
             }
+
             if (flags & 8) {
                 sub->trans.vx = p[0];
                 sub->trans.vy = p[1];
@@ -190,33 +219,41 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
                 TransMatrix(m, &sub->trans);
             }
         }
+
         break;
     case 2:
         if (set != NULL) {
             node->part = anim_id_index(set, ids, *(u16 *)p);
             node->kind = table[node->part * 4];
         }
+
         break;
     case 3:
-        if (p[0] == 0 || p[0] == 0xffff)
+        if (p[0] == 0 || p[0] == 0xffff) {
             node->record->parent = NULL;
-        else
+        } else {
             node->record->parent = anim_list_find_key(list, p[0])->record;
+        }
+
         break;
     case 8:
         if (list != NULL) {
             switch (flags) {
             case 0:
-                if (anim_list_find_key(list, key) == NULL)
+                if (anim_list_find_key(list, key) == NULL) {
                     anim_list_add(list, key);
+                }
+
                 break;
             case 1:
                 anim_list_remove(list, key);
                 break;
             }
         }
+
         break;
     }
+
     return cmd + length;
 }
 
@@ -224,17 +261,18 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
  * next block (the same block before then). */
 ADDRESS_AT("ST", 0x80034e68, 0xa4)
 ADDRESS_AT("VS", 0x80024110, 0xa4)
-StAnimBlock *anim_block_run(u_long frame, StAnimBlock *block, StAnimList *list, u_long *ids,
-                            u8 *table, u_long *set)
-{
+StAnimBlock *anim_block_run(
+        u_long frame, StAnimBlock *block, StAnimList *list, u_long *ids, u8 *table, u_long *set) {
     u_long count = block->count;
     u_long *cmd = (u_long *)block;
     u_long i;
 
     if (frame >= block->frame) {
         cmd = block->cmds;
-        for (i = 0; i < count; i++)
+        for (i = 0; i < count; i++) {
             cmd = anim_node_command(cmd, list, ids, table, set);
+        }
     }
+
     return (StAnimBlock *)cmd;
 }

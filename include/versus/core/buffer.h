@@ -9,18 +9,16 @@
 #define VS_BUFFER_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <versus/save/card.h>
 #include <versus/core/data.h>
 
 #define VS_BANK_BODY_SIZE 0x4e0e8
 
 typedef union {
-    StSaveData save;                  /* card_load_game's card read */
-    u8 bank[2][VS_BANK_BODY_SIZE];    /* sound_bank_open's VAB bodies */
-    VsFighter fighter[2];             /* the two fighters (src/versus/fighter/) */
+    StSaveData save; /* card_load_game's card read */
+    u8 bank[2][VS_BANK_BODY_SIZE]; /* sound_bank_open's VAB bodies */
+    VsFighter fighter[2]; /* the two fighters (src/versus/fighter/) */
 } VsBuffer;
 
 extern VsBuffer shared_buffer;
-
 #endif

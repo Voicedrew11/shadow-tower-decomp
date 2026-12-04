@@ -123,34 +123,32 @@ class ClaimScanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'cyclic'):
                 scan_claims(source)
 
-    def test_shared_fragment_cannot_take_unit_data_ownership(self) -> None:
+    def test_shared_source_cannot_take_unit_data_ownership(self) -> None:
         with tempfile.TemporaryDirectory(prefix="kf-shared-") as directory:
             root = Path(directory)
             source = root / 'unit.c'
-            source.write_text('#include "shared.inc"\n')
-            shared = frozenset({(root / 'shared.inc').resolve()})
-            for declaration, message in (('DATA(0x80030000, 4, ".data")\nint datum;\n',
-                                          'image-qualified DATA_AT'),
-                                         ('RODATA(0x80030000, 4)\n', 'must not own')):
-                (root / 'shared.inc').write_text(declaration)
-                with self.assertRaisesRegex(ValueError, message):
-                    scan_source(source, shared_fragments=shared)
+            source.write_text('#include "shared.c"\n')
+            shared = frozenset({(root / 'shared.c').resolve()})
+            (root / 'shared.c').write_text('DATA(0x80030000, 4, ".data")\nint datum;\n')
+            with self.assertRaisesRegex(ValueError, 'image-qualified DATA_AT'):
+                scan_source(source, shared_fragments=shared)
 
-    def test_private_fragment_owns_plain_data_but_no_ranges(self) -> None:
+    def test_listed_source_owns_plain_data_but_ranges_stay_first(self) -> None:
         with tempfile.TemporaryDirectory(prefix="kf-private-") as directory:
             root = Path(directory)
             (root / 'game').mkdir()
-            (root / 'units').mkdir()
-            source = root / 'units/unit.c'
-            fragment = root / 'game/part.c'
-            source.write_text('#include "../game/part.c"\n')
-            fragment.write_text('/* head */\nDATA(0x80030000, 4, ".data")\nint datum = 1;\n')
-            _claims, data = scan_source(source)
+            first = root / 'game/first.c'
+            part = root / 'game/part.c'
+            unity = root / 'unit.c'
+            first.write_text('/* first */\n')
+            unity.write_text('#include "game/first.c"\n#include "game/part.c"\n')
+            part.write_text('/* head */\nDATA(0x80030000, 4, ".data")\nint datum = 1;\n')
+            _claims, data = scan_source(unity, range_source=first)
             self.assertEqual([(d.image, d.va, d.name, d.source, d.line) for d in data],
-                             [(None, 0x80030000, "datum", fragment, 2)])
-            fragment.write_text('SDATA(0x80030000, 4)\n')
-            with self.assertRaisesRegex(ValueError, 'range claims stay in the unit source'):
-                scan_source(source)
+                             [(None, 0x80030000, "datum", part, 2)])
+            part.write_text('SDATA(0x80030000, 4)\n')
+            with self.assertRaisesRegex(ValueError, "stay in the unit's first source"):
+                scan_source(unity, range_source=first)
 
     def test_c_fragments_follow_in_include_order_with_their_locations(self) -> None:
         with tempfile.TemporaryDirectory(prefix="kf-fragments-") as directory:
@@ -234,6 +232,16 @@ class ClaimScanTests(unittest.TestCase):
                 (0x80057b24, 4, "handler"),
             ],
         )
+
+    def test_data_claim_ignores_gnu_attributes(self) -> None:
+        claims = self._scan_data(
+            "DATA(0x80057b0c, 0x4, \".sbss\")\n"
+            "static int spare __attribute__((unused));\n\n"
+            "DATA(0x80057b10, 0x10, \".data\")\n"
+            "static u32 pad[4] __attribute__((unused, aligned(4))) = {0, 0, 0, 0};\n"
+        )
+        self.assertEqual([(claim.va, claim.name) for claim in claims],
+                         [(0x80057b0c, "spare"), (0x80057b10, "pad")])
 
     def test_data_claim_reaches_a_c_only_repeated_tentative_definition(self) -> None:
         claims = self._scan_data(

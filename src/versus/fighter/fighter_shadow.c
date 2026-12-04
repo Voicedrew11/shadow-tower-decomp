@@ -2,13 +2,13 @@
  * VS.EXE: a fighter's ground shadow (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <INLINE_C.H>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
+#include <versus/fighter/fighter.h>
 
 /*
  * Draws fighter n's shadow: a semi-transparent textured square of its hit
@@ -16,8 +16,7 @@
  * matrix.
  */
 ADDRESS(0x8002bfe8, 0x2dc)
-void fighter_draw_shadow(int n, int scale)
-{
+void fighter_draw_shadow(int n, int scale) {
     VsFighter *base = shared_buffer.fighter;
     VsFighter *f = base + n;
     int r = f->data.radius * scale / 4096;

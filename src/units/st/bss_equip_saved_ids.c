@@ -10,13 +10,8 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/data.h>
 #include <game/menu/equip.h>
 #include <game/menu/arrange_list.h>
-#include <game/menu/menu.h>
 
 DATA(0x801e0d28, 0xc, ".bss")
 u16 equip_menu_saved_ids[6];

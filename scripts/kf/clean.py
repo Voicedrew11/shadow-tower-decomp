@@ -18,16 +18,16 @@ import tokenize
 import tomllib
 
 from scripts.kf.clean_lexer import resolve_conditionals, rewrite_calls, strip_comments, tidy, tokens
-from scripts.kf.fragments import reachable
+from scripts.kf.fragments import joined_path, joined_text, reachable, write_joined
 from scripts.kf.paths import REPO
-from scripts.kf.retail import IMAGE_LAYOUTS
+from scripts.kf.retail import IMAGE_LAYOUTS, image_key
 
 
 MARKER = '.kf-clean-generated'
 PROVENANCE = 'Generated-By: kf clean'
 TEMPLATE = 'scripts/kf/clean_project/'
 CLAIMS = {'ADDRESS': 2, 'ADDRESS_AT': 3, 'DATA': 3, 'DATA_AT': 4, 'RODATA': 2,
-          'JUMPTABLES': 2, 'SDATA': 2}
+          'JUMPTABLES': 2, 'SDATA': 2, 'RODATA_AT': 3, 'JUMPTABLES_AT': 3, 'SDATA_AT': 3}
 TYPE_MACROS = {
     'KF_ENUM_BEGIN', 'KF_ENUM_END', 'KF_ENUM_PROMOTED', 'KF_ENUM_STORAGE',
     'KF_ENUM_PARAM', 'KF_ENUM_COUNTER', 'KF_ENUM_FLAGS', 'KF_ENUM_DECODE', 'KF_ENUM_ENCODE',
@@ -121,11 +121,20 @@ def without_python_comments(text: str) -> str:
     return tokenize.untokenize(token for token in stream if token.type != tokenize.COMMENT)
 
 
+def _unit_source(unit: dict, output: dict[str, bytes]) -> str:
+    """The file a unit compiles; a joined unit's generated unity file goes to OUTPUT."""
+    if 'source' in unit:
+        return unit['source']
+    path = joined_path(image_key(unit['image']), unit['unit'])
+    output[path] = joined_text(path, unit['sources']).encode()
+    return path
+
+
 def generate(files: dict[str, bytes], *, modern: bool = False) -> dict[str, bytes]:
     manifest = tomllib.loads(files['config/units.toml'].decode())
     units = [unit for unit in manifest['unit'] if unit.get('scope') != 'vendored']
-    source_names = {unit['source'] for unit in units}
-    # Fragments (shared bodies, wrapper parts) are exported with their includers.
+    source_names = {name for unit in units for name in unit.get('sources', [unit.get('source')])}
+    # C text a source includes would go with it (the manifest forbids it today).
     source_names |= reachable(sorted(source_names), lambda name: (
         files[name].decode() if name in files else None))
     source_names.update(name for name in files if name.endswith('.h') and (
@@ -168,7 +177,7 @@ def generate(files: dict[str, bytes], *, modern: bool = False) -> dict[str, byte
                 raise ValueError(f'{unit["unit"]}: unsupported standalone compiler profile')
             options = {key: profile[key] for key in ('compiler', 'optimization', 'small_data', 'cc1_flags')}
             options['defines'] = unit.get('defines', [])
-            rows.append({'source': unit['source'], 'options': options})
+            rows.append({'source': _unit_source(unit, output), 'options': options})
         if not rows:
             raise ValueError(f'{image}: no source units')
         images.append({'name': image, 'load_address': origin, 'units': rows})
@@ -258,8 +267,12 @@ def classic_reference(repo: Path) -> Path:
     def compile_one(unit, root, index):
         profile = manifest['profiles'][unit['profile']]
         options = {key: profile[key] for key in ('compiler', 'optimization', 'small_data', 'cc1_flags')}
+        source = unit.get('source')
+        if source is None:
+            source = joined_path(image_key(unit['image']), unit['unit'])
+            write_joined(repo, source, unit['sources'])
         return compile_classic(
-            repo / unit['source'], root, f'U{index:04d}',
+            repo / source, root, f'U{index:04d}',
             include_dirs=(repo / 'include', repo / 'vendor/include', Path(os.environ['PSYQ_INCLUDE'])),
             defines=unit.get('defines', ()), **options)
 

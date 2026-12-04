@@ -9,17 +9,18 @@
 #define ST_ANIM_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/gfx/gfx.h>
 
 typedef struct StAnimFile {
-    u_long size;         /* 0x00: bytes, header included */
-    u16 animated;        /* 0x04: 0 for a model without animation */
+    u_long size; /* 0x00: bytes, header included */
+    u16 animated; /* 0x04: 0 for a model without animation */
     u16 node_count;
-    u_long model;        /* 0x08: offset of the mesh model */
-    u_long frames;       /* 0x0c: offset of the keyframe offset table */
-    u_long clips;        /* 0x10: offset of the clip offset table */
+    u_long model; /* 0x08: offset of the mesh model */
+    u_long frames; /* 0x0c: offset of the keyframe offset table */
+    u_long clips; /* 0x10: offset of the clip offset table */
     /* A skeletal file (node_count nonzero; src/game/anim/anim_set.c)
      * has its node id table at `frames`, 4-byte node records at `clips`
      * and this offset of its clip offset table. */
@@ -44,14 +45,14 @@ typedef struct {
  * rotation and translation, and the local and composed matrices built
  * from them. */
 typedef struct StAnimSubRecord {
-    VECTOR scale;        /* 0x00 */
-    SVECTOR rot;         /* 0x10 */
-    VECTOR trans;        /* 0x18 */
+    VECTOR scale; /* 0x00 */
+    SVECTOR rot; /* 0x10 */
+    VECTOR trans; /* 0x18 */
 } StAnimSubRecord;
 
 typedef struct StAnimRecord {
-    u16 composed;        /* 0x00: set once composed_matrix is composed for this pose */
-    u16 relative_set;    /* 0x02: set when a relative transform changed local_matrix */
+    u16 composed; /* 0x00: set once composed_matrix is composed for this pose */
+    u16 relative_set; /* 0x02: set when a relative transform changed local_matrix */
     MATRIX local_matrix; /* 0x04: the node's own transform */
     MATRIX composed_matrix; /* 0x24: local_matrix composed with the parents' */
     StAnimSubRecord *transform;
@@ -66,13 +67,13 @@ typedef struct StAnimNode {
     StAnimRecord *record; /* 0x04: its node record; model_draw_list clears its composed
                           * flag every frame, scales kinds 1, 3 and 4 by transform->scale and
                           * turns kind 2's parent matrix (parent->local_matrix) to face the viewer */
-    u16 part;            /* 0x08: id anim_list_find_id searches; 0xffff: none */
-    u8 kind;             /* 0x0a: 1, 3, 4: scaled, every 6th, 4th, 8th node per frame */
+    u16 part; /* 0x08: id anim_list_find_id searches; 0xffff: none */
+    u8 kind; /* 0x0a: 1, 3, 4: scaled, every 6th, 4th, 8th node per frame */
     u8 unkB;
-    s32 key;             /* 0x0c: key anim_list_find_key searches, -1 when free (not drawn) */
+    s32 key; /* 0x0c: key anim_list_find_key searches, -1 when free (not drawn) */
 } StAnimNode;
 
-typedef char StAnimNodeSize[sizeof(StAnimNode) == 16 ? 1 : -1];
+KF_RETAIL_LAYOUT(StAnimNodeSize, sizeof(StAnimNode) == 16);
 
 typedef struct StAnimList {
     StAnimNode *nodes;
@@ -117,9 +118,8 @@ StAnimNode *anim_list_add(StAnimList *list, int key);
 StAnimNode *anim_list_remove(StAnimList *list, int key);
 u16 anim_id_index(u_long *set, u_long *ids, u_long id);
 u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table, u_long *set);
-StAnimBlock *anim_block_run(u_long frame, StAnimBlock *block, StAnimList *list, u_long *ids,
-                            u8 *table, u_long *set);
-
+StAnimBlock *anim_block_run(
+        u_long frame, StAnimBlock *block, StAnimList *list, u_long *ids, u8 *table, u_long *set);
 /* src/game/anim/anim_set.c */
 void anim_set_register(u16 id, StAnimFile *file);
 void anim_sets_init(void);
@@ -132,9 +132,19 @@ void anim_record_compose(StAnimRecord *rec);
 void anim_list_compose(void);
 int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame);
 int anim_prepare_any(StAnimState *slotp, int id, int clip, int frame);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void anim_set_node_vertex(StAnimSet *set, int id, int node, int index, VECTOR *out);
 #endif
 
+/* src/game/anim/anim_slots.c */
+u_long anim_vertex_count(int id, int part);
+/* src/game/anim/vertex_list.c */
+void vertex_list_add(SVECTOR *dst, SVECTOR *a, short *b);
+void vertex_list_accumulate(SVECTOR *dst, short *src);
+/* src/game/anim/vertex_list_scale.c */
+void vertex_list_scale_add(SVECTOR *dst, short *src, long p);
+/* src/game/anim/vertices.c */
+void vertex_list_copy(short *dst, short *src);
 #endif

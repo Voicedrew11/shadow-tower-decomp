@@ -5,11 +5,11 @@
  * colour.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <versus/core/data.h>
+#include <versus/ui/ui.h>
 
 /*
  * Draws 25 x 5 tiles of 10 x 10 texels from `tex` at `pos`, 11 pixels
@@ -17,19 +17,19 @@
  * darkened by (12, 6, 6).
  */
 ADDRESS(0x800207d4, 0x2d0)
-void ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int arg4)
-{
+void ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int arg4) {
     int row, col;
     int cols, rows; /* tiles across and down */
-    int w, h;       /* a tile on screen */
-    int tw, th;     /* a tile in the texture */
-    int dx, dy;     /* tile pitch on screen */
+    int w, h; /* a tile on screen */
+    int tw, th; /* a tile in the texture */
+    int dx, dy; /* tile pitch on screen */
     int u0, v0;
     int u, v;
     StPacketBuffer *buf;
     POLY_FT4 *p;
     CVECTOR c;
 
+    (void)arg4;
     cols = 25;
     rows = 5;
     w = 10;
@@ -47,8 +47,10 @@ void ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color
             buf = vs_gfx_state.packet;
             p = (POLY_FT4 *)buf->cur;
             buf->cur = (u_long *)(p + 1);
-            if (vs_gfx_state.packet->cur > vs_gfx_state.packet->end)
+            if (vs_gfx_state.packet->cur > vs_gfx_state.packet->end) {
                 return;
+            }
+
             vs_gfx_state.prim_alloc_count++;
             setUV4(p, u, v, u + tw, v, u, v + th, u + tw, v + th);
             p->x0 = p->x2 = pos->vx + col * dx;

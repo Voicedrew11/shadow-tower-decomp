@@ -290,7 +290,7 @@ def parser() -> argparse.ArgumentParser:
     link_parser.add_argument("link_args", nargs=argparse.REMAINDER)
     layout_parser = subs.add_parser(
         "layout", add_help=False,
-        help="source layout: token snapshot/verify, apply units_map.tsv, rewrite-paths",
+        help="source layout: token snapshot/verify, trim-includes",
     )
     layout_parser.add_argument("layout_args", nargs=argparse.REMAINDER)
     return root

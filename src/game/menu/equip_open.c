@@ -1,7 +1,7 @@
 /*
  * ST.EXE: saving and restoring the VRAM the equip screen draws over (WIP
  * module). Its own translation unit: its RECT literals
- * (.sdata 0x800880e4..0x8008810c) repeat src/units/st/menu.c's {896, 256, 64, 256}
+ * (.sdata 0x800880e4..0x8008810c) repeat st.menu's {896, 256, 64, 256}
  * and {896, 0, 64, 256} instead of merging with them.
  */
 #include <kf/lib/address.h>
@@ -15,8 +15,12 @@
 #include <game/menu/equip.h>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
-#include <game/core/funcs.h>
-#include <game/save/card.h>
+#include <game/ui/loading_screen.h>
+#include <game/input/pad.h>
+#include <game/player/player.h>
+#include <kf/lib/countof.h>
+
+SDATA(0x800880e4, 0x28)
 
 /*
  * Shrinks the packet buffers and stores the two VRAM areas the screens
@@ -24,13 +28,13 @@
  * the second one.
  */
 ADDRESS(0x80063638, 0xc0)
-void menu_equip_save_vram(void)
-{
-    RECT page = {896, 256, 64, 256};
-    RECT area = {448, 256, 128, 128};
+void menu_equip_save_vram(void) {
+    RECT page = { 896, 256, 64, 256 };
+    RECT area = { 448, 256, 128, 128 };
 
     DrawSync(0);
-    world_state.packets[1].start = world_state.packets[0].end = world_state.packets[0].start + 0x1500;
+    world_state.packets[1].start = world_state.packets[0].end =
+            world_state.packets[0].start + 0x1500;
     world_state.packets[1].end = world_state.packets[1].start + 0x1500;
     StoreImage(&page, world_state.packets[1].end);
     StoreImage(&area, world_state.packets[1].end + 0x2000);
@@ -38,15 +42,15 @@ void menu_equip_save_vram(void)
 
 /* Loads the two areas back and restores the packet buffers. */
 ADDRESS(0x800636f8, 0xc8)
-void menu_equip_restore_vram(void)
-{
-    RECT page = {896, 256, 64, 256};
-    RECT area = {448, 256, 128, 128};
+void menu_equip_restore_vram(void) {
+    RECT page = { 896, 256, 64, 256 };
+    RECT area = { 448, 256, 128, 128 };
 
     LoadImage(&page, world_state.packets[1].end);
     LoadImage(&area, world_state.packets[1].end + 0x2000);
     DrawSync(0);
-    world_state.packets[1].start = world_state.packets[0].end = world_state.packets[0].start + 0x3500;
+    world_state.packets[1].start = world_state.packets[0].end =
+            world_state.packets[0].start + 0x3500;
     world_state.packets[1].end = world_state.packets[1].start + 0x3500;
 }
 
@@ -56,10 +60,9 @@ void menu_equip_restore_vram(void)
  * image, and a 144-byte block (member 1), and records the equipment ids.
  */
 ADDRESS(0x800637c0, 0x194)
-void menu_equip_open(void)
-{
+void menu_equip_open(void) {
     MenuScratch *sp = MENU_SCRATCH;
-    RECT page = {896, 256, 64, 256};
+    RECT page = { 896, 256, 64, 256 };
     u8 *p;
 
     menu_equip_save_vram();
@@ -72,16 +75,16 @@ void menu_equip_open(void)
     sp->image_vram[2].vy = 256;
     sp->image_vram[3].vx = 560;
     sp->image_vram[3].vy = 497;
-    sp->state.block = (u32 *)mem_alloc(21504);
+    sp->state.block = (u32 *)mem_alloc(sizeof(MenuMessages));
     equip_magic_list.bits = (u32 *)mem_alloc(144);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_SCREEN_MESSAGES, (u_long *)p);
     p += *(u32 *)p + 4;
     p += *(u32 *)p + 4;
-    copy_words(equip_magic_list.bits, (u32 *)(p + 4), 36);
+    copy_words(equip_magic_list.bits, (p + 4), 36);
     p = (u8 *)cd_file_buffer;
     cd_read_member(ARCHIVE_STAT, STAT_ITEM_NAMES, (u_long *)p);
-    copy_words(sp->state.block, (u32 *)(p + 4), 5376);
+    copy_words(sp->state.block, (p + 4), WORD_COUNT(MenuMessages));
     p += *(u32 *)p + 4;
     tim_load_images_at((u_long *)(p + 4), &sp->image_vram[2], &sp->image_vram[3], 1);
     equip_menu_saved_ids[0] = viewer.equipment[EQUIP_SLOT_RIGHT_HAND];
@@ -98,43 +101,50 @@ void menu_equip_open(void)
  * equipment models whose ids changed.
  */
 ADDRESS(0x80063954, 0x288)
-void menu_equip_close(void)
-{
-    RECT a = {896, 0, 64, 256};
+void menu_equip_close(void) {
+    RECT a = { 896, 0, 64, 256 };
     RECT b;
-    RECT c = {159, 130, 16, 8};
-    RECT d = {296, 130, 16, 8};
+    RECT c = { 159, 130, 16, 8 };
+    RECT d = { 296, 130, 16, 8 };
 
     menu_equip_restore_vram();
     mem_free(MENU_SCRATCH->state.block);
     mem_free(equip_magic_list.bits);
-    if ((equip_menu_saved_ids[0] != viewer.equipment[EQUIP_SLOT_RIGHT_HAND]
-        && viewer.equipment[EQUIP_SLOT_RIGHT_HAND] != EQUIP_NONE)
-        || (equip_menu_saved_ids[2] != viewer.equipment[EQUIP_SLOT_LEFT_HAND]
-        && viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE)
-        || (equip_menu_saved_ids[1] != viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]
-        && viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] != EQUIP_NONE)
-        || (equip_menu_saved_ids[3] != viewer.equipment[EQUIP_SLOT_LEFT_RESERVE]
-        && viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] != EQUIP_NONE)
-        || (equip_menu_saved_ids[4] != viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC]
-        && viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] != EQUIP_NONE)
-        || (equip_menu_saved_ids[5] != viewer.equipment[EQUIP_SLOT_LEFT_MAGIC]
-        && viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] != EQUIP_NONE))
+    if ((equip_menu_saved_ids[0] != viewer.equipment[EQUIP_SLOT_RIGHT_HAND] &&
+                viewer.equipment[EQUIP_SLOT_RIGHT_HAND] != EQUIP_NONE) ||
+            (equip_menu_saved_ids[2] != viewer.equipment[EQUIP_SLOT_LEFT_HAND] &&
+                    viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE) ||
+            (equip_menu_saved_ids[1] != viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] &&
+                    viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] != EQUIP_NONE) ||
+            (equip_menu_saved_ids[3] != viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] &&
+                    viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] != EQUIP_NONE) ||
+            (equip_menu_saved_ids[4] != viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] &&
+                    viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] != EQUIP_NONE) ||
+            (equip_menu_saved_ids[5] != viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] &&
+                    viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] != EQUIP_NONE)) {
         loading_screen_show();
-    if (equip_menu_saved_ids[0] != viewer.equipment[EQUIP_SLOT_RIGHT_HAND]
-        || equip_menu_saved_ids[1] != viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]) {
+    }
+
+    if (equip_menu_saved_ids[0] != viewer.equipment[EQUIP_SLOT_RIGHT_HAND] ||
+            equip_menu_saved_ids[1] != viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]) {
         player_load_equipment_model(viewer.equipment[EQUIP_SLOT_RIGHT_HAND], 0, 1);
         player_load_equipment_model(viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE], 2, 1);
     }
-    if (equip_menu_saved_ids[2] != viewer.equipment[EQUIP_SLOT_LEFT_HAND]
-        || equip_menu_saved_ids[3] != viewer.equipment[EQUIP_SLOT_LEFT_RESERVE]) {
+
+    if (equip_menu_saved_ids[2] != viewer.equipment[EQUIP_SLOT_LEFT_HAND] ||
+            equip_menu_saved_ids[3] != viewer.equipment[EQUIP_SLOT_LEFT_RESERVE]) {
         player_load_equipment_model(viewer.equipment[EQUIP_SLOT_LEFT_HAND], 1, 1);
         player_load_equipment_model(viewer.equipment[EQUIP_SLOT_LEFT_RESERVE], 3, 1);
     }
-    if (equip_menu_saved_ids[4] != viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC])
+
+    if (equip_menu_saved_ids[4] != viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC]) {
         player_load_magic(viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC], 0);
-    if (equip_menu_saved_ids[5] != viewer.equipment[EQUIP_SLOT_LEFT_MAGIC])
+    }
+
+    if (equip_menu_saved_ids[5] != viewer.equipment[EQUIP_SLOT_LEFT_MAGIC]) {
         player_load_magic(viewer.equipment[EQUIP_SLOT_LEFT_MAGIC], 1);
+    }
+
     loading_screen_end();
     viewer.equipment[EQUIP_SLOT_GLOVES_MIRROR] = EQUIP_NONE;
 }
