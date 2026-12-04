@@ -13,12 +13,12 @@ STR.EXE	0x800122e0	pad_read			void		supported	proven	asm;callers;src/frontend/mo
 STR.EXE	0x80012350	cd_read_sectors			void	CdlLOC *loc;u_long *buf;int sectors	supported	proven	asm;callers;src/frontend/movie/main.c str.main	double-speed CdRead of a sector count, retried until complete (END.EXE shape)
 STR.EXE	0x80012424	load_st_file			int	u_long *buf;char *name;int size	supported	proven	asm;callers;src/frontend/movie/main.c str.main	reads \ST\<name>;1 into buf (whole file when size is 0)
 STR.EXE	0x800124dc	play_movie			int		supported	proven	asm;callers;src/frontend/movie/main.c str.main	plays AGETEC.STR, OPEN.STR or DEMO.STR (with the D_TITLE.TIM and POISON.TIM overlays) as a 24-bit movie
-STR.EXE	0x80012b1c	strSetDefDecEnv			void	DECENV *dec;int x0;int y0;int x1;int y1	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: default decode environment
+STR.EXE	0x80012b1c	strSetDefDecEnv			void	DECENV *env;int x0;int y0;int x1;int y1	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: default decode environment
 STR.EXE	0x80012b80	strInit			void	CdlLOC *loc;void (*)() callback	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: MDEC reset, ring and stream setup, CD kick
 STR.EXE	0x80012bf0	strCallback			void		supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: DecDCTout callback that loads each decoded slice
-STR.EXE	0x80012d20	strNextVlc			void	DECENV *dec	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: VLC-decodes the next frame
-STR.EXE	0x80012da8	strNext			u_long *	DECENV *dec	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: next frame from the stream ring
-STR.EXE	0x80012ec0	strSync			void	DECENV *dec;int mode	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: waits for a frame decode
+STR.EXE	0x80012d20	strNextVlc			void	DECENV *env	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: VLC-decodes the next frame
+STR.EXE	0x80012da8	strNext			u_long *	DECENV *env	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: next frame from the stream ring
+STR.EXE	0x80012ec0	strSync			void	DECENV *env;int mode	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: waits for a frame decode
 STR.EXE	0x80012f58	strKickCD			void	CdlLOC *loc	supported	proven	asm;callers;src/frontend/movie/main.c str.main	Sony movie sample shape: seeks and starts CdRead2 streaming
 STR.EXE	0x80012fc0	clear_vram			void		supported	proven	asm;callers;src/frontend/movie/main.c str.main	clears all of VRAM to black (ClearImage2)
 STR.EXE	0x80013014	load_tims			void	u_long *addr;VramOffset *pixel_offset;VramOffset *clut_offset;int absolute	supported	proven	asm;callers;src/frontend/movie/main.c str.main	LoadImage of each TIM CLUT and pixel block in a run of TIM files
@@ -986,12 +986,12 @@ END.EXE	0x80012188	load_tims			void	u_long *addr;VramOffset *pixel_offset;VramOf
 END.EXE	0x800122a4	play_end_movie			int		supported	proven	asm;callers;src/frontend/ending/main.c end.main	plays \ST\STR\END.STR as a 24-bit movie
 END.EXE	0x800124c0	draw_fade			void	int level	supported	proven	asm;callers;src/frontend/ending/main.c end.main	subtractive full-screen POLY_F4 darkening by level
 END.EXE	0x80012598	play_staff_roll			int		supported	proven	asm;callers;src/frontend/ending/main.c end.main	plays \ST\STR\STAFF.STR with the STAFF.MIC staff roll pages faded over it
-END.EXE	0x80012988	strSetDefDecEnv			void	DECENV *dec;int x0;int y0;int x1;int y1	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: default decode environment
+END.EXE	0x80012988	strSetDefDecEnv			void	DECENV *env;int x0;int y0;int x1;int y1	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: default decode environment
 END.EXE	0x80012a1c	strInit			void	CdlLOC *loc;void (*)() callback	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: MDEC reset, ring and stream setup, CD kick
 END.EXE	0x80012aa8	strCallback			void		supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: DecDCTout callback that loads each decoded slice
-END.EXE	0x80012be8	strNextVlc			void	DECENV *dec;u_long end_frame	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: VLC-decodes the next frame
-END.EXE	0x80012c80	strNext			u_long *	DECENV *dec;u_long end_frame	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: next frame from the stream ring
-END.EXE	0x80012df0	strSync			void	DECENV *dec;int mode	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: waits for a frame decode
+END.EXE	0x80012be8	strNextVlc			void	DECENV *env;u_long end_frame	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: VLC-decodes the next frame
+END.EXE	0x80012c80	strNext			u_long *	DECENV *env;u_long end_frame	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: next frame from the stream ring
+END.EXE	0x80012df0	strSync			void	DECENV *env;int mode	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: waits for a frame decode
 END.EXE	0x80012e88	strKickCD			void	CdlLOC *loc	supported	proven	asm;callers;src/frontend/ending/main.c end.main	Sony movie sample shape: seeks and starts CdRead2 streaming
 END.EXE	0x80012ef0	main			int		supported	proven	asm;callers;src/frontend/ending/main.c end.main	called by NONE3 startup; ending sequence
 FDAT_002.BIN	0x801eb7ac	creature_clear_contact_hit			void	unknown *object	candidate	candidate	asm;callers:creature_choose_action	Clears the creature's unkBC, the flag the body-contact attack (command 32 without hit frames) sets once it has hit the player; 'contact hit' is the reading of that flag

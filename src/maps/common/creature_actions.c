@@ -86,6 +86,7 @@ void creature_steer_height(int y, int step)
 ADDRESS(0x801eb940, 0x2c)
 int creature_random_note(Creature *e)
 {
+    (void)e;
     return (rand() * 5 >> 15) - 2;
 }
 

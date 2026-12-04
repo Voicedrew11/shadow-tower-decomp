@@ -158,7 +158,7 @@ void creature_choose_action(void)
 
     creature_clear_contact_hit(e);
     if (e->action == CREATURE_ACTION_DORMANT) {
-        int reach = e->script->wake_range * e->script->wake_range;
+        u32 reach = e->script->wake_range * e->script->wake_range;
 
         e->status.bytes[3] = 2;
         if (e->player_dist_sq < reach << 16 || e->hit != 0)

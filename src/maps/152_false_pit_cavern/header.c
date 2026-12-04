@@ -39,10 +39,13 @@ const FdatHeader fdat_header = {
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
         map_hook_none, map_object_hook_none, map_hook_none, map_hook_none,
         (AreaHook)map_use_item_on_object, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, map_step_creature, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+        creature_pick_move, map_step_creature,
+        {
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none,
+        },
     },
     0x47,
 };

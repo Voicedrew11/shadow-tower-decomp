@@ -27,7 +27,7 @@ RODATA(0x801eb560, 0x1cc)
 
 /* A word no handler touches; it keeps the scene words four bytes off the code. */
 DATA(0x801ed8c4, 0x4, ".bss")
-static int fdat_801ed8c0;
+static int fdat_801ed8c0 __attribute__((unused));
 
 /* The visit state: 0 until the shopkeeper's line is picked (map_enter_shop clears it). */
 DATA(0x801ed8c8, 0x4, ".bss")
@@ -48,10 +48,13 @@ const FdatHeader fdat_header = {
         map_hook_none, map_enter_shop, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_pick_shopkeeper_line, map_run_shop_visit, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+        map_pick_shopkeeper_line, map_run_shop_visit,
+        {
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none,
+        },
     },
     0x67,
 };

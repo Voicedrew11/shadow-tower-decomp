@@ -640,5 +640,5 @@ int main(void)
     clear_vram();
     PadStopCom();
     ResetGraph(3);
-    StopCallback();
+    return StopCallback();
 }

@@ -667,5 +667,5 @@ int main(void)
     SsQuit();
     PadStopCom();
     ResetGraph(3);
-    StopCallback();
+    return StopCallback();
 }

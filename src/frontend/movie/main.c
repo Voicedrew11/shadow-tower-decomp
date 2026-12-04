@@ -115,12 +115,12 @@ static void pad_read(void);
 static void cd_read_sectors(CdlLOC *loc, u_long *buf, int sectors);
 static int load_st_file(u_long *buf, char *name, int size);
 static int play_movie(void);
-static void strSetDefDecEnv(DECENV *dec, int x0, int y0, int x1, int y1);
+static void strSetDefDecEnv(DECENV *env, int x0, int y0, int x1, int y1);
 static void strInit(CdlLOC *loc, void (*callback)());
 static void strCallback(void);
-static void strNextVlc(DECENV *dec);
-static u_long *strNext(DECENV *dec);
-static void strSync(DECENV *dec, int mode);
+static void strNextVlc(DECENV *env);
+static u_long *strNext(DECENV *env);
+static void strSync(DECENV *env, int mode);
 static void strKickCD(CdlLOC *loc);
 static void clear_vram(void);
 static void load_tims(u_long *addr, VramOffset *pixel_offset, VramOffset *clut_offset,
@@ -424,23 +424,23 @@ static int play_movie(void)
 }
 
 ADDRESS(0x80012b1c, 0x64)
-static void strSetDefDecEnv(DECENV *dec, int x0, int y0, int x1, int y1)
+static void strSetDefDecEnv(DECENV *env, int x0, int y0, int x1, int y1)
 {
-    dec->vlcbuf[0] = vlc_buffer[0];
-    dec->vlcbuf[1] = vlc_buffer[1];
-    dec->imgbuf[0] = image_rgb[0];
-    dec->imgbuf[1] = image_rgb[1];
-    dec->rect[0].x = x0;
-    dec->rect[0].y = y0;
-    dec->rect[1].x = x1;
-    dec->rect[1].y = y1;
-    dec->slice.x = x0;
-    dec->slice.y = y0;
-    dec->slice.w = 24;
-    dec->isdone = 0;
-    dec->rectid = 0;
-    dec->imgid = 0;
-    dec->vlcid = 0;
+    env->vlcbuf[0] = vlc_buffer[0];
+    env->vlcbuf[1] = vlc_buffer[1];
+    env->imgbuf[0] = image_rgb[0];
+    env->imgbuf[1] = image_rgb[1];
+    env->rect[0].x = x0;
+    env->rect[0].y = y0;
+    env->rect[1].x = x1;
+    env->rect[1].y = y1;
+    env->slice.x = x0;
+    env->slice.y = y0;
+    env->slice.w = 24;
+    env->isdone = 0;
+    env->rectid = 0;
+    env->imgid = 0;
+    env->vlcid = 0;
 }
 
 ADDRESS(0x80012b80, 0x70)
@@ -479,22 +479,22 @@ static void strCallback(void)
 }
 
 ADDRESS(0x80012d20, 0x88)
-static void strNextVlc(DECENV *dec)
+static void strNextVlc(DECENV *env)
 {
     int cnt = WAIT_TIME;
     u_long *next;
 
-    while ((next = strNext(dec)) == 0) {
+    while ((next = strNext(env)) == 0) {
         if (--cnt == 0)
             return;
     }
-    dec->vlcid = dec->vlcid ? 0 : 1;
-    DecDCTvlc(next, dec->vlcbuf[dec->vlcid]);
+    env->vlcid = env->vlcid ? 0 : 1;
+    DecDCTvlc(next, env->vlcbuf[env->vlcid]);
     StFreeRing(next);
 }
 
 ADDRESS(0x80012da8, 0x118)
-static u_long *strNext(DECENV *dec)
+static u_long *strNext(DECENV *env)
 {
     u_long *addr;
     StHEADER *sector;
@@ -514,26 +514,28 @@ static u_long *strNext(DECENV *dec)
         movie_width = sector->width;
         movie_height = sector->height;
     }
-    dec->rect[0].w = dec->rect[1].w = movie_width * 3 / 2;
-    dec->rect[0].h = dec->rect[1].h = movie_height;
-    dec->slice.h = movie_height;
+    env->rect[0].w = env->rect[1].w = movie_width * 3 / 2;
+    env->rect[0].h = env->rect[1].h = movie_height;
+    env->slice.h = movie_height;
     return addr;
 }
 
 ADDRESS(0x80012ec0, 0x98)
-static void strSync(DECENV *dec, int mode)
+static void strSync(DECENV *env, int mode)
 {
     volatile u_long cnt = WAIT_TIME;
 
-    while (dec->isdone == 0) {
+    (void)mode;
+
+    while (env->isdone == 0) {
         if (--cnt == 0) {
-            dec->isdone = 1;
-            dec->rectid = dec->rectid ? 0 : 1;
-            dec->slice.x = dec->rect[dec->rectid].x;
-            dec->slice.y = dec->rect[dec->rectid].y;
+            env->isdone = 1;
+            env->rectid = env->rectid ? 0 : 1;
+            env->slice.x = env->rect[env->rectid].x;
+            env->slice.y = env->rect[env->rectid].y;
         }
     }
-    dec->isdone = 0;
+    env->isdone = 0;
 }
 
 ADDRESS(0x80012f58, 0x68)
@@ -715,5 +717,5 @@ int main(void)
     SsSetMVol(0, 0);
     PadStopCom();
     ResetGraph(3);
-    StopCallback();
+    return StopCallback();
 }

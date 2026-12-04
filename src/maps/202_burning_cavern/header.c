@@ -27,7 +27,7 @@ RODATA(0x801eb560, 0x24c)
 
 /* A word no handler touches; it keeps the scene word four bytes off the code. */
 DATA(0x801eda04, 0x4, ".bss")
-static int fdat_801eda04;
+static int fdat_801eda04 __attribute__((unused));
 
 /* 0xff once door 33 of table B is open. */
 DATA(0x801eda08, 0x4, ".bss")
@@ -43,10 +43,13 @@ const FdatHeader fdat_header = {
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, creature_step_script, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+        creature_pick_move, creature_step_script,
+        {
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none,
+        },
     },
     0x4c,
 };

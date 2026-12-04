@@ -66,10 +66,13 @@ const FdatHeader fdat_header = {
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
         map_hook_none, map_talk_on_player_death, map_hook_none, map_hook_none,
-        creature_pick_move, map_step_creature, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+        creature_pick_move, map_step_creature,
+        {
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
+            map_hook_none, map_hook_none,
+        },
     },
     0x56,
 };
