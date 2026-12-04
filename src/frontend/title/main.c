@@ -449,13 +449,13 @@ static void load_title_data(void)
     load_st_file(file_buffer, "TITLE\\TITLE.MIC", 0);
     p = (u_char *)file_buffer;
     load_tims((u_long *)(p + 4), &background_offset, 0, 1);
-    p += *(u_long *)p + 4;
+    p += *(u32 *)p + 4;
     load_tims((u_long *)(p + 4), &start_offset, 0, 1);
-    p += *(u_long *)p + 4;
+    p += *(u32 *)p + 4;
     load_tims((u_long *)(p + 4), &menu_offset, 0, 1);
-    p += *(u_long *)p + 4;
-    copy_words(sound_bank.head, (u_long *)(p + 4), *(u_long *)p >> 2);
-    p += *(u_long *)p + 4;
+    p += *(u32 *)p + 4;
+    copy_words(sound_bank.head, (u_long *)(p + 4), *(u32 *)p >> 2);
+    p += *(u32 *)p + 4;
     sound_bank.id = SsVabOpenHead((u_char *)sound_bank.head, -1);
     SsVabTransBody(p + 4, sound_bank.id);
     SsVabTransCompleted(SS_WAIT_COMPLETED);

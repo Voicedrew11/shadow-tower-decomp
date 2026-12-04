@@ -47,12 +47,12 @@ typedef struct {
  * parts and its record count. */
 typedef struct {
     u8 unk0[0x10];
-    u_long faces;        /* 0x10 */
-    u_long n_faces;      /* 0x14 */
+    u32 faces;           /* 0x10 */
+    u32 n_faces;         /* 0x14 */
     u8 unk18[0x10];
 } VsModelPart;
 
-KF_RETAIL_LAYOUT(VsModelPartSize, sizeof(VsModelPart) == 0x28);
+KF_LAYOUT(VsModelPartSize, sizeof(VsModelPart) == 0x28);
 
 /* The tag word before each face record: the record's length in words
  * and its GPU code. */

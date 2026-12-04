@@ -564,7 +564,7 @@ static void play_opening_text(void)
     n = 7;
     while (n--) {
         load_tims((u_long *)(p + 4), 0, 0, 0);
-        p += *(u_long *)p + 4;
+        p += *(u32 *)p + 4;
     }
     DrawSync(0);
     opening_state = 0;

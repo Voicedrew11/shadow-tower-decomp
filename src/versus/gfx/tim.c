@@ -133,7 +133,7 @@ void fighter_offset_textures(int id)
     switch (shared_buffer.fighter[id].model_kind) {
     case 1:
         sp->header = MODEL_PARTS(sp->model);
-        for (n = ((u_long *)sp->model)[2]; n-- != 0; sp->header++) {
+        for (n = ((Model *)sp->model)->parts_count; n-- != 0; sp->header++) {
             sp->faces = sp->model + (sp->header->faces + 12);
             VS_PART_ALL_FACES(VS_SHIFT_TEXTURE);
         }
@@ -147,7 +147,7 @@ void fighter_offset_textures(int id)
     if (shared_buffer.fighter[id].effect_model[0] != 0) {
         sp->model = (u8 *)shared_buffer.fighter[id].effect_model;
         sp->header = MODEL_PARTS(sp->model);
-        for (n = ((u_long *)sp->model)[2]; n-- != 0; sp->header++) {
+        for (n = ((Model *)sp->model)->parts_count; n-- != 0; sp->header++) {
             sp->faces = sp->model + (sp->header->faces + 12);
             VS_PART_ALL_FACES(VS_SHIFT_TEXTURE);
         }
@@ -170,7 +170,7 @@ void fighter_set_semi_trans(int id, int mode)
     case 1:
         sp->model = ANIM_MODEL(file);
         sp->header = MODEL_PARTS(sp->model);
-        for (n = ((u_long *)sp->model)[2]; n-- != 0; sp->header++) {
+        for (n = ((Model *)sp->model)->parts_count; n-- != 0; sp->header++) {
             sp->faces = sp->model + (sp->header->faces + 12);
             VS_PART_ALL_FACES(VS_SET_BLEND);
         }

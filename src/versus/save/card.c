@@ -233,7 +233,9 @@ void card_read_directory(int port)
         used[i] = 0;
     for (i = 0; i < sp->card->count; i++) {
         strcpy(sp->card->files[i].name, dir[i].name);
-        n = (((u_char *)dir[i].name)[19] - '0') * 10 + (((u_char *)dir[i].name)[20] - '0');
+        /* As retail: the tens digit is the name's last byte, the units the
+         * byte after the 20-byte name (the first of attr). */
+        n = (((u_char *)&dir[i])[19] - '0') * 10 + (((u_char *)&dir[i])[20] - '0');
         used[n] = -1;
     }
     for (i = 1; i < 8; i++) {

@@ -337,10 +337,10 @@ static int play_staff_roll(void)
     load_st_file(staff_buffer, "STR\\STAFF.MIC", 0);
     p = (u_char *)staff_buffer;
     load_tims((u_long *)(p + 4), 0, 0, 0);
-    p += *(u_long *)p + 4;
+    p += *(u32 *)p + 4;
     DrawSync(0);
     load_tims((u_long *)(p + 4), 0, 0, 0);
-    p += *(u_long *)p + 4;
+    p += *(u32 *)p + 4;
     if (CdSearchFile(&file, "\\ST\\STR\\STAFF.STR;1") == 0)
         return 0;
     strSetDefDecEnv(&dec, 0, 0, 0, 240);
@@ -379,10 +379,10 @@ static int play_staff_roll(void)
                 staff_faded_in = 0;
                 staff_page++;
                 load_tims((u_long *)(p + 4), 0, 0, 0);
-                p += *(u_long *)p + 4;
+                p += *(u32 *)p + 4;
                 DrawSync(0);
                 load_tims((u_long *)(p + 4), 0, 0, 0);
-                p += *(u_long *)p + 4;
+                p += *(u32 *)p + 4;
                 DrawSync(0);
             }
         }
