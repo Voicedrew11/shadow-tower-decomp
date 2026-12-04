@@ -85,9 +85,9 @@ typedef struct {
 } VsMenuScratch;
 
 /* Layout check: the offset the code proves. */
-KF_RETAIL_LAYOUT(VsMenuScratchUnk1B8At0x1B8, offsetof(VsMenuScratch, card) == 0x1b8);
+KF_RETAIL_LAYOUT(VsMenuScratchCardAt0x1B8, offsetof(VsMenuScratch, card) == 0x1b8);
 KF_RETAIL_LAYOUT(VsMenuScratchStyleAt0x1F0, offsetof(VsMenuScratch, style) == 0x1f0);
-KF_RETAIL_LAYOUT(VsMenuScratchUnk244At0x244, offsetof(VsMenuScratch, clut_pos) == 0x244);
+KF_RETAIL_LAYOUT(VsMenuScratchClutPosAt0x244, offsetof(VsMenuScratch, clut_pos) == 0x244);
 
 #define VS_MENU_SCRATCH ((VsMenuScratch *)0x1f800000)
 

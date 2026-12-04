@@ -69,7 +69,7 @@ KF_RETAIL_LAYOUT(VsCdCurrentAt0xdc, offsetof(VsCdState, current) == 0xdc);
 KF_RETAIL_LAYOUT(VsCdStateArchivesAt0xE0, offsetof(VsCdState, archives) == 0xe0);
 KF_RETAIL_LAYOUT(VsArchiveSize, sizeof(VsArchive) == 0x50);
 KF_RETAIL_LAYOUT(VsCdStateLoadCursorAt0x4A0, offsetof(VsCdState, load_cursor) == 0x4a0);
-KF_RETAIL_LAYOUT(VsCdStateUnk4A4At0x4A4, offsetof(VsCdState, load_buffer) == 0x4a4);
+KF_RETAIL_LAYOUT(VsCdStateLoadBufferAt0x4A4, offsetof(VsCdState, load_buffer) == 0x4a4);
 
 extern VsCdState vs_cd_state;
 
