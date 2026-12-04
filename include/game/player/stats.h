@@ -8,6 +8,7 @@
 #define ST_STATS_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 
 typedef struct {
     u8 unk0[0x1ec];
@@ -15,7 +16,7 @@ typedef struct {
     u16 attribute_bonuses[14]; /* 0x208: copied to viewer.attribute_bonuses */
 } StatsScratch;
 
-#define STATS_SCRATCH ((StatsScratch *)0x1f800000)
+#define STATS_SCRATCH ((StatsScratch *)KF_SCRATCHPAD_ADDR)
 
 void player_store_attributes(void);
 

@@ -9,6 +9,7 @@
 #define ST_SCRATCH_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -133,7 +134,7 @@ KF_RETAIL_LAYOUT(ScratchPrimitiveCountAt0x90, offsetof(ScratchPad, prim_count) =
 KF_RETAIL_LAYOUT(ScratchPrimitiveCountEndsAt0x94, offsetof(ScratchPad, prim_alloc_count) == 0x94);
 KF_RETAIL_LAYOUT(ScratchPadAnimsAt0xA4, offsetof(ScratchPad, anims) == 0xa4);
 
-#define SCRATCHPAD ((ScratchPad *)0x1f800000)
+#define SCRATCHPAD ((ScratchPad *)KF_SCRATCHPAD_ADDR)
 /* The MATRIX model_draw and the anim sets build at 0xa8..0xc8. */
 #define SCRATCH_MATRIX(sp) ((MATRIX *)&(sp)->part_pos)
 

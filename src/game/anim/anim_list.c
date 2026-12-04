@@ -124,7 +124,7 @@ u_long *anim_node_command(u_long *cmd, StAnimList *list, u_long *ids, u8 *table,
     MATRIX scratch_matrix;
     StAnimSubRecord scratch_sub;
     u_long word = cmd[0];
-    long *p = (long *)(cmd + 1);
+    s32 *p = (s32 *)(cmd + 1);
     int key = word & 0xffff;
     int op = (word >> 16) & 0xf;
     int flags = (word >> 20) & 0xf;

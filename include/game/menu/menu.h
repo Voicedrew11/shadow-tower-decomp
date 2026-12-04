@@ -10,6 +10,7 @@
 #define ST_MENU_H
 
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <LIBCD.H>
@@ -161,7 +162,7 @@ typedef struct {
     CardDirectory cards[2]; /* 0x24 */
 } MenuCardScratch;
 
-#define MENU_CARD_SCRATCH ((MenuCardScratch *)0x1f800000)
+#define MENU_CARD_SCRATCH ((MenuCardScratch *)KF_SCRATCHPAD_ADDR)
 
 /* The viewer's 21 equipment slots (viewer.equipment, game/core/data.h) as one block:
  * the status screens copy it whole and index it through this view. */
@@ -268,11 +269,11 @@ typedef struct {
     s16 equip_weight;    /* 0x2bc: sum of the shown records' weight */
 } MenuAttrScratch;
 
-#define MENU_ATTR ((MenuAttrScratch *)0x1f800000)
+#define MENU_ATTR ((MenuAttrScratch *)KF_SCRATCHPAD_ADDR)
 
 #define MENU_SLOTS ((EquipmentSlots *)viewer.equipment)
 
-#define MENU_SCRATCH ((MenuScratch *)0x1f800000)
+#define MENU_SCRATCH ((MenuScratch *)KF_SCRATCHPAD_ADDR)
 
 /*
  * A word of story flags: ST.EXE masks it whole; the FDAT overlays read single

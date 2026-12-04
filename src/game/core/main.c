@@ -34,7 +34,7 @@ SDATA(0x80087ec0, 0x4)
 
 /* Top of the heap: main RAM (KSEG0) less the 8 KB stack and 8 more bytes
  * (0x801fdff8). */
-#define HEAP_TOP ((u8 *)(0x80000000 + KF_MAIN_RAM_BYTES - 0x2008))
+#define HEAP_TOP ((u8 *)(KF_KSEG0_BASE + KF_MAIN_RAM_BYTES - 0x2008))
 
 /* The heap starts at the first 2 KB boundary past the overlay area. */
 #define HEAP_ALIGN 2048

@@ -26,8 +26,8 @@
  * word-aligned members.
  */
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -36,8 +36,8 @@ typedef struct {
 } MeshFaceFT3;
 
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -48,8 +48,8 @@ typedef struct {
 } MeshFaceFT4;
 
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -59,8 +59,8 @@ typedef struct {
 } MeshFaceGT3;
 
 typedef struct {
-    u_long uv0_clut;
-    u_long uv1_tpage;
+    u32 uv0_clut;
+    u32 uv1_tpage;
     u_short uv2;
     s8 depth_bias;
     u8 code;
@@ -80,11 +80,11 @@ typedef struct {
  * ModelPart views the same 40-byte records from 12 bytes later (its
  * retail code addresses them that way). */
 typedef struct {
-    u_long vertices;     /* 0x00: model-space vertex array offset */
-    u_long n_vertices;   /* 0x04: its vertex count (8 bytes each once transformed) */
-    u_long normals;      /* 0x08 */
+    u32 vertices;        /* 0x00: model-space vertex array offset */
+    u32 n_vertices;      /* 0x04: its vertex count (8 bytes each once transformed) */
+    u32 normals;         /* 0x08 */
     u8 unk0c[4];
-    u_long faces;        /* 0x10 */
+    u32 faces;           /* 0x10 */
     u8 unk14[4];
     u_short n_ft3;       /* 0x18 */
     u_short n_gt3;       /* 0x1a */

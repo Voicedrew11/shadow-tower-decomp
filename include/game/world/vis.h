@@ -9,6 +9,7 @@
  * game/core/scratch.h.
  */
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
 #include <game/core/data.h>
@@ -191,7 +192,7 @@ typedef struct {
     u32 flags;           /* 0x198: floor kind bits */
 } CollisionScratch;
 
-#define COLLISION_SCRATCH ((CollisionScratch *)0x1f800000)
+#define COLLISION_SCRATCH ((CollisionScratch *)KF_SCRATCHPAD_ADDR)
 
 /* 0x8008042c: four yaw matrices, 0, 90, 180 and 270 degrees, that turn a
  * map block a quarter at a time (load data, WIP owner). */
