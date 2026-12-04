@@ -24,6 +24,7 @@
 #include <game/object/object.h>
 #include <game/input/pad.h>
 #include <game/sound/sound.h>
+#include <game/area/area_ids.h>
 
 /* Fades out, loads `to`'s area and places the viewer there, then fades in;
  * `keep` skips re-collecting the visible sources and the light reset. */
@@ -58,9 +59,9 @@ void player_warp(StWarp *to, int keep_arg)
     viewer.view_rot.vy = to->yaw;
     viewer.view_rot.vx = 0;
     if (area != area_state.loaded_area) {
-        area_request_load(area, area, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
+        area_request_load(area, area, area, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
     } else {
-        area_request_load(0xff, 0xff, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
+        area_request_load(AREA_KEEP, AREA_KEEP, area, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
         viewer.update_all_spawns = 1;
         creatures_bind_previous_zone();
         vis_table_a.zone_history[0] = vis_table_a.zone_history[1] = vis_table_a.zone_history[2] = vis_table_a.zone_history[3] = 0xff;
@@ -109,7 +110,7 @@ void player_warp(StWarp *to, int keep_arg)
     play_warp_sound();
     fade_run_frames(2, 0x1000, 0, -0x100);
     if (!keep) {
-        area_request_load(0xff, 0xff, 0xff, area, area, 127, 127, 127, 0, 0, 0);
+        area_request_load(AREA_KEEP, AREA_KEEP, AREA_KEEP, area, area, 127, 127, 127, 0, 0, 0);
         lighting_clear_requests();
     }
     pad_clear_input();

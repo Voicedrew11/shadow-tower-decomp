@@ -95,7 +95,7 @@ void image_stream_update(void)
             request->status = 0;
             request->stream_left = request->stream_sectors;
             image_stream_next_run(request);
-            request->step = 0;
+            request->step = CD_STEP_SEEK;
             while (!CdControl(CdlSeekL, (u_char *)&request->loc, 0))
                 ;
             return;
@@ -117,7 +117,7 @@ void image_stream_update(void)
     }
     cd_loc_add_sectors(&request->loc, request->sectors, &request->loc);
     image_stream_next_run(request);
-    request->step = 0;
+    request->step = CD_STEP_SEEK;
     DrawSync(0);
     while (!CdControl(CdlSeekL, (u_char *)&request->loc, 0))
         ;

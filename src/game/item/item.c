@@ -162,8 +162,8 @@ void player_examine(long *pos, SVECTOR *rot)
                 }
             }
             if (b->params.door.lock == DOOR_UNLOCKED) {
-                if (b->state == 0)
-                    b->state = 1;
+                if (b->state == DOOR_STATE_SHUT)
+                    b->state = DOOR_STATE_OPENING;
                 if (b->state == 7)
                     b->state = 8;
             } else if (b->params.door.lock < 0xf0 || b->params.door.lock > 0xf3) {
@@ -172,12 +172,12 @@ void player_examine(long *pos, SVECTOR *rot)
             break;
         case OBJECT_KIND_GROUP_GATE:
             if (b->params.door.lock == DOOR_UNLOCKED) {
-                if (b->state == 0) {
-                    b->state = 1;
+                if (b->state == DOOR_STATE_SHUT) {
+                    b->state = DOOR_STATE_OPENING;
                     b->anim = 0;
                 }
-                if (b->state == 255 && b->params.door.mode != 252) {
-                    b->state = 3;
+                if (b->state == DOOR_STATE_HELD_OPEN && b->params.door.mode != DOOR_MODE_STAY_OPEN) {
+                    b->state = DOOR_STATE_CLOSING;
                     b->anim = 1;
                 }
             }

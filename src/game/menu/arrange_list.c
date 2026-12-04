@@ -37,7 +37,7 @@ s16 cd_queue_busy(void)
     EnterCriticalSection();
     busy = 1;
     if (cd_state.current == cd_state.next_free)
-        busy = cd_state.current->kind != 0;
+        busy = cd_state.current->kind != CD_REQUEST_NONE;
     ExitCriticalSection();
     return busy;
 }

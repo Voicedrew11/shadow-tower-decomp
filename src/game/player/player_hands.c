@@ -25,6 +25,7 @@
 #include <game/world/vis.h>
 #include <game/creature/creature.h>
 #include <game/math/math.h>
+#include <game/effect/effect_kinds.h>
 
 /* Loads item `id`'s parts and textures into item slot `slot` (0xffff:
  * empty), freeing the slot's old effects. */
@@ -53,7 +54,7 @@ void player_load_magic(u16 id, u8 slot)
             if (side != ST_EFFECT_FREE) {
                 side &= 0x20;
                 if ((side != 0) == slot) {
-                    if (rec->kind < 44) {
+                    if (rec->kind < EFFECT_KIND_BOW_SHOT_0) {
                         rec->flags = ST_EFFECT_FREE;
                     }
                     if (rec->kind >= 170 && rec->kind < 180) {

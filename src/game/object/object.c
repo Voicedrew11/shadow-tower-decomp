@@ -228,7 +228,7 @@ int object_try_key(AreaObject *e, int id)
         if (e->params.door.lock >= 0xfe)
             return 2;
         if (e->params.door.lock == id - DOOR_KEY_ITEM_BASE) {
-            e->params.door.lock = 0xff;
+            e->params.door.lock = DOOR_UNLOCKED;
             return 1;
         }
         return 3;

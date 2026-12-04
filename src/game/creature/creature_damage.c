@@ -13,6 +13,7 @@
 #include <game/player/stats.h>
 #include <game/sound/sound.h>
 #include <game/creature/creature.h>
+#include <game/world/world_ids.h>
 
 ADDRESS(0x8004d75c, 0x8)
 int creature_sound_note(Creature *e)
@@ -27,7 +28,7 @@ void creature_play_script_sound(Creature *e)
 {
     u8 *p = (u8 *)e->script;
 
-    if (e->flags & 0x800000)
+    if (e->flags & CREATURE_FLAG_FAR_SOUNDS)
         sound_play_at_range(p[5] + 48, &e->position, 127, 24576, 30720, creature_sound_note(e));
     else
         sound_play_at(p[5] + 48, &e->position, 127, creature_sound_note(e));

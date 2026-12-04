@@ -36,6 +36,7 @@
 #include <game/object/object.h>
 #include <game/player/stats.h>
 #include <game/math/math.h>
+#include <game/area/area_ids.h>
 
 /* Kills the player (state 4). */
 ADDRESS(0x8003bd14, 0x9c)
@@ -79,7 +80,7 @@ void player_update_submersion(void)
             viewer.submerged_acid = 0;
         }
     }
-    if (area_state.loaded_area == 10 && viewer.block == 327) {
+    if (area_state.loaded_area == AREA_IMPURE_POOL_AREA && viewer.block == 327) {
         viewer.submerged_acid = 0;
     }
 }
@@ -298,7 +299,7 @@ void player_update_status(int apply)
     level = player_step_status_timer(&viewer.timers.halves[6][0], &viewer.timers.halves[6][1], 0, 4096, apply);
     if (level != -1) {
         if (viewer.timers.words[6] == 0) {
-            viewer.status_flags &= ~0x40000;
+            viewer.status_flags &= ~STATUS_CREATURES_HALTED;
         }
     }
     level = player_step_status_timer(&viewer.timers.halves[7][0], &viewer.timers.halves[7][1], 0, 4096, apply);
@@ -351,12 +352,12 @@ void area_load_set_blocking(int r, int g, int b, int arg3, int arg4, int arg5)
         cd_wait_frame();
         area_load_update();
     } while (area_state.loading != 0);
-    area_state.loaded_area = 99;
-    area_state.loaded_world = 99;
-    area_state.loaded_images = 99;
-    area_state.loaded_sound_bank = 99;
-    area_state.unk8 = 99;
-    area_request_load(r, g, b, 255, 255, 127, 127, 127, 0, 0, 0);
+    area_state.loaded_area = AREA_NONE;
+    area_state.loaded_world = AREA_NONE;
+    area_state.loaded_images = AREA_NONE;
+    area_state.loaded_sound_bank = AREA_NONE;
+    area_state.unk8 = AREA_NONE;
+    area_request_load(r, g, b, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
     do {
         cd_wait_frame();
         area_load_update();
@@ -370,6 +371,6 @@ void area_load_set_blocking(int r, int g, int b, int arg3, int arg4, int arg5)
     fade_run_frames(130, 4096, 4096, 0);
     cd_wait_idle();
     area_state.entry_fade_start = cd_state.vsync_count;
-    area_request_load(255, 255, 255, arg3, arg4, 127, 127, 127, 0, 0, 0);
+    area_request_load(AREA_KEEP, AREA_KEEP, AREA_KEEP, arg3, arg4, 127, 127, 127, 0, 0, 0);
     lighting_clear_requests();
 }

@@ -20,6 +20,8 @@
 #include <game/save/card.h>
 #include <game/input/pad.h>
 #include <game/save/save.h>
+#include <game/item/item_ids.h>
+#include <game/menu/menu_ids.h>
 
 /*
  * Copies the texture page at 896,256 up to 896,0, then loads the menu
@@ -94,17 +96,17 @@ void shop_run(void)
     shop_open();
     sp->scroll = 0;
     sp->cursor = 0;
-    if (sp->mode & 1) {
+    if (sp->mode & SHOP_MODE_BUY) {
         sp->state.list.ids = (s16 *)mem_alloc(28);
         sp->state.list.count = 0;
         for (i = 0; i < 14; i++) {
             if (inventory.shop_stock[i] != 0 && item_is_uncollected(inventory.shop_ids[i]) != 0)
                 sp->state.list.ids[sp->state.list.count++] = i;
         }
-    } else if ((sp->mode & 2) || (sp->mode & 4)) {
+    } else if ((sp->mode & SHOP_MODE_TRADE_HEALING_POTION) || (sp->mode & SHOP_MODE_TRADE_MAGIC_POTION)) {
         sp->state.list.ids = (s16 *)mem_alloc(530);
         sp->state.list.count = 0;
-        for (i = 0; i < 266; i++) {
+        for (i = 0; i < ITEM_CUNES; i++) {
             if (inventory.counts[i].count != 0 && i != viewer.equipment[EQUIP_SLOT_RIGHT_RING]
                 && i != viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET]
                 && i != viewer.equipment[EQUIP_SLOT_GLOVES] && i != viewer.equipment[EQUIP_SLOT_RIGHT_HAND]
@@ -124,7 +126,7 @@ void shop_run(void)
     } else {
         sp->state.list.ids = (s16 *)mem_alloc(530);
         sp->state.list.count = 0;
-        for (i = 0; i < 266; i++) {
+        for (i = 0; i < ITEM_CUNES; i++) {
             if (inventory.counts[i].count != 0
                 && vis_table_c.types[i].max_durability != vis_table_c.types[i].durability)
                 sp->state.list.ids[sp->state.list.count++] = i;
@@ -142,7 +144,7 @@ void shop_run(void)
                 pad_state.pressed = 0;
                 if ((s16)sp->state.list.confirm_choice == 1) {
                     done = 1;
-                    if (sp->mode & 1) {
+                    if (sp->mode & SHOP_MODE_BUY) {
                         int id = inventory.shop_ids[sp->state.list.ids[sp->scroll + sp->cursor]];
 
                         if (inventory.counts[ITEM_CUNES].count < vis_table_c.types[id].price) {
@@ -160,11 +162,11 @@ void shop_run(void)
                             play_confirm_sound();
                             sp->mode &= ~0x8000;
                         }
-                    } else if ((sp->mode & 2) || (sp->mode & 4)) {
+                    } else if ((sp->mode & SHOP_MODE_TRADE_HEALING_POTION) || (sp->mode & SHOP_MODE_TRADE_MAGIC_POTION)) {
                         int exchange = 285;
                         int j;
 
-                        if (sp->mode & 2)
+                        if (sp->mode & SHOP_MODE_TRADE_HEALING_POTION)
                             exchange = 284;
                         inventory.counts[sp->state.list.ids[sp->scroll + sp->cursor]].count--;
                         inventory.counts[exchange].count++;
@@ -249,7 +251,7 @@ void shop_run(void)
                 if (sp->scroll + sp->cursor >= sp->state.list.count) {
                     play_refuse_sound();
                 } else {
-                    if (sp->mode & 1)
+                    if (sp->mode & SHOP_MODE_BUY)
                         kind = vis_table_c.types[inventory.shop_ids[sp->state.list.ids[sp->scroll + sp->cursor]]].icon;
                     else
                         kind = vis_table_c.types[sp->state.list.ids[sp->scroll + sp->cursor]].icon;

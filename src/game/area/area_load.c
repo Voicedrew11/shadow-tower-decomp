@@ -32,6 +32,7 @@
 #include <game/object/object.h>
 #include <game/player/player.h>
 #include <game/sound/sound.h>
+#include <game/area/area_ids.h>
 
 RODATA(0x80011f18, 0x39b)
 SDATA(0x80088064, 0x38)
@@ -65,12 +66,12 @@ void area_reload_images(void)
     image_stream_queue(ARCHIVE_FDAT, 481, (StCdDone)image_stream_set_ready);
     area_state.loading = 1;
     area_state.load_step = 5;
-    area_state.request_sound_bank = 0xff;
-    area_state.unk14 = 0xff;
+    area_state.request_sound_bank = AREA_KEEP;
+    area_state.unk14 = AREA_KEEP;
     area_state.request_images = area_state.loaded_area;
     area_load_update();
     cd_wait_idle();
-    if (area_state.area == 24) {
+    if (area_state.area == AREA_MOLTEN_CAVERN) {
         u32 marker;
 
         if (!((game_progress.event_flags.word >> 17) & 1))
@@ -93,7 +94,7 @@ void area_reload_images(void)
             MoveImage(&e, 512, 484);
             MoveImage(&f, 0, 490);
         }
-    } else if (area_state.area == 27) {
+    } else if (area_state.area == AREA_POISONOUS_CAVERN) {
         flag = (game_progress.event_flags.word >> 13) & 1;
         if (flag != 1)
             return;
@@ -120,12 +121,12 @@ void game_load_common_data(void)
 
     area_state.loaded_world = area_state.loaded_images = area_state.loaded_sound_bank = 255;
     area_state.loading = 0;
-    area_state.loaded_area = 0;
+    area_state.loaded_area = AREA_SHADOW_TOWER_START;
     area_state.loaded_world = 0;
     area_state.loaded_images = 0;
     area_state.loaded_sound_bank = 0;
     area_state.unk8 = 0;
-    area_state.area = 0;
+    area_state.area = AREA_SHADOW_TOWER_START;
     area_state.load_step = 0;
     vis_table_a.object_sequence_state = 0;
     overlay_area_hooks = overlay_area_start + 4;
@@ -262,11 +263,11 @@ void area_load_current_blocking(void)
     area_state.request_sound_bank = area_state.loaded_sound_bank;
     area_state.unk14 = area_state.unk8;
     area_state.loading = 1;
-    area_state.loaded_area = 99;
-    area_state.loaded_world = 99;
-    area_state.loaded_images = 99;
-    area_state.loaded_sound_bank = 99;
-    area_state.unk8 = 99;
+    area_state.loaded_area = AREA_NONE;
+    area_state.loaded_world = AREA_NONE;
+    area_state.loaded_images = AREA_NONE;
+    area_state.loaded_sound_bank = AREA_NONE;
+    area_state.unk8 = AREA_NONE;
     area_state.load_step = 0;
     area_state.shift_x = 127;
     area_state.shift_z = 127;
@@ -310,28 +311,28 @@ KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 
     u8 n0, n1, n2, n3, n4;
     u8 m0, m1, m2, m3, m4;
 
-    if (a0 == 0xff) {
+    if (a0 == AREA_KEEP) {
         n0 = area_state.loaded_area;
         m0 = area_state.request_area;
-        if (a1 == 0xff) {
+        if (a1 == AREA_KEEP) {
             n1 = area_state.loaded_world;
             m1 = area_state.request_world;
         } else {
             n1 = m1 = a1;
         }
-        if (a2 == 0xff) {
+        if (a2 == AREA_KEEP) {
             n2 = area_state.loaded_images;
             m2 = area_state.request_images;
         } else {
             n2 = m2 = a2;
         }
-        if (a3 == 0xff) {
+        if (a3 == AREA_KEEP) {
             n3 = area_state.loaded_sound_bank;
             m3 = area_state.request_sound_bank;
         } else {
             n3 = m3 = a3;
         }
-        if (a4 == 0xff) {
+        if (a4 == AREA_KEEP) {
             n4 = area_state.unk8;
             m4 = area_state.unk14;
         } else {
@@ -355,7 +356,7 @@ KF_VALUELESS_S32 area_request_load(u8 a0, u8 a1, u8 a2, u8 a3, u8 a4, s8 f0, s8 
         area_state.loaded_sound_bank == n3 && area_state.unk8 == n4)
         return;
 start:
-    if (area_state.loaded_area != 99 && area_state.loaded_area != n0)
+    if (area_state.loaded_area != AREA_NONE && area_state.loaded_area != n0)
         area_save_snapshot(area_state.loaded_area);
     area_state.loading = 1;
     area_state.load_step = 0;
@@ -371,11 +372,11 @@ start:
     area_state.shift_y_fine = f4;
     area_state.shift_z_fine = f5;
     area_state.shift_applied = 0;
-    if (a0 < 44)
+    if (a0 < AREA_SHOP_BUY)
         area_state.entry_fade_start = cd_state.vsync_count;
     else
         area_state.entry_fade_start = -1;
-    if (a1 == 0xff) {
+    if (a1 == AREA_KEEP) {
         area_state.loading_world = 0;
     } else {
         area_state.loading_world = 1;
@@ -386,19 +387,19 @@ busy:
     if ((area_state.loading != 1 || area_state.request_area == m0) && area_state.request_world == m1 &&
         area_state.request_images == m2 && area_state.request_sound_bank == m3 && area_state.unk14 == m4)
         return;
-    if (area_state.request_area == 0xff && area_state.loaded_area == n0)
+    if (area_state.request_area == AREA_KEEP && area_state.loaded_area == n0)
         return;
-    if (area_state.request_world == 0xff && area_state.loaded_world == a1)
+    if (area_state.request_world == AREA_KEEP && area_state.loaded_world == a1)
         return;
-    if (area_state.request_images == 0xff && area_state.loaded_images == a2)
+    if (area_state.request_images == AREA_KEEP && area_state.loaded_images == a2)
         return;
-    if (area_state.request_sound_bank == 0xff && area_state.loaded_sound_bank == a3)
+    if (area_state.request_sound_bank == AREA_KEEP && area_state.loaded_sound_bank == a3)
         return;
-    if (area_state.unk14 == 0xff && area_state.unk8 == a4)
+    if (area_state.unk14 == AREA_KEEP && area_state.unk8 == a4)
         return;
-    if ((area_state.request_area != 0xff && a0 == 0xff) || (area_state.request_world != 0xff && a1 == 0xff) ||
-        (area_state.request_images != 0xff && a2 == 0xff) || (area_state.request_sound_bank != 0xff && a3 == 0xff) ||
-        (area_state.unk14 != 0xff && a4 == 0xff)) {
+    if ((area_state.request_area != AREA_KEEP && a0 == AREA_KEEP) || (area_state.request_world != AREA_KEEP && a1 == AREA_KEEP) ||
+        (area_state.request_images != AREA_KEEP && a2 == AREA_KEEP) || (area_state.request_sound_bank != AREA_KEEP && a3 == AREA_KEEP) ||
+        (area_state.unk14 != AREA_KEEP && a4 == AREA_KEEP)) {
         cd_wait_idle();
         while (area_state.loading) {
             cd_wait_frame();
@@ -409,7 +410,7 @@ busy:
             cd_wait_frame();
     }
     ExitCriticalSection();
-    if (area_state.shift_applied && a0 != 0xff && f0 == 127 && area_state.request_area != a0) {
+    if (area_state.shift_applied && a0 != AREA_KEEP && f0 == 127 && area_state.request_area != a0) {
         f0 = -area_state.shift_x;
         f2 = -area_state.shift_y;
         f1 = -area_state.shift_z;
@@ -490,15 +491,15 @@ void area_request_commit(void)
 {
     vis_table_a.object_sequence_state = 0;
     area_state.tables_loaded = 0;
-    if (area_state.request_area != 0xff)
+    if (area_state.request_area != AREA_KEEP)
         area_state.loaded_area = area_state.request_area;
-    if (area_state.request_world != 0xff)
+    if (area_state.request_world != AREA_KEEP)
         area_state.loaded_world = area_state.request_world;
-    if (area_state.request_images != 0xff)
+    if (area_state.request_images != AREA_KEEP)
         area_state.loaded_images = area_state.request_images;
-    if (area_state.request_sound_bank != 0xff)
+    if (area_state.request_sound_bank != AREA_KEEP)
         area_state.loaded_sound_bank = area_state.request_sound_bank;
-    if (area_state.unk14 != 0xff)
+    if (area_state.unk14 != AREA_KEEP)
         area_state.unk8 = area_state.unk14;
     area_state.loading = 0;
 }
@@ -527,7 +528,7 @@ void area_load_update(void)
         return;
     switch ((s16)area_state.load_step) {
     case 0:
-        if (area_state.request_area == 0xff)
+        if (area_state.request_area == AREA_KEEP)
             goto phase3;
         if (cd_archive_member_size(ARCHIVE_FDAT, area_state.request_area * 10))
             image_stream_queue(ARCHIVE_FDAT, area_state.request_area * 10, (StCdDone)area_stream_set_ready);
@@ -567,7 +568,7 @@ void area_load_update(void)
         break;
     case 3:
     phase3:
-        if (area_state.request_world != 0xff) {
+        if (area_state.request_world != AREA_KEEP) {
             char name[] = "CHRX\\MXX.T";
 
             mem_free(cd_state.archives[2].sectors);
@@ -580,7 +581,7 @@ void area_load_update(void)
             cd_queue_read_member(ARCHIVE_FDAT, area_state.request_world * 10 + 4, (u8 *)area_world_buffer,
                 area_load_world_done);
         }
-        if (area_state.request_area != 0xff) {
+        if (area_state.request_area != AREA_KEEP) {
             p = cd_file_buffer;
             a = vis_table_a.entries;
             for (i = 63; i != -1; i--) {
@@ -656,11 +657,11 @@ void area_load_update(void)
             viewer.update_all_spawns = 1;
             area_state.tables_loaded = 1;
         }
-        if (area_state.request_world == 0xff)
+        if (area_state.request_world == AREA_KEEP)
             goto phase5;
         break;
     case 4:
-        if (area_state.request_world != 0xff) {
+        if (area_state.request_world != AREA_KEEP) {
             area_state.load_step = 240;
             cd_queue_read_member(ARCHIVE_FDAT, area_state.request_world * 10 + 5,
                 (u8 *)area_collision_buffer, area_load_collision_done);
@@ -668,14 +669,14 @@ void area_load_update(void)
         break;
     case 5:
     phase5:
-        if (area_state.request_images != 0xff) {
+        if (area_state.request_images != AREA_KEEP) {
             area_state.load_step = 240;
             image_stream_queue(ARCHIVE_FDAT, area_state.request_images * 10 + 6, (StCdDone)area_load_images_done);
         }
         cd_wait_idle();
         area_state.loading_world = 0;
         area_state.skip_model_sync = 0;
-        if (area_state.request_sound_bank == 0xff && area_state.unk14 == 0xff) {
+        if (area_state.request_sound_bank == AREA_KEEP && area_state.unk14 == AREA_KEEP) {
             area_state.load_step = 7;
             goto done;
         }
@@ -690,11 +691,11 @@ void area_load_update(void)
             bgm->block = NULL;
         }
     }
-        if (area_state.request_sound_bank != 0xff) {
+        if (area_state.request_sound_bank != AREA_KEEP) {
             area_state.load_step = 240;
             sound_bank_load(ARCHIVE_FDAT, area_state.request_sound_bank * 10 + 7, 1);
         }
-        if (area_state.unk14 == 0xff)
+        if (area_state.unk14 == AREA_KEEP)
             goto done;
         area_state.load_step = 7;
         break;

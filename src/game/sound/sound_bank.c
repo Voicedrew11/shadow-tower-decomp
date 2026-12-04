@@ -84,7 +84,7 @@ void sound_bank_transfer_body(void)
             sound_bank_load(*(u8 *)&request->status, request->payload.bank.member,
                           request->payload.bank.slot);
         } else if (r == -2) {
-            request->step = 0;
+            request->step = CD_STEP_SEEK;
             request->bank_step = 1;
             cd_loc_add_sectors(&request->loc, request->sectors, &request->loc);
             SsVabTransCompleted(1);
@@ -166,7 +166,7 @@ void sound_bank_read_done(StCdRequest *request)
     case 0:
         slot = &sound_state.slots[request->payload.bank.slot];
         if (cd_checksum_mismatch(request->payload.bank.buffer->data, request->sectors)) {
-            request->step = 0;
+            request->step = CD_STEP_SEEK;
             while (CdControl(CdlSeekL, (u_char *)&request->loc, NULL) == 0)
                 ;
             return;
@@ -183,7 +183,7 @@ void sound_bank_read_done(StCdRequest *request)
         cd_loc_add_sectors(&request->loc, request->sectors, &request->loc);
         request->bank_step = 1;
         request->dest = (u8 *)cd_file_buffer;
-        request->step = 0;
+        request->step = CD_STEP_SEEK;
         request->sectors = 20;
         while (CdControl(CdlSeekL, (u_char *)&request->loc, NULL) == 0)
             ;

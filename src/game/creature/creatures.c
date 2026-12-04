@@ -18,6 +18,7 @@
 #include <game/creature/creature.h>
 #include <game/sound/sound.h>
 #include <game/sound/sound_ids.h>
+#include <game/player/player_ids.h>
 
 /* Takes `power` damage (times three for a critical hit), doubled by luck or
  * kind 2; on death starts the record's 'P' script, on a heavy hit its '@'
@@ -247,7 +248,7 @@ void creatures_update(void)
                 e->touched_player = 0;
                 if (*(s32 *)&e->velocity != 0 || e->velocity.vz != 0 || e->vertical_speed != 0) {
                     creature_move(e);
-                    if (!(viewer.status_flags & 0x40000)) {
+                    if (!(viewer.status_flags & STATUS_CREATURES_HALTED)) {
                         e->position.vx += e->velocity.vx;
                         e->position.vy += e->velocity.vy;
                         e->position.vz += e->velocity.vz;

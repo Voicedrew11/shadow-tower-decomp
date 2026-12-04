@@ -63,11 +63,11 @@ void item_model_slots_clear(void)
     vis_table_c.next_model_slot = 0;
 }
 
-/* 0 when id has been collected (ids below 266 keep a bit), else 1. */
+/* 0 when id has been collected (ids below ITEM_CUNES keep a bit), else 1. */
 ADDRESS(0x80052d40, 0x58)
 int item_is_uncollected(int id)
 {
-    if (id < 266) {
+    if (id < ITEM_CUNES) {
         if (vis_table_c.collected_bits[id / 32] & (1 << (id % 32)))
             return 0;
     }
@@ -81,7 +81,7 @@ void item_record_pickup(u16 *id)
     inventory.counts[*id].count++;
     if (*id == ITEM_CUNES)
         viewer.cunes_found++;
-    if (*id < 266) {
+    if (*id < ITEM_CUNES) {
         viewer.items_found++;
         vis_table_c.collected_bits[*id >> 5] |= 1 << (*id & 0x1f);
     }

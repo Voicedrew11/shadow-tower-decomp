@@ -31,6 +31,7 @@
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <game/player/player.h>
+#include <game/item/item_ids.h>
 #include <game/menu/equip_arrange_local.h>
 
 RODATA(0x80013880, 0xf4)
@@ -358,7 +359,7 @@ int menu_equip_pick_slot(int *sel)
         sp->state.list.ids = (s16 *)mem_alloc(532);
         sp->state.list.count = 0;
         table = &vis_table_c;
-        for (i = 0; i < 266; i++) {
+        for (i = 0; i < ITEM_CUNES; i++) {
             if (!inventory.counts[i].count || inventory.counts[i].in_bag ||
                 table->types[i].category == 255)
                 continue;

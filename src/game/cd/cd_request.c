@@ -105,7 +105,7 @@ void cd_request_ready_callback(u_char status, u_char *result)
                 ;
             while (CdGetSector(request->read_cursor, 512) == 0)
                 ;
-            request->read_cursor += 2048;
+            request->read_cursor += CD_SECTOR_SIZE;
             while (CdGetSector(rest, 70) == 0)
                 ;
             if (--request->sectors_left == 0) {

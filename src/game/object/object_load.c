@@ -87,22 +87,22 @@ void objects_load(u8 *src)
                     vis_records[e->params.door.block_a + n].part = t;
                 }
                 e->kind = rec->kind;
-                if (!(e->params.door.mode & 0x80))
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE))
                     e->anim = e->params.door.mode;
                 else
                     e->anim = 0;
                 state = e->params.door.mode;
-                if (state == 0xfc || state == 0xfa || state == 0xf9)
-                    e->state = 0;
+                if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN || state == DOOR_MODE_AUTO)
+                    e->state = DOOR_STATE_SHUT;
                 else if (state == 0xf8)
                     e->state = 11;
                 else
-                    e->state = 0;
+                    e->state = DOOR_STATE_SHUT;
                 break;
             case OBJECT_KIND_GATE:
             case OBJECT_KIND_ITEM_GATE:
                 e->kind = kind;
-                if (!(e->params.door.mode & 0x80))
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE))
                     e->anim = e->params.door.mode;
                 else
                     e->anim = 0;
@@ -111,20 +111,20 @@ void objects_load(u8 *src)
                     e->state = 4;
                 else if (state == 0xfd)
                     e->state = 5;
-                else if (state == 0xfc || state == 0xfa || state == 0xf9)
-                    e->state = 0;
+                else if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN || state == DOOR_MODE_AUTO)
+                    e->state = DOOR_STATE_SHUT;
                 else if (state == 0xfb) {
                     e->visibility = 2;
                     e->state = 9;
                 } else if (state == 0xf8)
                     e->state = 11;
                 else
-                    e->state = 0;
+                    e->state = DOOR_STATE_SHUT;
                 e->kind_data.part.h50 = 0;
                 break;
             case OBJECT_KIND_GROUP_GATE:
                 e->kind = OBJECT_KIND_GROUP_GATE;
-                e->state = 0;
+                e->state = DOOR_STATE_SHUT;
                 e->anim_frame = 0;
                 e->anim = 0;
                 break;

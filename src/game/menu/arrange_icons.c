@@ -374,7 +374,7 @@ void menu_arrange_icons_run(void)
                     }
                     if (sp->state.grid.hand_ids[i] != -1) {
                         int size = cd_read_member(
-                            6, vis_table_c.types[sp->state.grid.hand_ids[i]].icon, cd_state.load_cursor) << 11;
+                            ARCHIVE_ICON, vis_table_c.types[sp->state.grid.hand_ids[i]].icon, cd_state.load_cursor) << 11;
 
                         tim_load_images_at(cd_state.load_cursor, &sp->state.grid.cell_tex[i % 20], NULL, 1);
                         used += size;
@@ -407,7 +407,7 @@ void menu_arrange_icons_run(void)
                     }
                     if (sp->state.grid.bag_ids[i] != -1) {
                         int size = cd_read_member(
-                            6, vis_table_c.types[sp->state.grid.bag_ids[i]].icon, cd_state.load_cursor) << 11;
+                            ARCHIVE_ICON, vis_table_c.types[sp->state.grid.bag_ids[i]].icon, cd_state.load_cursor) << 11;
 
                         tim_load_images_at(cd_state.load_cursor, &sp->state.grid.cell_tex[i % 20 + 20], NULL, 1);
                         used += size;

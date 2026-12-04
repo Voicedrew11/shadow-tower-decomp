@@ -29,6 +29,7 @@
 #include <game/menu/arrange_list.h>
 #include <game/input/pad.h>
 #include <game/menu/menu_main.h>
+#include <game/input/pad_buttons.h>
 #include <game/menu/equip_arrange_local.h>
 
 SDATA(0x8008812c, 0x5c)
@@ -353,7 +354,7 @@ void debug_pan_display(void)
     disp = &world_state.disp[world_state.frame];
     draw = &world_state.draw[world_state.frame];
     copy_words(&saved, &disp->disp, 2);
-    while (!(RAW_BUTTONS & 0x8))
+    while (!(RAW_BUTTONS & PAD_BUTTON_START))
         ;
     for (;;) {
         bits = ~RAW_BUTTONS;
@@ -374,7 +375,7 @@ void debug_pan_display(void)
         PutDrawEnv(draw);
         pollhost();
     }
-    while (!(RAW_BUTTONS & 0x8))
+    while (!(RAW_BUTTONS & PAD_BUTTON_START))
         ;
     copy_words(&disp->disp, &saved, 2);
     world_state.draw[0].isbg = 1;

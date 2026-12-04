@@ -43,7 +43,7 @@ StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDon
 
     cd_request_wait_free(req);
     req->kind = kind;
-    req->step = 0;
+    req->step = CD_STEP_SEEK;
     req->loc = *loc;
     req->dest = dest;
     req->sectors = (size + 2047) >> 11;
@@ -238,7 +238,7 @@ void cd_archive_open(u16 archive, char *name)
         ;
     a->file.pos = file.pos;
     a->file.size = file.size;
-    cd_read_file_extent((u_long *)&header, &a->file, 2048);
+    cd_read_file_extent((u_long *)&header, &a->file, CD_SECTOR_SIZE);
     sectors = (u16 *)mem_alloc((header.count + 1) * 2);
     count = header.count + 1;
     source = header.sectors;
@@ -264,7 +264,7 @@ void cd_init(void)
     req = cd_state.requests;
     for (i = 0; i < ST_CD_REQUESTS; i++, req++) {
         req->kind = CD_REQUEST_NONE;
-        req->step = 0;
+        req->step = CD_STEP_SEEK;
     }
     cd_state.current = cd_state.next_free = cd_state.requests;
     CdSyncCallback(0);

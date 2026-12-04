@@ -13,6 +13,7 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 #include <game/ui/text.h>
+#include <game/menu/menu_ids.h>
 
 /*
  * The header tabs of the item list screens for page bits 0x1, 0x2, 0x4 and
@@ -28,7 +29,7 @@ void shop_draw_header(void)
     sp->rect.h = 16;
     sp->clut_pos.vx = 544;
     sp->clut_pos.vy = 511;
-    if (sp->mode & 0x1) {
+    if (sp->mode & SHOP_MODE_BUY) {
         sp->rect.w = 30;
         sp->tex_pos.vx = 631;
         sp->tex_pos.vy = 464;
@@ -38,7 +39,7 @@ void shop_draw_header(void)
         sp->tex_pos.vy = 448;
         sp->rect.x += 37;
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 3);
-    } else if (sp->mode & 0x2) {
+    } else if (sp->mode & SHOP_MODE_TRADE_HEALING_POTION) {
         sp->rect.w = 90;
         sp->tex_pos.vx = 588;
         sp->tex_pos.vy = 464;
@@ -53,7 +54,7 @@ void shop_draw_header(void)
         sp->tex_pos.vx = 612;
         sp->tex_pos.vy = 464;
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 3);
-    } else if (sp->mode & 0x4) {
+    } else if (sp->mode & SHOP_MODE_TRADE_MAGIC_POTION) {
         sp->rect.w = 90;
         sp->tex_pos.vx = 588;
         sp->tex_pos.vy = 464;
@@ -68,7 +69,7 @@ void shop_draw_header(void)
         sp->tex_pos.vx = 591;
         sp->tex_pos.vy = 432;
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 3);
-    } else if (sp->mode & 0x8) {
+    } else if (sp->mode & SHOP_MODE_REPAIR) {
         sp->rect.w = 60;
         sp->tex_pos.vx = 576;
         sp->tex_pos.vy = 480;
@@ -80,7 +81,7 @@ void shop_draw_header(void)
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 3);
     }
     ui_draw_window(16, 16, 288, 208);
-    if (sp->mode & 0x1) {
+    if (sp->mode & SHOP_MODE_BUY) {
         RECT screen = {0, 0, 320, 240};
         /* Four initializers: GCC keeps it apart from menu_draw_backdrop's {32, 32, 32}. */
         CVECTOR shade = {32, 32, 32, 0};
@@ -108,7 +109,7 @@ void shop_draw_cursor(void)
     MenuScratch *sp = MENU_SCRATCH;
     int x;
 
-    if (sp->mode & 0x6) {
+    if (sp->mode & (SHOP_MODE_TRADE_HEALING_POTION | SHOP_MODE_TRADE_MAGIC_POTION)) {
         x = 54;
         sp->cursor_rect.w = 218;
     } else {
@@ -251,10 +252,10 @@ void shop_draw_confirm(void)
     sp->rect.h = 16;
     ui_draw_rect_outline(&sp->rect, &sp->cursor_color, 257, 1);
     ui_add_draw_mode(1, 0, 0);
-    if (sp->mode & 0x1) {
+    if (sp->mode & SHOP_MODE_BUY) {
         id = inventory.shop_ids[sp->state.list.ids[sp->scroll + sp->cursor]];
         ui_draw_text(MESSAGE(MSG_SHOP_BUY), 120, 208, &sp->style[0]);
-    } else if (sp->mode & 0x8) {
+    } else if (sp->mode & SHOP_MODE_REPAIR) {
         id = sp->state.list.ids[sp->scroll + sp->cursor];
         ui_draw_text(MESSAGE(MSG_SHOP_REPAIR), 110, 208, &sp->style[0]);
     } else {
@@ -271,10 +272,10 @@ void shop_draw_confirm(void)
         ui_draw_glyph(74, 136, 190, &sp->style[0]);
         ui_draw_number(vis_table_c.types[id].max_durability | DIGITS(3), 148, 190, &sp->style[4]);
     }
-    if (sp->mode & 0x1) {
+    if (sp->mode & SHOP_MODE_BUY) {
         ui_draw_number(vis_table_c.types[id].price | DIGITS(3), 244, 190, &sp->style[4]);
         ui_draw_text(MESSAGE(MSG_CUNES_SIGN), 216, 190, &sp->style[0]);
-    } else if (sp->mode & 0x8) {
+    } else if (sp->mode & SHOP_MODE_REPAIR) {
         price = vis_table_c.types[id].repair_price * 2 / 3 *
                 (vis_table_c.types[id].max_durability - vis_table_c.types[id].durability);
         if (vis_table_c.types[id].durability == 0)
@@ -336,9 +337,9 @@ void shop_draw(void)
         shop_draw_cursor();
     if (sp->mode & 0x8000)
         shop_draw_confirm();
-    else if (sp->mode & 0x1)
+    else if (sp->mode & SHOP_MODE_BUY)
         shop_draw_buy_list();
-    else if (sp->mode & 0x8)
+    else if (sp->mode & SHOP_MODE_REPAIR)
         shop_draw_repair_list();
     else
         shop_draw_trade_list();

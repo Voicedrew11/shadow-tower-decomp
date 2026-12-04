@@ -27,6 +27,7 @@
 #include <game/world/world.h>
 #include <game/ui/talk.h>
 #include <game/player/player.h>
+#include <game/world/world_ids.h>
 
 /* Nonzero once the stream has run its length (or 3600 ticks). */
 ADDRESS(0x800541f4, 0x84)
@@ -87,7 +88,7 @@ void creature_talk(Creature *e, int fixed, int arg2)
     CreatureScript *a;
     int i;
 
-    if (!(e->flags & 0x2000000))
+    if (!(e->flags & CREATURE_FLAG_TALKS))
         return;
     if (!fixed) {
         if (e->fade != -1)

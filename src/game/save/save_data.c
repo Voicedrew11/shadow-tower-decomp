@@ -14,6 +14,7 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 #include <game/save/save.h>
+#include <game/area/area_ids.h>
 
 #define BIT(i) (1 << ((i) % 32))
 
@@ -197,7 +198,7 @@ void save_unpack_data(StSaveData *save)
     copy_words(game_progress.talk_counts, save->talk_counts, 12);
     copy_words(game_progress.areas_visited, save->areas_visited, 12);
     copy_words(game_progress.creature_kind_bits[0], save->creature_seen_bits, 5);
-    for (area = 0; area < 48; area++) {
+    for (area = 0; area < AREAS; area++) {
         game_progress.area_kills[area] = 0;
         for (i = 0; i < 64; i++) {
             if ((game_progress.creatures_gone[area][i / 32] & BIT(i)) && i < 48)

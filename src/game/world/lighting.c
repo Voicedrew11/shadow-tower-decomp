@@ -36,6 +36,7 @@
 #include <game/ui/hud.h>
 #include <game/ui/text.h>
 #include <game/math/math.h>
+#include <game/area/area_ids.h>
 
 /* Fills the environments from the defaults. */
 ADDRESS(0x80032058, 0x114)
@@ -308,8 +309,8 @@ void lighting_select(int rows, int columns, int blend)
         return;
     }
     if (!(world_state.light_blend & 0x80)) {
-        if (world_state.render_mode & 2) {
-            if (world_state.render_mode & 0x10)
+        if (MESH_MODE & MESH_TINT_A) {
+            if (MESH_MODE & MESH_TINT_SLOW)
                 *world_state.light = lighting.light[12];
             else if (world_state.render_mode & 0x20)
                 *world_state.light = lighting.light[13];
@@ -317,7 +318,7 @@ void lighting_select(int rows, int columns, int blend)
                 *world_state.light = lighting.light[15];
             else if (world_state.render_mode & 0x80)
                 *world_state.light = lighting.light[17];
-        } else if (world_state.render_mode & 4) {
+        } else if (MESH_MODE & MESH_TINT_B) {
             if (world_state.render_mode & 0x20)
                 *world_state.light = lighting.light[14];
             else if (world_state.render_mode & 0x40)
@@ -406,8 +407,8 @@ void lighting_update(void)
     mode = lighting.area_mode[area_state.area];
     columns = mode & 0xf;
     rows = mode & 0xf0;
-    if (area_state.area == 25 || area_state.area == 26 || area_state.area == 14 ||
-        area_state.area == 23) {
+    if (area_state.area == AREA_DARK_CASTLE_LAYER || area_state.area == AREA_UNDEAD_LAYER ||
+        area_state.area == AREA_LINGERING_CURSE_LAYER || area_state.area == AREA_GATE_OF_THE_DEAD) {
         lighting.force_first_column = 0;
         lighting.row_request &= ~0x20;
     }

@@ -17,6 +17,7 @@
 #include <game/world/vis.h>
 #include <game/object/object.h>
 #include <game/sound/sound_ids.h>
+#include <game/area/area_ids.h>
 
 RODATA(0x8001274c, 0x108)
 
@@ -56,7 +57,7 @@ void item_use(int id)
         }
         break;
     case ITEM_SACRED_FEATHER:
-        if (area_state.area != 30 && viewer.save_point.area != 0xff) {
+        if (area_state.area != AREA_VOID && viewer.save_point.area != 0xff) {
             viewer.save_warp_request = 1;
             viewer.submerged_acid = 0;
             viewer.submerged = 0;
@@ -147,10 +148,10 @@ void item_use(int id)
         }
         break;
     case 0x122:
-        if (!(viewer.status_flags & 0x40000)) {
+        if (!(viewer.status_flags & STATUS_CREATURES_HALTED)) {
             viewer.timers.halves[6][1] = 300;
             viewer.timers.halves[6][0] = 0;
-            viewer.status_flags |= 0x40000;
+            viewer.status_flags |= STATUS_CREATURES_HALTED;
             USE_RESULT = 1;
         }
         break;

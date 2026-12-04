@@ -21,13 +21,14 @@
 #include <game/model/model_load.h>
 #include <game/world/world_objects.h>
 #include <game/sound/sound.h>
+#include <game/area/area_ids.h>
 
 ADDRESS(0x80023208, 0x80)
 u16 object_model_slot(u16 id)
 {
     if (id < 300)
         return id + 256;
-    if (area_state.loading == 1 && area_state.tables_loaded == 1 && area_state.request_area != 0xff)
+    if (area_state.loading == 1 && area_state.tables_loaded == 1 && area_state.request_area != AREA_KEEP)
         return area_state.request_area * 32 + 256 + id;
     return area_state.loaded_area * 32 + 256 + id;
 }

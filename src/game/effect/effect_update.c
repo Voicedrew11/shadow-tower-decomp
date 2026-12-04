@@ -17,6 +17,7 @@
 #include <LIBGPU.H>
 #include <game/anim/anim.h>
 #include <game/math/math.h>
+#include <game/effect/effect_kinds.h>
 #include <game/effect/effect_local.h>
 
 RODATA(0x800118a4, 0x3d8)
@@ -435,7 +436,7 @@ void effect_update(void)
         e->rotation.vx = 0;
         e->rotation.vy += 128;
         if (e->step != 0) {
-            if (kind == 1)
+            if (kind == EFFECT_KIND_BLAZE)
                 e->rotation.vz += 128;
             e->scale.vx += 128;
             e->scale.vy += 128;
@@ -462,9 +463,9 @@ void effect_update(void)
                             e->life = 32;
                         e->step = 1;
                         e->hit_target = t;
-                        if (kind == 1)
+                        if (kind == EFFECT_KIND_BLAZE)
                             break;
-                        if (kind == 16)
+                        if (kind == EFFECT_KIND_UNHOLY_SPIRITS)
                             break;
                         e->flags = ST_EFFECT_FREE;
                     } else {

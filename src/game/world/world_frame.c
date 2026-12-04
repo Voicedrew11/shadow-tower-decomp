@@ -22,6 +22,7 @@
 #include <game/input/pad.h>
 #include <game/player/player.h>
 #include <game/world/world.h>
+#include <game/area/area_ids.h>
 
 /* Blink phase of world_render_frame's selection frame (0..31). */
 DATA(0x80087f18, 0x4, ".sdata")
@@ -57,7 +58,7 @@ void world_render_frame(VECTOR *pos, SVECTOR *rot)
         ui_draw_rect_outline(&frame->r, &color, 257, 1);
         hud_draw_records(26);
     }
-    if (game_settings.show_status != 0 && area_state.area < 44) {
+    if (game_settings.show_status != 0 && area_state.area < AREA_SHOP_BUY) {
         hud_update();
         hud_draw_records(0);
         for (i = 4; i != -1; i--) {

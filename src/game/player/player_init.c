@@ -23,6 +23,7 @@
 #include <game/core/scratch.h>
 #include <game/gfx/tim.h>
 #include <game/math/math.h>
+#include <game/area/area_ids.h>
 
 /* The camera position and angles. */
 ADDRESS(0x8003e734, 0x60)
@@ -112,7 +113,7 @@ void player_reset_new_game(void)
     viewer.save_point.x = 61;
     viewer.save_point.y = 64;
     viewer.save_point.z = 63;
-    viewer.save_point.area = 0;
+    viewer.save_point.area = AREA_SHADOW_TOWER_START;
     viewer.save_point.dx = 0;
     viewer.save_point.dy = 1472;
     viewer.save_point.dz = 0;

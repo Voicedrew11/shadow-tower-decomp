@@ -21,6 +21,7 @@
 #include <game/object/object.h>
 #include <game/input/pad.h>
 #include <game/sound/sound.h>
+#include <game/area/area_ids.h>
 
 /* objects_update's switch table (a door's swing side). */
 
@@ -97,17 +98,17 @@ void objects_update(void)
 
             speed *= 4;
             switch (e->state) {
-            case 0:
+            case DOOR_STATE_SHUT:
                 if (e->kind == OBJECT_KIND_MODEL_DOOR) {
                     if (world_state.model_files[e->type + MODEL_SLOT_OBJECTS] == NULL)
                         e->visibility = 0;
                     else
                         e->visibility = 2;
                 }
-                if (e->params.door.mode >= 249 && e->params.door.mode <= 250 && e->player_dist_xz <= 8192)
-                    e->state = 1;
+                if (e->params.door.mode >= DOOR_MODE_AUTO && e->params.door.mode <= DOOR_MODE_AUTO_STAY_OPEN && e->player_dist_xz <= 8192)
+                    e->state = DOOR_STATE_OPENING;
                 break;
-            case 1:
+            case DOOR_STATE_OPENING:
                 if (e->anim_frame == 0 && e->anim_frame + step * 4 > 0) {
                     SWAP_RECORDS(e);
                     if (e->kind == OBJECT_KIND_MODEL_DOOR)
@@ -116,7 +117,7 @@ void objects_update(void)
                 }
                 if (speed + e->anim_frame >= 4095) {
                     e->anim_frame = 4095;
-                    e->state = 2;
+                    e->state = DOOR_STATE_OPEN;
                 } else {
                     e->anim_frame = (e->anim_frame + speed) & 0xfff;
                 }
@@ -163,22 +164,22 @@ void objects_update(void)
                     }
                 }
                 break;
-            case 2:
-                if (e->params.door.mode == 252 || e->params.door.mode == 250) {
-                    e->state = 255;
+            case DOOR_STATE_OPEN:
+                if (e->params.door.mode == DOOR_MODE_STAY_OPEN || e->params.door.mode == DOOR_MODE_AUTO_STAY_OPEN) {
+                    e->state = DOOR_STATE_HELD_OPEN;
                     break;
                 }
                 if (e->player_dist_xz < 8192)
                     break;
-                if (!(e->params.door.mode & 0x80)) {
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE)) {
                     e->anim = e->params.door.mode == 0;
                     e->anim_frame = 0;
                 }
-                e->state = 3;
+                e->state = DOOR_STATE_CLOSING;
                 SOUND(e, 208);
                 break;
-            case 3:
-                if (e->params.door.mode & 0x80) {
+            case DOOR_STATE_CLOSING:
+                if (e->params.door.mode & DOOR_MODE_REVERSE) {
                     if (step * 4 < e->anim_frame) {
                         e->anim_frame = (e->anim_frame - speed) & 0xfff;
                         break;
@@ -190,11 +191,11 @@ void objects_update(void)
                         break;
                     }
                     SWAP_RECORDS(e);
-                    if (!(e->params.door.mode & 0x80))
+                    if (!(e->params.door.mode & DOOR_MODE_REVERSE))
                         e->anim = e->params.door.mode;
                 }
                 e->anim_frame = 0;
-                e->state = 0;
+                e->state = DOOR_STATE_SHUT;
                 SOUND(e, 209);
                 break;
             case 7:
@@ -209,7 +210,7 @@ void objects_update(void)
                 } else {
                     e->visibility = 0;
                     e->anim_frame = 4095;
-                    e->state = 255;
+                    e->state = DOOR_STATE_HELD_OPEN;
                 }
                 break;
             case 11:
@@ -220,10 +221,10 @@ void objects_update(void)
                 if (speed + e->anim_frame >= 4095) {
                     e->anim_frame = 4095;
                     e->visibility = 0;
-                    e->state = 255;
+                    e->state = DOOR_STATE_HELD_OPEN;
                 }
                 break;
-            case 255:
+            case DOOR_STATE_HELD_OPEN:
                 e->anim_frame = 4095;
                 break;
             }
@@ -236,13 +237,13 @@ void objects_update(void)
 
             speed *= 4;
             switch (e->state) {
-            case 0:
+            case DOOR_STATE_SHUT:
                 if (e->kind == OBJECT_KIND_ITEM_GATE)
                     ground_item_set_hidden(e->params.b[4], 0);
-                if (e->params.door.mode >= 249 && e->params.door.mode <= 250 && e->player_dist_xz <= 8192)
-                    e->state = 1;
+                if (e->params.door.mode >= DOOR_MODE_AUTO && e->params.door.mode <= DOOR_MODE_AUTO_STAY_OPEN && e->player_dist_xz <= 8192)
+                    e->state = DOOR_STATE_OPENING;
                 break;
-            case 1:
+            case DOOR_STATE_OPENING:
                 if (e->anim_frame == 0 && e->anim_frame + step * 4 > 0) {
                     SOUND(e, 208);
                     if (e->kind == OBJECT_KIND_ITEM_GATE)
@@ -254,25 +255,25 @@ void objects_update(void)
                     e->anim_frame = (e->anim_frame + speed) & 0xfff;
                 } else {
                     e->anim_frame = 4095;
-                    e->state = 2;
+                    e->state = DOOR_STATE_OPEN;
                 }
                 break;
-            case 2:
-                if (e->params.door.mode == 252 || e->params.door.mode == 250) {
-                    e->state = 255;
+            case DOOR_STATE_OPEN:
+                if (e->params.door.mode == DOOR_MODE_STAY_OPEN || e->params.door.mode == DOOR_MODE_AUTO_STAY_OPEN) {
+                    e->state = DOOR_STATE_HELD_OPEN;
                     break;
                 }
                 if (e->player_dist_xz < 8192)
                     break;
-                if (!(e->params.door.mode & 0x80)) {
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE)) {
                     e->anim = e->params.door.mode == 0;
                     e->anim_frame = 0;
                 }
-                e->state = 3;
+                e->state = DOOR_STATE_CLOSING;
                 SOUND(e, 208);
                 break;
-            case 3:
-                if (e->params.door.mode & 0x80) {
+            case DOOR_STATE_CLOSING:
+                if (e->params.door.mode & DOOR_MODE_REVERSE) {
                     if (speed < e->anim_frame) {
                         e->anim_frame = (e->anim_frame - e->params.door.swing_step) & 0xfff;
                         break;
@@ -285,7 +286,7 @@ void objects_update(void)
                     e->anim = e->params.door.mode;
                 }
                 e->anim_frame = 0;
-                e->state = 0;
+                e->state = DOOR_STATE_SHUT;
                 break;
             case 4:
                 START(e, step);
@@ -317,7 +318,7 @@ void objects_update(void)
                     e->anim_frame = (e->anim_frame + speed) & 0xfff;
                 } else {
                     e->anim_frame = 4095;
-                    e->state = 255;
+                    e->state = DOOR_STATE_HELD_OPEN;
                 }
                 break;
             case 9:
@@ -348,10 +349,10 @@ void objects_update(void)
                 if (speed + e->anim_frame >= 4095) {
                     e->anim_frame = 4095;
                     e->visibility = 0;
-                    e->state = 255;
+                    e->state = DOOR_STATE_HELD_OPEN;
                 }
                 break;
-            case 255:
+            case DOOR_STATE_HELD_OPEN:
                 e->anim_frame = 4095;
                 break;
             }
@@ -366,32 +367,32 @@ void objects_update(void)
 
             speed *= 4;
             switch (e->state) {
-            case 0:
+            case DOOR_STATE_SHUT:
                 break;
-            case 1:
+            case DOOR_STATE_OPENING:
                 START(e, step);
                 if (speed + e->anim_frame < 4095) {
                     e->anim_frame = (e->anim_frame + speed) & 0xfff;
                     break;
                 }
-                if (e->params.door.mode != 255 && e->params.door.mode != 252) {
+                if (e->params.door.mode != 255 && e->params.door.mode != DOOR_MODE_STAY_OPEN) {
                     e->anim = 1;
                     e->anim_frame = 0;
                 }
-                e->state = 255;
+                e->state = DOOR_STATE_HELD_OPEN;
                 if (e->params.b[3] == 255)
                     break;
                 group = e->params.b[3];
                 for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
                     if ((o->kind == OBJECT_KIND_DOOR || o->kind == OBJECT_KIND_GATE)
                         && o->params.door.lock == group) {
-                        if (o->state == 0) {
-                            o->params.door.mode = 252;
-                            o->state = 1;
+                        if (o->state == DOOR_STATE_SHUT) {
+                            o->params.door.mode = DOOR_MODE_STAY_OPEN;
+                            o->state = DOOR_STATE_OPENING;
                             o->anim = 0;
                             o->anim_frame = 0;
-                        } else if (o->state == 255) {
-                            o->state = 3;
+                        } else if (o->state == DOOR_STATE_HELD_OPEN) {
+                            o->state = DOOR_STATE_CLOSING;
                             o->anim = 1;
                             o->anim_frame = 0;
                             SOUND(o, 208);
@@ -399,25 +400,25 @@ void objects_update(void)
                     }
                 }
                 break;
-            case 3:
+            case DOOR_STATE_CLOSING:
                 START(e, step);
                 if (speed + e->anim_frame >= 4095) {
                     e->anim = 0;
                     e->anim_frame = 0;
-                    e->state = 0;
+                    e->state = DOOR_STATE_SHUT;
                     if (e->params.b[3] == 255)
                         break;
                     group = e->params.b[3];
                     for (o = vis_table_b.entries, j = 0; j < 240; j++, o++) {
                         if (o->kind == OBJECT_KIND_DOOR && o->params.door.lock == group) {
-                            if (o->state == 0) {
-                                o->params.door.mode = 252;
-                                o->state = 1;
+                            if (o->state == DOOR_STATE_SHUT) {
+                                o->params.door.mode = DOOR_MODE_STAY_OPEN;
+                                o->state = DOOR_STATE_OPENING;
                                 o->anim = 0;
                                 o->anim_frame = 0;
-                            } else if (o->state == 255) {
+                            } else if (o->state == DOOR_STATE_HELD_OPEN) {
                                 o->params.door.mode = 0;
-                                o->state = 3;
+                                o->state = DOOR_STATE_CLOSING;
                                 o->anim = 1;
                                 o->anim_frame = 0;
                                 SOUND(o, 208);
@@ -695,9 +696,9 @@ void objects_update(void)
             viewer.view_rot.vy = e->params.b[7] << 10;
             viewer.view_rot.vx = 0;
             if (area != area_state.loaded_area) {
-                area_request_load(area, area, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
+                area_request_load(area, area, area, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
             } else {
-                area_request_load(0xff, 0xff, area, 0xff, 0xff, 127, 127, 127, 0, 0, 0);
+                area_request_load(AREA_KEEP, AREA_KEEP, area, AREA_KEEP, AREA_KEEP, 127, 127, 127, 0, 0, 0);
                 viewer.update_all_spawns = 1;
                 creatures_bind_previous_zone();
                 vis_table_a.zone_history[0] = vis_table_a.zone_history[1] = vis_table_a.zone_history[2] =
@@ -741,7 +742,7 @@ void objects_update(void)
             play_warp_sound();
             fade_run_frames(2, 0x1000, 0, -0x100);
             if (area < 44)
-                area_request_load(0xff, 0xff, 0xff, lit2, lit, 127, 127, 127, 0, 0, 0);
+                area_request_load(AREA_KEEP, AREA_KEEP, AREA_KEEP, lit2, lit, 127, 127, 127, 0, 0, 0);
             lighting_clear_requests();
             break;
         away:
