@@ -58,7 +58,7 @@ void map_step_creature(void)
             game_progress.talk_counts[r->talk_id]++;
         }
         if (game_progress.talk_counts[r->talk_id] == 4)
-            e->flags &= ~0x2000000;
+            e->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (e == a49 && viewer.block == 97) {
         map_talk_then_open_door(97);
@@ -123,7 +123,7 @@ void map_open_object_drop_item(void)
         ground_items_update();
         world_run_frame(NULL, NULL, 0);
     } while (door->anim_frame != 0xfff);
-    door->state = 0xff;
+    door->state = DOOR_STATE_HELD_OPEN;
     viewer.state = VIEWER_STATE_NORMAL;
 }
 
@@ -185,7 +185,7 @@ void map_talk_then_open_door(int id)
     }
     door->anim_frame = 0xfff;
     door->visibility = 0;
-    door->state = 0xff;
+    door->state = DOOR_STATE_HELD_OPEN;
     n = door->params.door.n_blocks;
     while (n--) {
         t = vis_records[door->params.door.block_b + n].part;
@@ -234,7 +234,7 @@ void map_open_door_then_play_script(void)
 gate_raised:
     door->anim_frame = 0xfff;
     door->visibility = 0;
-    door->state = 0xff;
+    door->state = DOOR_STATE_HELD_OPEN;
     creature_start_script(e, 8);
     do {
         e->anim_frame += e->anim_step;

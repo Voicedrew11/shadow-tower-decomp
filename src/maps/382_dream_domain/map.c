@@ -14,6 +14,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
@@ -35,7 +36,7 @@ void map_restore_progress(void)
         vis_table_a.entries[0].spawn_chance = 100;
         e32->status.bytes[3] = 1;
         fdat_801edafc = 1;
-        e32->flags &= ~0x2000000;
+        e32->flags &= ~CREATURE_FLAG_TALKS;
     } else {
         vis_table_a.entries[32].spawn_chance = 0;
         vis_table_a.entries[2].spawn_chance = 0;
@@ -67,11 +68,11 @@ void map_update_events(void)
         if (fdat_801edafc == 0) {
             game_progress.talk_counts[r1->talk_id] = 0;
             creature_force_talk(e32, 1, 0);
-            e32->flags &= ~0x2000000;
+            e32->flags &= ~CREATURE_FLAG_TALKS;
         } else {
             game_progress.talk_counts[r1->talk_id] = 1;
             creature_force_talk(e32, 0, 0);
-            e32->flags &= ~0x2000000;
+            e32->flags &= ~CREATURE_FLAG_TALKS;
             e32->status.bytes[3] = 0;
             e0->status.bytes[3] = 0;
         }
@@ -79,15 +80,15 @@ void map_update_events(void)
     }
     if (fdat_801edb04 == 0 && e32->hp == 0) {
         fdat_801edb04 = 1;
-        lighting.area_mode[9] = 0x11;
-        lighting.area_mode[8] = 0x11;
-        lighting.area_mode[13] = 0x11;
-        lighting.area_mode[38] = 0x11;
+        lighting.area_mode[AREA_GLOOMY_DOMAIN] = 0x11;
+        lighting.area_mode[AREA_BEWILDERMENT_DOMAIN] = 0x11;
+        lighting.area_mode[AREA_WORSHIP_DOMAIN] = 0x11;
+        lighting.area_mode[AREA_DREAM_DOMAIN] = 0x11;
         game_progress.event_flags.word |= 0x1000000;
     }
     if (fdat_801edb04 == 1 && e32->state == CREATURE_STATE_GONE) {
         viewer.state = VIEWER_STATE_SCRIPTED;
-        e32->flags |= 0x2000000;
+        e32->flags |= CREATURE_FLAG_TALKS;
         game_progress.talk_counts[r1->talk_id] = 2;
         creature_force_talk(e32, 1, 0);
         fdat_801edb04 = 0xff;
@@ -189,7 +190,7 @@ void map_talk_on_player_death(void)
     if (game_progress.talk_counts[r->talk_id] >= 2 && !(game_progress.event_flags.word >> 24 & 1)
         && vis_table_a.zone == 0) {
         game_progress.talk_counts[r->talk_id] = 3;
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 1);
     }
 }

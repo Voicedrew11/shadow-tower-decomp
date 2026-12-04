@@ -14,6 +14,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
@@ -52,20 +53,20 @@ void map_update_events(void)
         creature_force_talk(e, 0, 0);
         e->hit = 1;
         viewer.state = VIEWER_STATE_NORMAL;
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
         r->actions &= ~0x180;
     }
     if (fdat_801eda3c == 0 && e->hp == 0) {
         fdat_801eda3c = 1;
-        lighting.area_mode[10] = 0x11;
-        lighting.area_mode[21] = 0x11;
-        lighting.area_mode[32] = 0x11;
-        lighting.area_mode[37] = 0x11;
+        lighting.area_mode[AREA_IMPURE_POOL_AREA] = 0x11;
+        lighting.area_mode[AREA_SUNKEN_RIVER_AREA] = 0x11;
+        lighting.area_mode[AREA_WATERY_LABYRINTH_AREA] = 0x11;
+        lighting.area_mode[AREA_WHITE_RAIN_AREA] = 0x11;
         game_progress.event_flags.word |= 0x100000;
     }
     if (fdat_801eda3c == 1 && e->state == CREATURE_STATE_GONE) {
         viewer.state = VIEWER_STATE_SCRIPTED;
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 0);
         fdat_801eda3c = 0xff;
         viewer.state = VIEWER_STATE_NORMAL;

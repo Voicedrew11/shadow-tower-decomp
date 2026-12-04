@@ -225,7 +225,7 @@ ADDRESS(0x801ed388, 0x88)
 void creature_force_talk(Creature *e, int fixed, int arg2)
 {
     world_run_frame(NULL, NULL, 0);
-    e->flags |= 0x2000000;
+    e->flags |= CREATURE_FLAG_TALKS;
     if (e->draw_state) {
         creature_finish_fade_in(e);
         creature_talk(e, fixed, arg2);

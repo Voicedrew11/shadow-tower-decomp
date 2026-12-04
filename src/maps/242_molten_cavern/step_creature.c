@@ -60,7 +60,7 @@ void map_talk_on_player_death(void)
     if (game_progress.talk_counts[r->talk_id] != 0 && fdat_801ee0b4 != 4
         && vis_table_a.zone == 0) {
         game_progress.talk_counts[r->talk_id] = 1;
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 1);
     }
 }

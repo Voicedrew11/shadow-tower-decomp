@@ -41,7 +41,7 @@ void map_pick_shopkeeper_line(void)
         return;
     fdat_801ed8c4 = 1;
     none = 1;
-    for (i = 0; i < 266; i++) {
+    for (i = 0; i < ITEM_CUNES; i++) {
         if (inventory.counts[i].count == 0)
             continue;
         if (i == viewer.equipment[EQUIP_SLOT_RIGHT_RING] || i == viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET]
@@ -137,7 +137,7 @@ void map_run_shop_visit(void)
             fdat_801ed8c4 = 4;
     } else if (fdat_801ed8c4 == 4) {
         pad_state.pressed = 0;
-        menu->mode = 2;
+        menu->mode = SHOP_MODE_TRADE_HEALING_POTION;
         menu->font_mode = MENU_FONT_LOW_RES;
         shop_run();
         fdat_801ed8c4 = 5;

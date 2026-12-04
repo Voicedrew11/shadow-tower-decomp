@@ -13,6 +13,7 @@
 #include <game/sound/sound.h>
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <LIBGPU.H>
 #include <maps/fdat_032.h>
@@ -24,5 +25,5 @@ void map_start_texanim(void)
     RECT rect = {768, 0, 64, 64};
 
     texanim_clear_all();
-    texanim_start(&rect, 0, 4, 2, 3);
+    texanim_start(&rect, 0, 4, 2, AREA_PHOENIX_CAVE);
 }

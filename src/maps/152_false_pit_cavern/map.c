@@ -14,6 +14,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
@@ -55,12 +56,12 @@ void map_update_events(void)
         map_slide_ground_item();
         d[0].visibility = d[1].visibility = d[2].visibility = d[3].visibility = d[4].visibility = 0;
         if (!game_progress.event_flags.bit.f16) {
-            lighting.area_mode[11] = 0x24;
-            lighting.area_mode[27] = 0x24;
-            lighting.area_mode[12] = 0x24;
-            lighting.area_mode[28] = 0x24;
-            lighting.area_mode[15] = 0x24;
-            lighting.area_mode[33] = 0x24;
+            lighting.area_mode[AREA_ROTTING_CAVERN] = 0x24;
+            lighting.area_mode[AREA_POISONOUS_CAVERN] = 0x24;
+            lighting.area_mode[AREA_QUAKING_CAVERN] = 0x24;
+            lighting.area_mode[AREA_STONE_CAVERN] = 0x24;
+            lighting.area_mode[AREA_FALSE_PIT_CAVERN] = 0x24;
+            lighting.area_mode[AREA_HOSTILE_ROCK_CAVERN] = 0x24;
         }
         fdat_801edb84 = 2;
         game_progress.event_flags.bit.f15 = 1;

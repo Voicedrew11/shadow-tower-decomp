@@ -4,6 +4,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -55,7 +56,7 @@ void map_update_events(void)
         fdat_801ef938 = 1;
     if (!game_progress.event_flags.bit.f13 && fdat_801ef938 == 1) {
         game_progress.event_flags.bit.f13 = 1;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < ARRAY_COUNT(fdat_801ef504); i++) {
             u8 state = vis_table_a.entries[fdat_801ef504[i]].state;
 
             if (state != 3 && state != 5) {
@@ -112,7 +113,7 @@ void map_restore_progress(void)
         d15->kind = OBJECT_KIND_GATE;
         d15->anim = 0;
         d15->anim_frame = 0xfff;
-        d15->state = 0xff;
+        d15->state = DOOR_STATE_HELD_OPEN;
         c29->position.vx += 490;
     } else {
         fdat_801ef93c = 0;
@@ -121,7 +122,7 @@ void map_restore_progress(void)
         c11->state = GROUND_ITEM_SCRIPTED;
         c10->state = GROUND_ITEM_SCRIPTED;
         fdat_801ef93c = 0;
-        e49->flags &= ~0x2000000;
+        e49->flags &= ~CREATURE_FLAG_TALKS;
     }
     e48->status.bytes[3] = 1;
     if (game_progress.event_flags.word >> 29 & 1) {
@@ -138,7 +139,7 @@ void map_restore_progress(void)
         e32->home_offset_y = 0;
         e32->spawn_chance = 100;
         e32->region = vis_records[49].region;
-        e32->flags &= ~0x2000000;
+        e32->flags &= ~CREATURE_FLAG_TALKS;
     } else {
         e32->spawn_chance = 0;
     }
@@ -164,7 +165,7 @@ void map_restore_progress(void)
         d16->kind = OBJECT_KIND_GATE;
         d16->anim_frame = 0xfff;
         d16->anim = 0;
-        d16->state = 0xff;
+        d16->state = DOOR_STATE_HELD_OPEN;
         fdat_801ef924 = 4;
         c28->depth_bias += 3;
     } else {
@@ -328,16 +329,16 @@ void map_step_creature(void)
                 game_progress.talk_counts[r->talk_id]++;
                 game_progress.event_flags.word = (game_progress.event_flags.word & ~0x1c00) | 0x1800;
             } else {
-                e->flags |= 0x2000000;
+                e->flags |= CREATURE_FLAG_TALKS;
                 creature_force_talk(e, 0, 0);
                 e->status.bytes[3] = 2;
                 game_progress.event_flags.word = (game_progress.event_flags.word & ~0x1c00) | 0x1800;
-                e->flags &= ~0x2000000;
+                e->flags &= ~CREATURE_FLAG_TALKS;
             }
             break;
         case 6:
             if (e->hit != 0) {
-                e->flags |= 0x2000000;
+                e->flags |= CREATURE_FLAG_TALKS;
                 creature_talk(e, 0, 0);
                 e->fade = -1;
                 e->hurt_timer = -1;
@@ -346,7 +347,7 @@ void map_step_creature(void)
                 if (e->hp == 0)
                     e->hp = 1;
                 game_progress.event_flags.word |= 0x1c00;
-                e->flags &= ~0x2000000;
+                e->flags &= ~CREATURE_FLAG_TALKS;
             }
             break;
         case 1:
@@ -366,7 +367,7 @@ void map_step_creature(void)
                 e50->status.bytes[2] &= 0xf2;
                 creature_force_talk(e, 0, 0);
                 fdat_801ef924 = 1;
-                e->flags &= ~0x2000000;
+                e->flags &= ~CREATURE_FLAG_TALKS;
                 game_progress.event_flags.word = (game_progress.event_flags.word & ~0x300) | 0x100;
             }
             break;
@@ -545,7 +546,7 @@ item_placed:
         v = d16->anim_frame;
         next = v + step;
         if (v == 0xfff) {
-            d16->state = 0xff;
+            d16->state = DOOR_STATE_HELD_OPEN;
             break;
         }
         if (next >= 4096)
@@ -604,7 +605,7 @@ void map_talk_then_remove_creatures(void)
     CreatureType *r = &vis_table_a.types[10];
 
     game_progress.talk_counts[r->talk_id]++;
-    e->flags |= 0x2000000;
+    e->flags |= CREATURE_FLAG_TALKS;
     r->scripts[0]->command = 0x80;
     r->scripts[1]->command = 0x80;
     r->scripts[2]->command = 0x80;
@@ -630,7 +631,7 @@ void map_start_creature_pair_scene(void)
     if (fdat_801ef928 == 0) {
         e51->status.bytes[3] = 1;
         fdat_801ef920 = -1;
-        e51->flags &= ~0x2000000;
+        e51->flags &= ~CREATURE_FLAG_TALKS;
         creature_start_script(e51, 8);
         creature_start_script(e50, 1);
         fdat_801ef92c = 1;
@@ -687,7 +688,7 @@ void map_open_object(void)
             d->anim_frame = 0xfff;
         world_run_frame(NULL, NULL, 0);
     } while (d->anim_frame != 0xfff);
-    d->state = 0xff;
+    d->state = DOOR_STATE_HELD_OPEN;
 }
 
 /* Entry 49 plays animation 0 to its end while the view turns from its
@@ -724,7 +725,7 @@ void map_turn_view_during_script(void)
         world_run_frame(NULL, &viewer.rotation, 0);
         n--;
     } while ((short)e->anim_frame != 0xfff);
-    e->flags |= 0x2000000;
+    e->flags |= CREATURE_FLAG_TALKS;
 }
 
 /*
@@ -819,7 +820,7 @@ void map_fade_palette_row(void)
     }
     t = fdat_801ef51c;
     u = 32 - t;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < ARRAY_COUNT(buf); i++) {
         buf[i].b0 = (fdat_801ef520[i].b0 * t + fdat_801ef720[i].b0 * u) >> 5;
         buf[i].g0 = (fdat_801ef520[i].g0 * t + fdat_801ef720[i].g0 * u) >> 5;
         buf[i].r0 = (fdat_801ef520[i].r0 * t + fdat_801ef720[i].r0 * u) >> 5;

@@ -39,7 +39,7 @@ void map_step_creature(void)
     if (e->type == 10) {
         if (!(game_progress.event_flags.word >> 6 & 1)) {
             if (game_progress.talk_counts[r->talk_id] == 3) {
-                e->flags &= ~0x2000000;
+                e->flags &= ~CREATURE_FLAG_TALKS;
                 game_progress.event_flags.word |= 0x40;
                 e->status.bytes[0] = 0;
                 e->status.bytes[3] = 1;
@@ -55,7 +55,7 @@ void map_step_creature(void)
             game_progress.event_flags.word |= 0x80;
             viewer.status_flags |= STATUS_CURSED;
             e->status.bytes[3] = 0;
-            e->flags &= ~0x2000000;
+            e->flags &= ~CREATURE_FLAG_TALKS;
         } else if (e->state == CREATURE_STATE_DYING) {
             game_progress.event_flags.word |= 0x20000000;
         }

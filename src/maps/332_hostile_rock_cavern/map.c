@@ -14,6 +14,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
@@ -32,12 +33,12 @@ void map_update_events(void)
     int state = e33->state;
 
     if (state == 5 && fdat_801edb3c == 0) {
-        lighting.area_mode[11] = 0x11;
-        lighting.area_mode[27] = 0x11;
-        lighting.area_mode[12] = 0x11;
-        lighting.area_mode[28] = 0x11;
-        lighting.area_mode[15] = 0x11;
-        lighting.area_mode[33] = 0x11;
+        lighting.area_mode[AREA_ROTTING_CAVERN] = 0x11;
+        lighting.area_mode[AREA_POISONOUS_CAVERN] = 0x11;
+        lighting.area_mode[AREA_QUAKING_CAVERN] = 0x11;
+        lighting.area_mode[AREA_STONE_CAVERN] = 0x11;
+        lighting.area_mode[AREA_FALSE_PIT_CAVERN] = 0x11;
+        lighting.area_mode[AREA_HOSTILE_ROCK_CAVERN] = 0x11;
         e33->state = CREATURE_STATE_ACTIVE;
         e33->status.bytes[3] = 1;
         e33->hurt_timer = -1;
@@ -92,6 +93,6 @@ void map_restore_progress(void)
     } else {
         fdat_801edb3c = 0;
         b->kind = OBJECT_KIND_NONE;
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
     }
 }

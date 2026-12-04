@@ -40,7 +40,7 @@ void map_step_creature(void)
         return;
     if (e->anim_step >= 0 ? (short)e->anim_frame >= 4096 : (short)e->anim_frame <= 0) {
         if (e->type == 0 && fdat_801ee474 == 1) {
-            e->flags |= 0x2000000;
+            e->flags |= CREATURE_FLAG_TALKS;
             r->scripts[7]->command = 0x72;
             r->scripts[9]->command = 0x70;
             r->scripts[9]->anim_step = -192;
@@ -126,7 +126,7 @@ void map_warp_player(void)
     pad_clear_input();
     if (game_progress.talk_counts[r->talk_id] == 0) {
         creature_force_talk(e, 0, 0);
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
     }
     vis_table_a.current = e;
     vis_table_a.current_type = r;
@@ -184,7 +184,7 @@ first_animation_done:
     e3->fade = -1;
     e3->block = e48->block;
     e3->status.bytes[2] &= 0xf2;
-    e3->flags &= ~0x2000000;
+    e3->flags &= ~CREATURE_FLAG_TALKS;
     creature_start_script(e3, 10);
     do {
         e3->anim_frame = 0;
@@ -230,15 +230,15 @@ void map_talk_on_player_death(void)
         return;
     if (fdat_801ee474 != 0xff) {
         story->talk_counts[vis_table_a.types[0].talk_id] = 2;
-        e0->flags |= 0x2000000;
+        e0->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e0, 1, 1);
     } else if (fdat_801ee478 != 0xff) {
         story->talk_counts[r3->talk_id] = 1;
-        e3->flags |= 0x2000000;
+        e3->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e3, 1, 1);
     } else if (story->talk_counts[r8->talk_id] != 0 && fdat_801ee480 != 0xff) {
         story->talk_counts[r8->talk_id] = 3;
-        e5->flags |= 0x2000000;
+        e5->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e5, 1, 1);
     } else {
         return;

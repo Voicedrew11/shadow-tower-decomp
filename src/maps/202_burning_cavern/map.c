@@ -13,6 +13,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
@@ -38,11 +39,11 @@ void map_restore_progress(void)
         }
         fdat_801eda08 = 0xff;
         if (!game_progress.event_flags.bit.f18)
-            lighting.area_mode[20] = 0x41;
+            lighting.area_mode[AREA_BURNING_CAVERN] = 0x41;
     } else {
         fdat_801eda08 = 0;
         if (!game_progress.event_flags.bit.f18)
-            lighting.area_mode[20] = 0x22;
+            lighting.area_mode[AREA_BURNING_CAVERN] = 0x22;
     }
 }
 
@@ -81,7 +82,7 @@ void map_update_switch_objects(void)
         }
         fdat_801eda08 = 0xff;
         if (!(game_progress.event_flags.word >> 18 & 1))
-            lighting.area_mode[20] = 0x41;
+            lighting.area_mode[AREA_BURNING_CAVERN] = 0x41;
     } else if (fdat_801eda08 == 0xff && sw->state == 0) {
         AreaObject *b;
         for (i = 239, b = vis_table_b.entries; i != -1; i--, b++) {
@@ -103,6 +104,6 @@ void map_update_switch_objects(void)
         }
         fdat_801eda08 = 0;
         if (!(game_progress.event_flags.word >> 18 & 1))
-            lighting.area_mode[20] = 0x22;
+            lighting.area_mode[AREA_BURNING_CAVERN] = 0x22;
     }
 }

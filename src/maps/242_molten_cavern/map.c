@@ -15,6 +15,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <LIBGPU.H>
 #include <game/menu/menu.h>
@@ -60,11 +61,11 @@ void map_restore_progress(void)
         d2->params.door.lock = DOOR_UNLOCKED;
     }
     if (game_progress.talk_counts[13] >= 2)
-        e50->flags &= ~0x2000000;
+        e50->flags &= ~CREATURE_FLAG_TALKS;
     if (game_progress.talk_counts[13] == 3)
-        e49->flags &= ~0x2000000;
+        e49->flags &= ~CREATURE_FLAG_TALKS;
     if (game_progress.talk_counts[12] == 1)
-        e48->flags &= ~0x2000000;
+        e48->flags &= ~CREATURE_FLAG_TALKS;
     if (fdat_801ee0b8 == 2) {
         fdat_801ee0b8 = 3;
         game_progress.talk_counts[13]++;
@@ -134,7 +135,7 @@ void map_update_events(void)
         creature_force_talk(e48, 0, 0);
         fdat_801ee0b8 = 2;
         e50->spawn_chance = 100;
-        e48->flags &= ~0x2000000;
+        e48->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (fdat_801ee0b8 == 2 && viewer.block == 292) {
         creature_force_talk(e50, 0, 0);
@@ -142,7 +143,7 @@ void map_update_events(void)
         creature_fade_out_despawn(e50);
         fdat_801ee0b8 = 3;
         e49->spawn_chance = 100;
-        e50->flags &= ~0x2000000;
+        e50->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (fdat_801ee0b8 == 3 && viewer.block == 326) {
         creature_force_talk(e49, 0, 0);
@@ -151,14 +152,14 @@ void map_update_events(void)
         d2->params.door.lock = DOOR_UNLOCKED;
         creature_fade_out_despawn(e49);
         fdat_801ee0b8 = 4;
-        e49->flags &= ~0x2000000;
+        e49->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (fdat_801ee0bc == 1) {
         RECT a = {480, 64, 64, 96};
         RECT b = {512, 483, 16, 1};
 
-        texanim_start(&a, 0, 4, 2, 24);
-        texanim_start(&b, 2, 1, 49, 24);
+        texanim_start(&a, 0, 4, 2, AREA_MOLTEN_CAVERN);
+        texanim_start(&b, 2, 1, 49, AREA_MOLTEN_CAVERN);
         fdat_801ee0bc = 0;
     } else if (fdat_801ee0bc == 2 && area_state.loading == 0) {
         map_move_texture_pages();
@@ -177,7 +178,7 @@ void map_use_item_advance_scene(short id)
         fdat_801ee0b8 = 3;
         e->state = CREATURE_STATE_GONE;
         vis_table_a.entries[49].spawn_chance = 100;
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
         game_progress.talk_counts[13]++;
     }
 }

@@ -30,7 +30,7 @@ void map_restore_progress(void)
         e->state = CREATURE_STATE_GONE;
     if (game_progress.event_flags.bit.f7 == 1) {
         e->status.bytes[3] = 0;
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
     } else {
         e->status.bytes[3] = 2;
     }

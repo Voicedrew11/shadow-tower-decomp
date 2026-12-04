@@ -51,7 +51,7 @@ void map_restore_progress(void)
     } else if (game_progress.event_flags.bit.f14) {
         if (game_progress.event_flags.bit.f30 == 1) {
             fdat_801ee370 = 0xfe;
-            e48->flags &= ~0x2000000;
+            e48->flags &= ~CREATURE_FLAG_TALKS;
         } else {
             fdat_801ee370 = 0;
             e48->status.bytes[3] = 3;
@@ -74,7 +74,7 @@ void map_restore_progress(void)
     }
     if (game_progress.talk_counts[r4->talk_id] == 1) {
         fdat_801ee378 = 0xff;
-        e33->flags &= ~0x2000000;
+        e33->flags &= ~CREATURE_FLAG_TALKS;
         r4->actions &= ~0x180;
     } else {
         fdat_801ee378 = 0;
@@ -135,7 +135,7 @@ void map_update_events(void)
         if (e48->hit == 1) {
             fdat_801ee370 = 0xfd;
             e48->status.bytes[2] &= 0xea;
-            e48->flags &= ~0x2000000;
+            e48->flags &= ~CREATURE_FLAG_TALKS;
             game_progress.event_flags.word |= 0x40000000;
         }
     }
@@ -143,11 +143,11 @@ void map_update_events(void)
         game_progress.talk_counts[r1->talk_id] = 2;
         r1->scripts[13]->command = 0x80;
         r1->scripts[14]->command = 0x72;
-        e48->flags |= 0x2000000;
+        e48->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e48, 0, 0);
         fdat_801ee370 = 0xfe;
         e48->status.bytes[3] = 0;
-        e48->flags &= ~0x2000000;
+        e48->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (e48->hp == 0)
         game_progress.event_flags.word |= 0x20000000;
@@ -168,7 +168,7 @@ void map_update_events(void)
             e33->hit = 1;
             fdat_801ee378 = 0xff;
             viewer.state = VIEWER_STATE_NORMAL;
-            e33->flags &= ~0x2000000;
+            e33->flags &= ~CREATURE_FLAG_TALKS;
             r4->actions &= ~0x180;
         } else {
             e33->action = CREATURE_ACTION_DORMANT;

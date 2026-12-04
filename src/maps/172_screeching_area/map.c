@@ -15,6 +15,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
@@ -45,7 +46,7 @@ void map_restore_progress(void)
         && game_progress.event_flags.bit.f14) {
         if (game_progress.event_flags.bit.f30 == 1) {
             fdat_801edfd4 = 0xfe;
-            e48->flags &= ~0x2000000;
+            e48->flags &= ~CREATURE_FLAG_TALKS;
         } else {
             fdat_801edfd4 = 0;
             e48->status.bytes[3] = 3;
@@ -96,7 +97,7 @@ void map_update_events(void)
         if (e48->hit == 1) {
             fdat_801edfd4 = 0xfd;
             e48->status.bytes[2] &= 0xea;
-            e48->flags &= ~0x2000000;
+            e48->flags &= ~CREATURE_FLAG_TALKS;
             game_progress.event_flags.word |= 0x40000000;
         }
     }
@@ -104,11 +105,11 @@ void map_update_events(void)
         game_progress.talk_counts[r1->talk_id] = 2;
         r1->scripts[12]->command = 0x80;
         r1->scripts[13]->command = 0x72;
-        e48->flags |= 0x2000000;
+        e48->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e48, 0, 0);
         fdat_801edfd4 = 0xfe;
         e48->status.bytes[3] = 0;
-        e48->flags &= ~0x2000000;
+        e48->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (e48->hp == 0)
         game_progress.event_flags.word |= 0x20000000;
@@ -117,18 +118,18 @@ void map_update_events(void)
         creature_force_talk(e33, 0, 0);
         e33->hit = 1;
         viewer.state = VIEWER_STATE_NORMAL;
-        e33->flags &= ~0x2000000;
+        e33->flags &= ~CREATURE_FLAG_TALKS;
         r14->actions &= ~0x180;
     }
     if (fdat_801edfd8 == 0 && e33->hp == 0) {
         fdat_801edfd8 = 1;
-        lighting.area_mode[2] = 0x11;
-        lighting.area_mode[17] = 0x11;
+        lighting.area_mode[AREA_FALSE_EYE_AREA] = 0x11;
+        lighting.area_mode[AREA_SCREECHING_AREA] = 0x11;
         game_progress.event_flags.word |= 0x8000000;
     }
     if (fdat_801edfd8 == 1 && e33->state == CREATURE_STATE_GONE) {
         viewer.state = VIEWER_STATE_SCRIPTED;
-        e33->flags |= 0x2000000;
+        e33->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e33, 1, 0);
         fdat_801edfd8 = 0xff;
         d6->kind = OBJECT_KIND_WARP;
@@ -321,7 +322,7 @@ void map_talk_on_player_death(void)
     if (game_progress.talk_counts[r->talk_id] != 0
         && !(game_progress.event_flags.word >> 27 & 1) && vis_table_a.zone == 3) {
         game_progress.talk_counts[r->talk_id] = 2;
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 1);
     }
 }

@@ -15,6 +15,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
@@ -117,14 +118,14 @@ void map_update_events(void)
         e40->fade = -1;
         e40->visibility = 1;
         e40->status.bytes[2] &= 0xf2;
-        e40->flags |= 0x2000000;
+        e40->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e40, 1, 0);
         player_turn_to_creature(e40);
         creature_force_talk(e40, 0, 0);
         e40->spawn_chance = 100;
         viewer.state = VIEWER_STATE_NORMAL;
         fdat_801edf54 = 0xff;
-        e40->flags &= ~0x2000000;
+        e40->flags &= ~CREATURE_FLAG_TALKS;
         game_progress.event_flags2.word |= 0x1000;
     }
     if (fdat_801edf5c == 0 && e32->hp == 0) {
@@ -145,7 +146,7 @@ void map_update_events(void)
     }
     if (fdat_801edf60 == 1) {
         if (!game_progress.event_flags.bit.f24)
-            lighting.area_mode[9] = 0x41;
+            lighting.area_mode[AREA_GLOOMY_DOMAIN] = 0x41;
         fdat_801edf60 = 0xff;
     }
     if (fdat_801edf64 == 0 && d14->state == 1) {

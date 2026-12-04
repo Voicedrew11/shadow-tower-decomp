@@ -53,7 +53,7 @@ void map_update_events(void)
             e->hit = 1;
             fdat_801ed8cc = 1;
             viewer.state = VIEWER_STATE_NORMAL;
-            e->flags &= ~0x2000000;
+            e->flags &= ~CREATURE_FLAG_TALKS;
             r->actions &= ~0x180;
         } else {
             e->action = CREATURE_ACTION_DORMANT;

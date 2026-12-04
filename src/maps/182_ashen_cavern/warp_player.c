@@ -86,7 +86,7 @@ void map_warp_player(int gate)
     pad_clear_input();
     if (gate == 0 && game_progress.talk_counts[r->talk_id] == 0) {
         creature_force_talk(e, 0, 0);
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
     } else {
         e->action = CREATURE_ACTION_DORMANT;
     }

@@ -22,7 +22,7 @@
  * three sit at the top instead of after the collision load. No load has to
  * be held in place: sched2 lifts every load as far as its register allows.
  * The block is the plain statements in this order,
- *     e->flags &= ~0x2000000; e->command = 0x80; e->anim = 9;
+ *     e->flags &= ~CREATURE_FLAG_TALKS; e->command = 0x80; e->anim = 9;
  *     e->anim_step = 64; e->move_mode = 8; e->collision_tests &= ~0x80;
  *     e->status.bytes[0] = 1; e->status.bytes[3] = 1;
  *     r = &vis_table_a.types[e->type]; e->anim_frame = 0; e->vertical_speed = 0;
@@ -81,7 +81,7 @@ void map_start_creature_fall(Creature *e)
     r = &vis_table_a.types[record];
     e->anim_frame = 0;
     e->vertical_speed = 0;
-    e->flags = range & ~0x2000000;
+    e->flags = range & ~CREATURE_FLAG_TALKS;
     e->collision_tests = collision & ~0x80;
     if (game_progress.talk_counts[r->talk_id] != 4)
         return;

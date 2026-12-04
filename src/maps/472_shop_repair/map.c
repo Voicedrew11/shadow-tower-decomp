@@ -43,7 +43,7 @@ void map_pick_shopkeeper_line(void)
     fdat_801ed8c4 = 1;
     least = 0xffff;
     none = 1;
-    for (i = 0; i < 266; i++) {
+    for (i = 0; i < ITEM_CUNES; i++) {
         if (inventory.counts[i].count != 0
             && vis_table_c.types[i].max_durability != vis_table_c.types[i].durability) {
             n = vis_table_c.types[i].repair_price * 2 / 3
@@ -130,7 +130,7 @@ void map_run_shop_visit(void)
             fdat_801ed8c4 = 4;
     } else if (fdat_801ed8c4 == 4) {
         pad_state.pressed = 0;
-        menu->mode = 8;
+        menu->mode = SHOP_MODE_REPAIR;
         menu->font_mode = MENU_FONT_LOW_RES;
         shop_run();
         fdat_801ed8c4 = 5;

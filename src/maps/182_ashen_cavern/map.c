@@ -14,6 +14,7 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
+#include <game/area/area_ids.h>
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
@@ -49,10 +50,10 @@ void map_update_events(void)
     if (!(game_progress.event_flags.word >> 18 & 1) && e->hp == 0) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         game_progress.event_flags.word |= 0x40000;
-        lighting.area_mode[3] = 0x11;
-        lighting.area_mode[20] = 0x11;
-        lighting.area_mode[24] = 0x11;
-        lighting.area_mode[18] = 0x11;
+        lighting.area_mode[AREA_PHOENIX_CAVE] = 0x11;
+        lighting.area_mode[AREA_BURNING_CAVERN] = 0x11;
+        lighting.area_mode[AREA_MOLTEN_CAVERN] = 0x11;
+        lighting.area_mode[AREA_ASHEN_CAVERN] = 0x11;
         fdat_801edc54 = 1;
     }
     if (fdat_801edc54 == 1) {
@@ -60,7 +61,7 @@ void map_update_events(void)
         player_update_hand_action(1);
         if (fdat_801edc54 == 1 && e->state == CREATURE_STATE_GONE) {
             viewer.state = VIEWER_STATE_SCRIPTED;
-            e->flags |= 0x2000000;
+            e->flags |= CREATURE_FLAG_TALKS;
             creature_force_talk(e, 1, 0);
             fdat_801edc54 = 0xff;
             viewer.state = VIEWER_STATE_NORMAL;

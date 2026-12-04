@@ -70,7 +70,7 @@ void map_update_events(void)
     if (fdat_801edb9c == 0 && area_state.entry_fade_start == -1 && area_state.load_step != 0)
         fdat_801edb9c = 1;
     if (fdat_801edb9c == 1) {
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 0);
         fdat_801edb98 = 1;
         fdat_801edb9c = 0xff;
@@ -86,7 +86,7 @@ void map_update_events(void)
         creature_force_talk(e, 0, 0);
         e->hit = n;
         viewer.state = VIEWER_STATE_NORMAL;
-        e->flags &= ~0x2000000;
+        e->flags &= ~CREATURE_FLAG_TALKS;
         r->actions &= ~0x180;
     }
     if (fdat_801edb94 == 0 && e->hp == 0) {
@@ -95,7 +95,7 @@ void map_update_events(void)
     }
     if (fdat_801edb94 == 1 && e->state == CREATURE_STATE_GONE) {
         viewer.state = VIEWER_STATE_SCRIPTED;
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 0);
         fdat_801edb94 = 0xff;
         fdat_801edb98 = 0;

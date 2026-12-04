@@ -125,7 +125,7 @@ void map_update_events(void)
     if (fdat_801ee478 == 0 && e3->hp == 0)
         fdat_801ee478 = 1;
     if (fdat_801ee478 == 1 && e3->state == CREATURE_STATE_GONE) {
-        e3->flags |= 0x2000000;
+        e3->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e3, 1, 0);
         fdat_801ee478 = 0xff;
     }
@@ -134,13 +134,13 @@ void map_update_events(void)
     if (fdat_801ee480 == 2 && e5->hp == 0)
         fdat_801ee480 = 3;
     if (fdat_801ee480 == 1) {
-        e5->flags |= 0x2000000;
+        e5->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e5, 1, 0);
         fdat_801ee480 = 2;
-        e5->flags &= ~0x2000000;
+        e5->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (fdat_801ee480 == 3 && e5->state == CREATURE_STATE_GONE) {
-        e5->flags |= 0x2000000;
+        e5->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e5, 1, 0);
         fdat_801ee480 = 0xff;
         game_exit_request = 3;
@@ -152,13 +152,13 @@ void map_update_events(void)
         e5->status.bytes[3] = 0;
         fdat_801ee47c = 0xff;
         viewer.state = VIEWER_STATE_NORMAL;
-        e5->flags &= ~0x2000000;
+        e5->flags &= ~CREATURE_FLAG_TALKS;
     }
     if (fdat_801ee47c == 0 && fdat_801ee470 == 3) {
         map_set_block_zones(2);
         e5->spawn_chance = 100;
         e5->status.bytes[3] = 1;
         fdat_801ee47c = 1;
-        e5->flags |= 0x2000000;
+        e5->flags |= CREATURE_FLAG_TALKS;
     }
 }

@@ -34,7 +34,7 @@ void map_talk_on_player_death(void)
     if (game_progress.talk_counts[r->talk_id] != 0
         && !(game_progress.event_flags.word >> 20 & 1) && vis_table_a.zone == 1) {
         game_progress.talk_counts[r->talk_id] = 2;
-        e->flags |= 0x2000000;
+        e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 1);
     }
 }

@@ -4,6 +4,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -53,7 +54,7 @@ void map_pick_shopkeeper_line(void)
             game_progress.event_flags2.word &= ~1;
         } else {
             sum = 0;
-            for (i = 0; i < 14; i++)
+            for (i = 0; i < ARRAY_COUNT(inventory.shop_stock); i++)
                 sum += inventory.shop_stock[i];
             if (sum == 0) {
                 fdat_801ed8c8 = 2;
@@ -129,7 +130,7 @@ void map_run_shop_visit(void)
             fdat_801ed8c4 = 4;
     } else if (fdat_801ed8c4 == 4) {
         pad_state.pressed = 0;
-        menu->mode = 1;
+        menu->mode = SHOP_MODE_BUY;
         menu->font_mode = MENU_FONT_LOW_RES;
         shop_run();
         fdat_801ed8c4 = 5;
