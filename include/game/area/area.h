@@ -9,6 +9,7 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <game/cd/cd.h>
+#include <game/area/hooks.h>
 
 /* 0x800881dc: set to the overlay area start next to overlay_area_hooks; the area
  * module addresses it as an extern with lui, not $gp, and as an aggregate:

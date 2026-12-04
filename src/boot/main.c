@@ -6,20 +6,10 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <psyq/kernel.h>
 
 RODATA(0x80010000, 0x68)
-
-/*
- * 0x800103f0-0x800103f8 lie just past PSX.EXE's linked bss, inside its load
- * window and below the 0x80011000 load address of the other programs. Only
- * these fixed addresses are evidenced; whether the original spelled numbers
- * or link-time symbols is unknown.
- */
-#define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
-#define MAILBOX_BYTE_1 ((u8 *)0x800103f1)
-#define MAILBOX_BYTE_2 ((u8 *)0x800103f2)
-#define MAILBOX_BYTE_8 ((u8 *)0x800103f8)
 
 DATA(0x80010350, 0x18, ".data")
 static char *program_paths[] = {

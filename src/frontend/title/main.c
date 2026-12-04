@@ -8,6 +8,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -21,9 +22,6 @@ RODATA(0x80012000, 0x148)
 JUMPTABLES(0x80012148, 0x1c)
 SDATA(0x80028ac4, 0x28)
 
-/* PSX.EXE's next-program byte and the mailbox byte after it (see src/boot/main.c). */
-#define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
-#define MAILBOX_BYTE_1 ((u8 *)0x800103f1)
 /* PSX.EXE's program table indices. */
 #define PROGRAM_STR 0
 #define PROGRAM_OPTXT 2

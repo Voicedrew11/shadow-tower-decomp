@@ -6,6 +6,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <psyq/kernel.h>
 #include <LIBGTE.H>

@@ -24,11 +24,6 @@ struct MapBlock;
 struct StAnimFile;
 struct StEffectDef;
 
-/* PSX.EXE's next-program byte and the two mailbox bytes after it. */
-#define NEXT_PROGRAM_BYTE ((u8 *)0x800103f0)
-#define MAILBOX_BYTE_1 ((u8 *)0x800103f1)
-#define MAILBOX_BYTE_2 ((u8 *)0x800103f2)
-
 /*
  * Words at the end of the game .rdata, before LIBCD's: 0x80013974 holds the
  * bss start, 0x80013978..0x80013980 the overlay area 0x801eb560, 0x80013988
@@ -360,7 +355,6 @@ typedef struct {
 } Inventory;
 extern Inventory inventory;
 
-
 typedef struct {
     u16 prev_held;       /* 0x00: held of the previous frame (src/game/input/pad.c) */
     u16 held;            /* 0x02: held bits */
@@ -419,7 +413,6 @@ KF_RETAIL_LAYOUT(StSoundBufSize, sizeof(StSoundBuf) == 8);
 KF_LAYOUT(StSoundBufDataAt0, offsetof(StSoundBuf, data) == 0);
 KF_RETAIL_LAYOUT(StSoundBufStateAt4, offsetof(StSoundBuf, state) == 4);
 KF_RETAIL_LAYOUT(StSoundBufUnk6At6, offsetof(StSoundBuf, unk6) == 6);
-
 
 /* One 10-byte sound table entry: the bank slot, program, tone and a note
  * offset. */
