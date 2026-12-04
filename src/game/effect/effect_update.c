@@ -53,14 +53,15 @@ SDATA(0x80088018, 0x14)
 /* The spell sound: 29, or 37 with flag 0x20. */
 #define SPELL_SOUND(e) effect_play_sound(e, (((e)->flags & 0x20) >> 2) + 29)
 
-/* Spawns an effect of kind `kind` with the current effect's flags. */
-#define SPAWN(e, kind) effect_spawn(10, (e)->flags, kind
+/* Spawns an effect of kind `kind` with the current effect's flags and the
+ * remaining arguments. */
+#define SPAWN(e, kind, args...) effect_spawn(10, (e)->flags, kind, args)
 
 /* The two effects a kind turns into, at its place. */
 #define SPAWN_PAIR(e, first, second)                                           \
-    SPAWN(e, first), &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,     \
+    SPAWN(e, first, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,     \
           (e)->model - 16, e);                                                  \
-    SPAWN(e, second), &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,    \
+    SPAWN(e, second, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,    \
           (e)->model - 16, e)
 
 /* A piece falling off the effect: its speed and place. */
@@ -161,11 +162,11 @@ void effect_update(void)
             rot.vy = 0;
             rot.vz = 0;
         }
-        SPAWN(e, 0xac), &pos, &dir, 1024, 1024, 6, 0, 0, 13, &rot);
-        SPAWN(e, 0xad), &pos, &dir, 1024, 1024, 6, 1, 0, 15, &rot);
-        SPAWN(e, 0xae), &pos, &dir, 0, 2048, 14, 2, 0, 15, &rot);
-        SPAWN(e, 0xae), &pos, &dir, 2024, 2048, 12, 2, 0, 15, &rot);
-        SPAWN(e, 0xae), &pos, &dir, 4096, 2048, 10, 2, 0, 15, &rot);
+        SPAWN(e, 0xac, &pos, &dir, 1024, 1024, 6, 0, 0, 13, &rot);
+        SPAWN(e, 0xad, &pos, &dir, 1024, 1024, 6, 1, 0, 15, &rot);
+        SPAWN(e, 0xae, &pos, &dir, 0, 2048, 14, 2, 0, 15, &rot);
+        SPAWN(e, 0xae, &pos, &dir, 2024, 2048, 12, 2, 0, 15, &rot);
+        SPAWN(e, 0xae, &pos, &dir, 4096, 2048, 10, 2, 0, 15, &rot);
         e->flags = ST_EFFECT_FREE;
         break;
     }
@@ -266,7 +267,7 @@ void effect_update(void)
                     rot.vx = 0;
                     rot.vy = 0;
                     rot.vz = 0;
-                    SPAWN(e, 0xb3), &pos, &dir, 512, 256, 8, 4, 15);
+                    SPAWN(e, 0xb3, &pos, &dir, 512, 256, 8, 4, 15);
                     e->state2.ub[0] = 0;
                     e->state2.ub[1] = 0;
                 } else {
@@ -284,7 +285,7 @@ void effect_update(void)
                 dir.vx = e->velocity.vx >> 1;
                 dir.vy = e->velocity.vy >> 1;
                 dir.vz = e->velocity.vz >> 1;
-                SPAWN(e, 0xb1), &pos, &dir, depth >> 2, depth >> 3, 6, 2, 15);
+                SPAWN(e, 0xb1, &pos, &dir, depth >> 2, depth >> 3, 6, 2, 15);
             }
             break;
         }
@@ -314,7 +315,7 @@ void effect_update(void)
                 pos.vx = e->position.vx + v.vx;
                 pos.vy = e->position.vy;
                 pos.vz = e->position.vz + v.vz;
-                SPAWN(e, 0xb2), &pos, &dir, 256, 128, 6, 3, 15);
+                SPAWN(e, 0xb2, &pos, &dir, 256, 128, 6, 3, 15);
                 v.vx = rcos(e->state2.b[0] * 512) / 16 - 256;
                 v.vy = 0;
                 v.vz = rsin(e->state2.b[0] * 512) / 16;
@@ -322,7 +323,7 @@ void effect_update(void)
                 pos.vx = e->position.vx + v.vx;
                 pos.vy = e->position.vy;
                 pos.vz = e->position.vz + v.vz;
-                SPAWN(e, 0xb2), &pos, &dir, 256, 128, 6, 3, 15);
+                SPAWN(e, 0xb2, &pos, &dir, 256, 128, 6, 3, 15);
             }
             break;
         }
@@ -672,17 +673,17 @@ void effect_update(void)
 
                 SPLASH(e, dir, pos);
                 if (kind == 0x3e)
-                    SPAWN(e, 0x3f), &pos, &dir, 1536, e->model - 16);
+                    SPAWN(e, 0x3f, &pos, &dir, 1536, e->model - 16);
                 else if (kind == 0x6c)
-                    SPAWN(e, 0x6d), &pos, &dir, 1536, e->model - 16);
+                    SPAWN(e, 0x6d, &pos, &dir, 1536, e->model - 16);
                 else if (kind == 0x48)
-                    SPAWN(e, 0x49), &pos, &dir, 1536, e->model - 16);
+                    SPAWN(e, 0x49, &pos, &dir, 1536, e->model - 16);
                 else if (kind == 0x93)
-                    SPAWN(e, 0x94), &pos, &dir, 1536, e->model - 16);
+                    SPAWN(e, 0x94, &pos, &dir, 1536, e->model - 16);
                 else if (kind == 0x71)
-                    SPAWN(e, 0x72), &pos, &dir, 1536, e->model - 16);
+                    SPAWN(e, 0x72, &pos, &dir, 1536, e->model - 16);
                 else if (kind == 0x7a)
-                    SPAWN(e, 0x7b), &pos, &dir, 1536, e->model - 16);
+                    SPAWN(e, 0x7b, &pos, &dir, 1536, e->model - 16);
             }
             e->flags = ST_EFFECT_FREE;
         }
@@ -702,7 +703,7 @@ void effect_update(void)
                 VECTOR pos;
 
                 SPLASH(e, dir, pos);
-                SPAWN(e, 0x42), &pos, &dir, 1536, e->model - 16);
+                SPAWN(e, 0x42, &pos, &dir, 1536, e->model - 16);
             }
             e->flags = ST_EFFECT_FREE;
         }
@@ -712,7 +713,7 @@ void effect_update(void)
                 VECTOR pos;
 
                 SPLASH(e, dir, pos);
-                SPAWN(e, 0x42), &pos, &dir, 1536, e->model - 16);
+                SPAWN(e, 0x42, &pos, &dir, 1536, e->model - 16);
             }
         if (e->life < 32) {
             e->draw_flags = 13;
@@ -828,23 +829,23 @@ void effect_update(void)
         dir.vy = 0;
         dir.vz = 0;
         if (kind == 0x3d)
-            SPAWN(e, 0xcc), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xcc, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x8a)
-            SPAWN(e, 0xed), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xed, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x46)
-            SPAWN(e, 0xcf), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xcf, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x81)
-            SPAWN(e, 0xe3), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xe3, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x52)
-            SPAWN(e, 0xd2), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xd2, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x86)
-            SPAWN(e, 0xe8), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xe8, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x5a)
-            SPAWN(e, 0xda), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xda, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x64)
-            SPAWN(e, 0xdd), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xdd, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x7e)
-            SPAWN(e, 0xe0), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xe0, &pos, &dir, 512, 256, 6, model, 3);
         break;
     }
     case 0x7e:
@@ -880,23 +881,23 @@ void effect_update(void)
         dir.vy = 0;
         dir.vz = 0;
         if (kind == 0x3d)
-            SPAWN(e, 0xcc), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xcc, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x8a)
-            SPAWN(e, 0xed), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xed, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x46)
-            SPAWN(e, 0xcf), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xcf, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x81)
-            SPAWN(e, 0xe3), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xe3, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x52)
-            SPAWN(e, 0xd2), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xd2, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x86)
-            SPAWN(e, 0xe8), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xe8, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x5a)
-            SPAWN(e, 0xda), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xda, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x64)
-            SPAWN(e, 0xdd), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xdd, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x7e)
-            SPAWN(e, 0xe0), &pos, &dir, 512, 256, 6, model, 3);
+            SPAWN(e, 0xe0, &pos, &dir, 512, 256, 6, model, 3);
         break;
     }
     case 0xcb:
@@ -1087,7 +1088,7 @@ void effect_update(void)
                 VECTOR pos;
 
                 DEBRIS(e, dir, pos, rand() / 1024);
-                SPAWN(e, 0xd7), &pos, &dir, 512, e->model - 16);
+                SPAWN(e, 0xd7, &pos, &dir, 512, e->model - 16);
             }
         FADE_IN(e);
         break;
@@ -1130,7 +1131,7 @@ void effect_update(void)
                 VECTOR pos;
 
                 DEBRIS(e, dir, pos, (s16)(rand() / 1024 + 48));
-                SPAWN(e, 0xd5), &pos, &dir, 4096, e->model - 16);
+                SPAWN(e, 0xd5, &pos, &dir, 4096, e->model - 16);
             }
         FADE_IN(e);
         e->velocity.vy += 2;

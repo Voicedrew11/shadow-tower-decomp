@@ -45,13 +45,14 @@
         (e)->flags = ST_EFFECT_FREE;                                            \
     }
 
-/* Spawns an effect of kind `kind` for the current effect's owner. */
-#define SPAWN(e, kind) effect_spawn((e)->owner.vs.fighter, (e)->owner.vs.attack_index, (e)->flags, kind
+/* Spawns an effect of kind `kind` for the current effect's owner with the
+ * remaining arguments. */
+#define SPAWN(e, kind, args...) effect_spawn((e)->owner.vs.fighter, (e)->owner.vs.attack_index, (e)->flags, kind, args)
 
 /* The two effects a kind turns into, at its place. */
 #define SPAWN_PAIR(e, first, second)                                           \
-    SPAWN(e, first), &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, e); \
-    SPAWN(e, second), &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, e)
+    SPAWN(e, first, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, e); \
+    SPAWN(e, second, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, e)
 
 /*
  * Runs the current effect (vs_effects.cur) for one frame.
@@ -156,17 +157,17 @@ void effect_update(void)
         e->rotation.vz = (e->rotation.vz - 32) & 0xfff;
         if (e->life == 8) {
             if (kind == 0xc8) {
-                child = SPAWN(e, 0x35), &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
-                SPAWN(e, 0xc9), &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
+                child = SPAWN(e, 0x35, &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
+                SPAWN(e, 0xc9, &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
             } else if (kind == 0xee) {
-                child = SPAWN(e, 0x82), &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
-                SPAWN(e, 0xe5), &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
+                child = SPAWN(e, 0x82, &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
+                SPAWN(e, 0xe5, &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
             } else if (kind == 0xe4) {
-                child = SPAWN(e, 0x82), &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
-                SPAWN(e, 0xe5), &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
+                child = SPAWN(e, 0x82, &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
+                SPAWN(e, 0xe5, &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
             } else if (kind == 0xd3) {
-                child = SPAWN(e, 0x53), &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
-                SPAWN(e, 0xd4), &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
+                child = SPAWN(e, 0x53, &e->position, &e->velocity, e->scale.vx, &e->rotation, e);
+                SPAWN(e, 0xd4, &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
             }
         }
         if (e->life < 16) {
@@ -226,17 +227,17 @@ void effect_update(void)
                 pos.vy = e->position.vy;
                 pos.vz = e->position.vz - dir.vz;
                 if (kind == 0x3e)
-                    SPAWN(e, 0x3f), &pos, &dir, 1536, i & 1);
+                    SPAWN(e, 0x3f, &pos, &dir, 1536, i & 1);
                 else if (kind == 0x6c)
-                    SPAWN(e, 0x6d), &pos, &dir, 1536, i & 1);
+                    SPAWN(e, 0x6d, &pos, &dir, 1536, i & 1);
                 else if (kind == 0x48)
-                    SPAWN(e, 0x49), &pos, &dir, 1536, i & 1);
+                    SPAWN(e, 0x49, &pos, &dir, 1536, i & 1);
                 else if (kind == 0x93)
-                    SPAWN(e, 0x94), &pos, &dir, 1536, i & 1);
+                    SPAWN(e, 0x94, &pos, &dir, 1536, i & 1);
                 else if (kind == 0x71)
-                    SPAWN(e, 0x72), &pos, &dir, 1536, i & 1);
+                    SPAWN(e, 0x72, &pos, &dir, 1536, i & 1);
                 else if (kind == 0x7a)
-                    SPAWN(e, 0x7b), &pos, &dir, 1536, i & 1);
+                    SPAWN(e, 0x7b, &pos, &dir, 1536, i & 1);
             }
             e->flags = ST_EFFECT_FREE;
         }
@@ -351,23 +352,23 @@ void effect_update(void)
         dir.vy = 0;
         dir.vz = 0;
         if (kind == 0x3d)
-            SPAWN(e, 0xcc), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xcc, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x8a)
-            SPAWN(e, 0xed), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xed, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x46)
-            SPAWN(e, 0xcf), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xcf, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x81)
-            SPAWN(e, 0xe3), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xe3, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x52)
-            SPAWN(e, 0xd2), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xd2, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x86)
-            SPAWN(e, 0xe8), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xe8, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x5a)
-            SPAWN(e, 0xda), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xda, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x64)
-            SPAWN(e, 0xdd), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xdd, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x7e)
-            SPAWN(e, 0xe0), &pos, &dir, 512, 256, 6, 3);
+            SPAWN(e, 0xe0, &pos, &dir, 512, 256, 6, 3);
         break;
     }
     case 0xcb:
@@ -472,7 +473,7 @@ void effect_update(void)
             pos.vx = e->position.vx - dir.vx;
             pos.vy = e->position.vy;
             pos.vz = e->position.vz - dir.vz;
-            SPAWN(e, 0xd7), &pos, &dir, 512);
+            SPAWN(e, 0xd7, &pos, &dir, 512);
         }
         FADE_IN(e);
         if (e->position.vy > 0)
@@ -514,7 +515,7 @@ void effect_update(void)
             pos.vx = e->position.vx - dir.vx;
             pos.vy = e->position.vy;
             pos.vz = e->position.vz - dir.vz;
-            SPAWN(e, 0xd5), &pos, &dir, 4096);
+            SPAWN(e, 0xd5, &pos, &dir, 4096);
         }
         FADE_IN(e);
         e->velocity.vy += 2;
