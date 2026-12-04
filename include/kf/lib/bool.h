@@ -6,6 +6,8 @@
 
 /* Preserve the retail integer representation while checking Boolean writes. */
 #if KF_MODERN_TYPES
+/* C++ for the modern type check: tools/format.py formats C, so it skips this block. */
+/* clang-format off */
 template <typename Storage>
     requires (__is_integral(Storage))
 class KfBoolStorage {
@@ -51,6 +53,7 @@ typedef KfBoolStorage<u16> KfBool16;
 typedef KfBoolStorage<s16> KfBoolS16;
 #define KF_FALSE false
 #define KF_TRUE true
+/* clang-format on */
 #else
 /* int and long are distinct source types even though both use an O32 word. */
 typedef int KfBool;

@@ -1,0 +1,76 @@
+# clang-format 21.1.8 exactly; run it through tools/format.py, which first puts the code into a
+# canonical layout (see the docstring there).
+---
+Language: C
+BasedOnStyle: LLVM
+
+ColumnLimit: 100
+IndentWidth: 4
+ContinuationIndentWidth: 8
+UseTab: Never
+LineEnding: LF
+InsertNewlineAtEOF: true
+
+BreakBeforeBraces: Attach
+IndentCaseLabels: false
+IndentGotoLabels: false
+PointerAlignment: Right
+SpaceBeforeParens: ControlStatements
+Cpp11BracedListStyle: false
+BitFieldColonSpacing: Both
+
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortCaseExpressionOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+InsertBraces: true
+
+AlignAfterOpenBracket: DontAlign
+AlignOperands: Align
+AlignEscapedNewlines: Left
+AlignTrailingComments:
+  Kind: Never
+AlignConsecutiveMacros: None
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignConsecutiveBitFields: None
+AlignArrayOfStructures: None
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: true
+BinPackArguments: true
+BinPackParameters: BinPack
+AllowAllArgumentsOnNextLine: true
+AllowAllParametersOfDeclarationOnNextLine: true
+BreakAfterReturnType: None
+BreakAfterAttributes: Never
+
+# never change tokens or their order
+SortIncludes: Never
+IncludeBlocks: Preserve
+BreakStringLiterals: false
+ReflowComments: Never
+QualifierAlignment: Leave
+RemoveParentheses: Leave
+RemoveSemicolon: false
+RemoveBracesLLVM: false
+IntegerLiteralSeparator:
+  Binary: 0
+  Decimal: 0
+  Hex: 0
+
+# blank lines are decided by tools/format.py
+MaxEmptyLinesToKeep: 1
+KeepEmptyLines:
+  AtStartOfBlock: false
+  AtStartOfFile: false
+  AtEndOfFile: false
+SeparateDefinitionBlocks: Leave
+
+# Shadow Tower: a retail claim (include/kf/lib/address.h) stands on its own line before the
+# definition it claims, where scripts/kf/model.py reads it
+StatementMacros: [ADDRESS, ADDRESS_AT, DATA, DATA_AT, RODATA, RODATA_AT, JUMPTABLES,
+                  JUMPTABLES_AT, SDATA, SDATA_AT]
+...

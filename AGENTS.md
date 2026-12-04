@@ -255,9 +255,12 @@
   not keep score diaries or reconstruction history in C files.
 - Keep reusable compiler/MIPS evidence concise in existing technical
   documentation or curated inventories; avoid per-campaign Markdown diaries.
+- Every `.c` and `.h` under `src/` and `include/` is laid out by
+  `tools/format.py` (tools/README.md); nothing is formatted by hand.
 - Before commit: inspect raw constants and referents, run focused matches,
-  `ruff check scripts tests`, the repository tests, `git diff --check`, and a
-  full `kf build`. Run `nix flake check -L` for tooling/flake changes.
+  `tools/format.py` on the files you touched (`--check` lists unformatted
+  files), `ruff check scripts tests`, the repository tests, `git diff
+  --check`, and a full `kf build`. Run `nix flake check -L` for tooling/flake changes.
 - Bank only verified 100% results with `kf bank`; never bank generated or
   unrelated dirty inputs.
 - Prefer focused commits such as `match: reconstruct ST math leaf family` or

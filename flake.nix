@@ -446,6 +446,7 @@
           jq
           ripgrep
           ruff
+          uncrustify # tools/format.py
           uv
           python311
           xxd
@@ -509,6 +510,8 @@
         cp -r ${./include} project/include
         cp -r ${./src} project/src
         cp -r ${./vendor} project/vendor
+        cp -r ${./tools} project/tools
+        cp ${./.clang-format} project/.clang-format
         cd project
         python3 -m unittest discover -s tests -v
         touch "$out"
