@@ -154,7 +154,7 @@ void card_check_player_save(int port)
 {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     char path[32];
-    long buf[32];
+    u_long buf[32];
     int fd;
 
     strcpy(path, "bu");

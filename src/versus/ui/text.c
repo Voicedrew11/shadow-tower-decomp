@@ -31,7 +31,7 @@ DATA(0x80063398, 0x4, ".sbss")
 static s32 text_clip_on;
 /* Unreferenced. */
 DATA(0x8006339c, 0x4, ".sbss")
-static s32 DAT_8006339c;
+static s32 DAT_8006339c __attribute__((unused));
 DATA(0x800633a0, 0x4, ".sbss")
 static s32 text_clip_dropped;
 
@@ -279,7 +279,7 @@ void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color)
             pow *= 10;
         } while (--i != -1);
     }
-    if (value < pow) {
+    if ((u32)value < pow) {
         div = pow;
         i = n;
         while (i--) {

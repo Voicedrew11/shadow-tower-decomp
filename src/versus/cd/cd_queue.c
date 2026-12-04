@@ -33,6 +33,8 @@ void cd_request_read_callback(u_char status, u_char *result)
     StCdRequest *request = vs_cd_state.current;
     u_char param[8]; /* unused */
 
+    (void)result;
+
     if (status == CdlComplete) {
         switch (request->kind) {
         case CD_REQUEST_NONE:
@@ -68,6 +70,8 @@ void cd_queue_ready_callback(u_char status, u_char *result)
     StCdRequest *request = vs_cd_state.current;
     u_char param[8]; /* unused */
     u_long rest[70];
+
+    (void)result;
 
     if (status == CdlDataReady) {
         switch (request->kind) {
@@ -113,6 +117,8 @@ ADDRESS(0x8001cd60, 0x22c)
 void cd_queue_sync_callback(u_char status, u_char *result)
 {
     StCdRequest *request = vs_cd_state.current;
+
+    (void)result;
 
     if (status == CdlComplete) {
         switch (request->kind) {

@@ -47,7 +47,7 @@ RODATA(0x80011000, 0x110)
 /* The model renderers' light scale (fighter_draw_skeletal, fighter_draw_vertex_anim and
  * model_draw_part_at scale their light matrix by it). */
 DATA(0x8005b2a8, 0x10, ".data")
-VECTOR light_scale = {ONE, ONE, ONE};
+VECTOR light_scale = {ONE, ONE, ONE, 0};
 
 /*
  * An identity matrix nothing references (retail keeps it after the scale).

@@ -13,6 +13,11 @@
 ADDRESS(0x80032200, 0x8)
 void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
 {
+    (void)flags;
+    (void)kind;
+    (void)def;
+    (void)arg;
+    (void)pos;
 }
 
 /* 0 for an effect whose flag 0x40 is set, else 5. */

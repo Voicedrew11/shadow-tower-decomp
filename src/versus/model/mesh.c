@@ -43,7 +43,7 @@ void mesh_draw_f3(int count, VsFaceF3 *face, u_long *ot)
         gte_stopz(&sp->nclip);
         if (sp->nclip > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_F3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_f3(p);
@@ -89,7 +89,7 @@ void mesh_draw_f4(int count, VsFaceF4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = (v0->z + v1->z + v2->z + v3->z) >> 7;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_F4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_f4(p);
@@ -134,7 +134,7 @@ void mesh_draw_g3(int count, VsFaceG3 *face, u_long *ot)
         gte_stopz(&sp->nclip);
         if (sp->nclip > 0) {
             z = ((v0->z + v1->z + v2->z) >> 7) / 3;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_G3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_g3(p);
@@ -180,7 +180,7 @@ void mesh_draw_g4(int count, VsFaceG4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = (v0->z + v1->z + v2->z + v3->z) >> 7;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_G4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_g4(p);
@@ -231,7 +231,7 @@ void mesh_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot)
         gte_stopz(&sp->nclip);
         if (sp->nclip > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3 + face->depth_bias;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_FT3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_ft3(p);
@@ -280,7 +280,7 @@ void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = ((v0->z + v1->z + v2->z + v3->z) >> 7) + face->depth_bias;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_FT4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_ft4(p);
@@ -329,7 +329,7 @@ void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot)
         gte_stopz(&sp->nclip);
         if (sp->nclip > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3 + face->depth_bias;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_GT3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_gt3(p);
@@ -378,7 +378,7 @@ void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = ((v0->z + v1->z + v2->z + v3->z) >> 7) + face->depth_bias;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_GT4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_gt4(p);
@@ -431,7 +431,7 @@ void mesh_draw_f3_nccs(int count, VsFaceF3 *face, u_long *ot)
         gte_stopz(&sp->nclip);
         if (sp->nclip > 0) {
             z = (v0->z + v1->z + v2->z) >> 7;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_F3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_f3(p);
@@ -476,7 +476,7 @@ void mesh_draw_f4_nccs(int count, VsFaceF4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = (v0->z + v1->z + v2->z + v3->z) >> 7;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_F4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_f4(p);
@@ -520,7 +520,7 @@ void mesh_draw_g3_nccs(int count, VsFaceG3 *face, u_long *ot)
         gte_stopz(&sp->nclip);
         if (sp->nclip > 0) {
             z = (v0->z * 2 + v1->z + v2->z) >> 7;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_G3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_g3(p);
@@ -565,7 +565,7 @@ void mesh_draw_g4_nccs(int count, VsFaceG4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = (v0->z + v1->z + v2->z + v3->z) >> 7;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_G4 *)sp->prim;
                 gte_stsxy3_g4(p);
                 gte_ldv3(sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
@@ -621,7 +621,7 @@ void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot)
             sp->nclip = -sp->nclip;
         if (sp->nclip > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3 + face->depth_bias;
-            if ((z < sp->far_z && z > (short)sp->near_z) || mesh_fixed_depth) {
+            if (((u_long)z < sp->far_z && z > (short)sp->near_z) || mesh_fixed_depth) {
                 p = (POLY_FT3 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_ft3(p);
@@ -678,7 +678,7 @@ void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = ((v0->z + v1->z + v2->z + v3->z) >> 7) + face->depth_bias;
-            if ((z < sp->far_z && z > (short)sp->near_z) || mesh_fixed_depth) {
+            if (((u_long)z < sp->far_z && z > (short)sp->near_z) || mesh_fixed_depth) {
                 p = (POLY_FT4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_ft4(p);
@@ -735,7 +735,7 @@ void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot)
             sp->nclip = -sp->nclip;
         if (sp->nclip > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3 + face->depth_bias;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 gte_stsxy3_gt3(sp->prim);
                 gte_ldv3(sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
                 p = (POLY_GT3 *)sp->prim;
@@ -790,7 +790,7 @@ void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot)
         if (sp->nclip > 0) {
             v3 = (MeshVertex *)(sp->vertices + face->i3);
             z = ((v0->z + v1->z + v2->z + v3->z) >> 7) + face->depth_bias;
-            if (z < sp->far_z && z > (short)sp->near_z) {
+            if ((u_long)z < sp->far_z && z > (short)sp->near_z) {
                 p = (POLY_GT4 *)sp->prim;
                 sp->prim = (u_long *)(p + 1);
                 gte_stsxy3_gt4(p);

@@ -205,7 +205,7 @@ void camera_update(void)
             eye.vy = -500;
             eye.vz = f->position.vz + rcos(f->facing + 1536) * 3 / 4;
         }
-        if (vs_pad_state.vsync_count < screen_start_frame + 5) {
+        if ((u32)vs_pad_state.vsync_count < screen_start_frame + 5) {
             vs_gfx_state.camera_pos.vx = f->position.vx + rsin(f->facing + 3072) * 2;
             vs_gfx_state.camera_pos.vy = -7000;
             vs_gfx_state.camera_pos.vz = f->position.vz + rcos(f->facing + 3072) * 2;
@@ -411,7 +411,7 @@ void round_draw_frame(void)
             }
         }
         end = round_timer;
-        if (FRAME_CLOCK() < end)
+        if ((u32)FRAME_CLOCK() < end)
             hud_draw_clock(end - FRAME_CLOCK());
         else
             hud_draw_clock(0);
@@ -768,7 +768,7 @@ void round_play(void)
             vs_pad_state.pan_hold_frames = 0;
         }
         if (round_phase == PHASE_FIGHT) {
-            if (round_timer <= vs_pad_state.vsync_count) {
+            if (round_timer <= (u32)vs_pad_state.vsync_count) {
                 round_phase = PHASE_TIME_UP;
                 screen_start_frame = vs_pad_state.vsync_count;
             } else {
@@ -828,7 +828,7 @@ void round_play(void)
         fighters_play_anim_sounds();
         vs_gfx_state.vertex_face_counts[1] = 0;
         vs_gfx_state.prim_count = 0;
-        if (vs_pad_state.rate_vsync + 59 < vs_pad_state.vsync_count) {
+        if (vs_pad_state.rate_vsync + 59 < (u32)vs_pad_state.vsync_count) {
             vs_gfx_state.frame_rate = vs_gfx_state.drawn_frames * 60
                                     / (vs_pad_state.vsync_count - vs_pad_state.rate_vsync);
             vs_gfx_state.drawn_frames = 0;
@@ -1069,5 +1069,5 @@ int main(void)
     EnterCriticalSection();
     CloseEvent(vs_pad_state.vsync_event);
     ExitCriticalSection();
-    StopCallback();
+    return StopCallback();
 }

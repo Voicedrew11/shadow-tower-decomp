@@ -30,6 +30,8 @@ int effect_reaches_opponent(int reach, u_long height)
     SVECTOR d;
     int r;
 
+    (void)height;
+
     if ((u16)(f->state - 3) < 2)
         return 0;
     d.vx = f->position.vx - e->position.vx;

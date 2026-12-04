@@ -707,6 +707,9 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
     SVECTOR *in;
     int n;
 
+    (void)flags;
+    (void)z;
+
     sp->vertices = (u8 *)vs_gfx_state.projected_vertices;
     sp->unk48 = (u8 *)vs_gfx_state.projected_vertices;
     sp->vertex_count = vs_gfx_state.vertex_face_counts[0];

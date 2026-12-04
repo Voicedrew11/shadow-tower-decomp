@@ -30,6 +30,8 @@ void ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color
     POLY_FT4 *p;
     CVECTOR c;
 
+    (void)arg4;
+
     cols = 25;
     rows = 5;
     w = 10;
