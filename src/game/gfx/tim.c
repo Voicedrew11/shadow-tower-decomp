@@ -8,12 +8,10 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGPU.H>
-#include <psyq/libc.h>
 #include <game/gfx/gfx.h>
 #include <LIBETC.H>
 #include <RAND.H>
 #include <game/gfx/tim.h>
-#include <game/menu/menu.h>
 #include <game/ui/text.h>
 
 /* Clears the 640x480 VRAM area from the origin to black. */

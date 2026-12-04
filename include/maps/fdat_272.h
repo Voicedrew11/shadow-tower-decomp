@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_272_H
 #define ST_FDAT_272_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/272_poisonous_cavern/map.c */
 void map_object_take_equipment(void);

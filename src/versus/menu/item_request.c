@@ -15,7 +15,6 @@
 #include <versus/core/main.h>
 #include <versus/save/card.h>
 #include <versus/core/pad.h>
-#include <versus/sound/sound.h>
 #include <MALLOC.H>
 #include <MEMORY.H>
 #include <psyq/libc.h>

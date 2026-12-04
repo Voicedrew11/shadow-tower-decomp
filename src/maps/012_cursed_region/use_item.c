@@ -3,10 +3,7 @@
  * own until its neighbours in the run are exact).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
 #include <game/world/vis.h>
-#include <maps/fdat.h>
 #include <game/creature/creature.h>
 #include <maps/fdat_012.h>
 

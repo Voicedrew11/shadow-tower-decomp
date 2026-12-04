@@ -4,11 +4,9 @@
  * (src/game/gfx/display.c) and menu_show_loading_screen (src/game/menu/menu_main.c).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <LIBETC.H>
 #include <INLINE_C.H>
 #include <versus/core/data.h>
 #include <LIBSN.H>

@@ -9,8 +9,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <LIBETC.H>
 #include <LIBCD.H>
 #include <LIBSND.H>
 #include <psyq/libc.h>
@@ -19,7 +17,6 @@
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
-#include <game/ui/hud.h>
 #include <game/ui/text.h>
 #include <game/input/pad.h>
 #include <game/sound/xa.h>

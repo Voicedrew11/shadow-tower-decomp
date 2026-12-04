@@ -15,28 +15,10 @@
 s32 requested_items[1];
 s32 round_wins[1];
 
-#include <psyq/libc.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <LIBETC.H>
-#include <LIBCD.H>
-#include <LIBSPU.H>
-#include <LIBSND.H>
-#include <LIBSN.H>
-#include <game/model/mesh.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <versus/core/buffer.h>
-#include <versus/core/pad.h>
-#include <versus/core/scratch.h>
 #include <versus/sound/sound.h>
-#include <INLINE_C.H>
-#include <versus/menu/menu.h>
-#include <versus/core/main.h>
-#include <psyq/kernel.h>
-#include <LIBPAD.H>
-#include <LIBMCRD.H>
-#include <game/core/data.h>
 
 /* The module's constants (the archive and music file names, the frame
  * statistics' format strings and main's file name), then its switch tables

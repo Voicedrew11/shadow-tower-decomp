@@ -19,7 +19,6 @@
 #include <game/world/vis.h>
 #include <LIBSND.H>
 #include <game/model/model_load.h>
-#include <game/world/world_objects.h>
 #include <game/sound/sound.h>
 #include <game/area/area_ids.h>
 

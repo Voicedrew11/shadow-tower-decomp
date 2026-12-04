@@ -3,12 +3,10 @@
  * one turn and 1.0 in the fixed-point matrices).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/gfx/gfx.h>
-#include <game/world/lighting.h>
 #include <game/math/math.h>
 
 /* Turns `angle` toward `to` the shorter way round by `step`, stopping at

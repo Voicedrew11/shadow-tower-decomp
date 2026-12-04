@@ -108,9 +108,10 @@
 - Every `src/**/*.c` is listed by a unit (no orphans); a unit lists a file
   once, and an image compiles a file in at most one unit. `kf configure`
   enforces these and the no-C-include rule.
-- Keep a file's header list to what it uses: `kf layout trim-includes`
-  drops unused lines that add no token (`--effective`, which also drops
-  token-bearing ones, is experimental and not applied). A macro that
+- Keep a file's header list to what it uses and every header
+  self-contained (include/README.md): `kf layout trim-includes` finds
+  unused lines (`--effective` also drops token-bearing ones; then compile
+  every unit and run the full gate). A macro that
   several files share (of one object, or of two objects that each keep
   a copy of the code, such as an ST object and its VS port) lives in a
   private header,

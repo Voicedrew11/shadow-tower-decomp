@@ -8,11 +8,6 @@
  * object of its own.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/data.h>
 #include <game/gfx/gfx.h>
 
 DATA(0x8015c488, 0xc04, ".bss")

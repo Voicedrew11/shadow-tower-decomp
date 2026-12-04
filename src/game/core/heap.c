@@ -7,7 +7,6 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
-#include <sys/types.h>
 #include <MALLOC.H>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>

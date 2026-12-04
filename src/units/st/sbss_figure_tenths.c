@@ -14,7 +14,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <game/menu/menu.h>
 
 DATA(0x80088188, 0x2, ".sbss")

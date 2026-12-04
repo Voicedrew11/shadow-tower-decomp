@@ -9,7 +9,6 @@
 #define VS_BUFFER_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <versus/save/card.h>
 #include <versus/core/data.h>
 

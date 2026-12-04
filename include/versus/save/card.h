@@ -10,7 +10,6 @@
 #include <kf/lib/types.h>
 #include <kf/lib/offsetof.h>
 #include <sys/types.h>
-#include <game/player/equip_slots.h>
 #include <game/save/card.h>
 #include <game/save/save.h>
 

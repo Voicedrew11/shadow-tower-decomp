@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_182_H
 #define ST_FDAT_182_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/182_ashen_cavern/map.c */
 void map_reset_scene_state(void);

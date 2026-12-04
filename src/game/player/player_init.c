@@ -13,14 +13,10 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <psyq/libc.h>
-#include <game/cd/cd.h>
 #include <game/anim/anim.h>
 #include <game/core/data.h>
-#include <game/effect/effect.h>
 #include <game/gfx/gfx.h>
-#include <game/menu/menu.h>
 #include <game/player/player.h>
-#include <game/core/scratch.h>
 #include <game/gfx/tim.h>
 #include <game/math/math.h>
 #include <game/area/area_ids.h>

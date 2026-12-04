@@ -14,7 +14,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 
 /* Unreferenced (layout evidence only). */
 DATA(0x800881b0, 0x8, ".sbss")

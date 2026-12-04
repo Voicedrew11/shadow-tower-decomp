@@ -11,7 +11,6 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <versus/core/data.h>
 #include <versus/menu/menu.h>
 
 /* The scroll arrows' initializers: 8 bytes each, so .sdata under -G8. */

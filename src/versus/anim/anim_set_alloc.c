@@ -4,22 +4,12 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <game/model/mesh.h>
-#include <versus/model/mesh.h>
 #include <kf/lib/null.h>
-#include <MALLOC.H>
-#include <game/core/memory.h>
 #include <game/gfx/gfx.h>
-#include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <INLINE_C.H>
-#include <versus/core/scratch.h>
-#include <GTEMAC.H>
-#include <versus/core/buffer.h>
 #include <versus/anim/anim.h>
 
 /* Finds a free slot, or NULL (ST.EXE's anim_set_alloc frees the state-1

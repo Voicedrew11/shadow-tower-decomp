@@ -11,7 +11,6 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/menu/menu.h>
-#include <game/player/equip_slots.h>
 
 /* One table C slot (entries[32..63]) as saved. */
 typedef struct {

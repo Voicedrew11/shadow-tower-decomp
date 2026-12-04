@@ -5,7 +5,6 @@
  * of its own (st.vertices), VS.EXE compiles it as vs.vertices.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/anim/anim.h>

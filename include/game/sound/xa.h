@@ -6,8 +6,6 @@
 #define ST_XA_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <game/world/vis.h>
 
 /*
  * The XA stream lengths in units of two sectors (xa_stream_finished

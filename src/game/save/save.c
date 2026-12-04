@@ -4,10 +4,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBETC.H>
-#include <psyq/libc.h>
 #include <game/core/memory.h>
 #include <game/core/data.h>
 #include <game/world/lighting.h>

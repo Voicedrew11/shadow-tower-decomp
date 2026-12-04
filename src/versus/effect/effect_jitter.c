@@ -3,7 +3,6 @@
  * effect_jitter_offset (src/game/creature/creature.c).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>

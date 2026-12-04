@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_262_H
 #define ST_FDAT_262_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/262_undead_layer/map.c */
 void map_slide_ground_item(int which);

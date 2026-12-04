@@ -7,8 +7,6 @@
  * Every overlay starts with the same 21 functions (src/maps/common/creature_commands.c),
  * spelled with their FDAT_002.BIN addresses; its own handlers follow.
  */
-#include <kf/lib/types.h>
-#include <kf/lib/bool.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/world/vis.h>

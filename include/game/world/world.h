@@ -5,10 +5,8 @@
 #ifndef ST_WORLD_H
 #define ST_WORLD_H
 
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 
 /* src/game/world/world_draw_far.c */
 void world_draw(void);

@@ -4,15 +4,9 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <psyq/libc.h>
 #include <game/world/vis.h>
-#include <game/ui/hud.h>
 #include <game/menu/menu.h>
-#include <game/world/lighting.h>
-#include <game/sound/xa.h>
 #include <maps/fdat.h>
 #include <maps/fdat_122.h>
 

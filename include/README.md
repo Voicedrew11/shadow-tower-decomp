@@ -48,10 +48,14 @@ include/
   (`NEW_PRIM`) or `versus/menu/menu_local.h`. It is guarded, holds macros only (so it adds
   no tokens), and its head comment lists the objects and files allowed to include it; each of them includes it
   last in its header list. Nothing else includes a `_local.h` header.
-- **Files carry no unused header line that adds no token.** `kf layout trim-includes` finds the unused lines
-  with Clang and drops those whose removal leaves every including unit's tokens unchanged (`--check` reports only).
-  Unused lines that do bring declarations (a moved-whole unit's own includes) stay; `--effective`, which drops
-  those too, is experimental and not applied.
+- **Every header compiles on its own; a file includes what it uses.** A header includes the headers its own
+  declarations need (Clang compiles each header alone). A source or header lists a header when it spells a name
+  that header declares (or a header it brings that the file does not list itself), counting the names in the bodies
+  of the macros it uses, or when an SDK header listed after it needs it first: the Psy-Q headers do not include
+  `sys/types.h` themselves. A few headers keep a line nothing in them spells because units rely on what it brings.
+  `kf layout trim-includes` finds unused lines with Clang; by default it drops only those whose removal leaves every
+  including unit's tokens unchanged (`--check` reports only), `--effective` drops every unused line and then needs
+  each unit to compile under Clang and the full build gate.
 - **Head comments and prototype groups cite the code** they declare: the file (`src/game/cd/cd_file.c`), or the
   object (`st.render`) when a statement covers the whole object.
 - **One declaration per function and global.** Each is declared once, in the header of the subsystem whose source

@@ -227,10 +227,11 @@ later file's header lines add no tokens). No file includes C text. A macro
 shared by several files (of one object, or of an ST object and its VS port)
 lives in a guarded, macro-only private header next to the subsystem's public
 one (`include/game/ui/prim_local.h`; see
-[include/README.md](../include/README.md)). `kf layout trim-includes` drops a
+[include/README.md](../include/README.md)). A file lists only the headers it
+uses, and every header compiles alone. `kf layout trim-includes` drops a
 file's header lines that Clang finds unused and whose removal leaves every
-compiling unit's tokens unchanged; `--effective` (also lines that bring
-declarations) is experimental and not applied.
+compiling unit's tokens unchanged; `--effective` also drops lines that bring
+declarations, after which every unit must compile and the image hashes hold.
 
 The manifest loader enforces the shape:
 

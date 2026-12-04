@@ -6,7 +6,6 @@
 #ifndef ST_FDAT_112_H
 #define ST_FDAT_112_H
 
-#include <kf/lib/types.h>
 #include <game/world/vis.h>
 
 /* src/maps/112_rotting_cavern/leaving_creature.c */

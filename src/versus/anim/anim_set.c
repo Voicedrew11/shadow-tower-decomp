@@ -12,9 +12,6 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/model/mesh.h>
 #include <versus/model/mesh.h>
 #include <kf/lib/null.h>
@@ -24,10 +21,6 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <INLINE_C.H>
-#include <versus/core/scratch.h>
-#include <GTEMAC.H>
-#include <versus/core/buffer.h>
 #include <versus/anim/anim.h>
 #include <game/anim/anim_local.h>
 

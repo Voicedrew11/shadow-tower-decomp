@@ -20,13 +20,7 @@
 #include <versus/core/main.h>
 #include <versus/save/card.h>
 #include <versus/core/pad.h>
-#include <versus/sound/sound.h>
 #include <MALLOC.H>
-#include <MEMORY.H>
-#include <LIBAPI.H>
-#include <psyq/kernel.h>
-#include <psyq/libc.h>
-#include <versus/core/buffer.h>
 #include <game/gfx/tim.h>
 #include <game/sound/sound.h>
 #include <versus/cd/cd.h>

@@ -7,8 +7,6 @@
 #ifndef ST_MENU_MAIN_H
 #define ST_MENU_MAIN_H
 
-#include <kf/lib/types.h>
-#include <sys/types.h>
 
 /* The menu pages menu_main_run runs (src/game/menu/). */
 void menu_area_info_run(void);

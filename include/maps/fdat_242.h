@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_242_H
 #define ST_FDAT_242_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/242_molten_cavern/map.c */
 void map_use_item_advance_scene(short id);

@@ -9,21 +9,8 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <psyq/libc.h>
-#include <game/cd/cd.h>
-#include <game/gfx/gfx.h>
-#include <game/anim/anim.h>
-#include <game/sound/sound.h>
 #include <game/core/data.h>
-#include <game/ui/hud.h>
-#include <game/sound/xa.h>
-#include <game/world/vis.h>
 #include <maps/fdat.h>
-#include <LIBGPU.H>
-#include <game/menu/menu.h>
-#include <game/world/lighting.h>
 #include <maps/fdat_272.h>
 
 RODATA(0x801eb560, 0x27c)

@@ -8,9 +8,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/core/data.h>
 
 DATA(0x80198f28, 0x2f8, ".bss")

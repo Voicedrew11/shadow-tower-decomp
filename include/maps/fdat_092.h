@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_092_H
 #define ST_FDAT_092_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/092_gloomy_domain/offer_item.c */
 void map_play_creature_script(void);

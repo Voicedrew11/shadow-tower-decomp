@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_282_H
 #define ST_FDAT_282_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/282_stone_cavern/doors.c */
 void map_open_object_drop_item(void);

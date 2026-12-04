@@ -5,8 +5,6 @@
 #ifndef ST_TALK_H
 #define ST_TALK_H
 
-#include <kf/lib/types.h>
-#include <sys/types.h>
 #include <game/world/vis.h>
 
 /* src/game/ui/talk.c */

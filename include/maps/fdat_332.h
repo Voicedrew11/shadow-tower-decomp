@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_332_H
 #define ST_FDAT_332_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/332_hostile_rock_cavern/kill_open_warp.c */
 void map_kill_creature_open_warp(void);

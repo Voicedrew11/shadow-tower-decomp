@@ -5,7 +5,6 @@
  */
 #include <kf/lib/address.h>
 #include <game/world/vis.h>
-#include <game/item/item.h>
 #include <game/object/object.h>
 #include <game/creature/creature.h>
 

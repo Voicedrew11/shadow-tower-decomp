@@ -2,7 +2,6 @@
  * VS.EXE: the menu sound effects and their bank (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBSND.H>
 #include <versus/sound/sound.h>

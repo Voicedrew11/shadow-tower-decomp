@@ -6,7 +6,6 @@
 #ifndef ST_FDAT_122_H
 #define ST_FDAT_122_H
 
-#include <kf/lib/types.h>
 #include <game/world/vis.h>
 
 /* src/maps/122_quaking_cavern/creature_group.c */

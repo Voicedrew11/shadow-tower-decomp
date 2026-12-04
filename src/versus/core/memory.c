@@ -8,11 +8,7 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
-#include <sys/types.h>
 #include <MALLOC.H>
-#include <LIBETC.H>
-#include <LIBCD.H>
-#include <game/cd/cd.h>
 #include <versus/core/data.h>
 #include <game/ui/loading_screen.h>
 

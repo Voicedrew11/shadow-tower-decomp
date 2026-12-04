@@ -7,7 +7,6 @@
 #define ST_EQUIP_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
 
 /* The magic sub-list (opened from the ring slots): a bit word per id from
  * 196, the number of entries listed and the entries (effect definition

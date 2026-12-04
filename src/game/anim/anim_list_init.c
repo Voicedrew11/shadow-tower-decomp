@@ -4,9 +4,6 @@
  * of its own (st.anim_list_init), VS.EXE lists it in vs.anim_set.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <game/anim/anim.h>
 
 /* Links `count` nodes to their 0x50-byte records (and those to their

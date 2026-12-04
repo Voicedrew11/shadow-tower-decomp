@@ -9,7 +9,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
 #include <game/world/lighting.h>
@@ -17,7 +16,6 @@
 #include <game/menu/menu.h>
 #include <game/player/player.h>
 #include <game/input/pad.h>
-#include <game/sound/xa.h>
 #include <game/save/save.h>
 #include <game/item/item.h>
 #include <game/math/math.h>

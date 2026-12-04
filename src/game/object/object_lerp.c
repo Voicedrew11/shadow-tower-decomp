@@ -6,12 +6,10 @@
  * Band M's file before 0x80053d38 may continue here.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/world/lighting.h>
 #include <game/math/math.h>
 #include <game/object/object.h>
 

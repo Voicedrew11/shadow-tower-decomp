@@ -15,7 +15,6 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <versus/cd/archives.h>
 #include <versus/fighter/fighter_ids.h>

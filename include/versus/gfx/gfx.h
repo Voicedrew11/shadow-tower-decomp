@@ -9,7 +9,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 
 /* src/versus/gfx/tim.c */
 void tim_load_images_shifted(u_long *data, int page, int clut_y);

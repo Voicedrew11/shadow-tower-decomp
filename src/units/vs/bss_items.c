@@ -7,8 +7,6 @@
  * ascend in bucket; every user declares them extern.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
 #include <versus/core/data.h>
 
 DATA(0x80191d00, 0x4310, ".bss")

@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_172_H
 #define ST_FDAT_172_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/172_screeching_area/map.c */
 void map_slide_ground_item(void);

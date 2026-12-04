@@ -6,8 +6,6 @@
 #define VS_FIGHTER_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <versus/core/data.h>
 
 /* src/versus/fighter/fighter_control.c */

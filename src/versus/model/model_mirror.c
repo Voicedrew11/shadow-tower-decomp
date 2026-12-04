@@ -2,7 +2,6 @@
  * VS.EXE: drawing a model part with its floor reflection (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <INLINE_C.H>

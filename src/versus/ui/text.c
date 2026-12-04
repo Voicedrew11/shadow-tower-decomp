@@ -5,7 +5,6 @@
  * Part of VS.EXE object vs.ui (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>

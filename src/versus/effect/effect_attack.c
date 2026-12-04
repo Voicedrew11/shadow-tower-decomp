@@ -8,11 +8,9 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <game/effect/effect.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
-#include <versus/core/pad.h>
 #include <game/creature/creature.h>
 #include <versus/fighter/fighter.h>
 

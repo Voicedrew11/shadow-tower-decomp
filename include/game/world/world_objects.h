@@ -7,9 +7,6 @@
 #ifndef ST_WORLD_OBJECTS_H
 #define ST_WORLD_OBJECTS_H
 
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 
 /* world_draw_effects_placements also draws the effects (effects.slots, game/effect/effect.h). */
 

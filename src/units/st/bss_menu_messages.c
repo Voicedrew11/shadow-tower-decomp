@@ -7,13 +7,6 @@
  * (buckets 377 and 397), so it starts an object of its own.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/data.h>
-#include <game/menu/equip.h>
-#include <game/menu/arrange_list.h>
 #include <game/menu/menu.h>
 
 DATA(0x801e0d50, 0x5400, ".bss")

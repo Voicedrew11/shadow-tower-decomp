@@ -2,14 +2,7 @@
  * FDAT_122.BIN: its last two handlers (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <psyq/libc.h>
-#include <game/anim/anim.h>
 #include <game/world/vis.h>
-#include <game/ui/hud.h>
-#include <game/menu/menu.h>
 #include <maps/fdat.h>
 #include <maps/fdat_122.h>
 

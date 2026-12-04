@@ -6,7 +6,6 @@
 #ifndef ST_FDAT_012_H
 #define ST_FDAT_012_H
 
-#include <kf/lib/types.h>
 #include <game/world/vis.h>
 
 /* src/maps/012_cursed_region/approach_trigger.c */

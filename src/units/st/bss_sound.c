@@ -8,11 +8,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/core/data.h>
-#include <game/menu/equip.h>
 
 DATA(0x801d01c0, 0x4000, ".bss")
 u8 sound_buffers_object[4][0x1000];

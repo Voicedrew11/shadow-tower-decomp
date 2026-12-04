@@ -6,9 +6,7 @@
  * extern.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
-#include <versus/core/data.h>
 #include <versus/sound/sound.h>
 
 DATA(0x80116580, 0x1000, ".bss")

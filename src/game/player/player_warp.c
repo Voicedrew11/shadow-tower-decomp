@@ -11,15 +11,12 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
-#include <game/gfx/gfx.h>
 #include <game/area/area.h>
 #include <game/world/lighting.h>
 #include <game/player/player.h>
 #include <game/effect/effect.h>
 #include <game/world/vis.h>
-#include <kf/lib/null.h>
 #include <game/menu/menu.h>
-#include <INLINE_C.H>
 #include <game/creature/creature.h>
 #include <game/object/object.h>
 #include <game/input/pad.h>

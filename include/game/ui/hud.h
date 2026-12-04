@@ -9,7 +9,6 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
-#include <game/world/world_objects.h>
 
 /*
  * One 20-byte HUD sprite record: flags (bit 0 textured, bit 1 flat, bits 2

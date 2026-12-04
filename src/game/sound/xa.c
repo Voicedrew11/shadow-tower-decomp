@@ -7,7 +7,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <LIBETC.H>
 #include <LIBCD.H>
 #include <LIBSND.H>
@@ -17,8 +16,6 @@
 #include <game/gfx/gfx.h>
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
-#include <game/ui/hud.h>
-#include <game/input/pad.h>
 #include <game/sound/xa.h>
 
 /* LIBC memcpy as the game declared it: retail calls it even for 4 bytes, so

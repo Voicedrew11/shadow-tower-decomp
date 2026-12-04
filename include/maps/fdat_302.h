@@ -7,7 +7,6 @@
 #define ST_FDAT_302_H
 
 #include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/302_void/step_creature.c */
 void map_shift_player_and_creatures(int up);

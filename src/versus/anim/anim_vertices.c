@@ -5,15 +5,9 @@
  * list lookup (skip_list.c) follow as objects of their own.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/null.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/memory.h>
-#include <game/core/scratch.h>
 #include <game/anim/anim.h>
-#include <versus/core/data.h>
 
 /* dst = to - from, per vertex. */
 ADDRESS(0x80027c64, 0x7c)

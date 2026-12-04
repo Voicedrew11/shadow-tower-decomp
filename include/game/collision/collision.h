@@ -5,7 +5,6 @@
 #ifndef ST_COLLISION_H
 #define ST_COLLISION_H
 
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/world/vis.h>

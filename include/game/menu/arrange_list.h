@@ -6,7 +6,6 @@
 #define ST_ARRANGE_LIST_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
 
 /*
  * The state block at 0x801e0d38, just before menu_messages: the grid the

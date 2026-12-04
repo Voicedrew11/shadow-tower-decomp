@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_042_H
 #define ST_FDAT_042_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/042_solitary_region/rising_creature.c */
 void map_spawn_rising_creature(void);

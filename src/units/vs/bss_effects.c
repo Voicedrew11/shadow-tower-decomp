@@ -7,9 +7,6 @@
  * 154), so it starts an object of its own.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <versus/core/data.h>
 #include <versus/effect/effect.h>
 
 DATA(0x801ce698, 0x350c, ".bss")

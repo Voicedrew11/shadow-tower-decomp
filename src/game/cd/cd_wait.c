@@ -3,13 +3,9 @@
  * from src/game/cd/cd_request.c while cd_sector_to_loc there was not exact.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <LIBETC.H>
 #include <LIBCD.H>
-#include <game/core/data.h>
 #include <game/cd/cd.h>
 
 ADDRESS(0x80015a94, 0x40)

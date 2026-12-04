@@ -4,21 +4,9 @@
  * translation unit of its own.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <psyq/libc.h>
-#include <game/cd/cd.h>
-#include <game/anim/anim.h>
-#include <game/sound/sound.h>
-#include <game/core/data.h>
-#include <game/ui/hud.h>
-#include <game/sound/xa.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
-#include <game/world/lighting.h>
-#include <maps/fdat_372.h>
 
 /* In area 1, while flag 20 is clear, hands table A entry 32 to its exit once
  * its record's stream counter has started. */

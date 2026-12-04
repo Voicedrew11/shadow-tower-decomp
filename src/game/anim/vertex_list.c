@@ -5,7 +5,6 @@
  * of its own (st.vertex_list), VS.EXE compiles it as vs.vertex_list.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/anim/anim.h>

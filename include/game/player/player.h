@@ -13,7 +13,6 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/world/vis.h>
 
 /* Clamps the hit points to their maximum. */

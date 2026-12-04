@@ -4,8 +4,6 @@
 #ifndef ST_LOADING_SCREEN_H
 #define ST_LOADING_SCREEN_H
 
-#include <kf/lib/types.h>
-#include <sys/types.h>
 
 /* src/game/ui/loading_screen.c */
 void loading_screen_find_file(void);

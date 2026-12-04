@@ -2,7 +2,6 @@
  * VS.EXE: a fighter's ground shadow (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>

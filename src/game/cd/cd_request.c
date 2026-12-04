@@ -13,7 +13,6 @@
 #include <LIBCD.H>
 #include <game/core/data.h>
 #include <game/cd/cd.h>
-#include <game/gfx/gfx.h>
 #include <game/ui/loading_screen.h>
 #include <game/input/pad.h>
 #include <game/sound/sound.h>

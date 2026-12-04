@@ -4,9 +4,6 @@
  * of its own (st.anim_list_find_id), VS.EXE lists it in vs.anim_set.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
 #include <game/anim/anim.h>
 
 ADDRESS_AT("ST", 0x80034760, 0x4c)

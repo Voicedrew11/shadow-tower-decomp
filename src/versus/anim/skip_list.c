@@ -5,14 +5,6 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <game/core/memory.h>
-#include <game/core/scratch.h>
-#include <game/anim/anim.h>
-#include <versus/core/data.h>
 #include <versus/anim/anim.h>
 
 /*

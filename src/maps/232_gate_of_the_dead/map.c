@@ -4,19 +4,11 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
-#include <sys/types.h>
 #include <LIBGTE.H>
-#include <psyq/libc.h>
-#include <game/cd/cd.h>
-#include <game/anim/anim.h>
-#include <game/sound/sound.h>
 #include <game/core/data.h>
-#include <game/ui/hud.h>
-#include <game/sound/xa.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
-#include <game/world/lighting.h>
 
 /* Table A entry 32 beaten: 0 not yet, 1 this visit, 0xff (flag 28). */
 DATA(0x801edb94, 0x4, ".bss")

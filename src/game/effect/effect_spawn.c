@@ -13,10 +13,7 @@
 #include <psyq/libc.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/player/player.h>
 #include <game/effect/effect.h>
-#include <LIBGPU.H>
-#include <game/anim/anim.h>
 #include <game/sound/sound.h>
 #include <game/effect/effect_local.h>
 

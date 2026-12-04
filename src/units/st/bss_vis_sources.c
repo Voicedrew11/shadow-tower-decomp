@@ -7,12 +7,7 @@
  * ascend in bucket; every user declares them extern.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/core/data.h>
-#include <game/world/lighting.h>
 #include <game/world/vis.h>
 
 DATA(0x8017bed0, 0x1800, ".bss")

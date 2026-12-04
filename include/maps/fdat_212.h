@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_212_H
 #define ST_FDAT_212_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/212_sunken_river_area/map.c */
 void map_use_key_on_object(int event);

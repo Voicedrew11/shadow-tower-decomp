@@ -10,7 +10,6 @@
 #include <LIBGTE.H>
 #include <game/core/data.h>
 #include <game/sound/sound.h>
-#include <game/save/card.h>
 #include <game/menu/menu.h>
 #include <game/player/player.h>
 #include <game/item/item.h>

@@ -5,7 +5,6 @@
 #ifndef ST_MATH_H
 #define ST_MATH_H
 
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/world/lighting.h>

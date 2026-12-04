@@ -9,14 +9,11 @@
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
-#include <LIBGPU.H>
-#include <LIBCD.H>
 #include <LIBSPU.H>
 #include <LIBSND.H>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
 #include <game/world/vis.h>
-#include <game/player/player.h>
 #include <game/sound/sound.h>
 #include <game/math/math.h>
 #include <game/input/pad.h>

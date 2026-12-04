@@ -2,11 +2,9 @@
  * ST.EXE: view-cone proximity test (WIP module).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/core/data.h>
-#include <game/gfx/gfx.h>
 #include <game/core/scratch.h>
 #include <game/math/math.h>
 

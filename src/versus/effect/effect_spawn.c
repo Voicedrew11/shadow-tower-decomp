@@ -12,14 +12,8 @@
 #include <LIBGTE.H>
 #include <psyq/libc.h>
 #include <game/effect/effect.h>
-#include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
-#include <LIBGPU.H>
-#include <INLINE_C.H>
-#include <GTEMAC.H>
-#include <game/model/mesh.h>
-#include <versus/core/scratch.h>
 #include <game/effect/effect_local.h>
 
 /* The object's constants, then its switch tables. */

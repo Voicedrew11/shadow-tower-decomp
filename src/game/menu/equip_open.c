@@ -15,7 +15,6 @@
 #include <game/menu/equip.h>
 #include <game/core/memory.h>
 #include <game/cd/cd.h>
-#include <game/save/card.h>
 #include <game/ui/loading_screen.h>
 #include <game/input/pad.h>
 #include <game/player/player.h>

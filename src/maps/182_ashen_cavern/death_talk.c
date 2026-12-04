@@ -3,13 +3,7 @@
  * until its neighbours in the run are exact).
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <psyq/libc.h>
-#include <game/anim/anim.h>
 #include <game/world/vis.h>
-#include <game/ui/hud.h>
 #include <game/menu/menu.h>
 #include <maps/fdat.h>
 

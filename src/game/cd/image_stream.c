@@ -14,7 +14,6 @@
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <game/core/data.h>
-#include <game/area/area.h>
 
 /* The unit z vector vector_from_angles_zyx turns (src/game/math/math.c). */
 DATA(0x8008809c, 0x8, ".sdata")

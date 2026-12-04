@@ -7,10 +7,6 @@
  * ascend in bucket; every user declares them extern.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
-#include <sys/types.h>
-#include <LIBGTE.H>
-#include <LIBGPU.H>
 #include <game/core/data.h>
 #include <game/world/vis.h>
 

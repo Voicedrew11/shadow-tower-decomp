@@ -4,7 +4,6 @@
  * its own (st.anim_compose), VS.EXE lists it in vs.anim_set.
  */
 #include <kf/lib/address.h>
-#include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/anim/anim.h>

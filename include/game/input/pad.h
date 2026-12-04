@@ -8,7 +8,6 @@
 #define ST_PAD_H
 
 #include <kf/lib/types.h>
-#include <sys/types.h>
 
 /*
  * The LIBPAD direct-connection receive buffers and actuator data at

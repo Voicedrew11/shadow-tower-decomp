@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_032_H
 #define ST_FDAT_032_H
 
-#include <kf/lib/types.h>
-#include <game/world/vis.h>
 
 /* src/maps/032_phoenix_cave/map.c */
 void map_start_texanim(void);
