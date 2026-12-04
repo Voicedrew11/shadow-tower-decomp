@@ -85,9 +85,8 @@ src/             the reconstructed C, by program and subsystem (src/README.md)
                  menu/ ui/ save/ sound/
   maps/          the FDAT overlays, NNN_<area>/ each, common/ for the code they
                  share (src/maps/README.md)
-  units/         one file per retail object, <image key>/<unit>.c: a wrapper with
-                 the object's claims that includes its code in link order, or a
-                 data-only placement unit (src/units/README.md)
+  units/         the retail objects that hold no code, only storage placement,
+                 <image key>/<unit>.c (src/units/README.md)
 include/         headers, mirroring src/: kf/lib/ (claims, types), game/<subsystem>/,
                  versus/<subsystem>/, maps/, frontend/ (include/README.md)
 vendor/include/  SDK wrappers and declaration shims for Runtime Library 4.2
@@ -99,7 +98,7 @@ retail/  build/  generated or local, gitignored
 ```
 
 The folder guides: [src/](src/README.md), [src/units/](src/units/README.md)
-(what a wrapper is, and why the retail objects keep their own files),
+(the placement units, and why the retail objects keep their own storage),
 [src/maps/](src/maps/README.md) (which overlay is which area) and
 [include/](include/README.md).
 
@@ -171,7 +170,7 @@ _Derived from ignored outputs made by the native Psy-Q executable chain. `kf bui
 | :---- | --------------------: | -----------------------: | -----------------: | -----------------: |
 | `PSX.EXE` | 100.00% | 100.00% | 100.00% | 1 / 1 |
 | `STR.EXE` | 100.00% | 100.00% | 100.00% | 1 / 1 |
-| `ST.EXE` | 99.99% | 99.99% | 99.99% | 52 / 52 |
+| `ST.EXE` | 99.99% | 99.99% | 99.99% | 57 / 57 |
 | `TITLE.EXE` | 100.00% | 100.00% | 100.00% | 1 / 1 |
 | `OPTXT.EXE` | 100.00% | 100.00% | 100.00% | 2 / 2 |
 | `VS.EXE` | 100.00% | 100.00% | 100.00% | 58 / 58 |

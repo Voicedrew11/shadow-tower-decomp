@@ -38,22 +38,21 @@ include/
 - **ST headers are shared.** The overlays and VS.EXE use the `game/` headers for ST's record types; the `versus/`
   headers include them and add what VS does differently. Where a VS port of an ST function has another signature,
   the ST prototype sits under `#ifndef VS_EXE`, and every VS unit defines `VS_EXE` (`config/units.toml`).
-- **Every header is guarded**, so including it again adds no tokens; split units' fragments rely on that. Guards
+- **Every header is guarded**, so including it again adds no tokens; the listed files of a joined unit rely on that. Guards
   are `<IMAGE>_<FILE NAME>_H`: `ST_` under `game/` and `maps/`, `VS_` under `versus/`, `OPTXT_` under
   `frontend/`, `KF_` under `kf/lib/`.
-- **Private headers end in `_local.h`.** A macro that several fragments share (of one object, or of two objects
+- **Private headers end in `_local.h`.** A macro that several files share (of one object, or of two objects
   that each keep a copy of the same code, such as an ST object and its VS port) sits in
   `<area>/<subsystem>/<topic>_local.h` next to that subsystem's public header, for example `game/ui/prim_local.h`
   (`NEW_PRIM`) or `versus/cd/cd_local.h` (`STEP_SEEK`..`STEP_DONE`). It is guarded, holds macros only (so it adds
-  no tokens), and its head comment lists the objects and fragments allowed to include it; each of them includes it
+  no tokens), and its head comment lists the objects and files allowed to include it; each of them includes it
   last in its header list. Nothing else includes a `_local.h` header.
-- **Fragments carry no unused header line that adds no token.** `kf layout trim-includes` finds the unused lines
+- **Files carry no unused header line that adds no token.** `kf layout trim-includes` finds the unused lines
   with Clang and drops those whose removal leaves every including unit's tokens unchanged (`--check` reports only).
   Unused lines that do bring declarations (a moved-whole unit's own includes) stay; `--effective`, which drops
   those too, is experimental and not applied.
-- **Head comments and prototype groups cite the code** they declare: the fragment (`src/game/cd/cd_file.c`), or the
-  unit's wrapper (`src/units/st/render.c`) when a statement covers the whole object. `kf layout rewrite-paths`
-  respells moved sources and headers in comments, docs and the curated TSV evidence.
+- **Head comments and prototype groups cite the code** they declare: the file (`src/game/cd/cd_file.c`), or the
+  object (`st.render`) when a statement covers the whole object.
 - `game/core/data.h`, `game/core/funcs.h`, `versus/core/data.h` and `versus/core/funcs.h` hold the globals and
   prototypes no module header owns yet; folding them into module headers is separate work.
 - The tooling treats all of `include/` as headers (Boolean, cast and parameter audits, the cleanliness board,

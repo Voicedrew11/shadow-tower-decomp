@@ -48,11 +48,12 @@ Sources are laid out twice over. The code lives by program and subsystem:
 `src/boot/` (PSX), `src/frontend/{movie,title,opening,ending}/`,
 `src/game/<subsystem>/` (ST), `src/versus/<subsystem>/` (VS) and
 `src/maps/NNN_<area>/` (FDAT, with `src/maps/common/` for what the overlays
-share). The retail objects are `src/units/<image key>/`, one file per
-`config/units.toml` unit: a wrapper that includes its code fragments in link
-order, or a data-only placement unit
-([src/units/README.md](../src/units/README.md)). A fragment compiled into
-several images sits once, in its first image's tree, with per-image
+share). Each `config/units.toml` unit, one retail object, names its code:
+one file, or an ordered list of files compiled as one translation unit when
+the object cannot be cut ([unit sources](build-system.md#unit-sources)); the
+units that hold no code, only storage placement, are
+`src/units/<image key>/` ([src/units/README.md](../src/units/README.md)). A
+file compiled into several images sits once, in its first image's tree, with per-image
 `ADDRESS_AT` claims or claims bound by name
 ([shared sources](build-system.md#shared-sources-across-images)). `kf build`
 links all 43 images, the overlays as raw archive entries
@@ -76,8 +77,8 @@ Data and relocation ownership is not inferable from the linked image alone.
 Each unit's target object is carved from its claims: the contiguous function
 run, its `DATA()` definitions and its read-only ranges. Units are
 translation-unit hypotheses that data placement, read-only order and `-G`
-evidence support (the wrapper comments cite it); where only contiguity
-supports one, its wrapper says WIP. Provider-identified Sony/Psy-Q functions
+evidence support (the sources' head comments cite it); where only
+contiguity supports one, the comment says WIP. Provider-identified Sony/Psy-Q functions
 never become reconstruction or objdiff units.
 
 ## Matching tiers
