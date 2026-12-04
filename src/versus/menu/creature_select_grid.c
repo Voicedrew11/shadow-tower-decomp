@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -77,7 +78,7 @@ void menu_creature_select_draw_grid(int player)
     } else {
         idx = sp->scroll * 4 + c;
         id = sp->state.creature_select.kinds[idx];
-        for (k = 0; k < 3; k++) {
+        for (k = 0; k < ARRAY_COUNT(lineups[player].slot); k++) {
             if (id == lineups[player].slot[k])
                 idx = -1;
         }
@@ -105,7 +106,7 @@ void menu_creature_select_draw_grid(int player)
             if (idx < sp->state.creature_select.count) {
                 ui_draw_rect_outline(&sp->image_rect, &frame, 513, 0);
                 id = sp->state.creature_select.kinds[idx];
-                for (k = 0; k < 3; k++) {
+                for (k = 0; k < ARRAY_COUNT(lineups[player].slot); k++) {
                     if (lineups[player].slot[k] == id) {
                         black.r = 0;
                         black.g = 0;
@@ -114,7 +115,7 @@ void menu_creature_select_draw_grid(int player)
                         break;
                     }
                 }
-                if (k == 3)
+                if (k == ARRAY_COUNT(lineups[player].slot))
                     ui_draw_image(&sp->image_rect, &sp->state.creature_select.pos[idx % 12], NULL, NULL, 16);
             }
             sp->image_rect.x += 112;
@@ -123,7 +124,7 @@ void menu_creature_select_draw_grid(int player)
     }
     sp->image_rect.x = 32;
     sp->image_rect.y = 48;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(lineups[player].slot); i++) {
         ui_draw_number((i + 1) | DIGITS(3), 110, i * 56 + 85, &sp->style[3]);
         if (lineups[player].slot[i] == -1) {
             black.r = 0;

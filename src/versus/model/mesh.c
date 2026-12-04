@@ -8,6 +8,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -58,7 +59,7 @@ void mesh_draw_f3(int count, VsFaceF3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 5;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_F3);
 }
 
 ADDRESS(0x80025ae0, 0x1ec)
@@ -105,7 +106,7 @@ void mesh_draw_f4(int count, VsFaceF4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 6;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_F4);
 }
 
 ADDRESS(0x80025ccc, 0x1f4)
@@ -149,7 +150,7 @@ void mesh_draw_g3(int count, VsFaceG3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 7;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_G3);
 }
 
 ADDRESS(0x80025ec0, 0x238)
@@ -201,7 +202,7 @@ void mesh_draw_g4(int count, VsFaceG4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 9;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_G4);
 }
 
 ADDRESS(0x800260f8, 0x22c)
@@ -248,7 +249,7 @@ void mesh_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 8;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x80026324, 0x248)
@@ -299,7 +300,7 @@ void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 10;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x8002656c, 0x25c)
@@ -346,7 +347,7 @@ void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 10;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x800267c8, 0x2c0)
@@ -402,6 +403,7 @@ void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
+    /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
     sp->prim_count += (sp->prim - start) / 12;
 }
 
@@ -445,7 +447,7 @@ void mesh_draw_f3_nccs(int count, VsFaceF3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 5;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_F3);
 }
 
 ADDRESS(0x80026c0c, 0x1b4)
@@ -491,7 +493,7 @@ void mesh_draw_f4_nccs(int count, VsFaceF4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 6;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_F4);
 }
 
 ADDRESS(0x80026dc0, 0x1bc)
@@ -534,7 +536,7 @@ void mesh_draw_g3_nccs(int count, VsFaceG3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 7;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_G3);
 }
 
 ADDRESS(0x80026f7c, 0x21c)
@@ -584,7 +586,7 @@ void mesh_draw_g4_nccs(int count, VsFaceG4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 9;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_G4);
 }
 
 ADDRESS(0x80027198, 0x268)
@@ -639,7 +641,7 @@ void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 8;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x80027400, 0x298)
@@ -698,7 +700,7 @@ void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 10;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x80027698, 0x260)
@@ -751,7 +753,7 @@ void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot)
         face = next;
     }
     sp->faces = (u8 *)face;
-    sp->prim_count += (sp->prim - start) / 10;
+    sp->prim_count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x800278f8, 0x2ac)
@@ -814,6 +816,7 @@ void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot)
     }
     sp->faces = (u8 *)face;
     /* 12 words per primitive, although a POLY_GT4 is 13. */
+    /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
     sp->prim_count += (sp->prim - start) / 12;
 }
 
@@ -825,9 +828,9 @@ void mesh_draw_part_nccs(int part_arg)
     u_short part = part_arg;
     VsScratchPad *sp = VS_SCRATCHPAD;
 
-    sp->header = (MeshHeader *)(sp->model + 12) + part;
-    sp->normals = sp->model + 12 + sp->header->normals;
-    sp->faces = sp->model + 12 + sp->header->faces;
+    sp->header = MODEL_PARTS(sp->model) + part;
+    sp->normals = sp->model + MODEL_HEADER_SIZE + sp->header->normals;
+    sp->faces = sp->model + MODEL_HEADER_SIZE + sp->header->faces;
     mesh_draw_ft3_nccs(sp->header->n_ft3, (MeshFaceFT3 *)sp->faces, sp->ot);
     mesh_draw_ft4_nccs(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot);
     mesh_draw_gt3_nccs(sp->header->n_gt3, (MeshFaceGT3 *)sp->faces, sp->ot);

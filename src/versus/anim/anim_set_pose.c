@@ -49,7 +49,7 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
         model = ANIM_MODEL(still);
         sp->model = model;
         sp->header = MODEL_PARTS(model);
-        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + 12);
+        sp->local_vertices = model + (MODEL_PARTS(model)->vertices + MODEL_HEADER_SIZE);
         return 1;
     }
     if (set == NULL) {

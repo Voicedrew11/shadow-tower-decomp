@@ -134,13 +134,13 @@ void fighter_offset_textures(int id)
     case 1:
         sp->header = MODEL_PARTS(sp->model);
         for (n = ((Model *)sp->model)->parts_count; n-- != 0; sp->header++) {
-            sp->faces = sp->model + (sp->header->faces + 12);
+            sp->faces = sp->model + (sp->header->faces + MODEL_HEADER_SIZE);
             VS_PART_ALL_FACES(VS_SHIFT_TEXTURE);
         }
         break;
     case 2:
         sp->header = MODEL_PARTS(sp->model);
-        sp->faces = sp->model + (sp->header->faces + 12);
+        sp->faces = sp->model + (sp->header->faces + MODEL_HEADER_SIZE);
         VS_PART_ALL_FACES(VS_SHIFT_TEXTURE);
         break;
     }
@@ -148,7 +148,7 @@ void fighter_offset_textures(int id)
         sp->model = (u8 *)shared_buffer.fighter[id].effect_model;
         sp->header = MODEL_PARTS(sp->model);
         for (n = ((Model *)sp->model)->parts_count; n-- != 0; sp->header++) {
-            sp->faces = sp->model + (sp->header->faces + 12);
+            sp->faces = sp->model + (sp->header->faces + MODEL_HEADER_SIZE);
             VS_PART_ALL_FACES(VS_SHIFT_TEXTURE);
         }
     }
@@ -171,14 +171,14 @@ void fighter_set_semi_trans(int id, int mode)
         sp->model = ANIM_MODEL(file);
         sp->header = MODEL_PARTS(sp->model);
         for (n = ((Model *)sp->model)->parts_count; n-- != 0; sp->header++) {
-            sp->faces = sp->model + (sp->header->faces + 12);
+            sp->faces = sp->model + (sp->header->faces + MODEL_HEADER_SIZE);
             VS_PART_ALL_FACES(VS_SET_BLEND);
         }
         break;
     case 2:
         sp->model = ANIM_MODEL(file);
         sp->header = MODEL_PARTS(sp->model);
-        sp->faces = sp->model + (sp->header->faces + 12);
+        sp->faces = sp->model + (sp->header->faces + MODEL_HEADER_SIZE);
         VS_PART_ALL_FACES(VS_SET_BLEND);
         break;
     }

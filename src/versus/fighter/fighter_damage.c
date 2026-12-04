@@ -4,6 +4,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/fighter/fighter.h>
@@ -29,7 +30,7 @@ void fighter_apply_hit(int id, VsHit *hit)
     damage[2] = hit->damage[2];
     damage[3] = damage[4] = damage[5] = damage[6] = damage[7] = damage[8] = 0;
     damage[3 + hit->kind] = hit->amount;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < ARRAY_COUNT(damage); i++) {
         if (damage[i]) {
             if (*resist == 0)
                 total += damage[i] * 100000 / (1000 - damage[i]);

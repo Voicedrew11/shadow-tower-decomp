@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -26,6 +27,7 @@
 #include <versus/cd/cd.h>
 #include <versus/anim/anim.h>
 #include <versus/gfx/gfx.h>
+#include <game/item/item_ids.h>
 
 /* Clears the four software card events. */
 ADDRESS(0x8001a124, 0x54)
@@ -229,7 +231,7 @@ void card_read_directory(int port)
         }
         return;
     }
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < ARRAY_COUNT(used); i++)
         used[i] = 0;
     for (i = 0; i < sp->card->count; i++) {
         strcpy(sp->card->files[i].name, dir[i].name);
@@ -238,7 +240,7 @@ void card_read_directory(int port)
         n = (((u_char *)&dir[i])[19] - '0') * 10 + (((u_char *)&dir[i])[20] - '0');
         used[n] = -1;
     }
-    for (i = 1; i < 8; i++) {
+    for (i = 1; i < ARRAY_COUNT(used); i++) {
         if (used[i] != -1)
             break;
     }
@@ -667,7 +669,7 @@ read:
         char zero[2] = {'\x82', '\x4f'};
 #endif
 
-        for (i = 0; i < 266; i++) {
+        for (i = 0; i < ITEM_CUNES; i++) {
             if (save->collected_bits[i / 32] & (1 << (i % 32)))
                 count++;
         }
@@ -808,7 +810,7 @@ int card_screen_run(int mode, int port)
     gfx_setup_320x240();
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_MESSAGES, buf);
-    copy_words(vs_menu_messages[0].offsets, (buf + 1), 0x1500);
+    copy_words(vs_menu_messages[0].offsets, (buf + 1), WORD_COUNT(VsMessages));
     buf = (u_long *)((u8 *)buf + (buf[0] + 4));
     tim_load_images_at(buf + 1, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -971,12 +973,12 @@ done:
         face.vy = 124;
         vs_cd_state.load_cursor = menu_buf = vs_cd_state.load_buffer;
         cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, menu_buf);
-        copy_words(vs_menu_messages[1].offsets, &menu_buf[1], 0x1500);
+        copy_words(vs_menu_messages[1].offsets, &menu_buf[1], WORD_COUNT(VsMessages));
         tim = (u_long *)((u8 *)menu_buf + vs_cd_state.load_buffer[0]);
         tim_load_images_at(tim + 2, &sp->item_font_vram, &sp->item_font_clut);
         DrawSync(0);
         cd_read_member(VS_ARCHIVE_STAT, 8, menu_buf);
-        copy_words(vs_menu_messages[0].offsets, &menu_buf[1], 0x1500);
+        copy_words(vs_menu_messages[0].offsets, &menu_buf[1], WORD_COUNT(VsMessages));
         tim = (u_long *)((u8 *)menu_buf + vs_cd_state.load_buffer[0]);
         tim_load_images_at(tim + 2, &sp->message_font_vram, &sp->message_font_clut);
         DrawSync(0);
@@ -1081,7 +1083,7 @@ int card_check_saves_changed(void)
     sp->state.menu.half[0] = 0;
     StartCARD();
     _bu_init();
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(sp->state.card.ports); i++) {
         sp->port = i;
         sp->card = &sp->state.card.ports[sp->port];
         card_check_player_save(sp->port);
@@ -1157,7 +1159,7 @@ int match_award_requested_item(int side, int again)
         StartCARD();
         _bu_init();
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(saves); i++) {
         sp->port = i;
         sp->card = &sp->state.card.ports[sp->port];
         if (!card_overwrite_player_save(&saves[i]))

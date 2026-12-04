@@ -49,14 +49,14 @@ SDATA(0x800632d0, 0x4)
 ADDRESS(0x8002345c, 0x308)
 void model_fixup_face_indices(Model *model)
 {
-    VsModelPart *part = (VsModelPart *)((u8 *)model + 12);
+    VsModelPart *part = (VsModelPart *)((u8 *)model + MODEL_HEADER_SIZE);
     int n = model->parts_count;
     int count;
     u32 *p;
     VsFaceTag tag;
 
     while (n--) {
-        p = (u32 *)((u8 *)model + (part->faces + 12));
+        p = (u32 *)((u8 *)model + (part->faces + MODEL_HEADER_SIZE));
         count = part->n_faces;
         while (count--) {
             tag = *(VsFaceTag *)p++;

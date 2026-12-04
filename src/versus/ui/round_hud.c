@@ -11,6 +11,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -172,10 +173,10 @@ void model_draw_part_at(u8 *model, int part, SVECTOR *pos, SVECTOR *rot, SVECTOR
     sp->vertices = (u8 *)vs_gfx_state.projected_vertices;
     sp->clut_base = 0;
     sp->model = model;
-    sp->header = (MeshHeader *)(model + 12) + part;
-    sp->local_vertices = model + (sp->header->vertices + 12);
-    sp->normals = model + (sp->header->normals + 12);
-    sp->faces = model + (sp->header->faces + 12);
+    sp->header = MODEL_PARTS(model) + part;
+    sp->local_vertices = model + (sp->header->vertices + MODEL_HEADER_SIZE);
+    sp->normals = model + (sp->header->normals + MODEL_HEADER_SIZE);
+    sp->faces = model + (sp->header->faces + MODEL_HEADER_SIZE);
     *(u_long *)&sp->rgb = model_part_rgb;
     PROJECT(sp, out, in, n);
     mesh_mirror = 0;
@@ -288,7 +289,7 @@ void hud_draw_gauges(int level)
     gauge_blink = 1 - gauge_blink;
     if (level > 32)
         level = 32;
-    for (; i < 2; i++) {
+    for (; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
         f = &shared_buffer.fighter[i];
         packet = vs_gfx_state.packet;
         p = (POLY_G4 *)packet->cur;
@@ -311,7 +312,7 @@ void hud_draw_gauges(int level)
         }
         addPrim(&vs_gfx_state.ot_cur[1], p);
     }
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
         f = &shared_buffer.fighter[i];
         if (f->data.max_gauge != 0) {
             packet = vs_gfx_state.packet;
@@ -815,9 +816,9 @@ int round_draw_opening(int frame)
             ring[0].r = ring[0].g = ring[0].b = 0;
             ring[1].r = ring[1].g = ring[1].b = FLOOR0(255 - (frame - 61) * 16);
         }
-        for (n = 0; n < 2; n++) {
+        for (n = 0; n < ARRAY_COUNT(shared_buffer.fighter); n++) {
             RADIUS(shared_buffer.fighter[n].data.radius, 500, 1000, 1500, 2000);
-            for (i = 0; i < 16; i++) {
+            for (i = 0; i < ARRAY_COUNT(coss); i++) {
                 v[i].vx = r * coss[i] * open / 409600;
                 v[i].vy = 0;
                 v[i].vz = r * sins[i] * open / 409600;
@@ -926,7 +927,7 @@ int round_draw_opening(int frame)
         }
     }
     if (frame > 45) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
             current_fighter = &shared_buffer.fighter[i];
             switch (shared_buffer.fighter[i].model_kind) {
             case 1:

@@ -139,8 +139,8 @@ void model_draw_list(void)
                 }
                 model_list_slot = i % 8 + 1;
             }
-            sp->header = (MeshHeader *)(sp->model + 12) + e->part;
-            sp->local_vertices = sp->model + 12 + sp->header->vertices;
+            sp->header = MODEL_PARTS(sp->model) + e->part;
+            sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
             PROJECT(sp, out, in, n);
             mesh_mirror = 0;
             mesh_draw_part_nccs(e->part);

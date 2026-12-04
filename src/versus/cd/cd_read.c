@@ -2,7 +2,7 @@
  * CD reads: VS's second copy of the request ring callbacks (a 4-entry ring),
  * BCD and CD position helpers, the sector checksum test, the sector reader,
  * the file-extent and archive-member readers and load_file. Uses
- * STEP_SEEK..STEP_DONE from <versus/cd/cd_local.h>.
+ * CD_STEP_SEEK..CD_STEP_DONE from <game/cd/cd_requests.h>.
  * VS.EXE object vs.cd_read.
  */
 #include <kf/lib/address.h>
@@ -13,10 +13,10 @@
 #include <LIBETC.H>
 #include <LIBCD.H>
 #include <game/cd/cd.h>
+#include <game/cd/cd_requests.h>
 #include <versus/core/data.h>
 #include <game/ui/loading_screen.h>
 #include <versus/cd/cd.h>
-#include <versus/cd/cd_local.h>
 
 /*
  * CdReadyCallback of a read: copies each sector's data into the request.
@@ -43,12 +43,12 @@ void cd_request_ready_callback(u_char status, u_char *result)
                 ;
             while (CdGetSector(request->read_cursor, 512) == 0)
                 ;
-            request->read_cursor += 2048;
+            request->read_cursor += CD_SECTOR_SIZE;
             while (CdGetSector(rest, 70) == 0)
                 ;
             if (--request->sectors_left == 0) {
                 CdReadyCallback(0);
-                request->step = STEP_DONE;
+                request->step = CD_STEP_DONE;
                 while (CdControlF(CdlNop, 0) == 0)
                     ;
             }
@@ -63,7 +63,7 @@ void cd_request_ready_callback(u_char status, u_char *result)
         case CD_REQUEST_READ_UNCHECKED:
             request->sectors_left = -1;
             CdReadyCallback(0);
-            request->step = STEP_DONE;
+            request->step = CD_STEP_DONE;
             while (CdControlF(CdlNop, 0) == 0)
                 ;
             break;
@@ -87,9 +87,9 @@ void cd_request_sync_callback(u_char status, u_char *result)
         case CD_REQUEST_STREAM:
         case CD_REQUEST_READ_UNCHECKED:
             switch (request->step) {
-            case STEP_SEEK:
+            case CD_STEP_SEEK:
                 request->read_loc = request->loc;
-                request->step = STEP_READ;
+                request->step = CD_STEP_READ;
                 request->sectors_left = request->sectors;
                 request->read_cursor = request->dest;
                 CdReadyCallback(cd_request_ready_callback);
@@ -97,16 +97,16 @@ void cd_request_sync_callback(u_char status, u_char *result)
                 while (CdControlF(CdlReadN, 0) == 0)
                     ;
                 break;
-            case STEP_READ:
+            case CD_STEP_READ:
                 break;
-            case STEP_DONE:
+            case CD_STEP_DONE:
                 if (request->kind == CD_REQUEST_READ) {
                     if (request->sectors_left != 0) {
-                        request->step = STEP_SEEK;
+                        request->step = CD_STEP_SEEK;
                         while (CdControl(CdlSeekL, (u_char *)&request->loc, 0) == 0)
                             ;
                     } else if (cd_checksum_mismatch(request->dest, request->sectors) != 0) {
-                        request->step = STEP_SEEK;
+                        request->step = CD_STEP_SEEK;
                         while (CdControl(CdlSeekL, (u_char *)&request->loc, 0) == 0)
                             ;
                     } else {
@@ -132,7 +132,7 @@ void cd_request_sync_callback(u_char status, u_char *result)
         case CD_REQUEST_READ:
         case CD_REQUEST_STREAM:
         case CD_REQUEST_READ_UNCHECKED:
-            request->step = STEP_SEEK;
+            request->step = CD_STEP_SEEK;
             while (CdControl(CdlSeekL, (u_char *)&request->loc, 0) == 0)
                 ;
             break;
@@ -145,7 +145,7 @@ ADDRESS(0x8002ea94, 0xac)
 void cd_request_retire(StCdRequest *request)
 {
     request->kind = CD_REQUEST_NONE;
-    request->step = STEP_SEEK;
+    request->step = CD_STEP_SEEK;
     if (++request == &vs_cd_state.requests[VS_CD_REQUESTS])
         request -= VS_CD_REQUESTS;
     vs_cd_state.current = request;

@@ -6,6 +6,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <LIBGPU.H>
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
@@ -40,7 +41,7 @@ void card_draw_port_choice(void)
         sp->cursor_rect.y = 164;
     ui_draw_rect_outline(&sp->cursor_rect, &sp->cursor_color, 257, 1);
     ui_add_draw_mode(1, 0, 0);
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < ARRAY_COUNT(file_row_clipped); i++) {
         file_row_clipped[i] = 0;
         DAT_80117598[i] = 0;
     }

@@ -45,7 +45,7 @@ include/
 - **Private headers end in `_local.h`.** A macro that several files share (of one object, or of two objects
   that each keep a copy of the same code, such as an ST object and its VS port) sits in
   `<area>/<subsystem>/<topic>_local.h` next to that subsystem's public header, for example `game/ui/prim_local.h`
-  (`NEW_PRIM`) or `versus/cd/cd_local.h` (`STEP_SEEK`..`STEP_DONE`). It is guarded, holds macros only (so it adds
+  (`NEW_PRIM`) or `versus/menu/menu_local.h`. It is guarded, holds macros only (so it adds
   no tokens), and its head comment lists the objects and files allowed to include it; each of them includes it
   last in its header list. Nothing else includes a `_local.h` header.
 - **Files carry no unused header line that adds no token.** `kf layout trim-includes` finds the unused lines

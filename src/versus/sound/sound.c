@@ -5,6 +5,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <psyq/libc.h>
 #include <LIBSPU.H>
@@ -76,7 +77,7 @@ void fighters_play_anim_sounds(void)
     int operand;
     int kind;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
         f = &shared_buffer.fighter[i];
         d = &f->data;
         switch (f->state) {

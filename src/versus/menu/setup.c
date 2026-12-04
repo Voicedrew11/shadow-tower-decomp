@@ -11,6 +11,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -107,13 +108,13 @@ int menu_vs_setup_run(void)
         u_long *message = LOAD_BUFFER;
 
         cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, message);
-        copy_words(&vs_menu_messages[1], &message[1], 0x1500);
+        copy_words(&vs_menu_messages[1], &message[1], WORD_COUNT(VsMessages));
         message = (u_long *)((message[0] + sizeof(*message)) + (u8 *)message);
         tim_load_images_at(message + 1, &sp->item_font_vram, &sp->item_font_clut);
         DrawSync(0);
         message = LOAD_BUFFER;
         cd_read_member(VS_ARCHIVE_STAT, 8, message);
-        copy_words(&vs_menu_messages[0], &message[1], 0x1500);
+        copy_words(&vs_menu_messages[0], &message[1], WORD_COUNT(VsMessages));
         message = (u_long *)((message[0] + sizeof(*message)) + (u8 *)message);
         tim_load_images_at(message + 1, &sp->message_font_vram, &sp->message_font_clut);
         DrawSync(0);
@@ -781,12 +782,12 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
                             sp->holding = 0;
                             goto scrolled;
                         }
-                        for (i = 0; i < 3; i++) {
+                        for (i = 0; i < ARRAY_COUNT(TEAM); i++) {
                             if (TEAM[i] == sp->state.creature_select.kinds[pick])
                                 break;
                         }
-                        if (i == 3) {
-                            for (i = 0; i < 3; i++) {
+                        if (i == ARRAY_COUNT(TEAM)) {
+                            for (i = 0; i < ARRAY_COUNT(TEAM); i++) {
                                 if (TEAM[i] == -1) {
                                     RECT r;
 
@@ -833,7 +834,7 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
                 } else {
                     idx = sp->scroll * 4 + sp->cursor;
                     id = sp->state.creature_select.kinds[idx];
-                    for (k = 0; k < 3; k++) {
+                    for (k = 0; k < ARRAY_COUNT(TEAM); k++) {
                         if (id == TEAM[k]) {
                             idx = -1;
                             break;
@@ -979,13 +980,13 @@ void menu_creature_select_run(int player)
     cd_read_member(VS_ARCHIVE_CRT, 400, (u_long *)sp->state.creature_select.entries);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, buf);
-    copy_words(&vs_menu_messages[1], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[1], &buf[1], WORD_COUNT(VsMessages));
     buf = (u_long *)((buf[0] + sizeof(*buf)) + (u8 *)buf);
     tim_load_images_at(buf + 1, &sp->item_font_vram, &sp->item_font_clut);
     DrawSync(0);
     buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_SCREEN_MESSAGES, buf);
-    copy_words(&vs_menu_messages[0], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[0], &buf[1], WORD_COUNT(VsMessages));
     buf = (u_long *)((buf[0] + sizeof(*buf)) + (u8 *)buf);
     tim_load_images_at(buf + 1, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);
@@ -1005,7 +1006,7 @@ void menu_creature_select_run(int player)
     if (DrawSync(1) > 8)
         DrawSync(0);
     vs_cd_state.load_cursor = vs_cd_state.load_buffer;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ARRAY_COUNT(lineups[player].slot); i++) {
         if (lineups[player].slot[i] != -1) {
             size = cd_read_member(VS_ARCHIVE_CRT, lineups[player].slot[i], vs_cd_state.load_cursor) * 2048;
             tim_load_images_at(vs_cd_state.load_cursor, &sp->state.creature_select.pos[12 + i], NULL);
@@ -1024,12 +1025,12 @@ void menu_creature_select_run(int player)
     pos.vy = 124;
     vs_cd_state.load_cursor = buf = vs_cd_state.load_buffer;
     cd_read_member(VS_ARCHIVE_STAT, STAT_ITEM_NAMES_HIGH_RES, buf);
-    copy_words(&vs_menu_messages[1], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[1], &buf[1], WORD_COUNT(VsMessages));
     tim = (u_long *)((u8 *)buf + vs_cd_state.load_buffer[0]);
     tim_load_images_at(tim + 2, &sp->item_font_vram, &sp->item_font_clut);
     DrawSync(0);
     cd_read_member(VS_ARCHIVE_STAT, 8, buf);
-    copy_words(&vs_menu_messages[0], &buf[1], 0x1500);
+    copy_words(&vs_menu_messages[0], &buf[1], WORD_COUNT(VsMessages));
     tim = (u_long *)((u8 *)buf + vs_cd_state.load_buffer[0]);
     tim_load_images_at(tim + 2, &sp->message_font_vram, &sp->message_font_clut);
     DrawSync(0);

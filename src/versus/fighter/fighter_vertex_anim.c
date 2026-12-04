@@ -58,7 +58,7 @@ void fighter_draw_vertex_anim(void)
     gte_SetTransMatrix(&sp->matrix);
     n = current_fighter - shared_buffer.fighter;
     sp->model = (u8 *)vs_gfx_state.model_files[n] + vs_gfx_state.model_files[n]->model;
-    sp->header = (MeshHeader *)(sp->model + 12);
+    sp->header = MODEL_PARTS(sp->model);
     if (anim_pose(&current_fighter->anim_slot, n, current_fighter->anim,
                       current_fighter->anim_frame) == 0)
         return;

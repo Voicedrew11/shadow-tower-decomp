@@ -747,8 +747,8 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
     gte_SetRotMatrix(&sp->matrix);
     SetTransMatrix(&sp->matrix);
     sp->model = model;
-    sp->header = (MeshHeader *)(sp->model + 12) + part;
-    sp->local_vertices = sp->model + 12 + sp->header->vertices;
+    sp->header = MODEL_PARTS(sp->model) + part;
+    sp->local_vertices = sp->model + MODEL_HEADER_SIZE + sp->header->vertices;
     if (view) {
         PROJECT(sp, out, in, n);
     } else {

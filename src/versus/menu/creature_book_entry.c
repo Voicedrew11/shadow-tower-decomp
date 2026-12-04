@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -14,6 +15,7 @@
 #include <versus/menu/menu.h>
 #include <versus/core/pad.h>
 #include <versus/ui/ui.h>
+#include <game/player/player_ids.h>
 
 /* The kind names' widths. */
 RODATA(0x8001123c, 0x22)
@@ -67,7 +69,7 @@ void menu_creature_book_draw_entry(int player)
         ui_draw_cell_grid(&pos, &tex, &clut, &sp->style[0], 0xf0005);
     }
     if (menu_second_page_shown) {
-        for (i = 0; i < 14; i++) {
+        for (i = 0; i < ATTRIBUTES; i++) {
             ui_draw_text(VS_MESSAGE(100 + i), 336, i * 15 + 16, &sp->style[0]);
             ui_draw_number((u16)item->attributes[i] | DIGITS(2), 582, i * 15 + 16, &sp->style[3]);
         }

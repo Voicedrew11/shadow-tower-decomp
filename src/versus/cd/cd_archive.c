@@ -12,6 +12,7 @@
 #include <LIBCD.H>
 #include <psyq/libc.h>
 #include <game/cd/cd.h>
+#include <game/cd/cd_requests.h>
 #include <versus/core/data.h>
 #include <versus/effect/effect.h>
 
@@ -54,8 +55,8 @@ void cd_archive_open(u16 archive, char *name)
         ;
     a->file.pos = file.pos;
     a->file.size = file.size;
-    cd_read_file_extent((u_long *)&header, &a->file, 2048);
-    sectors = (u16 *)mem_alloc((header.count + 1) * 2);
+    cd_read_file_extent((u_long *)&header, &a->file, CD_SECTOR_SIZE);
+    sectors = (u16 *)mem_alloc((header.count + 1) * sizeof(u16));
     count = header.count + 1;
     source = header.sectors;
     a->sectors = sectors;
@@ -75,7 +76,7 @@ void cd_init(void)
     do {
         i++;
         r->kind = CD_REQUEST_NONE;
-        r->step = 0;
+        r->step = CD_STEP_SEEK;
         r++;
     } while (i < VS_CD_REQUESTS);
     vs_cd_state.next_free = vs_cd_state.requests;

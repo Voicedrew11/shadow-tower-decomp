@@ -24,6 +24,7 @@
 #include <versus/gfx/gfx.h>
 #include <versus/cd/cd.h>
 #include <versus/anim/anim.h>
+#include <game/item/item_ids.h>
 #include <versus/menu/menu_local.h>
 
 /*
@@ -40,7 +41,7 @@ int item_request_any_available(int player)
     StSaveVersus *other = &saves[~player & 1].versus;
     int i;
 
-    for (i = 0; i < 266; i++) {
+    for (i = 0; i < ITEM_CUNES; i++) {
         u32 mask;
         u32 word;
 
@@ -117,7 +118,7 @@ void menu_item_request_run(int player)
     other = &saves[~player & 1].versus;
     COUNT = 1;
     IDS[0] = -2;
-    for (i = 0; i < 266; i++) {
+    for (i = 0; i < ITEM_CUNES; i++) {
         u32 mask;
         u32 word;
 

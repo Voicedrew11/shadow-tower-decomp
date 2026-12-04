@@ -241,8 +241,8 @@ void fighter_draw_guard_flash(int id)
     gte_SetRotMatrix(&m);
     gte_SetTransMatrix(&m);
     sp->model = guard_flash_model;
-    sp->header = (MeshHeader *)(guard_flash_model + 12);
-    sp->local_vertices = guard_flash_model + 12 + sp->header->vertices;
+    sp->header = MODEL_PARTS(guard_flash_model);
+    sp->local_vertices = guard_flash_model + MODEL_HEADER_SIZE + sp->header->vertices;
     PROJECT(sp, out, in, n);
     for (i = 1; i < 16; i++) {
         FLASH_G3(sp, 0, i, i + 1, c[0], c[1]);

@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/countof.h>
 #include <kf/lib/memory_layout.h>
 #include <sys/types.h>
 #include <psyq/libc.h>
@@ -67,7 +68,7 @@ void fighters_load_round(void)
     int member;
     int i;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < ARRAY_COUNT(lineups); i++) {
         member = lineups[i].slot[round_index] * 5;
         cd_read_member(VS_ARCHIVE_VS_CRT, member + 1, (u_long *)&FIGHTER);
         tim_load_images_shifted((u_long *)&FIGHTER, i * 4, i * 12);
@@ -558,7 +559,7 @@ void round_draw_frame(void)
         break;
     }
     if (round_phase != 0) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
             current_fighter = &shared_buffer.fighter[i];
             switch (current_fighter->model_kind) {
             case 1:
@@ -844,7 +845,7 @@ void match_load_resources(void)
     clut.y = 480;
     p = arena_model_0;
     cd_read_member(VS_ARCHIVE_STAT, STAT_CREATURE_NAMES, p);
-    copy_words(vs_menu_messages[1].offsets, (p + 1), 0x1500);
+    copy_words(vs_menu_messages[1].offsets, (p + 1), WORD_COUNT(VsMessages));
     p = (u_long *)((u8 *)p + (p[0] + 4));
     tim_load_images_at(p + 1, (DVECTOR *)&pos, (DVECTOR *)&clut);
     DrawSync(0);
