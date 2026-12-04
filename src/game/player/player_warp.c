@@ -50,7 +50,7 @@ void player_warp(StWarp *to, int keep_arg)
     y = to->y;
     z = to->z;
     play_warp_sound();
-    fade_run_frames(2, 0, 0x1000, 0x100);
+    fade_run_frames(2, 0, 4096, 256);
     area = to->area;
     do {
         cd_wait_frame();
@@ -105,10 +105,10 @@ void player_warp(StWarp *to, int keep_arg)
             viewer.block_record = &vis_records[vis_lists.sources[0]];
         creatures_update();
     }
-    fade_run_frames(2, 0x1000, 0x1000, 0);
+    fade_run_frames(2, 4096, 4096, 0);
     cd_wait_idle();
     play_warp_sound();
-    fade_run_frames(2, 0x1000, 0, -0x100);
+    fade_run_frames(2, 4096, 0, -256);
     if (!keep) {
         area_request_load(AREA_KEEP, AREA_KEEP, AREA_KEEP, area, area, 127, 127, 127, 0, 0, 0);
         lighting_clear_requests();

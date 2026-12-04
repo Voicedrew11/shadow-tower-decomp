@@ -220,9 +220,9 @@ void game_load_common_data(void)
     game_progress.xa_positions[38] = file.pos;
     CdSearchFile(&file, "\\ST\\XA1\\30600.XA;1");
     game_progress.xa_positions[39] = file.pos;
-    cd_read_member(ARCHIVE_FDAT, 0x1e0, (u_long *)model_heap);
-    image_stream_queue(ARCHIVE_FDAT, 0x1e1, (StCdDone)image_stream_set_ready);
-    sound_bank_load(ARCHIVE_FDAT, 0x1e2, 0);
+    cd_read_member(ARCHIVE_FDAT, 480, (u_long *)model_heap);
+    image_stream_queue(ARCHIVE_FDAT, 481, (StCdDone)image_stream_set_ready);
+    sound_bank_load(ARCHIVE_FDAT, 482, 0);
     copy_words(&vis_table_b, p + 1, *p >> 2);
     p = (u32 *)((u8 *)p + (*p + 4));
     copy_words(equipment_model_placements, p + 1, *p >> 2);

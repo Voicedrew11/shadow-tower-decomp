@@ -101,7 +101,7 @@ void game_loop(void)
     lighting_start();
     area_load_current_blocking();
     player_reset_motion();
-    heap_init(model_heap, 0x56400);
+    heap_init(model_heap, 353280);
     loading_screen_end();
     pad_enable();
     pad_clear_input();

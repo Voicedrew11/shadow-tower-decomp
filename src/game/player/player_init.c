@@ -105,9 +105,9 @@ void player_reset_new_game(void)
     viewer.view_rot.vx = 0;
     viewer.view_rot.vy = 3072;
     viewer.view_rot.vz = 0;
-    viewer.position.vx = 0x3d000;
-    viewer.position.vy = 0x405c0;
-    viewer.position.vz = 0x3f000;
+    viewer.position.vx = 249856;
+    viewer.position.vy = 263616;
+    viewer.position.vz = 258048;
     viewer.push_x = viewer.push_y = viewer.push_z = 0;
     player_recover_all();
     equip_load_item_slot_pictures();
@@ -251,7 +251,7 @@ void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
         pp = pix;
     }
 next:
-    if (*p++ == 0x10) {
+    if (*p++ == 16) {
         if (*p++ & 8) {
             position_word = p[1];
             length_word = p[0];

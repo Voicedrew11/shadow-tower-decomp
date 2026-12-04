@@ -43,9 +43,9 @@ ADDRESS(0x8004ee00, 0x48)
 void object_reset(AreaObject *e)
 {
     e->anim = 0x80;
-    e->scale.vz = 0x1000;
-    e->scale.vy = 0x1000;
-    e->scale.vx = 0x1000;
+    e->scale.vz = 4096;
+    e->scale.vy = 4096;
+    e->scale.vx = 4096;
     e->anim_frame = 0;
     e->draw_flags = 0;
     e->unk01 = 0;

@@ -183,7 +183,7 @@ void equip_load_item_slot_pictures(void)
     ids[4] = viewer.equipment[EQUIP_SLOT_QUICK_5];
     cd_state.load_cursor = (u_long *)(&cd_state + 1);
     for (i = 0; i < ARRAY_COUNT(ids); i++) {
-        if (used + 2048 > 0x12000) {
+        if (used + 2048 > 73728) {
             DrawSync(0);
             cd_state.load_cursor = (u_long *)(&cd_state + 1);
             used = 0;

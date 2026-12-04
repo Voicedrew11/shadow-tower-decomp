@@ -100,7 +100,7 @@ void *heap_alloc(StBlock *heap, int size, struct StAnimFile **owner)
     }
     avail = block->size - sizeof(StBlock);
     left = avail - size;
-    if (left >= 0x80c) {
+    if (left >= 2060) {
         rest = (StBlock *)((u8 *)block + size + sizeof(StBlock));
         rest->state = ST_BLOCK_FREE;
         rest->size = left;

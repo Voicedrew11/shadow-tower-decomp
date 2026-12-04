@@ -456,21 +456,21 @@ extern SoundState sound_state;
 
 /* The 16 sound bank buffers (StSoundBuf.data): two, one, four, four, one
  * and four 0x1000-byte blocks below the sound state block. */
-extern u8 sound_buffers_magic[2][0x1000];
-extern u8 sound_buffer_area[0x1000];
-extern u8 sound_buffers_object[4][0x1000];
-extern u8 sound_buffers_creature[4][0x1000];
-extern u8 sound_buffer_common[0x1000];
-extern u8 sound_buffers_equipment[4][0x1000];
+extern u8 sound_buffers_magic[2][4096];
+extern u8 sound_buffer_area[4096];
+extern u8 sound_buffers_object[4][4096];
+extern u8 sound_buffers_creature[4][4096];
+extern u8 sound_buffer_common[4096];
+extern u8 sound_buffers_equipment[4][4096];
 
 /* The CD file buffer cd_read_member loads TIMs and models into (WIP extent:
  * up to texanim_clut_buffer). */
 extern u_long cd_file_buffer[];
 
 /* Two 0x4000-byte load buffers (viewer.magic_buffers). */
-extern u8 magic_model_buffers[2][0x4000];
+extern u8 magic_model_buffers[2][16384];
 /* Four 0x7000-byte model blocks (viewer.slot_model_files). */
-extern u8 equipment_model_buffers[4][0x7000];
+extern u8 equipment_model_buffers[4][28672];
 /* The 64 equipment model placements viewer.slot_model_info points into. */
 extern EquipmentModel equipment_model_placements[64];
 

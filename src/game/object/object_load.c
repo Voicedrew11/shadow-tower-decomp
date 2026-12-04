@@ -54,9 +54,9 @@ void objects_load(u8 *src)
             e->rotation.vx = 0;
             e->block = parameter;
             yaw = *(u16 *)(src + 6);
-            e->scale.vz = 0x1000;
-            e->scale.vy = 0x1000;
-            e->scale.vx = 0x1000;
+            e->scale.vz = 4096;
+            e->scale.vy = 4096;
+            e->scale.vx = 4096;
             e->rotation.vy = yaw & 0xfff;
             rec = &vis_table_b.types[e->type];
             e->visibility = 0;
@@ -148,16 +148,16 @@ void objects_load(u8 *src)
                 e->kind = OBJECT_KIND_SEQUENCE;
                 e->unk01 = 0;
                 if ((e->params.words[0] & 0xffffff) == 0xffffff) {
-                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 0x800;
+                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 2048;
                     e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
-                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 0x800;
+                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 2048;
                     e->kind_data.b[2] = 127;
                     e->kind_data.b[1] = 127;
                     e->kind_data.b[0] = 127;
                 } else {
-                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 0x800;
+                    e->position.vx = src[0] * 4096 + *(s16 *)(src + 8) + 2048;
                     e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
-                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 0x800;
+                    e->position.vz = src[2] * 4096 + *(s16 *)(src + 12) + 2048;
                     e->kind_data.b[0] = e->params.b[0] - (u8)(src[0] - 64);
                     e->kind_data.b[1] = e->params.b[1] - (u8)(src[1] - 64);
                     e->kind_data.b[2] = e->params.b[2] - (u8)(src[2] - 64);

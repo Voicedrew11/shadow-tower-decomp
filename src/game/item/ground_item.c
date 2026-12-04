@@ -184,16 +184,16 @@ int ground_item_find_in_reach(CollisionRequest *req, int unused)
         rec = &vis_table_c.types[c->item];
         if (rec->pickup_radius == 0)
             continue;
-        if (c->position.vy < viewer.position.vy - 0x400 || c->position.vy > viewer.position.vy + 0xa40)
+        if (c->position.vy < viewer.position.vy - 1024 || c->position.vy > viewer.position.vy + 2624)
             continue;
         if (!angle_within(viewer.view_rot.vy,
                            angle_from_xz(c->position.vx - viewer.position.vx, c->position.vz - viewer.position.vz), 300))
             continue;
         dx = c->position.vx - req->position.vx;
-        if (dx < -0x2800 || dx > 0x2800)
+        if (dx < -10240 || dx > 10240)
             continue;
         dz = c->position.vz - req->position.vz;
-        if (dz < -0x2800 || dz > 0x2800)
+        if (dz < -10240 || dz > 10240)
             continue;
         dist = SquareRoot0(dx * dx + dz * dz);
         if (dist < rec->pickup_radius * 256 + req->radius && dist < nearest) {
@@ -357,16 +357,16 @@ void ground_items_update(void)
             if (c->bounces < 4) {
                 req.position = c->position;
                 req.radius = rec->fall_radius;
-                req.height = 0x200;
+                req.height = 512;
                 req.tests = 2;
                 req.velocity.vz = 0;
                 req.velocity.vx = 0;
-                req.position.vy -= 0x200;
+                req.position.vy -= 512;
                 req.velocity.vy = c->vertical_speed;
                 req.speed = 0;
                 req.heading = 0;
                 collision_test_map((CollisionState *)&req);
-                h = vis_lists.next_floor_dist - 0x200;
+                h = vis_lists.next_floor_dist - 512;
                 if (h > 0) {
                     c->position.vy += c->vertical_speed;
                     if (c->vertical_speed < 256)
@@ -374,7 +374,7 @@ void ground_items_update(void)
                 } else {
                     h = 0;
                     c->bounces++;
-                    c->position.vy -= 0x200 - vis_lists.next_floor_dist;
+                    c->position.vy -= 512 - vis_lists.next_floor_dist;
                     c->vertical_speed = -(c->vertical_speed >> 1);
                 }
                 if (viewer.position.vy + 0x8000 < c->position.vy)

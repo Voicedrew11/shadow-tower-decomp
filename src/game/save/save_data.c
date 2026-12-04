@@ -121,9 +121,9 @@ void save_pack_data(StSaveData *save, int fresh)
     save->wear[1] = viewer.armour_wear;
     save->wear[2] = viewer.weapon_wear;
     if (fresh) {
-        save->position.vx = 0x3d000;
-        save->position.vy = 0x405c0;
-        save->position.vz = 0x3f000;
+        save->position.vx = 249856;
+        save->position.vy = 263616;
+        save->position.vz = 258048;
         save->view_rot.vx = 0;
         save->view_rot.vy = 3072;
         save->view_rot.vz = 0;

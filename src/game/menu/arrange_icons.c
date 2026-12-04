@@ -134,7 +134,7 @@ void menu_arrange_icons_run(void)
     for (n = 40; n--; i++) {
         int size;
 
-        if (total + 0x1000 > 0x12000) {
+        if (total + 4096 > 73728) {
             DrawSync(0);
             cd_state.load_cursor = CD_BUFFER;
             total = 0;
@@ -369,7 +369,7 @@ void menu_arrange_icons_run(void)
                 clear.h = 28;
                 cd_state.load_cursor = CD_BUFFER;
                 while (n--) {
-                    if (used + 0x1000 > 0x12000) {
+                    if (used + 4096 > 73728) {
                         DrawSync(0);
                         cd_state.load_cursor = CD_BUFFER;
                         used = 0;
@@ -402,7 +402,7 @@ void menu_arrange_icons_run(void)
                 clear.h = 28;
                 cd_state.load_cursor = CD_BUFFER;
                 while (n--) {
-                    if (used + 0x1000 > 0x12000) {
+                    if (used + 4096 > 73728) {
                         DrawSync(0);
                         cd_state.load_cursor = CD_BUFFER;
                         used = 0;

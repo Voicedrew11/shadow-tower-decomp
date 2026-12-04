@@ -15,7 +15,7 @@
 typedef struct {
     u32 *bits;
     s32 count;
-    u8 entries[0x10];
+    u8 entries[16];
 } EquipMagicList;
 
 /*

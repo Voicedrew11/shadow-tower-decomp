@@ -89,7 +89,7 @@ typedef struct {
     u8 unkEC[4];         /* 0xec */
     u8 *model_needed_cur; /* 0xf0: cursor into model_needed */
     u32 *unkF4;          /* 0xf4: &unk244 */
-    u8 model_needed[0x28]; /* 0xf8: slot flag bytes cleared per frame (up to 332, over the
+    u8 model_needed[40]; /* 0xf8: slot flag bytes cleared per frame (up to 332, over the
                           * following fields: the object passes run in another phase) */
     SVECTOR part_offset; /* 0x120: a record's viewer-relative position, scaled to 16 bits */
     long x;              /* 0x128: the position vis_measure_position measures */
@@ -121,7 +121,7 @@ typedef struct {
     long pitch_sin;      /* 0x208 */
     s32 part_shift;      /* 0x20c: halvings part_offset needed to fit 16 bits */
     u8 unk210[0x34];     /* 0x210 */
-    u32 unk244[0x26];    /* 0x244: object passes clear 4..75 words (another phase) */
+    u32 unk244[38];    /* 0x244: object passes clear 4..75 words (another phase) */
     u8 unk2DC[0xb8];     /* 0x2dc: the menu screens' fields in their phase
                           * (MenuScratch, game/menu/menu.h) */
     StLight *model_light; /* 0x394: lighting environment lighting_load_gte blends toward */

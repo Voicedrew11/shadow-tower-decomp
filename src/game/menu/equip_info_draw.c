@@ -334,7 +334,7 @@ void menu_equip_info_draw_item(void)
     ui_draw_text((u16 *)(sp->item_messages->text + sp->item_messages->offsets[sp->choice_id]), 14, 136,
                   &sp->style[0]);
     sp->style[0].cd &= 0x7f;
-    ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 0xf0004);
+    ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 983044);
     if (vis_table_c.types[sp->choice_id].weight) {
         menu_figure_whole = vis_table_c.types[sp->choice_id].weight * 100 / 454;
         menu_figure_tenths = vis_table_c.types[sp->choice_id].weight * 1000 / 454;
@@ -376,7 +376,7 @@ void menu_equip_info_draw_magic(void)
     ui_draw_text((u16 *)(sp->item_messages->text + sp->item_messages->offsets[512 + sp->choice_index]), 14, 136,
                   &sp->style[0]);
     sp->style[0].cd &= 0x7f;
-    ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 0xf0004);
+    ui_draw_cell_grid(&pos, &sp->state.vram[0], &sp->state.vram[1], &sp->style[0], 983044);
     sp->cursor_rect.w = 48;
     sp->cursor_rect.h = 24;
     sp->cursor_rect.x = (short)(sp->choice_index / 3) * 49 + 11;

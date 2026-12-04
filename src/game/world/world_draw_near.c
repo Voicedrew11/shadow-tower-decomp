@@ -43,8 +43,8 @@ void world_transform_parts(VECTOR *trans)
         sp->y = sp->y - (viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust);
         sp->z = sp->z - viewer.position.vz;
         sp->part_shift = 0;
-        while (sp->x > 32767 || sp->x < -32768 || sp->y > 32767 || sp->y < -32768
-               || sp->z > 32767 || sp->z < -32768) {
+        while (sp->x > 32767 || sp->x < -0x8000 || sp->y > 32767 || sp->y < -0x8000
+               || sp->z > 32767 || sp->z < -0x8000) {
             sp->x >>= 1;
             sp->y >>= 1;
             sp->z >>= 1;
@@ -265,7 +265,7 @@ void world_draw_ft3_near(VECTOR *trans)
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000) {
+                if (sp->opz > 16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000) {
                         div.ndiv = 2;
@@ -458,7 +458,7 @@ void world_draw_ft4_near(VECTOR *trans)
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000 || sp->opz2 < -0x4000) {
+                if (sp->opz > 16384 || sp->opz2 < -16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000 || sp->opz2 < -0x8000) {
                         div.ndiv = 2;
@@ -651,7 +651,7 @@ void world_draw_gt3_near(VECTOR *trans)
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000) {
+                if (sp->opz > 16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000) {
                         div.ndiv = 2;
@@ -844,7 +844,7 @@ void world_draw_gt4_near(VECTOR *trans)
                     face++;
                     continue;
                 }
-                if (sp->opz > 0x4000 || sp->opz2 < -0x4000) {
+                if (sp->opz > 16384 || sp->opz2 < -16384) {
                     div.ndiv = 1;
                     if (sp->opz > 0x8000 || sp->opz2 < -0x8000) {
                         div.ndiv = 2;

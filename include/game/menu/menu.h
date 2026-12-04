@@ -23,7 +23,7 @@
  * messages, halfword glyph codes ending at 0xffff (0 breaks the line).
  */
 typedef struct {
-    u16 offsets[0x600];
+    u16 offsets[1536];
     u8 text[0x5400 - 0xc00];
 } MenuMessages;
 
@@ -127,7 +127,7 @@ typedef union {
  * from its header.
  */
 typedef struct {
-    char name[0x14];     /* 0x00: the file name firstfile/nextfile found */
+    char name[20];     /* 0x00: the file name firstfile/nextfile found */
     s32 number;          /* 0x14: the two digits at name[17..18] */
     u8 unk18;
     u8 area;             /* 0x19: indexes the record title table */
@@ -309,7 +309,7 @@ typedef struct {
      * (world_draw_creatures; the creature book lists them), [1] killed
      * (creature_take_damage); game_load_start_file's flag reset sets both but bit 14 of word 4 */
     u32 creature_kind_bits[2][5];
-    u32 vs_items_lost[0x4f]; /* 0x14d0: VS.EXE: the items lost in versus */
+    u32 vs_items_lost[79]; /* 0x14d0: VS.EXE: the items lost in versus */
     u32 vs_lineup[3];    /* 0x160c: VS.EXE: the lineups */
     /* 0x1618: per XA stream file, its position (xa_start_stream); game_load_common_data
      * searches the first 40 */

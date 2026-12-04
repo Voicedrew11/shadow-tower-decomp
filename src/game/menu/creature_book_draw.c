@@ -110,7 +110,7 @@ void menu_creature_book_draw_entry(void)
     sp->style[0].cd |= 0x80;
     ui_draw_text(MESSAGE_IN(sp->state.book.names, kind), 32, 16, &sp->style[0]);
     sp->style[0].cd &= 0x7f;
-    ui_draw_cell_grid(&pos, &tex, &clut, &sp->style[0], 0xf0005);
+    ui_draw_cell_grid(&pos, &tex, &clut, &sp->style[0], 983045);
     if (menu_second_page) {
         for (i = 0; i < ATTRIBUTES; i++) {
             ui_draw_text(MESSAGE(MSG_HI_BOOK_ATTRIBUTES + i), 336, i * 15 + 16, &sp->style[0]);

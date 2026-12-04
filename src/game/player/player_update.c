@@ -122,12 +122,12 @@ void player_update_hands(void)
     }
     if (pad_state.combo == PAD_COMBO_CAST_RIGHT) {
         pad_state.combo = PAD_COMBO_NONE;
-        if (viewer.magic_gauge >= 0x1400)
+        if (viewer.magic_gauge >= 5120)
             player_start_cast(0, 0);
     }
     if (pad_state.combo == PAD_COMBO_CAST_LEFT) {
         pad_state.combo = PAD_COMBO_NONE;
-        if (viewer.magic_gauge >= 0x1400)
+        if (viewer.magic_gauge >= 5120)
             player_start_cast(0, 1);
     }
     if (viewer.shot_magic[0] != 0xff && --viewer.shot_countdown[0] == 0) {

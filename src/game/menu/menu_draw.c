@@ -87,7 +87,7 @@ void menu_main_draw(void)
     ui_draw_number_fixed(viewer.sp_total | DIGITS(4), 78, 80, &sp->style[0]);
     ui_draw_glyph(15, 106, 80, &sp->style[0]);
     ui_draw_number_fixed(4921 | DIGITS(4), 120, 80, &sp->style[0]);
-    ui_draw_number_fixed(inventory.counts[0x10a].count | DIGITS(3), 127, 96, &sp->style[0]);
+    ui_draw_number_fixed(inventory.counts[266].count | DIGITS(3), 127, 96, &sp->style[0]);
     ui_draw_number_fixed(viewer.magic_attack_left | DIGITS(3), 127, 128, &sp->style[0]);
     ui_draw_number_fixed(viewer.magic_attack_right | DIGITS(3), 127, 144, &sp->style[0]);
     ui_draw_number_fixed(viewer.weapon_attack[0] | DIGITS(3), 127, 160, &sp->style[0]);
@@ -161,7 +161,7 @@ void menu_use_item_draw(void)
         rows = sp->state.page_list.count;
     sp->style[0].cd |= 0x80;
     if (sp->cursor < rows)
-        ui_draw_text(MESSAGE_IN(sp->state.page_list.messages, 0x176 + id), 32, 208, &sp->style[0]);
+        ui_draw_text(MESSAGE_IN(sp->state.page_list.messages, 374 + id), 32, 208, &sp->style[0]);
     for (i = 0; i < rows; i++) {
         entry = sp->state.page_list.entries[sp->scroll + i];
         ui_draw_text(MESSAGE_IN(sp->state.page_list.messages, entry), 54, i * 26 + 76, &sp->style[0]);

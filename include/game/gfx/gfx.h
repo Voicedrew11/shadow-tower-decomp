@@ -185,7 +185,7 @@ typedef struct {
     StAnimSet anim_sets[16]; /* 0xa77c */
     MeshVertex world_vertices[2048]; /* 0xab3c: the renderers' transformed vertices (ScratchPad.vertices) */
     u8 unkEB3C[4];
-    SVECTOR posed_vertices[0x2000]; /* 0xeb40: the vertices anim_pose interpolates */
+    SVECTOR posed_vertices[8192]; /* 0xeb40: the vertices anim_pose interpolates */
     StTexAnim texanim[ST_TEXANIM_SLOTS];
     u8 drawn_frames;
     u8 frame_rate;

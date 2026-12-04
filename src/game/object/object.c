@@ -50,10 +50,10 @@ int object_find_in_reach(CollisionRequest *req)
         if (r->radius == 0)
             continue;
         dx = e->position.vx - req->position.vx;
-        if (dx < -0x2800 || dx > 0x2800)
+        if (dx < -10240 || dx > 10240)
             continue;
         dz = e->position.vz - req->position.vz;
-        if (dz < -0x2800 || dz > 0x2800)
+        if (dz < -10240 || dz > 10240)
             continue;
         dist = SquareRoot0(dx * dx + dz * dz);
         if (dist - req->speed * rcos(req->heading - (short)ratan2(dz, dx)) / 4096
@@ -92,20 +92,20 @@ int object_find_usable(int start, CollisionState *req)
         if (r->use_radius == 0)
             continue;
         dx = e->position.vx - req->position.vx;
-        if (dx < -0x2800 || dx > 0x2800)
+        if (dx < -10240 || dx > 10240)
             continue;
         dz = e->position.vz - req->position.vz;
-        if (dz < -0x2800 || dz > 0x2800)
+        if (dz < -10240 || dz > 10240)
             continue;
         dist = SquareRoot0(dx * dx + dz * dz);
         ratan2(dz, dx);
         if (dist >= r->use_radius)
             continue;
         if (e->position.vy < req->position.vy ? e->position.vy < req->position.vy - req->height
-                                       : req->position.vy < e->position.vy - (e->height + 0x300))
+                                       : req->position.vy < e->position.vy - (e->height + 768))
             continue;
         d = (viewer.rotation.vy - e->player_heading) & 0xfff;
-        if (d > 0x800)
+        if (d > 2048)
             d |= 0xf000;
         if ((r->flags & 8) && (u16)(d + 400) > 800)
             continue;
@@ -172,8 +172,8 @@ void objects_toggle_by_link_id(int key)
     while (i--) {
         switch (e->kind) {
         case 'T':
-        case 0xa2:
-        case 0xa3:
+        case 162:
+        case 163:
             if (e->params.b[0] == key)
                 e->params.b[0] = 0xff;
             break;
@@ -270,8 +270,8 @@ void func_8004fc84(void)
 ADDRESS(0x8004fc94, 0x94)
 KfBool player_in_cell_rect(int x, int z, int w, int d, int y)
 {
-    int cx = (viewer.position.vx + 0x800) >> 12;
-    int cz = (viewer.position.vz + 0x800) >> 12;
+    int cx = (viewer.position.vx + 2048) >> 12;
+    int cz = (viewer.position.vz + 2048) >> 12;
 
     if (cx < x || cx >= x + w)
         return KF_FALSE;
@@ -279,7 +279,7 @@ KfBool player_in_cell_rect(int x, int z, int w, int d, int y)
         return KF_FALSE;
     if (cz >= z + d)
         return KF_FALSE;
-    if (y == 0x8000 || (y >= viewer.position.vy && viewer.position.vy >= y - 0x1000))
+    if (y == 0x8000 || (y >= viewer.position.vy && viewer.position.vy >= y - 4096))
         return KF_TRUE;
     return KF_FALSE;
 }
@@ -299,7 +299,7 @@ KfBool player_in_centred_rect(int x, int z, int w, int d, int y)
         return KF_FALSE;
     if (pz >= z + d)
         return KF_FALSE;
-    if (y == 0x8000 || (y >= viewer.position.vy && viewer.position.vy >= y - 0x1000))
+    if (y == 0x8000 || (y >= viewer.position.vy && viewer.position.vy >= y - 4096))
         return KF_TRUE;
     return KF_FALSE;
 }
@@ -328,7 +328,7 @@ int object_move_child(AreaObject *src, AreaObject *e, SVECTOR *from, SVECTOR *to
         e->unk01 = src->unk01;
         switch (e->type) {
         case 136:
-            e->rotation.vx = 0x400;
+            e->rotation.vx = 1024;
             e->depth_bias = 100;
             break;
         case 133:
@@ -478,7 +478,7 @@ AreaObject *object_spawn_part(AreaObject *src, int kind, int state, int arg3, in
     e->depth_bias = src->depth_bias;
     e->draw_flags = 15;
     e->unk06 = 0xff;
-    e->light = 0x800;
+    e->light = 2048;
     n = size;
     e->scale.vx = e->scale.vy = e->scale.vz = n << 10;
     e->position.vx = src->position.vx + (n * 256 - ox) * rcos(src->rotation.vy) / 4096;
@@ -499,10 +499,10 @@ void object_spawn_side_parts(e, arg)
 void object_spawn_side_parts(AreaObject *e, int arg)
 #endif
 {
-    object_spawn_part(e, 175, 4, arg, 4, 0x400, 0, 0x500, 0);
-    object_spawn_part(e, 175, 4, arg, 3, 0x400, 0, 0x500, 0);
-    object_spawn_part(e, 175, 4, arg, 2, 0x400, 0, 0x500, 0);
-    object_spawn_part(e, 175, 4, arg, 1, 0x400, 0, 0x500, 0);
+    object_spawn_part(e, 175, 4, arg, 4, 1024, 0, 1280, 0);
+    object_spawn_part(e, 175, 4, arg, 3, 1024, 0, 1280, 0);
+    object_spawn_part(e, 175, 4, arg, 2, 1024, 0, 1280, 0);
+    object_spawn_part(e, 175, 4, arg, 1, 1024, 0, 1280, 0);
     e->kind = OBJECT_KIND_NONE;
 }
 
@@ -518,10 +518,10 @@ void object_spawn_forward_parts(e, arg)
 void object_spawn_forward_parts(AreaObject *e, int arg)
 #endif
 {
-    object_spawn_part(e, 175, 6, arg, 4, 0x400, 0x500, 2000, 0x500);
-    object_spawn_part(e, 175, 6, arg, 3, 0x400, 0x500, 2000, 0x500);
-    object_spawn_part(e, 175, 6, arg, 2, 0x400, 0x500, 2000, 0x500);
-    object_spawn_part(e, 175, 6, arg, 1, 0x400, 0x500, 2000, 0x500);
+    object_spawn_part(e, 175, 6, arg, 4, 1024, 1280, 2000, 1280);
+    object_spawn_part(e, 175, 6, arg, 3, 1024, 1280, 2000, 1280);
+    object_spawn_part(e, 175, 6, arg, 2, 1024, 1280, 2000, 1280);
+    object_spawn_part(e, 175, 6, arg, 1, 1024, 1280, 2000, 1280);
     e->kind = OBJECT_KIND_NONE;
 }
 
@@ -537,9 +537,9 @@ void object_spawn_side_parts_alt(e, arg)
 void object_spawn_side_parts_alt(AreaObject *e, int arg)
 #endif
 {
-    object_spawn_part(e, 171, 8, arg, 4, 0x400, 0, 0x500, 0);
-    object_spawn_part(e, 171, 8, arg, 3, 0x400, 0, 0x500, 0);
-    object_spawn_part(e, 171, 8, arg, 2, 0x400, 0, 0x500, 0);
-    object_spawn_part(e, 171, 8, arg, 1, 0x400, 0, 0x500, 0);
+    object_spawn_part(e, 171, 8, arg, 4, 1024, 0, 1280, 0);
+    object_spawn_part(e, 171, 8, arg, 3, 1024, 0, 1280, 0);
+    object_spawn_part(e, 171, 8, arg, 2, 1024, 0, 1280, 0);
+    object_spawn_part(e, 171, 8, arg, 1, 1024, 0, 1280, 0);
     e->kind = OBJECT_KIND_NONE;
 }

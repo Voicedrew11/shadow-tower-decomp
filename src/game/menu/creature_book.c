@@ -136,7 +136,7 @@ void menu_creature_book_run(void)
         int k = sp->scroll * 5 + i;
 
         if (k < sp->state.book.count) {
-            if (used + 0x2800 > 0x12000) {
+            if (used + 10240 > 73728) {
                 DrawSync(0);
                 cd_state.load_cursor = CD_BUFFER;
                 used = 0;
@@ -256,7 +256,7 @@ void menu_creature_book_run(void)
                 used = 0;
                 for (i = 0; i < count; i++, k++) {
                     if (k < sp->state.book.count) {
-                        if (used + 0x2800 > 0x12000) {
+                        if (used + 10240 > 73728) {
                             DrawSync(0);
                             cd_state.load_cursor = CD_BUFFER;
                             used = 0;

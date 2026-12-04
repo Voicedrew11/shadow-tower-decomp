@@ -685,7 +685,7 @@ void objects_update(void)
             y = e->params.b[2] + 64;
             z = e->params.b[3] + 64;
             play_warp_sound();
-            fade_run_frames(2, 0, 0x1000, 0x100);
+            fade_run_frames(2, 0, 4096, 256);
             area = e->params.b[0];
             lit = area;
             lit2 = area;
@@ -737,10 +737,10 @@ void objects_update(void)
             if (vis_lists.n_sources)
                 viewer.block_record = &vis_records[vis_lists.sources[0]];
             creatures_update();
-            fade_run_frames(2, 0x1000, 0x1000, 0);
+            fade_run_frames(2, 4096, 4096, 0);
             cd_wait_idle();
             play_warp_sound();
-            fade_run_frames(2, 0x1000, 0, -0x100);
+            fade_run_frames(2, 4096, 0, -256);
             if (area < 44)
                 area_request_load(AREA_KEEP, AREA_KEEP, AREA_KEEP, lit2, lit, 127, 127, 127, 0, 0, 0);
             lighting_clear_requests();

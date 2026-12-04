@@ -16,7 +16,7 @@
 /* The header's 64-byte title: Shift-JIS text, then the game's own bytes,
  * which card_read_file_headers copies into the file's CardFileEntry. */
 typedef struct {
-    u8 text[0x39];       /* 0x00 */
+    u8 text[57];       /* 0x00 */
     u8 area;             /* 0x39: the area saved in */
     u16 sp_total;        /* 0x3a: viewer.sp_total */
     u16 items_found;     /* 0x3c: viewer.items_found */
@@ -31,7 +31,7 @@ typedef struct {
     CardTitle title;     /* 0x04 */
     u8 reserved[0x1c];   /* 0x44: reserved, zero (card_save_game) */
     u16 clut[16];        /* 0x60: the icon CLUT */
-    u8 icons[0x100];     /* 0x80: two 16x16 4-bit icon frames */
+    u8 icons[256];     /* 0x80: two 16x16 4-bit icon frames */
     u8 unk180[0x80];     /* 0x180 */
 } CardHeader;
 

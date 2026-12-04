@@ -45,8 +45,8 @@ typedef struct {
  * 0..265 index the byte arrays, which ST copies as 0x4f words. */
 typedef struct {
     u32 creature_killed_bits[5]; /* 0x000: game_progress.creature_kind_bits[1]; VS: the creatures a player owns */
-    u8 items_lost[0x13c];  /* 0x014: game_progress.vs_items_lost: items lost in a versus match */
-    u8 inventory_counts[0x13c]; /* 0x150: the Inventory.counts bytes */
+    u8 items_lost[316];  /* 0x014: game_progress.vs_items_lost: items lost in a versus match */
+    u8 inventory_counts[316]; /* 0x150: the Inventory.counts bytes */
     u32 placed_bits[10]; /* 0x28c: vis_table_c.placed_bits */
     u16 equipment[21];   /* 0x2b4: the 21 equipment slots (game/player/equip_slots.h) */
     u8 unk2DE[2];
@@ -65,11 +65,11 @@ typedef struct {
     u32 save_id;         /* 0x0000: game_progress.save_id; VS compares the card file's first word */
     u8 loaded_ids[5];    /* 0x0004: area_state.loaded_area..unk8 */
     u8 unk9[3];
-    u32 creatures_gone[0x60]; /* 0x000c: game_progress.creatures_gone */
-    u32 ground_items_gone[0x30];
-    u32 objects_removed[0x180];
-    u32 objects_unlocked[0x180];
-    u32 objects_finished[0x180];
+    u32 creatures_gone[96]; /* 0x000c: game_progress.creatures_gone */
+    u32 ground_items_gone[48];
+    u32 objects_removed[384];
+    u32 objects_unlocked[384];
+    u32 objects_finished[384];
     EventFlags event_flags[2]; /* 0x144c: game_progress.event_flags, event_flags2 */
     u32 talk_counts[12];
     u32 areas_visited[12];

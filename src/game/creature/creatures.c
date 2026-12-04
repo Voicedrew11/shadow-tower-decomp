@@ -194,7 +194,7 @@ void creatures_update(void)
                     if (vis_table_a.zone == 0xff)
                         break;
                     if (vis_table_a.zone != e->zone) {
-                        if (e->zone == 0xff && e->player_dist_xz < 0x7000)
+                        if (e->zone == 0xff && e->player_dist_xz < 28672)
                             break;
                         vis_table_a.unk612C -= t->unk12;
                         vis_table_a.spawn_cost_total -= e->spawn_cost;
@@ -221,12 +221,12 @@ void creatures_update(void)
                 e->player_dist_sq = dx * dx + dy * dy + dz * dz;
                 e->player_dist_xz = SquareRoot0(dx * dx + dz * dz);
             }
-            h = (ratan2(dz, dx) - 0x400) & 0xfff;
+            h = (ratan2(dz, dx) - 1024) & 0xfff;
             e->player_heading = h;
             d = ((u16)e->rotation.vy - h) & 0xfff;
             e->player_bearing = d;
-            if (d > 0x800)
-                e->player_bearing = 0x1000 - d;
+            if (d > 2048)
+                e->player_bearing = 4096 - d;
             e->velocity.vz = 0;
             e->velocity.vy = 0;
             e->velocity.vx = 0;

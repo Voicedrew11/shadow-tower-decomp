@@ -56,7 +56,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         for (i = 0; i < 3; i++) {
             creature_aim_shot(e, target, 512 + i * 128, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
-            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x1000, &rot, e->model_slot);
+            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 4096, &rot, e->model_slot);
             if (fx)
                 fx->attack_delay = 0;
         }
@@ -72,7 +72,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         for (i = 0; i < 1; i++) {
             creature_aim_shot(e, target, 256, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
-            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x200, &rot, e->model_slot);
+            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, &rot, e->model_slot);
             if (fx)
                 fx->attack_delay = 3;
         }
@@ -82,7 +82,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0x68:
     case 0x74:
         creature_aim_shot(e, target, 384, &p, &dir, &rot, -1, 16, 1);
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x400, e->model_slot);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1024, e->model_slot);
         if (fx)
             fx->attack_delay = 0;
         break;
@@ -103,7 +103,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xa6:
     case 0xa8:
         creature_aim_shot(e, target, 384, &p, &dir, &rot, -1, 16, 1);
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x1000, &rot, e->model_slot);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 4096, &rot, e->model_slot);
         if (fx)
             fx->attack_delay = 0;
         break;
@@ -117,7 +117,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0x9c:
     case 0x9e:
         creature_aim_shot(e, target, 512, &p, &dir, &rot, -1, 16, 1);
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x200, e->model_slot);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, e->model_slot);
         if (fx)
             fx->attack_delay = 0;
         break;
@@ -126,7 +126,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         rot.vx = 0;
         rot.vy = 0;
         rot.vz = 0;
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x600, &rot, e->model_slot);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, &rot, e->model_slot);
         if (fx)
             fx->attack_delay = 3;
         break;
@@ -136,7 +136,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         for (i = 0; i < 4; i++) {
             creature_aim_shot(e, target, 512, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
-            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x400, e->model_slot);
+            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1024, e->model_slot);
             if (fx)
                 fx->attack_delay = 0;
         }
@@ -145,7 +145,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0x59:
     case 0x97:
         creature_aim_shot(e, target, 256, &p, &dir, &rot, -1, 16, 1);
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x200, e->model_slot);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, e->model_slot);
         if (fx)
             fx->velocity.vy = 0;
         break;
@@ -154,7 +154,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0x6a:
         for (i = 0; i < 4; i++) {
             effect_random_offset(&dir, &p, pos, (int)e, -e->height, -48);
-            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x600, e->model_slot);
+            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, e->model_slot);
             if (fx)
                 fx->attack_delay = 3;
         }
@@ -165,7 +165,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xa3:
         for (i = 0; i < 4; i++) {
             effect_random_offset(&dir, &p, pos, (int)e, 0, -48);
-            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x600, e->model_slot);
+            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, e->model_slot);
             if (fx)
                 fx->attack_delay = 3;
         }
@@ -201,7 +201,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         for (i = 0; i < 4; i++) {
             creature_aim_shot(e, target, 32, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
-            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x400, e->model_slot);
+            fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1024, e->model_slot);
             if (fx)
                 fx->attack_delay = 3;
         }
@@ -220,7 +220,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xeb:
     case 0xee:
         creature_aim_shot(e, target, 768, &p, &dir, &rot, -1, 16, 1);
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x800, &rot, e->model_slot, e);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 2048, &rot, e->model_slot, e);
         if (fx)
             fx->attack_delay = 3;
         break;
@@ -239,7 +239,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xf6:
         effect = STATUS_DARK;
     hit:
-        player_hit(dmg, 0x1000, effect, from);
+        player_hit(dmg, 4096, effect, from);
         break;
     case 0x9a:
     case 0xf0:
@@ -260,7 +260,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xa7:
     case 0xa9:
         creature_aim_shot(e, target, 384, &p, &dir, &rot, -1, 16, 1);
-        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 0x200, &rot, e->model_slot);
+        fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, &rot, e->model_slot);
         if (fx)
             fx->attack_delay = 0;
         break;

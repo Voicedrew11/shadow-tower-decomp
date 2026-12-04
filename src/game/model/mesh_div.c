@@ -71,7 +71,7 @@ void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
         if (sp->opz > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3 + face->depth_bias;
             if (z < sp->far_z && z > sp->near_z) {
-                if (sp->opz > 0x4000) {
+                if (sp->opz > 16384) {
                     div.d3.ndiv = 1;
                     if (sp->opz > 0x8000) {
                         div.d3.ndiv = 2;
@@ -213,7 +213,7 @@ void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
             sp->rgb.cd = face->code | ((flags & 2) | 0x2c);
             z = ((v0->z + v1->z + v2->z + v3->z) >> 7) + face->depth_bias;
             if (z < sp->far_z && z > sp->near_z) {
-                if (sp->opz > 0x4000 || sp->opz2 < -0x4000) {
+                if (sp->opz > 16384 || sp->opz2 < -16384) {
                     div.d4.ndiv = 1;
                     if (sp->opz > 0x8000 || sp->opz2 < -0x8000) {
                         div.d4.ndiv = 2;
@@ -351,7 +351,7 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
         if (sp->opz > 0) {
             z = ((v0->z + v1->z + v2->z) >> 5) / 3 + face->depth_bias;
             if (z < sp->far_z && z > sp->near_z) {
-                if (sp->opz > 0x4000) {
+                if (sp->opz > 16384) {
                     div.d3.ndiv = 1;
                     if (sp->opz > 0x8000) {
                         div.d3.ndiv = 2;
@@ -501,7 +501,7 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
             sp->rgb.cd = face->code | ((flags & 2) | 0x3c);
             z = ((v0->z + v1->z + v2->z + v3->z) >> 7) + face->depth_bias;
             if (z < sp->far_z && z > sp->near_z) {
-                if (sp->opz > 0x4000 || sp->opz2 < -0x4000) {
+                if (sp->opz > 16384 || sp->opz2 < -16384) {
                     div.d4.ndiv = 1;
                     if (sp->opz > 0x8000 || sp->opz2 < -0x8000) {
                         div.d4.ndiv = 2;

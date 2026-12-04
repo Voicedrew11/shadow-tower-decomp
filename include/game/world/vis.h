@@ -79,8 +79,8 @@ typedef struct {
     s16 hit_block;       /* 0x44c8: block of the last floor/wall face collision_test_map hit, -1: none; player_update_motion takes it as the viewer's */
     u16 n_sources;       /* 0x44ca */
     u16 n_visible;       /* 0x44cc */
-    u16 sources[0x80];   /* 0x44ce */
-    u16 visible[0x80];   /* 0x45ce */
+    u16 sources[128];   /* 0x44ce */
+    u16 visible[128];   /* 0x45ce */
     u8 unk46CE[0x47ce - 0x46ce];
     s16 floor_push_x;    /* 0x47ce..0x47d2: floor push sum (collision_test_*), decayed by src/game/player/player_motion.c */
     s16 floor_push_y;
@@ -364,7 +364,7 @@ typedef struct {
     /* 0x3500: one 0x2c00-byte area file block (area_load_update): 16 type
      * records, then the script data their scripts lists point into */
     CreatureType types[16];
-    u8 script_data[0x2000]; /* 0x4100: CreatureScript records (creature_types_link_scripts) */
+    u8 script_data[8192]; /* 0x4100: CreatureScript records (creature_types_link_scripts) */
     u8 count;            /* 0x6100 */
     u8 skip_flags;
     u8 unk6102;
@@ -556,7 +556,7 @@ typedef struct {
     u8 unk0047;
     u32 placed_bits[10]; /* 0x0048: one bit per loaded id (ground_items_load) */
     u32 collected_bits[9]; /* 0x0070: one bit per id (266 ids) */
-    u8 model_slots[0x80]; /* 0x0094: a slot per ItemType model, 0xff unassigned (item_model_slots_clear) */
+    u8 model_slots[128]; /* 0x0094: a slot per ItemType model, 0xff unassigned (item_model_slots_clear) */
     s32 next_model_slot; /* 0x0114: the next slot to assign */
     ItemType types[314]; /* 0x0118 */
     GroundItem entries[64]; /* 0x3710 */
