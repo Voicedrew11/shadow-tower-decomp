@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -302,7 +303,7 @@ claim:
     sp->local_vertices = (u8 *)world_state.posed_vertices;
     slot->state = 6;
 
-    return (int)slot;
+    return KF_PTR_RESULT(slot);
 }
 
 /*

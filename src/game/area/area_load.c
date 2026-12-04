@@ -28,6 +28,7 @@
 #include <game/gfx/tim.h>
 #include <game/model/model_slots.h>
 #include <game/creature/creature.h>
+#include <game/creature/creature_types_load.h>
 #include <game/item/item.h>
 #include <game/object/object.h>
 #include <game/player/player.h>
@@ -680,8 +681,7 @@ phase3:
                 }
             }
 
-            copy_words(vis_table_a.types, (p + 1), 2816);
-            creature_types_link_scripts();
+            CREATURE_TYPES_LOAD(p + 1);
             p = (u_long *)((u8 *)p + (*p + 4));
             creatures_load((CreatureFileEntry *)(p + 1));
             p = (u_long *)((u8 *)p + (*p + 4));

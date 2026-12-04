@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
@@ -276,7 +277,7 @@ void menu_equip_draw_magic_list(void) {
     EquipMagicList *list = &equip_magic_list;
     CVECTOR *label = &sp->style[0];
     u16 *offsets = menu_messages.offsets;
-    u32 text = (u32)menu_messages.text;
+    KF_ADDR text = (KF_ADDR)menu_messages.text;
     int y, y2;
     u8 *names = NULL;
 

@@ -8,6 +8,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <INLINE_C.H>
@@ -114,7 +115,7 @@ claim:
     set->posed_frame = t;
     set->state = 10;
 
-    return (int)set;
+    return KF_PTR_RESULT(set);
 }
 
 /*
