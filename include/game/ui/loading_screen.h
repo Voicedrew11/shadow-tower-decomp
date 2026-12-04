@@ -4,11 +4,9 @@
 #ifndef ST_LOADING_SCREEN_H
 #define ST_LOADING_SCREEN_H
 
-
 /* src/game/ui/loading_screen.c */
 void loading_screen_find_file(void);
 void loading_screen_show(void);
 void loading_screen_end(void);
 void loading_screen_step(void);
-
 #endif

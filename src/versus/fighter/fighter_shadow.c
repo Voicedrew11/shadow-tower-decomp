@@ -16,8 +16,7 @@
  * matrix.
  */
 ADDRESS(0x8002bfe8, 0x2dc)
-void fighter_draw_shadow(int n, int scale)
-{
+void fighter_draw_shadow(int n, int scale) {
     VsFighter *base = shared_buffer.fighter;
     VsFighter *f = base + n;
     int r = f->data.radius * scale / 4096;

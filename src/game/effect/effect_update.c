@@ -24,30 +24,29 @@ RODATA(0x800118a4, 0x3d8)
 SDATA(0x80088018, 0x14)
 
 /* Fades the effect in over its last 32 frames. */
-#define FADE_IN(e)                                                             \
-    if ((e)->life < 32)                                                       \
-        (e)->light = (e)->life * 128
+#define FADE_IN(e)      \
+    if ((e)->life < 32) \
+    (e)->light = (e)->life * 128
 
 /* The table A entry the last attack request hit. */
 #define HIT_ENTRY() (&vis_table_a.entries[vis_lists.creature_in_reach])
 
 /* Emits for a hit `r`, unless it hit an entry that is dead or in state 1. */
-#define EMIT_LIVE(r)                                                           \
-    if ((r) & 0x10) {                                                          \
-        Creature *t = HIT_ENTRY();                                               \
-                                                                               \
-        if (t->hp != 0 && t->status.bytes[3] != 1)                           \
-            effect_emit_behind(r);                                             \
-    } else {                                                                   \
-        effect_emit_behind(r);                                                 \
+#define EMIT_LIVE(r)                               \
+    if ((r) & 0x10) {                              \
+        Creature *t = HIT_ENTRY();                 \
+        if (t->hp != 0 && t->status.bytes[3] != 1) \
+            effect_emit_behind(r);                 \
+    } else {                                       \
+        effect_emit_behind(r);                     \
     }
 
 /* A hit ends the effect, emitting when it hit the viewer. */
-#define HIT_ENDS(e, r)                                                         \
-    if (r) {                                                                   \
-        if ((r) & 0x80)                                                        \
-            effect_emit_behind(r);                                             \
-        (e)->flags = ST_EFFECT_FREE;                                            \
+#define HIT_ENDS(e, r)               \
+    if (r) {                         \
+        if ((r) & 0x80)              \
+            effect_emit_behind(r);   \
+        (e)->flags = ST_EFFECT_FREE; \
     }
 
 /* The spell sound: 29, or 37 with flag 0x20. */
@@ -58,41 +57,41 @@ SDATA(0x80088018, 0x14)
 #define SPAWN(e, kind, args...) effect_spawn(10, (e)->flags, kind, args)
 
 /* The two effects a kind turns into, at its place. */
-#define SPAWN_PAIR(e, first, second)                                           \
-    SPAWN(e, first, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,     \
-          (e)->model - 16, e);                                                  \
-    SPAWN(e, second, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,    \
-          (e)->model - 16, e)
+#define SPAWN_PAIR(e, first, second)                                                \
+    SPAWN(e, first, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation,  \
+            (e)->model - 16, e);                                                    \
+    SPAWN(e, second, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, \
+            (e)->model - 16, e)
 
 /* A piece falling off the effect: its speed and place. */
-#define DEBRIS(e, dir, pos, up)                                                \
-    (dir).vx = (e)->velocity.vx / 4 - (s16)(rand() / 1024 - 16);                  \
-    (dir).vy = (e)->velocity.vy / 4 - (up);                                       \
-    (dir).vz = (e)->velocity.vz / 4 - (s16)(rand() / 1024 - 16);                  \
-    (pos).vx = (e)->position.vx - (dir).vx;                                       \
-    (pos).vy = (e)->position.vy;                                                  \
+#define DEBRIS(e, dir, pos, up)                                  \
+    (dir).vx = (e)->velocity.vx / 4 - (s16)(rand() / 1024 - 16); \
+    (dir).vy = (e)->velocity.vy / 4 - (up);                      \
+    (dir).vz = (e)->velocity.vz / 4 - (s16)(rand() / 1024 - 16); \
+    (pos).vx = (e)->position.vx - (dir).vx;                      \
+    (pos).vy = (e)->position.vy;                                 \
     (pos).vz = (e)->position.vz - (dir).vz
 
 /* A splash piece: its speed and place. */
-#define SPLASH(e, dir, pos)                                                    \
-    (dir).vx = 8 - rand() / 2024;                                              \
-    (dir).vy = -48 - rand() / 1024;                                            \
-    (dir).vz = 8 - rand() / 2024;                                              \
-    (pos).vx = (e)->position.vx - (dir).vx;                                       \
-    (pos).vy = (e)->position.vy;                                                  \
+#define SPLASH(e, dir, pos)                 \
+    (dir).vx = 8 - rand() / 2024;           \
+    (dir).vy = -48 - rand() / 1024;         \
+    (dir).vz = 8 - rand() / 2024;           \
+    (pos).vx = (e)->position.vx - (dir).vx; \
+    (pos).vy = (e)->position.vy;            \
     (pos).vz = (e)->position.vz - (dir).vz
 
 /* A spell bolt's own movement. */
-#define BOLT_MOVE(e)                                                           \
-    (e)->position.vx += (e)->velocity.vx;                                            \
-    (e)->position.vy += (e)->velocity.vy;                                            \
-    (e)->position.vz += (e)->velocity.vz;                                            \
-    (e)->scale.vx += (e)->state.h;                                             \
-    (e)->scale.vz = (e)->scale.vx;                                             \
-    if ((e)->step < 3)                                                         \
-        (e)->scale.vy = (e)->scale.vx * 2;                                     \
-    else                                                                       \
-        (e)->scale.vy -= (e)->state.h;                                         \
+#define BOLT_MOVE(e)                       \
+    (e)->position.vx += (e)->velocity.vx;  \
+    (e)->position.vy += (e)->velocity.vy;  \
+    (e)->position.vz += (e)->velocity.vz;  \
+    (e)->scale.vx += (e)->state.h;         \
+    (e)->scale.vz = (e)->scale.vx;         \
+    if ((e)->step < 3)                     \
+        (e)->scale.vy = (e)->scale.vx * 2; \
+    else                                   \
+        (e)->scale.vy -= (e)->state.h;     \
     (e)->step++
 
 /*
@@ -107,8 +106,7 @@ SDATA(0x80088018, 0x14)
  * place among the later kinds is a guess).
  */
 ADDRESS(0x800385b0, 0x3660)
-void effect_update(void)
-{
+void effect_update(void) {
     StEffect *e = effects.cur;
     int r = 0;
     int kind = e->kind;
@@ -131,6 +129,7 @@ void effect_update(void)
         r = effect_attack_move(e->reach, e->attack_height, 0);
         if (r == 0)
             break;
+
         EMIT_LIVE(r);
         SPELL_SOUND(e);
         pos.vx = e->position.vx;
@@ -162,6 +161,7 @@ void effect_update(void)
             rot.vy = 0;
             rot.vz = 0;
         }
+
         SPAWN(e, 0xac, &pos, &dir, 1024, 1024, 6, 0, 0, 13, &rot);
         SPAWN(e, 0xad, &pos, &dir, 1024, 1024, 6, 1, 0, 15, &rot);
         SPAWN(e, 0xae, &pos, &dir, 0, 2048, 14, 2, 0, 15, &rot);
@@ -175,8 +175,10 @@ void effect_update(void)
             e->position = e->parent->position;
         else
             e->flags = ST_EFFECT_FREE;
+
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xaa:
         if (e->parent->flags != ST_EFFECT_FREE) {
@@ -185,13 +187,16 @@ void effect_update(void)
             e->state.b[0]++;
             if (e->state.b[0] >= 6)
                 e->state.b[0] = 0;
+
             e->part = frames[e->state.b[0]] | 0x80;
             e->position = e->parent->position;
         } else {
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xac:
         e->velocity.vy += e->state2.h;
@@ -202,11 +207,13 @@ void effect_update(void)
             e->scale.vx += e->state.h;
         else
             e->scale.vx -= e->state.h;
+
         e->scale.vz = e->scale.vx;
         e->scale.vy = e->scale.vx;
         e->step++;
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xad:
         e->velocity.vy += e->state2.h;
@@ -219,9 +226,11 @@ void effect_update(void)
             e->scale.vy = e->scale.vx * 2;
         else
             e->scale.vy -= e->state.h;
+
         e->step++;
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xae:
         e->velocity.vy += e->state2.h;
@@ -233,6 +242,7 @@ void effect_update(void)
         e->position.vy += e->velocity.vy;
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case EFFECT_KIND_DUAL_POISON: {
         RECT strip = { 768, 352, 16, 64 };
@@ -251,6 +261,7 @@ void effect_update(void)
             e->state.b[1]++;
             if (e->state.b[1] < 10)
                 e->velocity.vy -= 56;
+
             r = effect_attack_move(e->reach, e->attack_height, 0);
             if (r != 0) {
                 EMIT_LIVE(r);
@@ -277,6 +288,7 @@ void effect_update(void)
                     e->velocity.vz = 0;
                 }
             }
+
             depth = 2048 - vis_lists.floor_dist;
             if (depth > 0) {
                 pos.vx = e->position.vx;
@@ -287,8 +299,10 @@ void effect_update(void)
                 dir.vz = e->velocity.vz >> 1;
                 SPAWN(e, 0xb1, &pos, &dir, depth >> 2, depth >> 3, 6, 2, 15);
             }
+
             break;
         }
+
         if (step == 1) {
             SVECTOR dir;
             VECTOR pos;
@@ -325,11 +339,14 @@ void effect_update(void)
                 pos.vz = e->position.vz + v.vz;
                 SPAWN(e, 0xb2, &pos, &dir, 256, 128, 6, 3, 15);
             }
+
             break;
         }
+
         e->rotation.vx += 64;
         if (e->step++ >= 14)
             e->flags = ST_EFFECT_FREE;
+
         break;
     }
     case 0xaf:
@@ -340,12 +357,15 @@ void effect_update(void)
                 e->state.b[0]++;
                 e->position.vy += e->state.b[0] * 16;
             }
+
             e->rotation = e->parent->rotation;
         } else {
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xb0:
         if (e->parent->flags != ST_EFFECT_FREE && e->parent->step != 1) {
@@ -355,36 +375,44 @@ void effect_update(void)
                 e->state.b[0]++;
                 e->position.vy += e->state.b[0] * 4;
             }
+
             e->state.b[1]++;
             if (e->state.b[1] >= 4)
                 e->state.b[1] = 0;
+
             e->part = e->state.ub[1] | 0x80;
         } else {
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xb1:
         BOLT_MOVE(e);
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xb2:
         BOLT_MOVE(e);
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xb3:
         BOLT_MOVE(e);
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case EFFECT_KIND_FROZEN_HORNET:
         if ((e->life >> 3) & 1)
             e->scale.vx -= 64;
         else
             e->scale.vx += 64;
+
     case EFFECT_KIND_QUEEN_EYES:
         r = 0;
         goto bolt;
@@ -408,7 +436,7 @@ void effect_update(void)
     case EFFECT_KIND_SLAYER:
         e->rotation.vx = 0;
         e->rotation.vy += 384;
-    bolt:
+bolt:
         r = effect_attack_move(e->reach, e->attack_height, r);
         if (r != 0) {
             if (r & 0x10) {
@@ -422,13 +450,16 @@ void effect_update(void)
             } else {
                 effect_emit_behind(r);
             }
+
             if (!i)
                 e->flags = ST_EFFECT_FREE;
+
             SPELL_SOUND(e);
             e->attack_delay = 7;
         } else {
             e->velocity.vy += e->state.b[0];
         }
+
         FADE_IN(e);
         break;
     case EFFECT_KIND_BLAZE:
@@ -438,6 +469,7 @@ void effect_update(void)
         if (e->step != 0) {
             if (kind == EFFECT_KIND_BLAZE)
                 e->rotation.vz += 128;
+
             e->scale.vx += 128;
             e->scale.vy += 128;
             e->scale.vz += 128;
@@ -461,12 +493,15 @@ void effect_update(void)
                         effect_emit_behind(r);
                         if (e->life >= 32)
                             e->life = 32;
+
                         e->step = 1;
                         e->hit_target = t;
                         if (kind == EFFECT_KIND_BLAZE)
                             break;
+
                         if (kind == EFFECT_KIND_UNHOLY_SPIRITS)
                             break;
+
                         e->flags = ST_EFFECT_FREE;
                     } else {
                         e->flags = ST_EFFECT_FREE;
@@ -477,6 +512,7 @@ void effect_update(void)
                 }
             }
         }
+
         FADE_IN(e);
         break;
     case 0x2b:
@@ -486,13 +522,16 @@ void effect_update(void)
             e->state.b[0]++;
             if (e->state.b[0] >= 4)
                 e->state.b[0] = 0;
+
             e->part = frames[e->state.b[0]] | 0x80;
             e->position = e->parent->position;
         } else {
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life < 16)
             e->light = e->life * 256;
+
         break;
     case EFFECT_KIND_BOW_SHOT_0:
     case EFFECT_KIND_BOW_SHOT_1:
@@ -506,6 +545,7 @@ void effect_update(void)
             e->velocity.vy += e->state.b[0];
             vector_to_angles_ratan2(e->velocity.vx, e->velocity.vy, e->velocity.vz, &e->rotation);
         }
+
         break;
     case 0x30:
     case 0x38:
@@ -521,6 +561,7 @@ void effect_update(void)
                 e->flags = ST_EFFECT_FREE;
             }
         }
+
         break;
     case 0x66:
         e->part = (e->life % 3) | 0x80;
@@ -536,6 +577,7 @@ void effect_update(void)
                 e->flags = ST_EFFECT_FREE;
             }
         }
+
         break;
     case 0x7d:
     case 0xa1:
@@ -552,6 +594,7 @@ void effect_update(void)
                 e->flags = ST_EFFECT_FREE;
             }
         }
+
         break;
     case 0x31:
     case 0x32:
@@ -601,6 +644,7 @@ void effect_update(void)
             effect_emit_behind(r);
             e->attack_delay = 3;
         }
+
         FADE_IN(e);
         e->velocity.vy += 2;
         break;
@@ -620,6 +664,7 @@ void effect_update(void)
                 SPAWN_PAIR(e, 0x53, 0xd4);
             }
         }
+
         if (e->life < 16) {
             e->scale.vx -= 64;
             e->scale.vy -= 64;
@@ -629,6 +674,7 @@ void effect_update(void)
             e->scale.vy += 64;
             e->scale.vz += 64;
         }
+
         FADE_IN(e);
         break;
     case 0xc9:
@@ -637,6 +683,7 @@ void effect_update(void)
     case 0xef:
         if (effect_attack_move(e->reach, e->attack_height, 128))
             e->flags = ST_EFFECT_FREE;
+
         FADE_IN(e);
         break;
     case 0x35:
@@ -655,6 +702,7 @@ void effect_update(void)
             e->draw_flags = 13;
             e->light = e->life * 128;
         }
+
         e->velocity.vy += 2;
         break;
     case 0x3e:
@@ -667,6 +715,7 @@ void effect_update(void)
         if (r != 0) {
             if (r & 0x80)
                 effect_emit_behind(r);
+
             for (i = 0; i < 4; i++) {
                 SVECTOR dir;
                 VECTOR pos;
@@ -685,12 +734,15 @@ void effect_update(void)
                 else if (kind == 0x7a)
                     SPAWN(e, 0x7b, &pos, &dir, 1536, e->model - 16);
             }
+
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life < 32) {
             e->draw_flags = 13;
             e->light = e->life * 128;
         }
+
         e->velocity.vy += 4;
         break;
     case 0x41:
@@ -698,6 +750,7 @@ void effect_update(void)
         if (r != 0) {
             if (r & 0x80)
                 effect_emit_behind(r);
+
             for (r = 0; r < 2; r++) {
                 SVECTOR dir;
                 VECTOR pos;
@@ -705,8 +758,10 @@ void effect_update(void)
                 SPLASH(e, dir, pos);
                 SPAWN(e, 0x42, &pos, &dir, 1536, e->model - 16);
             }
+
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life % 5 == 0)
             for (r = 0; r < 1; r++) {
                 SVECTOR dir;
@@ -715,10 +770,12 @@ void effect_update(void)
                 SPLASH(e, dir, pos);
                 SPAWN(e, 0x42, &pos, &dir, 1536, e->model - 16);
             }
+
         if (e->life < 32) {
             e->draw_flags = 13;
             e->light = e->life * 128;
         }
+
         e->velocity.vy += 16;
         break;
     case 0xca:
@@ -740,17 +797,18 @@ void effect_update(void)
             SVECTOR spare;
 
             if (e->state.h != -1) {
-                if (kind == 0xca || kind == 0xe1 || kind == 0xd0 || kind == 0xe6 || kind == 0xdb
-                    || kind == 0xde) {
-                    anim_get_vertex(owner->model_slot + 128, owner->anim, (s16)owner->anim_frame, e->state.h,
-                                    &v);
+                if (kind == 0xca || kind == 0xe1 || kind == 0xd0 || kind == 0xe6 || kind == 0xdb ||
+                        kind == 0xde) {
+                    anim_get_vertex(owner->model_slot + 128, owner->anim, (s16)owner->anim_frame,
+                            e->state.h, &v);
                 } else if (kind == 0xcd || kind == 0xeb || kind == 0xd8) {
-                    anim_set_node_vertex(owner->anim_slot.set, owner->model_slot + 128,
-                                         e->state2.h, e->state.h, &vec);
+                    anim_set_node_vertex(owner->anim_slot.set, owner->model_slot + 128, e->state2.h,
+                            e->state.h, &vec);
                     v.vx = vec.vx;
                     v.vy = vec.vy;
                     v.vz = vec.vz;
                 }
+
                 rot.vx = 0;
                 rot.vy = -owner->rotation.vy;
                 rot.vz = 0;
@@ -786,6 +844,7 @@ void effect_update(void)
                 SPAWN_PAIR(e, 0xdf, 0x7e);
             }
         }
+
         if (e->life < 24) {
             e->scale.vx -= 64;
             e->scale.vy -= 64;
@@ -795,6 +854,7 @@ void effect_update(void)
             e->scale.vy += 64;
             e->scale.vz += 64;
         }
+
         FADE_IN(e);
         break;
     case 0x3d:
@@ -814,6 +874,7 @@ void effect_update(void)
         e->state.h += 32;
         if (e->state.h >= -128)
             e->state.h = -128;
+
         len = (entry->position.vy - e->parent->position.vy) * rcos(e->state.h) / rsin(e->state.h);
         e->position.vx = e->parent->position.vx + len * rcos(e->parent->rotation.vy + 1024) / 4096;
         e->position.vz = e->parent->position.vz + len * rsin(e->parent->rotation.vy + 1024) / 4096;
@@ -821,6 +882,7 @@ void effect_update(void)
         r = effect_attack(1024, 0x80000400, 0);
         if (r != 0 && (r & 0x80))
             effect_emit_behind(r);
+
         model = e->model - 16;
         pos.vx = e->position.vx;
         pos.vy = e->position.vy;
@@ -846,6 +908,7 @@ void effect_update(void)
             SPAWN(e, 0xdd, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x7e)
             SPAWN(e, 0xe0, &pos, &dir, 512, 256, 6, model, 3);
+
         break;
     }
     case 0x7e:
@@ -863,6 +926,7 @@ void effect_update(void)
         e->state.h += 32;
         if (e->state.h >= -128)
             e->state.h = -128;
+
         cosine = rcos(e->state.h);
         sine = rsin(e->state.h);
         top = e->parent->position.vy - 1600;
@@ -873,6 +937,7 @@ void effect_update(void)
         r = effect_attack(1024, 0x80000400, 0);
         if (r != 0 && (r & 0x80))
             effect_emit_behind(r);
+
         model = e->model - 16;
         pos.vx = e->position.vx;
         pos.vy = e->position.vy;
@@ -898,6 +963,7 @@ void effect_update(void)
             SPAWN(e, 0xdd, &pos, &dir, 512, 256, 6, model, 3);
         else if (kind == 0x7e)
             SPAWN(e, 0xe0, &pos, &dir, 512, 256, 6, model, 3);
+
         break;
     }
     case 0xcb:
@@ -919,6 +985,7 @@ void effect_update(void)
         e->state.h += 32;
         if (e->state.h >= -128)
             e->state.h = -128;
+
         cosine = rcos(e->state.h);
         sine = rsin(e->state.h);
         dy = entry->position.vy - e->parent->position.vy;
@@ -927,6 +994,7 @@ void effect_update(void)
         e->rotation.vx = -e->state.h;
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     }
     case 0xdf:
@@ -944,6 +1012,7 @@ void effect_update(void)
         e->state.h += 32;
         if (e->state.h >= -128)
             e->state.h = -128;
+
         cosine = rcos(e->state.h);
         sine = rsin(e->state.h);
         top = e->parent->position.vy - 1600;
@@ -953,6 +1022,7 @@ void effect_update(void)
         e->rotation.vx = -e->state.h;
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     }
     case 0xcc:
@@ -982,13 +1052,17 @@ void effect_update(void)
         } else {
             e->attack_delay--;
         }
+
         shake = (rand() - 16384) >> ((64 - e->life) / 8 + 9);
         if (shake < -2 || shake > 2)
             viewer.shake_roll += shake;
+
         if (viewer.shake_roll > 2048 && viewer.shake_roll < 4032)
             viewer.shake_roll = 4032;
+
         if (viewer.shake_roll > 64 && viewer.shake_roll < 2048)
             viewer.shake_roll = 64;
+
         break;
     }
     case 0xf0:
@@ -1000,7 +1074,7 @@ void effect_update(void)
     case 0x9a:
     case 0xf2:
         n = 8;
-    drain:
+drain:
         if (e->life < 16) {
             Creature *owner = e->owner.entry;
 
@@ -1015,6 +1089,7 @@ void effect_update(void)
             else
                 owner->status.bytes[2] &= 0xf2;
         }
+
         if (e->attack_delay != 0) {
             e->attack_delay--;
         } else {
@@ -1023,8 +1098,10 @@ void effect_update(void)
             left -= n;
             if (left < 0)
                 left = 0;
+
             viewer.mp = left;
         }
+
         break;
     case 0xf3:
         n = 2;
@@ -1034,13 +1111,14 @@ void effect_update(void)
         goto wound;
     case 0xf5:
         n = 8;
-    wound:
+wound:
         if (e->life < 16) {
             Creature *owner = e->owner.entry;
 
             owner->fade = e->life * 256;
             owner->status.bytes[2] |= 0xd;
         }
+
         if (e->life <= 0) {
             Creature *owner = e->owner.entry;
 
@@ -1050,6 +1128,7 @@ void effect_update(void)
             else
                 owner->status.bytes[2] &= 0xf2;
         }
+
         if (e->attack_delay != 0) {
             e->attack_delay--;
         } else {
@@ -1060,8 +1139,10 @@ void effect_update(void)
                 left = 0;
                 player_kill(0);
             }
+
             viewer.hp = left;
         }
+
         break;
     case 0x57:
     case 0x58:
@@ -1090,6 +1171,7 @@ void effect_update(void)
                 DEBRIS(e, dir, pos, rand() / 1024);
                 SPAWN(e, 0xd7, &pos, &dir, 512, e->model - 16);
             }
+
         FADE_IN(e);
         break;
     case 0xd6:
@@ -1103,6 +1185,7 @@ void effect_update(void)
         FADE_IN(e);
         if (e->parent->flags == ST_EFFECT_FREE)
             e->flags = ST_EFFECT_FREE;
+
         break;
     case 0xd7:
         e->scale.vx += 96;
@@ -1123,8 +1206,10 @@ void effect_update(void)
                 effect_emit_behind(r);
                 e->attack_delay = 3;
             }
+
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life % 5 == 0)
             for (r = 0; r < 1; r++) {
                 SVECTOR dir;
@@ -1133,6 +1218,7 @@ void effect_update(void)
                 DEBRIS(e, dir, pos, (s16)(rand() / 1024 + 48));
                 SPAWN(e, 0xd5, &pos, &dir, 4096, e->model - 16);
             }
+
         FADE_IN(e);
         e->velocity.vy += 2;
         break;
@@ -1157,8 +1243,10 @@ void effect_update(void)
                 effect_emit_behind(r);
                 e->attack_delay = 3;
             }
+
             e->flags = ST_EFFECT_FREE;
         }
+
         FADE_IN(e);
         break;
     case 0x5d:
@@ -1194,12 +1282,14 @@ void effect_update(void)
             e->flags = ST_EFFECT_FREE;
             break;
         }
+
         len = e->parent->scale.vx * rcos(e->parent->rotation.vz) / 4096;
         x = len * rcos(e->parent->rotation.vy) / 4096;
         z = len * rsin(e->parent->rotation.vy) / 4096;
         y = rsin(e->parent->rotation.vz);
         e->position.vx = e->parent->position.vx + x;
-        e->position.vy = e->parent->position.vy + e->parent->scale.vx * rsin(e->parent->rotation.vz) / 4096;
+        e->position.vy =
+                e->parent->position.vy + e->parent->scale.vx * rsin(e->parent->rotation.vz) / 4096;
         e->position.vz = e->parent->position.vz + z;
         FADE_IN(e);
         break;
@@ -1211,13 +1301,14 @@ void effect_update(void)
             e->flags = ST_EFFECT_FREE;
             break;
         }
+
         len = e->parent->scale.vx * rcos(e->parent->rotation.vz + 2048) / 4096;
         x = len * rcos(e->parent->rotation.vy) / 4096;
         z = len * rsin(e->parent->rotation.vy) / 4096;
         y = rsin(e->parent->rotation.vz + 2048);
         e->position.vx = e->parent->position.vx + x;
-        e->position.vy = e->parent->position.vy
-                      + e->parent->scale.vx * rsin(e->parent->rotation.vz + 2048) / 4096;
+        e->position.vy = e->parent->position.vy +
+                         e->parent->scale.vx * rsin(e->parent->rotation.vz + 2048) / 4096;
         e->position.vz = e->parent->position.vz + z;
         FADE_IN(e);
         break;
@@ -1238,6 +1329,7 @@ void effect_update(void)
 
         if (kind != 0x5e)
             e->rotation.vy += rsin(64 - e->life);
+
         e->scale.vx += 128;
         e->scale.vy += 128;
         e->scale.vz += 128;
@@ -1250,6 +1342,7 @@ void effect_update(void)
             effect_emit_behind(r);
             e->attack_delay = 3;
         }
+
         break;
     }
     default:

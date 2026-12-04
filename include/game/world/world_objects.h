@@ -7,7 +7,6 @@
 #ifndef ST_WORLD_OBJECTS_H
 #define ST_WORLD_OBJECTS_H
 
-
 /* world_draw_effects_placements also draws the effects (effects.slots, game/effect/effect.h). */
 
 /* src/game/world/world_objects.c */
@@ -15,5 +14,4 @@ void world_draw_creatures(void);
 void world_draw_objects(void);
 void world_draw_ground_items(void);
 void world_draw_effects_placements(void);
-
 #endif

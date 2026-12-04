@@ -22,8 +22,7 @@
  * entry 48 (asleep, awake or gone), entries 50, 33 and 49, table B entry
  * 0 and table C items 7..10, 28 and 29. */
 ADDRESS(0x801ed4a0, 0x2a0)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     Creature *e48 = &vis_table_a.entries[48];
     CreatureType *r1 = &vis_table_a.types[1];
     Creature *e50 = &vis_table_a.entries[50];
@@ -56,16 +55,22 @@ void map_restore_progress(void)
         e48->spawn_chance = 0;
         fdat_801ee370 = 0xff;
     }
-    if (e50->state != CREATURE_STATE_GONE)
+
+    if (e50->state != CREATURE_STATE_GONE) {
         e50->status.bytes[3] = 2;
-    if (game_progress.talk_counts[r13->talk_id] == 1)
+    }
+
+    if (game_progress.talk_counts[r13->talk_id] == 1) {
         fdat_801ee374 = 0xff;
-    else
+    } else {
         fdat_801ee374 = 0;
+    }
+
     if (e33->state != CREATURE_STATE_GONE) {
         e33->status.bytes[3] = 3;
         d0->state = 11;
     }
+
     if (game_progress.talk_counts[r4->talk_id] == 1) {
         fdat_801ee378 = 0xff;
         e33->flags &= ~CREATURE_FLAG_TALKS;
@@ -73,10 +78,13 @@ void map_restore_progress(void)
     } else {
         fdat_801ee378 = 0;
     }
-    if (e49->state == CREATURE_STATE_GONE)
+
+    if (e49->state == CREATURE_STATE_GONE) {
         fdat_801ee37c = 0xff;
-    else
+    } else {
         fdat_801ee37c = 0;
+    }
+
     if (!(game_progress.event_flags2.word >> 10 & 1)) {
         c9->state = GROUND_ITEM_HIDDEN;
         c7->state = GROUND_ITEM_HIDDEN;
@@ -88,6 +96,7 @@ void map_restore_progress(void)
         c28->position.vx -= 512;
         c28->depth_bias -= 1;
     }
+
     if (!(game_progress.event_flags2.word >> 11 & 1)) {
         c10->state = GROUND_ITEM_HIDDEN;
         c8->state = GROUND_ITEM_HIDDEN;
@@ -108,8 +117,7 @@ void map_restore_progress(void)
  * entry 33 until entry 49 is beaten; item 297's two scenes run.
  */
 ADDRESS(0x801ed740, 0x3cc)
-void map_update_events(void)
-{
+void map_update_events(void) {
     Creature *e48 = &vis_table_a.entries[48];
     CreatureType *r1 = &vis_table_a.types[1];
     Creature *e50 = &vis_table_a.entries[50];
@@ -126,6 +134,7 @@ void map_update_events(void)
             viewer.state = VIEWER_STATE_NORMAL;
             fdat_801ee370 = 0xff;
         }
+
         if (e48->hit == 1) {
             fdat_801ee370 = 0xfd;
             e48->status.bytes[2] &= 0xea;
@@ -133,6 +142,7 @@ void map_update_events(void)
             game_progress.event_flags.word |= 0x40000000;
         }
     }
+
     if (fdat_801ee370 == 0xfd && e48->hurt_timer == -1) {
         game_progress.talk_counts[r1->talk_id] = 2;
         r1->scripts[13]->command = 0x80;
@@ -143,20 +153,25 @@ void map_update_events(void)
         e48->status.bytes[3] = 0;
         e48->flags &= ~CREATURE_FLAG_TALKS;
     }
-    if (e48->hp == 0)
+
+    if (e48->hp == 0) {
         game_progress.event_flags.word |= 0x20000000;
+    }
+
     if (fdat_801ee374 != 0xff && game_progress.talk_counts[r13->talk_id] == 1) {
         creature_fade_out_despawn(e50);
         fdat_801ee374 = 0xff;
     }
+
     if (e50->hit != 0) {
         e50->hit = 0;
         creature_fade_out_despawn(e50);
         fdat_801ee374 = 0xff;
     }
+
     if (fdat_801ee378 == 0) {
-        if (viewer.block == 156 || viewer.block == 233 || viewer.block == 160
-            || viewer.block == 162 || viewer.block == 164) {
+        if (viewer.block == 156 || viewer.block == 233 || viewer.block == 160 ||
+                viewer.block == 162 || viewer.block == 164) {
             viewer.state = VIEWER_STATE_SCRIPTED;
             creature_force_talk(e33, 0, 0);
             e33->hit = 1;
@@ -168,6 +183,7 @@ void map_update_events(void)
             e33->action = CREATURE_ACTION_DORMANT;
         }
     }
+
     if (fdat_801ee37c == 0 && e49->hp == 0) {
         creature_despawn(e33);
         fdat_801ee37c = 0xff;
@@ -177,12 +193,14 @@ void map_update_events(void)
     } else if (fdat_801ee37c != 0xff) {
         e33->status.bytes[3] = 3;
     }
+
     if (fdat_801ee380 == 1) {
         map_slide_ground_item(0);
         map_redrop_ground_item(0);
         fdat_801ee380 = 0xff;
         game_progress.event_flags2.word |= 0x400;
     }
+
     if (fdat_801ee384 == 1) {
         map_slide_ground_item(1);
         map_redrop_ground_item(1);
@@ -194,8 +212,7 @@ void map_update_events(void)
 /* Item 297 used in front of table B entry 22 or 23 starts its
  * scene; the result is 1 then, else 2. */
 ADDRESS(0x801edb0c, 0x10c)
-void map_use_item_on_object(short id)
-{
+void map_use_item_on_object(short id) {
     VECTOR p;
     CollisionRequest req;
     int n;
@@ -232,8 +249,7 @@ void map_use_item_on_object(short id)
  * 10 while fdat_801ee370 is 0 or 253.
  */
 ADDRESS(0x801edc18, 0x2ac)
-void map_pick_creature_move(void)
-{
+void map_pick_creature_move(void) {
     Creature *e = vis_table_a.current;
     u16 wall;
     int d;
@@ -242,15 +258,21 @@ void map_pick_creature_move(void)
     short dx;
     short dz;
 
-    if (e->script_state == 0xf0 || e->script_state == 0)
-        return;
-    creature_choose_action();
-    if (e->type == 4 && fdat_801ee378 == 0)
-        e->action = CREATURE_ACTION_DORMANT;
-    if (e->type == 1 && (fdat_801ee370 == 0 || fdat_801ee370 == 253)) {
-        creature_start_script(e, 10);
+    if (e->script_state == 0xf0 || e->script_state == 0) {
         return;
     }
+
+    creature_choose_action();
+    if (e->type == 4 && fdat_801ee378 == 0) {
+        e->action = CREATURE_ACTION_DORMANT;
+    }
+
+    if (e->type == 1 && (fdat_801ee370 == 0 || fdat_801ee370 == 253)) {
+        creature_start_script(e, 10);
+
+        return;
+    }
+
     creature_pick_weighted_script();
     switch (e->action) {
     case CREATURE_ACTION_TURN_AWAY:
@@ -259,11 +281,13 @@ void map_pick_creature_move(void)
             e->unk5A = e->target_heading = (e->player_heading + 2048) & 0xfff;
         } else {
             d = (((e->player_heading + 2048) & 0xfff) - wall + 1024) & 0xfff;
-            if (d < 1024 || d > 3072)
+            if (d < 1024 || d > 3072) {
                 e->unk5A = e->target_heading = (wall + 3072) & 0xfff;
-            else
+            } else {
                 e->unk5A = e->target_heading = (wall + 1024) & 0xfff;
+            }
         }
+
         break;
     case 2:
     case 4:
@@ -275,8 +299,11 @@ void map_pick_creature_move(void)
         e->unk5A = e->target_heading = e->rotation.vy;
         break;
     }
-    if (e->action != CREATURE_ACTION_TURN_AWAY)
+
+    if (e->action != CREATURE_ACTION_TURN_AWAY) {
         e->wall_heading = 0x7fff;
+    }
+
     if (vis_records[e->block].heading_bias_x != 0 || vis_records[e->block].heading_bias_z != 0) {
         x = rcos(e->target_heading - 1024) >> 5;
         z = rsin(e->target_heading - 1024) >> 5;
@@ -294,13 +321,14 @@ void map_pick_creature_move(void)
 /* The current entry's handler: the animation steps as creature_step_script does,
  * kind 1 replaying animation 10 while entry 48 sleeps. */
 ADDRESS(0x801edec4, 0xf0)
-void map_step_creature(void)
-{
+void map_step_creature(void) {
     Creature *e = vis_table_a.current;
 
     e->anim_frame += e->anim_step;
-    if (creature_step_hurt_timer(e) == 1)
+    if (creature_step_hurt_timer(e) == 1) {
         return;
+    }
+
     if (e->anim_step >= 0 ? (short)e->anim_frame >= 4096 : (short)e->anim_frame <= 0) {
         if (e->type == 1 && (fdat_801ee370 == 0 || fdat_801ee370 == 0xfd)) {
             creature_start_script(e, 10);
@@ -309,6 +337,7 @@ void map_step_creature(void)
             map_pick_creature_move();
         }
     }
+
     if (e->script != NULL) {
         creature_run_script_command(e);
         e->script_state = 0xf0;
@@ -321,8 +350,7 @@ void map_step_creature(void)
  * and the item drops.
  */
 ADDRESS(0x801edfb4, 0x18c)
-void map_hand_over_item(void)
-{
+void map_hand_over_item(void) {
     Creature *e = &vis_table_a.entries[48];
     GroundItem *c = &vis_table_c.entries[5];
     SVECTOR v;
@@ -331,18 +359,24 @@ void map_hand_over_item(void)
     creature_start_script(e, 15);
     do {
         e->anim_frame += e->anim_step;
-        if ((s16)e->anim_frame >= 4096)
+        if ((s16)e->anim_frame >= 4096) {
             e->anim_frame = 0xfff;
+        }
+
         anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 352, &v);
         c->position.vx = e->position.vx - v.vz;
         c->position.vy = e->position.vy + v.vy;
         c->position.vz = e->position.vz + v.vx;
         world_run_frame(NULL, &viewer.view_rot, 0);
     } while ((s16)e->anim_frame != 0xfff);
+
     c->state = GROUND_ITEM_RESTING;
-    viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
-    viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
-    viewer.rotation.vz = viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.roll_adjust;
+    viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch +
+                         viewer.fall_pitch;
+    viewer.rotation.vy =
+            viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
+    viewer.rotation.vz =
+            viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.roll_adjust;
     viewer.camera_rot.vx = 4096 - viewer.rotation.vx;
     viewer.camera_rot.vy = 4096 - viewer.rotation.vy;
     viewer.camera_rot.vz = 4096 - viewer.rotation.vz;
@@ -353,8 +387,7 @@ void map_hand_over_item(void)
 /* Slides table C item 28 (`which` 0, by -512) or 29 (by 512) along x,
  * 24 a frame while its model is loaded. */
 ADDRESS(0x801ee140, 0x138)
-void map_slide_ground_item(int which)
-{
+void map_slide_ground_item(int which) {
     GroundItem *item;
     int end;
     int step;
@@ -369,21 +402,29 @@ void map_slide_ground_item(int which)
         step = 24;
         end = item->position.vx + 512;
     }
+
     item->state = GROUND_ITEM_SCRIPTED;
     kind = &vis_table_c.types[item->item];
     item->depth_bias -= 1;
     for (;;) {
         StAnimFile *file;
 
-        if (item->position.vx == end)
+        if (item->position.vx == end) {
             break;
+        }
+
         anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
-        if (file != NULL)
+        if (file != NULL) {
             item->position.vx += step;
-        if ((step > 0 && item->position.vx > end) || (step < 0 && item->position.vx < end))
+        }
+
+        if ((step > 0 && item->position.vx > end) || (step < 0 && item->position.vx < end)) {
             item->position.vx = end;
+        }
+
         world_run_frame(NULL, NULL, 0);
     }
+
     play_unlock_sound();
 }
 
@@ -393,8 +434,7 @@ void map_slide_ground_item(int which)
  * are cleared.
  */
 ADDRESS(0x801ee278, 0xf8)
-void map_redrop_ground_item(int which)
-{
+void map_redrop_ground_item(int which) {
     Creature e;
     GroundItem *a;
     GroundItem *b;
@@ -416,6 +456,7 @@ void map_redrop_ground_item(int which)
             b = &vis_table_c.entries[10];
         }
     }
+
     e.block = a->block;
     e.position = a->position;
     e.height = 0;

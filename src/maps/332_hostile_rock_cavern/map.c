@@ -16,8 +16,7 @@
  * changes, the entry comes back (flag 16) and entries 4 and 5, if active,
  * die with it. */
 ADDRESS(0x801ed4a0, 0x174)
-void map_update_events(void)
-{
+void map_update_events(void) {
     Creature *e33 = &vis_table_a.entries[33];
     Creature *e4 = &vis_table_a.entries[4];
     Creature *e5 = &vis_table_a.entries[5];
@@ -46,6 +45,7 @@ void map_update_events(void)
             e4->hurt_timer = 4096;
             viewer.creatures_killed++;
         }
+
         if (e5->state == CREATURE_STATE_ACTIVE) {
             e5->state = state;
             e5->hp = 0;
@@ -66,8 +66,7 @@ int fdat_801edb3c;
 /* Sets up the area by flag 48: table A entry 33 dead with its drop chances,
  * or table B entry 3 retired and entry 33 shown. */
 ADDRESS(0x801ed614, 0xac)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     AreaObject *b = &vis_table_b.entries[3];
     Creature *e = &vis_table_a.entries[33];
 
@@ -80,6 +79,7 @@ void map_restore_progress(void)
             creature_roll_drops(e);
             creature_award_kill_bonuses(e);
         }
+
         fdat_801edb3c = 2;
     } else {
         fdat_801edb3c = 0;

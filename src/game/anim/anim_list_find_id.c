@@ -8,16 +8,19 @@
 
 ADDRESS_AT("ST", 0x80034760, 0x4c)
 ADDRESS_AT("VS", 0x80025670, 0x4c)
-StAnimNode *anim_list_find_id(StAnimList *list, int id)
-{
+StAnimNode *anim_list_find_id(StAnimList *list, int id) {
     StAnimNode *node = list->nodes;
     int i;
 
     for (i = 0; i < list->count; i++, node++) {
-        if (id == node->part)
+        if (id == node->part) {
             break;
+        }
     }
-    if (i == list->count)
+
+    if (i == list->count) {
         return NULL;
+    }
+
     return node;
 }

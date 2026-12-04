@@ -26,12 +26,11 @@
  * identity).
  */
 ADDRESS(0x800256bc, 0x1bc)
-void anim_set_node_vertex(int id, int node, int index, VECTOR *out)
-{
+void anim_set_node_vertex(int id, int node, int index, VECTOR *out) {
     MATRIX unused;
     StAnimSet *set = shared_buffer.fighter[id].anim_set;
     StAnimFile *file = (StAnimFile *)shared_buffer.fighter[id].file;
-    MATRIX identity = {{{4096, 0, 0}, {0, 4096, 0}, {0, 0, 4096}}};
+    MATRIX identity = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } } };
     StAnimNode *n;
     StAnimRecord *rec;
     SVECTOR *v;
@@ -40,14 +39,20 @@ void anim_set_node_vertex(int id, int node, int index, VECTOR *out)
         out->vz = 0;
         out->vy = 0;
         out->vx = 0;
+
         return;
     }
+
     v = &PART_VERTICES(ANIM_MODEL(file), node)[index];
     n = anim_list_find_id(set->list, node);
-    if (n == NULL)
+    if (n == NULL) {
         return;
-    for (rec = n->record; rec != NULL; rec = rec->parent)
+    }
+
+    for (rec = n->record; rec != NULL; rec = rec->parent) {
         rec->composed = 0;
+    }
+
     *SCRATCH_MATRIX(SCRATCHPAD) = identity;
     anim_record_compose(n->record);
     gte_ldv0(v);

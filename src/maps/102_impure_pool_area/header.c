@@ -17,24 +17,46 @@ RODATA(0x801eb560, 0x24c)
 /* 0xff once record 0's stream counter reached 2. */
 DATA(0x801eda78, 0x4, ".bss")
 static int fdat_801eda78;
-
 DATA(0x801eda7c, 0x4, ".bss")
 static int fdat_801eda7c;
 
 const FdatHeader fdat_header = {
     0xf,
     {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        (AreaHook)map_use_item_on_creature, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, creature_step_script,
-        {
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none,
-        },
+            map_hook_none,
+            map_update_events,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_restore_progress,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            (AreaHook)map_use_item_on_creature,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            creature_pick_move,
+            creature_step_script,
+            {
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+            },
     },
     66,
 };

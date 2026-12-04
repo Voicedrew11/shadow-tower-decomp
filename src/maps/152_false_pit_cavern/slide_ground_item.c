@@ -13,8 +13,7 @@
 /* Slides table C item 11 by 480 along x, 24 a frame while its model is
  * loaded. */
 ADDRESS(0x801eda8c, 0xf8)
-void map_slide_ground_item(void)
-{
+void map_slide_ground_item(void) {
     int step = 24;
     GroundItem *item = &vis_table_c.entries[11];
     ItemType *kind;
@@ -27,14 +26,21 @@ void map_slide_ground_item(void)
     for (;;) {
         StAnimFile *file;
 
-        if (item->position.vx == end)
+        if (item->position.vx == end) {
             break;
+        }
+
         anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
-        if (file != NULL)
+        if (file != NULL) {
             item->position.vx += step;
-        if (item->position.vx > end)
+        }
+
+        if (item->position.vx > end) {
             item->position.vx = end;
+        }
+
         world_run_frame(NULL, NULL, 0);
     }
+
     item->depth_bias += 2;
 }

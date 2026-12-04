@@ -12,25 +12,25 @@
 
 /* Sets the CD (serial A) mixing volume, both channels. */
 ADDRESS(0x800129bc, 0x2c)
-void cd_audio_set_volume(short volume)
-{
+void cd_audio_set_volume(short volume) {
     SsSetSerialVol(SS_SERIAL_A, volume, volume);
 }
 
 /* Selects XA channel `channel` of the music file and seeks to it, muted. */
 ADDRESS(0x800129e8, 0x88)
-void xa_cue_bgm(int channel)
-{
+void xa_cue_bgm(int channel) {
     CdlFILTER filter;
     CdlFILE file;
 
     while (!CdSearchFile(&file, "\\ST\\VS\\VS_BGM.XA;1"))
         ;
+
     filter.file = 1;
     filter.chan = channel;
     cd_audio_set_volume(0);
     while (!CdControl(CdlSetfilter, (u_char *)&filter, 0))
         ;
+
     while (!CdControl(CdlSetloc, (u_char *)&file.pos, 0))
         ;
 }
@@ -38,14 +38,14 @@ void xa_cue_bgm(int channel)
 /* Opens sound bank `bank`'s VAB header and transfers its body to SPU
  * memory at 0x3e400 + bank * 0xa000. */
 ADDRESS(0x80012a70, 0xe0)
-void sound_bank_open(int bank)
-{
+void sound_bank_open(int bank) {
     VsSoundBank *b = &sound_banks[bank];
 
     b->vab = SsVabOpenHeadSticky(b->head, -1, bank * 0xa000 + 0x3e400);
     if (b->vab != -1) {
         b->trans_result = SsVabTransBodyPartly(shared_buffer.bank[bank], 76800, b->vab);
-        if (b->trans_result == b->vab)
+        if (b->trans_result == b->vab) {
             SsVabTransCompleted(SS_WAIT_COMPLETED);
+        }
     }
 }

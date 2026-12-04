@@ -13,8 +13,7 @@
 /* Sets up the area: table A entry 48's range bits unless it is dying, the
  * scene words, and table B entries 39..42 unlinked until flag 19 is set. */
 ADDRESS(0x801ed4a0, 0xb4)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     Creature *e = &vis_table_a.entries[48];
     CreatureType *r = &vis_table_a.types[0];
     AreaObject *d39 = &vis_table_b.entries[39];
@@ -22,12 +21,16 @@ void map_restore_progress(void)
     AreaObject *d41 = &vis_table_b.entries[41];
     AreaObject *d42 = &vis_table_b.entries[42];
 
-    if (e->state != CREATURE_STATE_GONE)
+    if (e->state != CREATURE_STATE_GONE) {
         e->status.bytes[3] = 2;
-    if (game_progress.talk_counts[r->talk_id] == 2)
+    }
+
+    if (game_progress.talk_counts[r->talk_id] == 2) {
         fdat_801eda78 = 0xff;
-    else
+    } else {
         fdat_801eda78 = 0;
+    }
+
     if (!game_progress.event_flags.bit.f19) {
         d39->type = d40->type = d41->type = d42->type = 0xffff;
         fdat_801eda7c = 0;
@@ -43,8 +46,7 @@ void map_restore_progress(void)
  * away, links table B entries 39..42 and sets flag 19.
  */
 ADDRESS(0x801ed554, 0x164)
-void map_update_events(void)
-{
+void map_update_events(void) {
     Creature *e48 = &vis_table_a.entries[48];
     AreaObject *d39 = &vis_table_b.entries[39];
     CreatureType *r0 = &vis_table_a.types[0];
@@ -60,13 +62,17 @@ void map_update_events(void)
         creature_fade_out_despawn(e48);
         fdat_801eda78 = 0xff;
     }
+
     if (e48->hit != 0) {
         e48->hit = 0;
         creature_fade_out_despawn(e48);
         fdat_801eda78 = 0xff;
     }
-    if (game_progress.talk_counts[r4->talk_id] >= 2)
+
+    if (game_progress.talk_counts[r4->talk_id] >= 2) {
         game_progress.talk_counts[r4->talk_id] = 1;
+    }
+
     if (fdat_801eda7c == 1) {
         creature_fade_out_despawn(e49);
         d42->type = 250;
@@ -81,8 +87,7 @@ void map_update_events(void)
 /* Item 299 used in front of table A entry 49 sets fdat_801eda7c; the
  * result is 1 then, else 2. */
 ADDRESS(0x801ed6b8, 0xcc)
-void map_use_item_on_creature(short id)
-{
+void map_use_item_on_creature(short id) {
     VECTOR p;
     CollisionRequest req;
 

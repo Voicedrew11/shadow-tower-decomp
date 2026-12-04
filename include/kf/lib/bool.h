@@ -63,6 +63,7 @@ typedef u8 KfBool8;
 typedef u16 KfBool16;
 /* Retail loads some halfword flags with lh; keep that signedness. */
 typedef s16 KfBoolS16;
+
 #define KF_FALSE 0
 #define KF_TRUE 1
 #endif
@@ -70,5 +71,4 @@ typedef s16 KfBoolS16;
 typedef KfBool8 b8;
 typedef KfBool16 b16;
 typedef KfBool32 b32;
-
 #endif

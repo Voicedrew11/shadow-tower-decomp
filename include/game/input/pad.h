@@ -15,12 +15,12 @@
  * is volatile.
  */
 typedef struct {
-    u8 status;           /* 0x00: receive status, 0 when the data is valid */
+    u8 status; /* 0x00: receive status, 0 when the data is valid */
     u8 unk1;
-    u16 buttons;         /* 0x02: button bits, active low */
+    u16 buttons; /* 0x02: button bits, active low */
     u8 unk4[0x22 - 0x4];
-    u8 port2[34];      /* 0x22: port 2 receive buffer */
-    u8 actuators[4];     /* 0x44: actuator data PadSetAct reads (+1 small motor, +3 large) */
+    u8 port2[34]; /* 0x22: port 2 receive buffer */
+    u8 actuators[4]; /* 0x44: actuator data PadSetAct reads (+1 small motor, +3 large) */
     u8 actuators_port2[4]; /* 0x48: pad_init sets it with actuators; never passed to PadSetAct */
 } PadBuffers;
 
@@ -38,5 +38,4 @@ void pad_enable(void);
 void pad_clear_input(void);
 void pad_vibrate(int arg0);
 void pad_update_vibration(void);
-
 #endif

@@ -18,29 +18,28 @@
 
 /* Empty; nothing in VS.EXE calls it (no ST.EXE twin before cd_queue_busy). */
 ADDRESS(0x8001ca10, 0x8)
-void tim_load_async_nop(void)
-{
-}
+void tim_load_async_nop(void) {}
 
 /* Nonzero while the CD request queue holds or runs a request. */
 ADDRESS(0x8001ca18, 0x5c)
-int cd_queue_busy(void)
-{
+int cd_queue_busy(void) {
     u8 busy;
 
     EnterCriticalSection();
     busy = 1;
-    if (vs_cd_state.current == vs_cd_state.next_free)
+    if (vs_cd_state.current == vs_cd_state.next_free) {
         busy = vs_cd_state.current->kind != CD_REQUEST_NONE;
+    }
+
     ExitCriticalSection();
+
     return busy;
 }
 
 /* The picture read's completion callback: uploads the TIM images from the
  * read buffer to the saved position. */
 ADDRESS(0x8001ca74, 0x4c)
-void tim_load_member_done(void)
-{
+void tim_load_member_done(void) {
     DVECTOR pos;
 
     pos.vx = tim_load_member_x;
@@ -52,8 +51,7 @@ void tim_load_member_done(void)
 /* Queues the read of archive member `member` into the read buffer, to be
  * uploaded at (x, y) when it completes. */
 ADDRESS(0x8001cac0, 0x74)
-void tim_load_member_async(int archive_arg, int member_arg, s32 x, s32 y)
-{
+void tim_load_member_async(int archive_arg, int member_arg, s32 x, s32 y) {
     u16 archive = archive_arg;
     u16 member = member_arg;
     CdlLOC loc;

@@ -17,15 +17,12 @@ RODATA(0x801eb560, 0x28c)
 /* Frames the texture animation has run (map_wind_down_texanims). */
 DATA(0x801ee0b0, 0x4, ".bss")
 static int fdat_801ee0b0;
-
 /* The exit scene state: 3 once the animation ends, 4 played. */
 DATA(0x801ee0b4, 0x4, ".bss")
 int fdat_801ee0b4;
-
 /* The gate scene state: 2 armed, 3 opened by using item 270. */
 DATA(0x801ee0b8, 0x4, ".bss")
 int fdat_801ee0b8;
-
 /* The texture animation: 1 to start, 2 to move the finished pages, 0 done. */
 DATA(0x801ee0bc, 0x4, ".bss")
 int fdat_801ee0bc;
@@ -33,17 +30,40 @@ int fdat_801ee0bc;
 const FdatHeader fdat_header = {
     29,
     {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        (AreaHook)map_use_item_advance_scene, map_talk_on_player_death, map_hook_none, map_hook_none,
-        creature_pick_move, map_step_creature,
-        {
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none,
-        },
+            map_hook_none,
+            map_update_events,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_restore_progress,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            (AreaHook)map_use_item_advance_scene,
+            map_talk_on_player_death,
+            map_hook_none,
+            map_hook_none,
+            creature_pick_move,
+            map_step_creature,
+            {
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+            },
     },
     80,
 };

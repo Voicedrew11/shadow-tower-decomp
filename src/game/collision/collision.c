@@ -26,16 +26,15 @@
 #define HIT_DATA(sp, off) ((sp)->base + ((off) + 12))
 #define AT(base, off) ((VECTOR *)((u8 *)(base) + (off) * 2))
 /* Copies a face normal as two words. */
-#define COPY_NORMAL(dst, src)                                                  \
-    ((long *)&(dst))[0] = ((long *)(src))[0];                                  \
+#define COPY_NORMAL(dst, src)                 \
+    ((long *)&(dst))[0] = ((long *)(src))[0]; \
     ((long *)&(dst))[1] = ((long *)(src))[1]
 
 /* Each collected source's part vertices in world space (rotated by the
  * record's quarter turn and moved to the source's cell), and relative to the
  * three test points. */
 ADDRESS(0x80046604, 0x2bc)
-void collision_transform_vertices(VECTOR *pos)
-{
+void collision_transform_vertices(VECTOR *pos) {
     CollisionScratch *sp = COLLISION_SCRATCH;
     MapBlock *rec;
     SVECTOR *v;
@@ -61,8 +60,10 @@ void collision_transform_vertices(VECTOR *pos)
         sp->vertices = HIT_DATA(sp, sp->part->vertices);
         v = (SVECTOR *)sp->vertices;
         n = sp->part->n_vertices;
-        if (&vis_lists.vertices[271] < o + n)
+        if (&vis_lists.vertices[271] < o + n) {
             return;
+        }
+
         while (n--) {
             gte_ldv0(v);
             gte_rtv0tr();
@@ -82,6 +83,7 @@ void collision_transform_vertices(VECTOR *pos)
             v++;
             o++;
         }
+
         sp->world += sp->part->n_vertices;
         sp->rel[0] += sp->part->n_vertices;
         sp->rel[1] += sp->part->n_vertices;
@@ -93,8 +95,7 @@ void collision_transform_vertices(VECTOR *pos)
  * ceilings (flag 1), walls (flag 2) and flag 4 faces; the nearest heights
  * and their normals go to the scratchpad. */
 ADDRESS(0x800468c0, 0xfc4)
-void collision_test_triangles(VECTOR *pos, int kind)
-{
+void collision_test_triangles(VECTOR *pos, int kind) {
     CollisionScratch *sp = COLLISION_SCRATCH;
     SVECTOR nrm;
     SVECTOR *nv = &nrm;
@@ -121,7 +122,6 @@ void collision_test_triangles(VECTOR *pos, int kind)
 
     (void)pos;
     (void)kind;
-
     i = vis_lists.n_sources;
     while (i--) {
         rec = &vis_records[vis_lists.sources[i]];
@@ -142,15 +142,21 @@ void collision_test_triangles(VECTOR *pos, int kind)
             gte_rtv0();
             gte_stsv(nv);
             /* flags 1 and 4, read as one word with the push bytes */
-            if (DOT(*nv, sp->dir) > 0 && !(*(u32 *)f & 0x50000))
-                { f++; continue; }
+            if (DOT(*nv, sp->dir) > 0 && !(*(u32 *)f & 0x50000)) {
+                f++;
+                continue;
+            }
+
             w = AT(sp->world, f->v[0]);
             d = -DOT(*nv, *w);
             h0 = (DOT(*nv, sp->pos[0]) + d) / 4096;
             h1 = (DOT(*nv, sp->pos[1]) + d) / 4096;
             h2 = (DOT(*nv, sp->pos[2]) + d) / 4096;
-            if (h0 < -256)
-                { f++; continue; }
+            if (h0 < -256) {
+                f++;
+                continue;
+            }
+
             a0 = AT(sp->rel[0], f->v[0]);
             a1 = AT(sp->rel[0], f->v[1]);
             a2 = AT(sp->rel[0], f->v[2]);
@@ -198,16 +204,22 @@ void collision_test_triangles(VECTOR *pos, int kind)
             gte_stlvnl(&sp->e[2][2]);
             if (f->flags & 4) {
                 if (DOWN(sp->e[0][0]) && DOWN(sp->e[0][1]) && DOWN(sp->e[0][2]) &&
-                    h0 < sp->ceiling_dist) {
+                        h0 < sp->ceiling_dist) {
                     sp->ceiling_dist = h0;
                     COPY_NORMAL(sp->ceiling_normal, nv);
                 }
-                if (h1 < -256)
-                    { f++; continue; }
+
+                if (h1 < -256) {
+                    f++;
+                    continue;
+                }
+
                 if (DOWN(sp->e[1][0]) && DOWN(sp->e[1][1]) && DOWN(sp->e[1][2]) &&
-                    h1 < sp->next_ceiling_dist)
+                        h1 < sp->next_ceiling_dist) {
                     sp->next_ceiling_dist = h1;
+                }
             }
+
             if (f->flags & 1) {
                 if (UP(sp->e[0][0]) && UP(sp->e[0][1]) && UP(sp->e[0][2]) && h0 < sp->floor_dist) {
                     if ((f->flags & 0x800) && !(vis_lists.floor_kinds_off & 1)) {
@@ -215,24 +227,38 @@ void collision_test_triangles(VECTOR *pos, int kind)
                         sp->flags &= ~0x8;
                         sp->flags &= ~0x20;
                     }
-                    if ((f->flags & 0x10) && !(vis_lists.floor_kinds_off & 1))
+
+                    if ((f->flags & 0x10) && !(vis_lists.floor_kinds_off & 1)) {
                         sp->flags = 1;
-                    if ((f->flags & 0x20) && !((vis_lists.floor_kinds_off >> 1) & 1))
+                    }
+
+                    if ((f->flags & 0x20) && !((vis_lists.floor_kinds_off >> 1) & 1)) {
                         sp->flags = 2;
+                    }
+
                     if ((f->flags & 0x40) && !((vis_lists.floor_kinds_off >> 2) & 1)) {
                         sp->flags |= 4;
                         sp->surface_y = a0->vy + sp->pos[0].vy;
                     }
-                    if ((f->flags & 0x80) && !((vis_lists.floor_kinds_off >> 3) & 1))
+
+                    if ((f->flags & 0x80) && !((vis_lists.floor_kinds_off >> 3) & 1)) {
                         sp->flags = 8;
-                    if ((f->flags & 0x100) && !((vis_lists.floor_kinds_off >> 4) & 1))
+                    }
+
+                    if ((f->flags & 0x100) && !((vis_lists.floor_kinds_off >> 4) & 1)) {
                         sp->flags = 16;
+                    }
+
                     if ((f->flags & 0x200) && !((vis_lists.floor_kinds_off >> 5) & 1)) {
                         sp->flags |= 0x20;
                         sp->acid_surface_y = a0->vy + sp->pos[0].vy;
                     }
-                    if (f->flags & 0x400)
-                        { f++; continue; }
+
+                    if (f->flags & 0x400) {
+                        f++;
+                        continue;
+                    }
+
                     sp->hit = vis_lists.sources[i];
                     sp->floor_dist = h0;
                     COPY_NORMAL(sp->floor_normal, nv);
@@ -247,20 +273,29 @@ void collision_test_triangles(VECTOR *pos, int kind)
                     vis_lists.floor_push_y += sp->push.vy;
                     vis_lists.floor_push_z += sp->push.vz;
                 }
-                if (h1 < -256)
-                    { f++; continue; }
-                if (UP(sp->e[1][0]) && UP(sp->e[1][1]) && UP(sp->e[1][2]) && h1 < sp->next_floor_dist) {
+
+                if (h1 < -256) {
+                    f++;
+                    continue;
+                }
+
+                if (UP(sp->e[1][0]) && UP(sp->e[1][1]) && UP(sp->e[1][2]) &&
+                        h1 < sp->next_floor_dist) {
                     sp->next_floor_dist = h1;
                     vis_lists.next_floor_block = vis_lists.sources[i];
                     COPY_NORMAL(sp->next_floor_normal, nv);
                 }
             }
-            if (!(f->flags & 2))
-                { f++; continue; }
+
+            if (!(f->flags & 2)) {
+                f++;
+                continue;
+            }
+
             if (DOT(*nv, sp->e[0][0]) > 0 || DOT(*nv, sp->e[0][1]) > 0 ||
-                DOT(*nv, sp->e[0][2]) > 0) {
+                    DOT(*nv, sp->e[0][2]) > 0) {
                 if (DOT(sp->dir, sp->e[0][0]) >= 0 && DOT(sp->dir, sp->e[0][1]) >= 0 &&
-                    DOT(sp->dir, sp->e[0][2]) >= 0 && h0 < sp->reach_wall_dist) {
+                        DOT(sp->dir, sp->e[0][2]) >= 0 && h0 < sp->reach_wall_dist) {
                     sp->reach_wall_dist = h0;
                     COPY_NORMAL(sp->reach_wall_normal, nv);
                 }
@@ -269,19 +304,27 @@ void collision_test_triangles(VECTOR *pos, int kind)
                 sp->wall_dist = h0;
                 COPY_NORMAL(sp->wall_normal, nv);
             }
-            if (h1 < -256)
-                { f++; continue; }
+
+            if (h1 < -256) {
+                f++;
+                continue;
+            }
+
             if (UP(sp->e[1][0]) && UP(sp->e[1][1]) && UP(sp->e[1][2]) && h1 < sp->wall_floor_dist) {
                 sp->hit = vis_lists.sources[i];
                 sp->wall_floor_dist = h1;
                 COPY_NORMAL(sp->wall_floor_normal, nv);
             }
-            if (h2 < -256)
-                { f++; continue; }
+
+            if (h2 < -256) {
+                f++;
+                continue;
+            }
+
             if (DOT(*nv, sp->e[2][0]) > 0 || DOT(*nv, sp->e[2][1]) > 0 ||
-                DOT(*nv, sp->e[2][2]) > 0) {
+                    DOT(*nv, sp->e[2][2]) > 0) {
                 if (DOT(sp->dir, sp->e[2][0]) >= 0 && DOT(sp->dir, sp->e[2][1]) >= 0 &&
-                    DOT(sp->dir, sp->e[2][2]) >= 0 && h2 < sp->low_reach_wall_dist) {
+                        DOT(sp->dir, sp->e[2][2]) >= 0 && h2 < sp->low_reach_wall_dist) {
                     sp->low_reach_wall_dist = h2;
                     COPY_NORMAL(sp->low_reach_wall_normal, nv);
                 }
@@ -289,8 +332,10 @@ void collision_test_triangles(VECTOR *pos, int kind)
                 sp->low_wall_dist = h2;
                 COPY_NORMAL(sp->low_wall_normal, nv);
             }
+
             f++;
         }
+
         sp->world += sp->part->n_vertices;
         sp->rel[0] += sp->part->n_vertices;
         sp->rel[1] += sp->part->n_vertices;
@@ -301,8 +346,7 @@ void collision_test_triangles(VECTOR *pos, int kind)
 /* collision_test_triangles for the parts' quads (vertex order 0, 1, 3, 2); its
  * floor-kind bit 0x800 is gated by bit 6 of floor_kinds_off, not bit 0. */
 ADDRESS(0x80047884, 0x124c)
-void collision_test_quads(VECTOR *pos, int kind)
-{
+void collision_test_quads(VECTOR *pos, int kind) {
     CollisionScratch *sp = COLLISION_SCRATCH;
     SVECTOR nrm;
     SVECTOR *nv = &nrm;
@@ -332,7 +376,6 @@ void collision_test_quads(VECTOR *pos, int kind)
 
     (void)pos;
     (void)kind;
-
     i = vis_lists.n_sources;
     while (i--) {
         rec = &vis_records[vis_lists.sources[i]];
@@ -354,15 +397,21 @@ void collision_test_quads(VECTOR *pos, int kind)
             gte_rtv0();
             gte_stsv(nv);
             /* flags 1 and 4, read as one word with the push bytes */
-            if (DOT(*nv, sp->dir) > 0 && !(*(u32 *)f & 0x50000))
-                { f++; continue; }
+            if (DOT(*nv, sp->dir) > 0 && !(*(u32 *)f & 0x50000)) {
+                f++;
+                continue;
+            }
+
             w = AT(sp->world, f->v[0]);
             d = -DOT(*nv, *w);
             h0 = (DOT(*nv, sp->pos[0]) + d) / 4096;
             h1 = (DOT(*nv, sp->pos[1]) + d) / 4096;
             h2 = (DOT(*nv, sp->pos[2]) + d) / 4096;
-            if (h0 < -256)
-                { f++; continue; }
+            if (h0 < -256) {
+                f++;
+                continue;
+            }
+
             a0 = AT(sp->rel[0], f->v[0]);
             a1 = AT(sp->rel[0], f->v[1]);
             a2 = AT(sp->rel[0], f->v[2]);
@@ -425,42 +474,62 @@ void collision_test_quads(VECTOR *pos, int kind)
             gte_stlvnl(&sp->e[2][3]);
             if (f->flags & 4) {
                 if (DOWN(sp->e[0][0]) && DOWN(sp->e[0][1]) && DOWN(sp->e[0][2]) &&
-                    DOWN(sp->e[0][3]) && h0 < sp->ceiling_dist) {
+                        DOWN(sp->e[0][3]) && h0 < sp->ceiling_dist) {
                     sp->ceiling_dist = h0;
                     COPY_NORMAL(sp->ceiling_normal, nv);
                 }
-                if (h1 < -256)
-                    { f++; continue; }
+
+                if (h1 < -256) {
+                    f++;
+                    continue;
+                }
+
                 if (DOWN(sp->e[1][0]) && DOWN(sp->e[1][1]) && DOWN(sp->e[1][2]) &&
-                    DOWN(sp->e[1][3]) && h1 < sp->next_ceiling_dist)
+                        DOWN(sp->e[1][3]) && h1 < sp->next_ceiling_dist) {
                     sp->next_ceiling_dist = h1;
+                }
             }
+
             if (f->flags & 1) {
                 if (UP(sp->e[0][0]) && UP(sp->e[0][1]) && UP(sp->e[0][2]) && UP(sp->e[0][3]) &&
-                    h0 < sp->floor_dist) {
+                        h0 < sp->floor_dist) {
                     if ((f->flags & 0x800) && !((vis_lists.floor_kinds_off >> 6) & 1)) {
                         sp->flags &= ~0x10;
                         sp->flags &= ~0x8;
                         sp->flags &= ~0x20;
                     }
-                    if ((f->flags & 0x10) && !(vis_lists.floor_kinds_off & 1))
+
+                    if ((f->flags & 0x10) && !(vis_lists.floor_kinds_off & 1)) {
                         sp->flags = 1;
-                    if ((f->flags & 0x20) && !((vis_lists.floor_kinds_off >> 1) & 1))
+                    }
+
+                    if ((f->flags & 0x20) && !((vis_lists.floor_kinds_off >> 1) & 1)) {
                         sp->flags = 2;
+                    }
+
                     if ((f->flags & 0x40) && !((vis_lists.floor_kinds_off >> 2) & 1)) {
                         sp->flags |= 4;
                         sp->surface_y = a0->vy + sp->pos[0].vy;
                     }
-                    if ((f->flags & 0x80) && !((vis_lists.floor_kinds_off >> 3) & 1))
+
+                    if ((f->flags & 0x80) && !((vis_lists.floor_kinds_off >> 3) & 1)) {
                         sp->flags = 8;
-                    if ((f->flags & 0x100) && !((vis_lists.floor_kinds_off >> 4) & 1))
+                    }
+
+                    if ((f->flags & 0x100) && !((vis_lists.floor_kinds_off >> 4) & 1)) {
                         sp->flags = 16;
+                    }
+
                     if ((f->flags & 0x200) && !((vis_lists.floor_kinds_off >> 5) & 1)) {
                         sp->flags |= 0x20;
                         sp->acid_surface_y = a0->vy + sp->pos[0].vy;
                     }
-                    if (f->flags & 0x400)
-                        { f++; continue; }
+
+                    if (f->flags & 0x400) {
+                        f++;
+                        continue;
+                    }
+
                     sp->hit = vis_lists.sources[i];
                     sp->floor_dist = h0;
                     COPY_NORMAL(sp->floor_normal, nv);
@@ -475,22 +544,30 @@ void collision_test_quads(VECTOR *pos, int kind)
                     vis_lists.floor_push_y += sp->push.vy;
                     vis_lists.floor_push_z += sp->push.vz;
                 }
-                if (h1 < -256)
-                    { f++; continue; }
+
+                if (h1 < -256) {
+                    f++;
+                    continue;
+                }
+
                 if (UP(sp->e[1][0]) && UP(sp->e[1][1]) && UP(sp->e[1][2]) && UP(sp->e[1][3]) &&
-                    h1 < sp->next_floor_dist) {
+                        h1 < sp->next_floor_dist) {
                     sp->next_floor_dist = h1;
                     vis_lists.next_floor_block = vis_lists.sources[i];
                     COPY_NORMAL(sp->next_floor_normal, nv);
                 }
             }
-            if (!(f->flags & 2))
-                { f++; continue; }
+
+            if (!(f->flags & 2)) {
+                f++;
+                continue;
+            }
+
             if (DOT(*nv, sp->e[0][0]) > 0 || DOT(*nv, sp->e[0][1]) > 0 ||
-                DOT(*nv, sp->e[0][2]) > 0 || DOT(*nv, sp->e[0][3]) > 0) {
+                    DOT(*nv, sp->e[0][2]) > 0 || DOT(*nv, sp->e[0][3]) > 0) {
                 if (DOT(sp->dir, sp->e[0][0]) >= 0 && DOT(sp->dir, sp->e[0][1]) >= 0 &&
-                    DOT(sp->dir, sp->e[0][2]) >= 0 && DOT(sp->dir, sp->e[0][3]) >= 0 &&
-                    h0 < sp->reach_wall_dist) {
+                        DOT(sp->dir, sp->e[0][2]) >= 0 && DOT(sp->dir, sp->e[0][3]) >= 0 &&
+                        h0 < sp->reach_wall_dist) {
                     sp->reach_wall_dist = h0;
                     COPY_NORMAL(sp->reach_wall_normal, nv);
                 }
@@ -499,21 +576,29 @@ void collision_test_quads(VECTOR *pos, int kind)
                 sp->wall_dist = h0;
                 COPY_NORMAL(sp->wall_normal, nv);
             }
-            if (h1 < -256)
-                { f++; continue; }
+
+            if (h1 < -256) {
+                f++;
+                continue;
+            }
+
             if (UP(sp->e[1][0]) && UP(sp->e[1][1]) && UP(sp->e[1][2]) && UP(sp->e[1][3]) &&
-                h1 < sp->wall_floor_dist) {
+                    h1 < sp->wall_floor_dist) {
                 sp->hit = vis_lists.sources[i];
                 sp->wall_floor_dist = h1;
                 COPY_NORMAL(sp->wall_floor_normal, nv);
             }
-            if (h2 < -256)
-                { f++; continue; }
+
+            if (h2 < -256) {
+                f++;
+                continue;
+            }
+
             if (DOT(*nv, sp->e[2][0]) > 0 || DOT(*nv, sp->e[2][1]) > 0 ||
-                DOT(*nv, sp->e[2][2]) > 0 || DOT(*nv, sp->e[2][3]) > 0) {
+                    DOT(*nv, sp->e[2][2]) > 0 || DOT(*nv, sp->e[2][3]) > 0) {
                 if (DOT(sp->dir, sp->e[2][0]) >= 0 && DOT(sp->dir, sp->e[2][1]) >= 0 &&
-                    DOT(sp->dir, sp->e[2][2]) >= 0 && DOT(sp->dir, sp->e[2][3]) >= 0 &&
-                    h2 < sp->low_reach_wall_dist) {
+                        DOT(sp->dir, sp->e[2][2]) >= 0 && DOT(sp->dir, sp->e[2][3]) >= 0 &&
+                        h2 < sp->low_reach_wall_dist) {
                     sp->low_reach_wall_dist = h2;
                     COPY_NORMAL(sp->low_reach_wall_normal, nv);
                 }
@@ -521,8 +606,10 @@ void collision_test_quads(VECTOR *pos, int kind)
                 sp->low_wall_dist = h2;
                 COPY_NORMAL(sp->low_wall_normal, nv);
             }
+
             f++;
         }
+
         sp->world += sp->part->n_vertices;
         sp->rel[0] += sp->part->n_vertices;
         sp->rel[1] += sp->part->n_vertices;
@@ -535,8 +622,7 @@ void collision_test_quads(VECTOR *pos, int kind)
  * bit 1 wall, bit 2 ceiling, bit 3 the second wall. The heights and wall
  * normals go to vis_lists. */
 ADDRESS(0x80048ad0, 0x824)
-int collision_test_map(CollisionState *req)
-{
+int collision_test_map(CollisionState *req) {
     CollisionScratch *sp = COLLISION_SCRATCH;
     VECTOR pos[384];
     CollisionState *lists;
@@ -562,8 +648,10 @@ int collision_test_map(CollisionState *req)
     if (vis_lists.n_sources == 0) {
         vis_lists.next_floor_dist = 0x80000;
         vis_lists.floor_dist = 0x80000;
+
         return hits;
     }
+
     collision_source_positions(pos);
     sp->world = vis_lists.vertices;
     sp->rel[0] = vis_lists.rel_vertices;
@@ -577,14 +665,18 @@ int collision_test_map(CollisionState *req)
             sp->dir.vz = 0;
             goto heights;
         }
-        sp->dir.vx = req->velocity.vx + rcos(ratan2(req->velocity.vz, req->velocity.vx)) * req->radius / 4096;
+
+        sp->dir.vx = req->velocity.vx +
+                     rcos(ratan2(req->velocity.vz, req->velocity.vx)) * req->radius / 4096;
         sp->dir.vy = req->velocity.vy + req->height;
-        sp->dir.vz = req->velocity.vz + rsin(ratan2(req->velocity.vz, req->velocity.vx)) * req->radius / 4096;
+        sp->dir.vz = req->velocity.vz +
+                     rsin(ratan2(req->velocity.vz, req->velocity.vx)) * req->radius / 4096;
     } else {
         sp->dir.vx = req->velocity.vx + rcos(req->heading) * req->radius / 4096;
         sp->dir.vy = req->velocity.vy;
         sp->dir.vz = req->velocity.vz + rsin(req->heading) * req->radius / 4096;
     }
+
 heights:
     lists = &vis_lists;
     sp->next_ceiling_dist = 0x80000;
@@ -615,42 +707,60 @@ heights:
         sp->wall_normal = sp->reach_wall_normal;
         sp->wall_dist = sp->reach_wall_dist;
     }
+
     if (sp->low_wall_dist == 0x80000) {
         sp->low_wall_normal = sp->low_reach_wall_normal;
         sp->low_wall_dist = sp->low_reach_wall_dist;
     }
+
     if (sp->floor_dist == 0x80000) {
         sp->floor_normal = sp->wall_floor_normal;
         sp->floor_dist = sp->wall_floor_dist;
     }
+
     if (sp->next_floor_dist == 0x80000) {
         sp->next_floor_normal = sp->floor_normal;
         sp->next_floor_dist = sp->floor_dist;
     }
+
     if (sp->floor_dist != 0x80000 && sp->floor_normal.vy != 0) {
-        r = SquareRoot0(sp->floor_normal.vx * sp->floor_normal.vx + sp->floor_normal.vz * sp->floor_normal.vz);
+        r = SquareRoot0(sp->floor_normal.vx * sp->floor_normal.vx +
+                        sp->floor_normal.vz * sp->floor_normal.vz);
         ang = ratan2(-sp->floor_normal.vy, r);
-        if (r != 0)
+        if (r != 0) {
             sp->floor_dist = (sp->floor_dist << 12) / rsin(ang);
+        }
     }
+
     if (sp->next_floor_dist != 0x80000 && sp->next_floor_normal.vy != 0) {
         /* retail squares the second normal's z with the first's */
-        r = SquareRoot0(sp->next_floor_normal.vx * sp->next_floor_normal.vx + sp->next_floor_normal.vz * sp->floor_normal.vz);
+        r = SquareRoot0(sp->next_floor_normal.vx * sp->next_floor_normal.vx +
+                        sp->next_floor_normal.vz * sp->floor_normal.vz);
         ang = ratan2(-sp->next_floor_normal.vy, r);
-        if (r != 0)
+        if (r != 0) {
             sp->next_floor_dist = (sp->next_floor_dist << 12) / rsin(ang);
+        }
     }
-    if (sp->ceiling_dist < 256 - req->velocity.vy)
+
+    if (sp->ceiling_dist < 256 - req->velocity.vy) {
         hits |= 4;
+    }
+
     floor_motion = req->velocity.vy * -4096 / 4096;
-    if (sp->floor_dist < req->height - floor_motion)
+    if (sp->floor_dist < req->height - floor_motion) {
         hits |= 1;
+    }
+
     t = DOT(req->velocity, sp->wall_normal) / 4096;
-    if (sp->wall_dist < req->radius - t)
+    if (sp->wall_dist < req->radius - t) {
         hits |= 2;
+    }
+
     t = DOT(req->velocity, sp->low_wall_normal) / 4096;
-    if (sp->low_wall_dist < req->radius - t)
+    if (sp->low_wall_dist < req->radius - t) {
         hits |= 8;
+    }
+
     vis_lists.ceiling_dist = sp->ceiling_dist;
     vis_lists.next_ceiling_dist = sp->next_ceiling_dist;
     vis_lists.floor_dist = sp->floor_dist;
@@ -672,5 +782,6 @@ heights:
     vis_lists.low_reach_wall_normal = sp->low_reach_wall_normal;
     vis_lists.hit_block = sp->hit;
     vis_lists.floor_kinds = sp->flags;
+
     return hits;
 }

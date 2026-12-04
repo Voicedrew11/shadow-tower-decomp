@@ -12,7 +12,6 @@
 #include <game/world/vis.h>
 #include <maps/fdat_header.h>
 
-
 /* src/maps/common/creature_commands.c */
 void creature_clear_contact_hit(Creature *e);
 void creature_start_script(Creature *e, int id);
@@ -35,12 +34,10 @@ void creature_finish_fade_in(Creature *e);
 void creature_force_talk(Creature *e, int fixed, int arg2);
 void creature_spawn_now(Creature *e);
 void map_hook_none(void);
-
 /* The map handlers several overlays share (src/maps/common/creature_pick_move.c
  * and creature_step_script.c), claimed at FDAT_002.BIN's addresses. */
 void creature_pick_move(void);
 void creature_step_script(void);
-
 /*
  * The handlers several overlays define, each its own with this type
  * (src/maps/NNN_name/; each overlay's header.c puts them in its handler
@@ -58,8 +55,6 @@ void map_use_item_on_creature(short id);
 /* The four shops' (src/maps/442_shop_buy/ to 472_shop_repair/). */
 void map_pick_shopkeeper_line(void);
 void map_run_shop_visit(void);
-
 /* src/maps/common/map_enter_shop.c */
 void map_enter_shop(void);
-
 #endif

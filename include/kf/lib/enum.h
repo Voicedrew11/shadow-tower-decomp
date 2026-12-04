@@ -109,8 +109,12 @@ constexpr Storage kf_enum_value(KfEnumStorage<Enum, Storage> value)
 /* clang-format on */
 #else
 #define KF_MODERN_TYPES 0
-#define KF_ENUM_BEGIN(name, storage) typedef storage name; enum {
-#define KF_ENUM_END(name) };
+#define KF_ENUM_BEGIN(name, storage) \
+    typedef storage name;            \
+    enum {
+#define KF_ENUM_END(name) \
+    }                     \
+    ;
 #define KF_ENUM_PROMOTED(name) __typeof__(+((name)0))
 #define KF_ENUM_STORAGE(name, storage) storage
 #define KF_ENUM_PARAM(name, storage) storage

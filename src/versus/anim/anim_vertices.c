@@ -11,8 +11,7 @@
 
 /* dst = to - from, per vertex. */
 ADDRESS(0x80027c64, 0x7c)
-void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count)
-{
+void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count) {
     while (count--) {
         dst->vx = to->vx - from->vx;
         dst->vy = to->vy - from->vy;

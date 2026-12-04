@@ -11,28 +11,27 @@
 #include <versus/ui/ui.h>
 
 ADDRESS(0x80020384, 0x9c)
-void card_draw_transfer(void)
-{
+void card_draw_transfer(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
 
-    if (sp->mode & 0xff)
+    if (sp->mode & 0xff) {
         ui_draw_text(VS_MESSAGE(MSG_CARD_LOADING), 32, 74, &sp->style[0]);
-    else
+    } else {
         ui_draw_text(VS_MESSAGE(MSG_CARD_SAVING), 32, 74, &sp->style[0]);
+    }
+
     ui_draw_text(VS_MESSAGE(MSG_CARD_DO_NOT_REMOVE), 40, 100, &sp->style[0]);
 }
 
 ADDRESS(0x80020420, 0x40)
-void card_draw_finished(void)
-{
+void card_draw_finished(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
 
     ui_draw_text(VS_MESSAGE(MSG_CARD_FINISHED), 32, 74, &sp->style[0]);
 }
 
 ADDRESS(0x80020460, 0x50)
-void card_draw_message(void)
-{
+void card_draw_message(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
 
     ui_draw_text(VS_MESSAGE(sp->state.menu.half[0]), 60, 114, &sp->style[0]);
@@ -42,8 +41,7 @@ void card_draw_message(void)
  * Unlike ST.EXE's copy it skips the tabs on the first page and always
  * draws the trailing panel. */
 ADDRESS(0x800204b0, 0x324)
-void card_screen_draw(void)
-{
+void card_screen_draw(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
 
     gfx_begin_frame();
@@ -54,10 +52,12 @@ void card_screen_draw(void)
     sp->style[2].r = 96;
     sp->style[2].b = sp->style[2].g = 32;
     sp->style[0].cd = sp->style[1].cd = sp->style[2].cd = 57;
-    if (sp->blink_phase < 16)
+    if (sp->blink_phase < 16) {
         sp->blink_level = 8 - sp->blink_phase;
-    else
+    } else {
         sp->blink_level = sp->blink_phase - 24;
+    }
+
     sp->cursor_color.b = 0;
     sp->cursor_color.r = (u8)sp->blink_level * 4 + 96;
     sp->cursor_color.g = (u8)sp->blink_level * 2 + 48;
@@ -79,9 +79,11 @@ void card_screen_draw(void)
             sp->tex_pos.vx = 934;
             sp->rect.x = 32;
         }
+
         sp->rect.w = 40;
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 3);
     }
+
     switch (sp->mode) {
     case 0x2:
     case 0x200:
@@ -112,6 +114,7 @@ void card_screen_draw(void)
         card_draw_message();
         break;
     }
+
     ui_draw_panel(16, 36, 288, 192);
     ui_draw_window(16, 36, 288, 192);
     menu_draw_background_lowres();

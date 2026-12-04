@@ -21,8 +21,7 @@
 #include <game/world/world_draw_local.h>
 
 ADDRESS(0x8001f954, 0x3ac)
-void world_draw_ft3_far(VECTOR *trans)
-{
+void world_draw_ft3_far(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     MeshFaceFT3 *face;
@@ -35,13 +34,13 @@ void world_draw_ft3_far(VECTOR *trans)
     int t;
 
     (void)trans;
-
     i = vis_lists.n_visible;
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
             sp->header = MODEL_PARTS(sp->model) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
@@ -63,29 +62,36 @@ void world_draw_ft3_far(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy3_ft3(sp->prim);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
+
                 p = (POLY_FT3 *)sp->prim;
                 if (sp->prim_end < (u_long *)(p + 1)) {
                     return;
                 }
+
                 sp->prim = (u_long *)(p + 1);
                 sp->part_prims++;
                 gte_ldv0(sp->normals + face->normal);
@@ -99,14 +105,15 @@ void world_draw_ft3_far(VECTOR *trans)
                 mesh_set_ot(sp->ot + sp->z_ot, p);
                 face++;
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
 
 ADDRESS(0x8001fd00, 0x464)
-void world_draw_ft4_far(VECTOR *trans)
-{
+void world_draw_ft4_far(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     MeshFaceFT4 *face;
@@ -120,13 +127,13 @@ void world_draw_ft4_far(VECTOR *trans)
     int t;
 
     (void)trans;
-
     i = vis_lists.n_visible;
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
             sp->header = MODEL_PARTS(sp->model) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
@@ -154,35 +161,44 @@ void world_draw_ft4_far(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy0(&((POLY_FT4 *)sp->prim)->x3);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 if (sp->z_max < v3->z) {
                     sp->z_max = v3->z;
                 }
+
                 if (v3->z < sp->near_z) {
                     sp->near_z = v3->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
+
                 p = (POLY_FT4 *)sp->prim;
                 if (sp->prim_end < (u_long *)(p + 1)) {
                     return;
                 }
+
                 sp->prim = (u_long *)(p + 1);
                 sp->part_prims++;
                 p->clut = MESH_WORD_HI(face->uv0_clut);
@@ -198,14 +214,15 @@ void world_draw_ft4_far(VECTOR *trans)
                 face++;
                 mesh_add_prim(sp->ot + sp->z_ot, p, 9);
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
 
 ADDRESS(0x80020164, 0x424)
-void world_draw_gt3_far(VECTOR *trans)
-{
+void world_draw_gt3_far(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     MeshFaceGT3 *face;
@@ -217,13 +234,13 @@ void world_draw_gt3_far(VECTOR *trans)
     int n;
 
     (void)trans;
-
     i = vis_lists.n_visible;
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
             sp->header = MODEL_PARTS(sp->model) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
@@ -248,29 +265,36 @@ void world_draw_gt3_far(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy3_gt3(sp->prim);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
+
                 p = (POLY_GT3 *)sp->prim;
                 if (sp->prim_end < (u_long *)(p + 1)) {
                     return;
                 }
+
                 sp->prim = (u_long *)(p + 1);
                 sp->part_prims++;
                 p->clut = MESH_WORD_HI(face->uv0_clut);
@@ -285,14 +309,15 @@ void world_draw_gt3_far(VECTOR *trans)
                 face++;
                 mesh_add_prim(sp->ot + sp->z_ot, p, 9);
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
 
 ADDRESS(0x80020588, 0x4f8)
-void world_draw_gt4_far(VECTOR *trans)
-{
+void world_draw_gt4_far(VECTOR *trans) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     MeshFaceGT4 *face;
@@ -305,13 +330,13 @@ void world_draw_gt4_far(VECTOR *trans)
     int n;
 
     (void)trans;
-
     i = vis_lists.n_visible;
     while (i--) {
         rec = &vis_records[vis_lists.visible[i]];
         if (rec->draw_flags & 3) {
             sp->header = MODEL_PARTS(sp->model) + rec->part;
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         } else {
             sp->turn = rec->turn & 3;
             gte_SetLightMatrix(&sp->light->light[sp->turn]);
@@ -342,35 +367,44 @@ void world_draw_gt4_far(VECTOR *trans)
                     face++;
                     continue;
                 }
+
                 gte_stsxy0(&((POLY_GT4 *)sp->prim)->x3);
                 sp->near_z = sp->z_max = v0->z;
                 if (sp->z_max < v1->z) {
                     sp->z_max = v1->z;
                 }
+
                 if (v1->z < sp->near_z) {
                     sp->near_z = v1->z;
                 }
+
                 if (sp->z_max < v2->z) {
                     sp->z_max = v2->z;
                 }
+
                 if (v2->z < sp->near_z) {
                     sp->near_z = v2->z;
                 }
+
                 if (sp->z_max < v3->z) {
                     sp->z_max = v3->z;
                 }
+
                 if (v3->z < sp->near_z) {
                     sp->near_z = v3->z;
                 }
+
                 sp->z_ot = (sp->z_max >> 5) + face->depth_bias;
                 if (sp->z_ot >= 4096 || sp->z_ot < sp->face_count) {
                     face++;
                     continue;
                 }
+
                 p = (POLY_GT4 *)sp->prim;
                 if (sp->prim_end < (u_long *)(p + 1)) {
                     return;
                 }
+
                 sp->prim = (u_long *)(p + 1);
                 sp->part_prims++;
                 p->clut = MESH_WORD_HI(face->uv0_clut);
@@ -390,7 +424,9 @@ void world_draw_gt4_far(VECTOR *trans)
                 /* 12 words, although a POLY_GT4 is 13. */
                 mesh_add_prim(sp->ot + sp->z_ot, p, 12);
             }
-            sp->vertex_out = (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
+
+            sp->vertex_out =
+                    (u_long *)((u8 *)sp->vertex_out + sp->header->n_vertices * sizeof(MeshVertex));
         }
     }
 }
@@ -404,8 +440,7 @@ void world_draw_gt4_far(VECTOR *trans)
  * The 0x90/0x92 halves (st.mesh_draw*'s prim_count) hold 240 and 320 here.
  */
 ADDRESS(0x80020a80, 0x428)
-void world_draw(void)
-{
+void world_draw(void) {
     ScratchPad *sp = SCRATCHPAD;
     VECTOR trans[256];
 
@@ -414,6 +449,7 @@ void world_draw(void)
     } else {
         sp->model = (u8 *)world_state.area_geometry[0];
     }
+
     sp->face_count = 4;
     sp->far_z = 4096;
     sp->ot = world_state.ot_cur;
@@ -443,6 +479,7 @@ void world_draw(void)
     } else {
         sp->part_rgb.r = sp->part_rgb.g = sp->part_rgb.b = 128;
     }
+
     if (MESH_MODE & MESH_TINT_A) {
         gte_SetFarColor(6, 4, 2);
     } else if (MESH_MODE & MESH_TINT_B) {
@@ -450,6 +487,7 @@ void world_draw(void)
     } else {
         gte_SetFarColor(5, 5, 5);
     }
+
     vis_build_visible((u8 *)&viewer.position.vx);
     vis_build_planes();
     vis_cull_by_range();

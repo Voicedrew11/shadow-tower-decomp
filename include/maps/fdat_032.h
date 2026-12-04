@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_032_H
 #define ST_FDAT_032_H
 
-
 /* src/maps/032_phoenix_cave/map.c */
 void map_start_texanim(void);
-
 #endif

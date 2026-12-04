@@ -12,12 +12,11 @@
 
 /* The table at the overlay's first byte (WIP layout). */
 typedef struct {
-    s32 id;              /* 0x00: the overlay's id (55 in FDAT_002.BIN) */
-    AreaHooks hooks;     /* 0x04: the area's handlers (area_state.hooks points here) */
-    s32 unk84;           /* 0x84: id + 51 in every overlay */
+    s32 id; /* 0x00: the overlay's id (55 in FDAT_002.BIN) */
+    AreaHooks hooks; /* 0x04: the area's handlers (area_state.hooks points here) */
+    s32 unk84; /* 0x84: id + 51 in every overlay */
 } FdatHeader;
 
 KF_RETAIL_LAYOUT(FdatHeaderHooksAt4, offsetof(FdatHeader, hooks) == 4);
 KF_RETAIL_LAYOUT(FdatHeaderUnk84At0x84, offsetof(FdatHeader, unk84) == 0x84);
-
 #endif

@@ -10,8 +10,7 @@
 #include <versus/effect/effect.h>
 
 ADDRESS(0x80032200, 0x8)
-void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
-{
+void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos) {
     (void)flags;
     (void)kind;
     (void)def;
@@ -23,13 +22,14 @@ void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
  * viewer's effects, which home on creatures), else 5; nothing in VS.EXE
  * calls it. */
 ADDRESS(0x80032208, 0x20)
-int effect_level_by_flag(StEffect *e)
-{
+int effect_level_by_flag(StEffect *e) {
     int kind = e->flags & 0x40;
 
-    if (kind)
+    if (kind) {
         kind = 0;
-    else
+    } else {
         kind = 5;
+    }
+
     return kind;
 }

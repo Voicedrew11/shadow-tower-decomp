@@ -36,13 +36,13 @@ KF_LAYOUT(MenuMessagesSize, sizeof(MenuMessages) == 0x5400);
  * the ids index.
  */
 typedef struct {
-    s16 hand_row;        /* 0x00: first row shown of hand_ids */
-    s16 bag_row;         /* 0x02: first row shown of bag_ids */
-    s16 *hand_ids;       /* 0x04 */
-    s16 *bag_ids;        /* 0x08 */
-    s16 hand_count;      /* 0x0c: ids in hand_ids (src/game/menu/arrange_icons.c, menu_arrange_icons_run) */
-    s16 bag_count;       /* 0x0e: ids in bag_ids */
-    DVECTOR *cell_tex;   /* 0x10: cell images, twenty per block (menu_arrange_icons_draw_hand) */
+    s16 hand_row; /* 0x00: first row shown of hand_ids */
+    s16 bag_row; /* 0x02: first row shown of bag_ids */
+    s16 *hand_ids; /* 0x04 */
+    s16 *bag_ids; /* 0x08 */
+    s16 hand_count; /* 0x0c: ids in hand_ids (src/game/menu/arrange_icons.c, menu_arrange_icons_run) */
+    s16 bag_count; /* 0x0e: ids in bag_ids */
+    DVECTOR *cell_tex; /* 0x10: cell images, twenty per block (menu_arrange_icons_draw_hand) */
     MenuMessages *messages; /* 0x14 */
 } ArrangeGrids;
 
@@ -52,21 +52,21 @@ typedef struct {
  */
 typedef struct {
     MenuMessages *messages; /* 0x00 */
-    s16 *ids;            /* 0x04 */
-    s16 count;           /* 0x08 */
-    u16 confirm_choice;  /* 0x0a */
+    s16 *ids; /* 0x04 */
+    s16 count; /* 0x08 */
+    u16 confirm_choice; /* 0x0a */
 } ItemList;
 
 /* A 44-byte creature kind record menu_creature_book_draw_entry details. */
 typedef struct {
-    u8 category;         /* 0x00: indexes the type names (MESSAGE(150 + n)) */
-    u8 sp_gain;          /* 0x01 */
-    u16 hp;              /* 0x02 */
-    s16 height;          /* 0x04: shown as height * 10 / 3048 and its remainder / 254 */
-    s16 weight;          /* 0x06: shown as weight * 100 / 454 with tenths */
-    s16 pairs[4][2];     /* 0x08: value, then the optional value before it */
-    u32 abilities;       /* 0x18: message nibbles at bits 0, 8 and 16 */
-    s8 attributes[14];   /* 0x1c */
+    u8 category; /* 0x00: indexes the type names (MESSAGE(150 + n)) */
+    u8 sp_gain; /* 0x01 */
+    u16 hp; /* 0x02 */
+    s16 height; /* 0x04: shown as height * 10 / 3048 and its remainder / 254 */
+    s16 weight; /* 0x06: shown as weight * 100 / 454 with tenths */
+    s16 pairs[4][2]; /* 0x08: value, then the optional value before it */
+    u32 abilities; /* 0x18: message nibbles at bits 0, 8 and 16 */
+    s8 attributes[14]; /* 0x1c */
     u8 unk2A[2];
 } CreatureBookEntry;
 
@@ -78,48 +78,48 @@ typedef struct {
 typedef struct {
     CreatureBookEntry *entries; /* 0x00 */
     MenuMessages *names; /* 0x04 */
-    u8 *kinds;           /* 0x08 */
-    s16 count;           /* 0x0c */
-    s16 rows;            /* 0x0e */
-    s16 last;            /* 0x10: cells on the last row */
+    u8 *kinds; /* 0x08 */
+    s16 count; /* 0x0c */
+    s16 rows; /* 0x0e */
+    s16 last; /* 0x10: cells on the last row */
     u8 unk12[2];
     DVECTOR cell_tex[15]; /* 0x14 */
-    DVECTOR image;       /* 0x50: menu_creature_book_draw_entry's image */
+    DVECTOR image; /* 0x50: menu_creature_book_draw_entry's image */
 } CreatureBook;
 
 /* The screen state at the start of the scratchpad, per screen. */
 typedef union {
     s32 word;
-    u32 *block;          /* menu_equip_open's 21504-byte message copy */
+    u32 *block; /* menu_equip_open's 21504-byte message copy */
     s16 half[2];
     ArrangeGrids grid;
     ItemList list;
-    DVECTOR vram[2];     /* ui_draw_cell_grid's texture and CLUT positions */
+    DVECTOR vram[2]; /* ui_draw_cell_grid's texture and CLUT positions */
     CreatureBook book;
-    DVECTOR icons[6];    /* the pause list page's icon texture positions, used from [1] */
+    DVECTOR icons[6]; /* the pause list page's icon texture positions, used from [1] */
     struct {
         MenuMessages *messages; /* 0x00: the list's message table */
         DVECTOR icons[5]; /* 0x04: the rows' icon texture positions (MenuState.icons[1..5]) */
-        s16 count;       /* 0x18: entries in the list */
+        s16 count; /* 0x18: entries in the list */
         u8 unk1A[2];
-        s16 *entries;    /* 0x1c: entry ids */
-    } page_list;         /* the pause menu list page (menu_use_item_draw) */
+        s16 *entries; /* 0x1c: entry ids */
+    } page_list; /* the pause menu list page (menu_use_item_draw) */
     struct {
         u8 unk00[0x20];
-        s16 value;       /* 0x20 */
-        s16 selected;    /* 0x22 */
-        s16 base[2][7];  /* 0x24: left and right column base values */
+        s16 value; /* 0x20 */
+        s16 selected; /* 0x22 */
+        s16 base[2][7]; /* 0x24: left and right column base values */
         s16 bonus[2][7]; /* 0x40: and their bonuses */
     } stats;
     struct {
         s32 scroll;
-        s32 current;     /* 0x04: the entry marked current, -1 for none */
-        s32 ids[10];     /* 0x08 */
+        s32 current; /* 0x04: the entry marked current, -1 for none */
+        s32 ids[10]; /* 0x08 */
     } map;
     struct {
-        s16 flags;       /* 0x00: tested against pad_state.buttons */
-        u8 level[12];    /* 0x02 */
-    } levels;            /* menu_button_config_draw */
+        s16 flags; /* 0x00: tested against pad_state.buttons */
+        u8 level[12]; /* 0x02 */
+    } levels; /* menu_button_config_draw */
 } MenuState;
 
 /*
@@ -128,23 +128,23 @@ typedef union {
  * from its header.
  */
 typedef struct {
-    char name[20];     /* 0x00: the file name firstfile/nextfile found */
-    s32 number;          /* 0x14: the two digits at name[17..18] */
+    char name[20]; /* 0x00: the file name firstfile/nextfile found */
+    s32 number; /* 0x14: the two digits at name[17..18] */
     u8 unk18;
-    u8 area;             /* 0x19: indexes the record title table */
-    u16 sp_total;        /* 0x1a */
-    u16 items_found;     /* 0x1c */
-    u8 data_sum;         /* 0x1e */
+    u8 area; /* 0x19: indexes the record title table */
+    u16 sp_total; /* 0x1a */
+    u16 items_found; /* 0x1c */
+    u8 data_sum; /* 0x1e */
     u8 unk1F;
 } CardFileEntry;
 
 /* One memory card port's directory as the save screens keep it. */
 typedef struct {
     CardFileEntry files[7]; /* 0x00 */
-    u16 status;          /* 0xe0: 0 ready, 1 new card, 2 error, 3 unformatted;
+    u16 status; /* 0xe0: 0 ready, 1 new card, 2 error, 3 unformatted;
                           * 4/5 are set by card_read_directory */
-    s16 count;           /* 0xe2: files found */
-    s16 has_room;        /* 0xe4: 1 when at least two blocks are free */
+    s16 count; /* 0xe2: files found */
+    s16 has_room; /* 0xe4: 1 when at least two blocks are free */
     u8 unkE6[2];
 } CardDirectory;
 
@@ -155,10 +155,10 @@ typedef struct {
  * EvSpNEW each) and both ports' directories. Later fields are MenuScratch's.
  */
 typedef struct {
-    s16 message;         /* 0x00: message id */
-    s16 stage;           /* 0x02 */
-    long sw_events[4];   /* 0x04 */
-    long hw_events[4];   /* 0x14 */
+    s16 message; /* 0x00: message id */
+    s16 stage; /* 0x02 */
+    long sw_events[4]; /* 0x04 */
+    long hw_events[4]; /* 0x14 */
     CardDirectory cards[2]; /* 0x24 */
 } MenuCardScratch;
 
@@ -171,73 +171,75 @@ typedef struct {
 } EquipmentSlots;
 
 typedef struct {
-    MenuState state;     /* 0x000 */
+    MenuState state; /* 0x000 */
     u8 unk5C[0x174 - 0x5c]; /* 0x05c */
-    s16 *category_lists[10]; /* 0x174: the equip info page's id lists, by kind (menu_equip_info_run) */
+    s16 *category_lists
+            [10]; /* 0x174: the equip info page's id lists, by kind (menu_equip_info_run) */
     s16 category_counts[10]; /* 0x19c: and their lengths */
-    s16 *choices;        /* 0x1b0: the ids the open list shows */
+    s16 *choices; /* 0x1b0: the ids the open list shows */
     s16 attributes_clamped[14]; /* 0x1b4: attribute values */
-    u8 unk1D0[0x24];     /* 0x1d0 */
+    u8 unk1D0[0x24]; /* 0x1d0 */
     CardDirectory *card; /* 0x1f4: the listed records: the current port's directory */
-    s16 port;            /* 0x1f8: the memory card port (src/game/save/card.c, card_screen.c) */
-    s16 row_count;       /* 0x1fa: list length */
-    s16 has_new_row;     /* 0x1fc */
-    s16 file_row;        /* 0x1fe: cursor row */
-    s16 first_row;       /* 0x200: first visible list entry */
-    s16 dialog_choice;   /* 0x202: dialog choice (card_ask_yes_no returns it) */
+    s16 port; /* 0x1f8: the memory card port (src/game/save/card.c, card_screen.c) */
+    s16 row_count; /* 0x1fa: list length */
+    s16 has_new_row; /* 0x1fc */
+    s16 file_row; /* 0x1fe: cursor row */
+    s16 first_row; /* 0x200: first visible list entry */
+    s16 dialog_choice; /* 0x202: dialog choice (card_ask_yes_no returns it) */
     s16 free_file_number; /* 0x204: lowest unused save file number (card_read_directory) */
-    s16 show_backdrop;   /* 0x206 */
-    s32 save_fresh;      /* 0x208: card_screen_run hands it to save_pack_data */
-    u8 unk20C[0x50];     /* 0x20c */
+    s16 show_backdrop; /* 0x206 */
+    s32 save_fresh; /* 0x208: card_screen_run hands it to save_pack_data */
+    u8 unk20C[0x50]; /* 0x20c */
     s16 bonus_changes[14]; /* 0x25c: attribute changes */
     u8 unk278[0x292 - 0x278]; /* 0x278 */
-    EquipmentSlots saved_equipment; /* 0x292: copy of viewer.equipment (equip_apply_slot_change, equip_restore_slots) */
-    s16 unk2BC;          /* 0x2bc */
-    s16 choice_index;    /* 0x2be */
-    s16 choice_id;       /* 0x2c0 */
-    u16 choice_count;    /* 0x2c2: choices' length */
-    s16 bar_scale;       /* 0x2c4: attribute bar scale */
+    EquipmentSlots
+            saved_equipment; /* 0x292: copy of viewer.equipment (equip_apply_slot_change, equip_restore_slots) */
+    s16 unk2BC; /* 0x2bc */
+    s16 choice_index; /* 0x2be */
+    s16 choice_id; /* 0x2c0 */
+    u16 choice_count; /* 0x2c2: choices' length */
+    s16 bar_scale; /* 0x2c4: attribute bar scale */
     u8 show_item_values; /* 0x2c6 */
-    u8 list_kind;        /* 0x2c7 */
-    u8 unk2C8[4];        /* 0x2c8 */
+    u8 list_kind; /* 0x2c7 */
+    u8 unk2C8[4]; /* 0x2c8 */
     MenuMessages *item_messages; /* 0x2cc */
     u32 *ring_magic_bits; /* 0x2d0: 36 words of grid cell bits (menu_equip_info_run) */
-    u32 *ring_magic;     /* 0x2d4: one bit per grid cell */
-    s16 hp_before;       /* 0x2d8: viewer.hp when the equip info page opened (src/game/menu/equip.c, src/game/menu/equip_info.c) */
-    s16 mp_before;       /* 0x2da: viewer.mp */
-    u16 mode;            /* 0x2dc */
-    u16 main_row;        /* 0x2de: selected row of the pause menu (and the save prompt's choice) */
-    s16 cursor;          /* 0x2e0 */
-    s16 scroll;          /* 0x2e2 */
-    u8 blink_phase;      /* 0x2e4: cursor blink phase */
-    u8 font_mode;        /* 0x2e5: text font mode (0: 6x12 half-width cells) */
+    u32 *ring_magic; /* 0x2d4: one bit per grid cell */
+    s16 hp_before; /* 0x2d8: viewer.hp when the equip info page opened (src/game/menu/equip.c, src/game/menu/equip_info.c) */
+    s16 mp_before; /* 0x2da: viewer.mp */
+    u16 mode; /* 0x2dc */
+    u16 main_row; /* 0x2de: selected row of the pause menu (and the save prompt's choice) */
+    s16 cursor; /* 0x2e0 */
+    s16 scroll; /* 0x2e2 */
+    u8 blink_phase; /* 0x2e4: cursor blink phase */
+    u8 font_mode; /* 0x2e5: text font mode (0: 6x12 half-width cells) */
     DVECTOR image_vram[5]; /* 0x2e6: VRAM positions card_screen_open sets (image, CLUT pairs);
                           * [0]/[1] menu_game_over_run's texture and CLUT, [2]/[3] menu_equip_open's;
                           * src/game/menu/arrange_list.c uploads its images to all five */
-    u8 unk2FA[6];        /* 0x2fa */
-    CVECTOR style[8];    /* 0x300: text colours; .cd carries the glyph size */
+    u8 unk2FA[6]; /* 0x2fa */
+    CVECTOR style[8]; /* 0x300: text colours; .cd carries the glyph size */
     CVECTOR *value_style; /* 0x320: figure colours of the status pages */
     CVECTOR *increase_style; /* 0x324 */
     CVECTOR *decrease_style; /* 0x328 */
     CVECTOR cursor_color; /* 0x32c: highlight colour */
-    RECT cursor_rect;    /* 0x330: highlight bar */
+    RECT cursor_rect; /* 0x330: highlight bar */
     CVECTOR border_color; /* 0x338 */
-    RECT rect;           /* 0x33c */
-    CVECTOR fill_color;  /* 0x344 */
-    RECT inner_rect;     /* 0x348 */
-    RECT image_rect;     /* 0x350 */
-    DVECTOR tex_pos;     /* 0x358: texture position in VRAM */
-    DVECTOR clut_pos;    /* 0x35c: CLUT position in VRAM */
-    u16 blink_level;     /* 0x360: blink offset */
+    RECT rect; /* 0x33c */
+    CVECTOR fill_color; /* 0x344 */
+    RECT inner_rect; /* 0x348 */
+    RECT image_rect; /* 0x350 */
+    DVECTOR tex_pos; /* 0x358: texture position in VRAM */
+    DVECTOR clut_pos; /* 0x35c: CLUT position in VRAM */
+    u16 blink_level; /* 0x360: blink offset */
 } MenuScratch;
 
 /* One 32-byte record player_total_attributes writes from scratch +0x8 per shown
  * equipment slot (MenuAttrScratch.recs). */
 typedef struct {
     u8 weight;
-    u8 element;          /* 0x1: kind - 9, indexes accessory_elements/armour_elements */
-    u16 element_amount;  /* 0x2 */
-    s16 attributes[14];  /* 0x4 */
+    u8 element; /* 0x1: kind - 9, indexes accessory_elements/armour_elements */
+    u16 element_amount; /* 0x2 */
+    s16 attributes[14]; /* 0x4 */
 } EquipSlotRecord;
 
 /*
@@ -257,7 +259,7 @@ typedef struct {
     u8 unk174[0x1b4 - 0x174];
     s16 attributes_clamped[14]; /* 0x1b4: shown values, clamped at 0 */
     s16 attribute_bonuses_clamped[14]; /* 0x1d0: equipment sums, clamped at 0 */
-    s16 attributes[14];  /* 0x1ec: totals, at most 999 */
+    s16 attributes[14]; /* 0x1ec: totals, at most 999 */
     s16 attribute_bonuses[14]; /* 0x208: equipment sums */
     s16 prev_attribute_bonuses[14]; /* 0x224: viewer.attribute_bonuses */
     s16 base_attributes[14]; /* 0x240: viewer.base_attributes */
@@ -266,7 +268,7 @@ typedef struct {
     u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' element_amount */
     u16 armour_elements[6]; /* 0x286 */
     EquipmentSlots saved_equipment; /* 0x292: MenuScratch.saved_equipment */
-    s16 equip_weight;    /* 0x2bc: sum of the shown records' weight */
+    s16 equip_weight; /* 0x2bc: sum of the shown records' weight */
 } MenuAttrScratch;
 
 #define MENU_ATTR ((MenuAttrScratch *)KF_SCRATCHPAD_ADDR)
@@ -304,24 +306,26 @@ typedef struct {
     u32 objects_finished[48][8];
     EventFlags event_flags; /* 0x1440: flag bits; 13 and 17 gate area_reload_images's images */
     EventFlags event_flags2;
-    u8 talk_counts[48];  /* 0x1448: per XA stream file, the next channel to play */
+    u8 talk_counts[48]; /* 0x1448: per XA stream file, the next channel to play */
     u8 areas_visited[48];
     /* 0x14a8: one bit per creature kind (CreatureType.kind): [0] seen
      * (world_draw_creatures; the creature book lists them), [1] killed
      * (creature_take_damage); game_load_start_file's flag reset sets both but bit 14 of word 4 */
     u32 creature_kind_bits[2][5];
     u32 vs_items_lost[79]; /* 0x14d0: VS.EXE: the items lost in versus */
-    u32 vs_lineup[3];    /* 0x160c: VS.EXE: the lineups */
+    u32 vs_lineup[3]; /* 0x160c: VS.EXE: the lineups */
     /* 0x1618: per XA stream file, its position (xa_start_stream); game_load_common_data
      * searches the first 40 */
     CdlLOC xa_positions[48];
     s32 item_use_result; /* 0x16d8: the examine/item-use result: 0 none, 1 done, 2 nothing to use (src/game/item/item.c) */
     u8 warp_back_request; /* 0x16dc: nonzero runs player_warp_back after the table A pass (creatures_update); player_warp_back clears it */
     u8 unk16DD[3];
-    s32 save_id;         /* 0x16e0: save id, -1 until the first save (src/game/save/save.c) */
-    u8 area_kills[48];   /* by area */
+    s32 save_id; /* 0x16e0: save id, -1 until the first save (src/game/save/save.c) */
+    u8 area_kills[48]; /* by area */
 } GameProgress;
+
 extern GameProgress game_progress;
+
 KF_LAYOUT(GameProgressSize, sizeof(GameProgress) == 0x1714);
 KF_LAYOUT(GameProgressEventFlagsAt0x1440, offsetof(GameProgress, event_flags) == 0x1440);
 KF_LAYOUT(GameProgressKindBitsAt0x14A8, offsetof(GameProgress, creature_kind_bits) == 0x14a8);
@@ -334,7 +338,6 @@ KF_LAYOUT(GameProgressItemUseResultAt0x16D8, offsetof(GameProgress, item_use_res
  * owner is unknown. */
 extern s32 area_info_first_row;
 extern u16 area_info_list_shown;
-
 /* Option page state bytes; owner unknown. */
 
 extern MenuMessages menu_messages;
@@ -348,11 +351,9 @@ extern MenuMessages menu_messages;
  * equipment info, the creature book and the arrange screens use them. */
 extern u16 menu_figure_whole;
 extern u16 menu_figure_tenths;
-
 /* The status pages' toggle between the attribute and the figure page. */
 extern u16 menu_second_page;
 extern u16 menu_page_arrow_shown;
-
 /* Seven list slots cleared together by card_draw_port_choice. */
 extern s32 file_row_clipped[7];
 extern s16 DAT_800881f0[7];
@@ -364,7 +365,6 @@ void menu_attribute_points_draw(void);
 void menu_area_info_draw(void);
 void menu_options_draw(void);
 void menu_button_config_draw(void);
-
 /* the first menu page bodies */
 
 /* the page frame and dialogs */
@@ -373,7 +373,6 @@ void menu_end_game_draw(void);
 void menu_game_over_draw(void);
 void menu_save_prompt_draw(void);
 void shop_draw_header(void);
-
 /* the item list screens */
 void shop_draw_cursor(void);
 void shop_draw_buy_list(void);
@@ -381,24 +380,23 @@ void shop_draw_trade_list(void);
 void shop_draw_repair_list(void);
 void shop_draw_confirm(void);
 void shop_draw(void);
-
 /* the status screens */
 void menu_equip_info_draw_panels(void);
 void menu_equip_info_draw_slots(void);
 void menu_equip_info_draw_attributes(void);
-
 void menu_equip_info_draw_stats(void);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int arg4);
 #endif
+
 void menu_equip_info_draw_item(void);
 void menu_equip_info_draw_magic(void);
-
 void menu_equip_info_draw(void);
-
 /* the creature book screens */
 void menu_creature_book_draw_grid(void);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void menu_creature_book_draw_entry(void);
@@ -412,21 +410,16 @@ void menu_arrange_icons_draw_caption(void);
 void menu_arrange_icons_draw_details(void);
 void menu_draw_button_prompt(void);
 void menu_arrange_icons_draw(void);
-
 /* src/game/menu/dialogs.c */
 void pause_screen_run(void);
 int menu_game_over_run(void);
 void menu_save_prompt_run(void);
-
 /* src/game/menu/shop.c */
 void shop_open(void);
 void shop_restore_texture_page(void);
 void shop_run(void);
-
 /* src/game/menu/use_item.c */
 int menu_attribute_points_run(int points);
-
 /* src/game/menu/equip_info.c */
 void fade_screen_to_black(void);
-
 #endif

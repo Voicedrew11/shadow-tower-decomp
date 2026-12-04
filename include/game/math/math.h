@@ -44,12 +44,10 @@ void matrix_lerp(StLightMatrix *a, StLightMatrix *b, StLightMatrix *out, short t
 void vector_add_scaled(VECTOR *p, SVECTOR *v, int s, VECTOR *out);
 int svector_distance_to_segment(SVECTOR *p, SVECTOR *a, SVECTOR *b);
 int vector_distance_to_segment(VECTOR *p, VECTOR *a, VECTOR *b);
-
 /* src/game/math/view.c */
 int view_point_in_near_cone(void);
 
 /* 0x8008809c: the unit z vector vector_from_angles_zyx turns (load data, owner
  * unknown; src/game/cd/image_stream.c's data run holds it). */
 extern SVECTOR unit_vector_z;
-
 #endif

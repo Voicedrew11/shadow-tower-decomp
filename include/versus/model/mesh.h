@@ -47,8 +47,8 @@ typedef struct {
  * parts and its record count. */
 typedef struct {
     u8 unk0[0x10];
-    u32 faces;           /* 0x10 */
-    u32 n_faces;         /* 0x14 */
+    u32 faces; /* 0x10 */
+    u32 n_faces; /* 0x14 */
     u8 unk18[0x10];
 } VsModelPart;
 
@@ -59,7 +59,7 @@ KF_LAYOUT(VsModelPartSize, sizeof(VsModelPart) == 0x28);
 typedef struct {
     u_long unk0 : 8;
     u_long len : 8;
-    u_long unk2 : 8;     /* byte 2 */
+    u_long unk2 : 8; /* byte 2 */
     u_long code : 8;
 } VsFaceTag;
 
@@ -81,8 +81,6 @@ void mesh_draw_f4_nccs(int count, VsFaceF4 *face, u_long *ot);
 void mesh_draw_g3_nccs(int count, VsFaceG3 *face, u_long *ot);
 void mesh_draw_g4_nccs(int count, VsFaceG4 *face, u_long *ot);
 void mesh_draw_part_nccs(int part_arg);
-
 /* src/versus/model/model_mirror.c */
 void model_draw_mirrored(void);
-
 #endif

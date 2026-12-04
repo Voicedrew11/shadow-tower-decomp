@@ -24,8 +24,7 @@
  * under consecutive ids from `id`; files of 4 bytes or less are skipped.
  */
 ADDRESS(0x800339c4, 0x84)
-void anim_register_pack(u16 id, u8 *pack)
-{
+void anim_register_pack(u16 id, u8 *pack) {
     ScratchPad *sp = SCRATCHPAD;
     u16 count = *(u16 *)pack;
     StAnimFile *file;
@@ -39,22 +38,21 @@ void anim_register_pack(u16 id, u8 *pack)
             world_state.model_files[id] = file;
             sp->model = ANIM_MODEL(file);
         }
+
         pack += size;
         id++;
     }
 }
 
 ADDRESS(0x80033a48, 0x3c)
-void anim_register(u16 id, StAnimFile *file)
-{
+void anim_register(u16 id, StAnimFile *file) {
     world_state.model_files[id] = file;
     SCRATCHPAD->model = ANIM_MODEL(file);
 }
 
 /* dst = to - from, per vertex. */
 ADDRESS(0x80033a84, 0x7c)
-void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count)
-{
+void vertices_sub(SVECTOR *dst, SVECTOR *from, SVECTOR *to, int count) {
     while (count--) {
         dst->vx = to->vx - from->vx;
         dst->vy = to->vy - from->vy;

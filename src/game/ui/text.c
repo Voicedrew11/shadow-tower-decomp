@@ -19,6 +19,7 @@
 /* Unreferenced: the halfword before the text clip window. */
 DATA(0x800881b8, 0x2, ".sbss")
 static s16 DAT_800881b8 __attribute__((unused));
+
 /* The text clip window. */
 DATA(0x800881ba, 0x2, ".sbss")
 static s16 text_clip_left;
@@ -34,8 +35,7 @@ static s32 text_clip_dropped;
 /* Draws glyph `c` at (x, y): half-width codes below the split, full-width
  * codes after it. */
 ADDRESS(0x80026ecc, 0x460)
-void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
-{
+void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color) {
     StPacketBuffer *buf;
     POLY_FT4 *p;
     u_long *next;
@@ -63,6 +63,7 @@ void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
         fw = qw;
         ch = qh;
     }
+
     if (c < split) {
         r = c % (cols * 2);
         q = c / (cols * 2);
@@ -71,18 +72,24 @@ void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
         NEW_PRIM_NEXT(buf, p, next, POLY_FT4);
         setUV4(p, u, v, half + u, v, u, ch + v, half + u, ch + v);
         if (text_clip_on) {
-            if (text_scroll_mode == 1)
+            if (text_scroll_mode == 1) {
                 x -= text_scroll_list * (half + 1);
-            else
+            } else {
                 x -= DAT_800881a2 * (half + 1);
+            }
+
             text_clip_advance += half + 1;
             if (text_clip_right < x) {
                 text_clip_dropped++;
+
                 return;
             }
-            if (x < text_clip_left)
+
+            if (x < text_clip_left) {
                 return;
+            }
         }
+
         p->x1 = p->x3 = x + half;
         p->x0 = p->x2 = x;
         p->y0 = p->y1 = y;
@@ -100,18 +107,24 @@ void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
         NEW_PRIM_NEXT(buf, p, next, POLY_FT4);
         setUV4(p, u, v, fw + u, v, u, ch + v, fw + u, ch + v);
         if (text_clip_on) {
-            if (text_scroll_mode == 1)
+            if (text_scroll_mode == 1) {
                 x -= text_scroll_list * (half + 1);
-            else
+            } else {
                 x -= DAT_800881a2 * (half + 1);
+            }
+
             text_clip_advance += fw;
             if (text_clip_right < x) {
                 text_clip_dropped++;
+
                 return;
             }
-            if (x < text_clip_left)
+
+            if (x < text_clip_left) {
                 return;
+            }
         }
+
         p->x1 = p->x3 = x + qw;
         p->x0 = p->x2 = x;
         p->y0 = p->y1 = y;
@@ -121,6 +134,7 @@ void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
         rgb.g += 8;
         rgb.b += 8;
     }
+
     setRGB0(p, rgb.r, rgb.g, rgb.b);
     if (color->cd & 0x80) {
         p->tpage = GetTPage(0, color->cd & 3, 896, 256);
@@ -129,6 +143,7 @@ void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
         p->tpage = GetTPage(0, color->cd & 3, 960, 256);
         p->clut = GetClut(560, 495);
     }
+
     setlen(p, 9);
     setcode(p, 0x2e);
     addPrim(world_state.ot_cur, p);
@@ -136,8 +151,7 @@ void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color)
 
 /* Draws a 0xffff-terminated glyph string; code 0 starts a new line. */
 ADDRESS(0x8002732c, 0x114)
-void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color)
-{
+void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color) {
     u16 left = x;
     u_int space = (color->cd & 0x7c) >> 2;
     int line;
@@ -152,6 +166,7 @@ void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color)
         line = 10;
         split = 4;
     }
+
     half = space >> 1;
     while (*s != 0xffff) {
         if (*s == 0) {
@@ -161,10 +176,12 @@ void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color)
             s++;
         } else {
             ui_draw_glyph(*s, x, y, color);
-            if (*s < split)
+            if (*s < split) {
                 x += half;
-            else
+            } else {
                 x += space;
+            }
+
             s++;
         }
     }
@@ -173,8 +190,7 @@ void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color)
 /* Draws a number with the proportional font: digit glyphs follow the
  * half-width codes. */
 ADDRESS(0x80027440, 0x27c)
-void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
-{
+void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color) {
     u16 digit[8];
     int end;
     u8 leading = 1;
@@ -188,12 +204,16 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
     u32 div;
     int i;
 
-    if (ui_number_narrow)
+    if (ui_number_narrow) {
         width -= 4;
-    if (MENU_SCRATCH->font_mode == MENU_FONT_LOW_RES)
+    }
+
+    if (MENU_SCRATCH->font_mode == MENU_FONT_LOW_RES) {
         base = 64;
-    else
+    } else {
         base = 4;
+    }
+
     n = NUMBER_DIGITS(num);
     value = num;
     sign = num & NUMBER_SIGNED;
@@ -202,10 +222,13 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
         value = -num;
         neg = 1;
     }
+
     if (value == 0) {
         ui_draw_glyph(base, x + width * (n - 1), y, color);
+
         return;
     }
+
     pow = 1;
     i = n - 1;
     if (i != end) {
@@ -213,6 +236,7 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
             pow *= 10;
         } while (--i != -1);
     }
+
     if (value < pow) {
         div = pow;
         i = n;
@@ -223,26 +247,32 @@ void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color)
         }
     } else {
         i = n;
-        while (i--)
+        while (i--) {
             digit[i] = 9;
+        }
     }
-    if (neg)
+
+    if (neg) {
         ui_draw_glyph(base + 13, x - width, y, color);
-    else if (sign)
+    } else if (sign) {
         ui_draw_glyph(base + 12, x - width, y, color);
+    }
+
     i = n;
     while (i--) {
-        if (digit[i] != 0)
+        if (digit[i] != 0) {
             leading = 0;
-        if (!leading)
+        }
+
+        if (!leading) {
             ui_draw_glyph(base + digit[i], x + width * (n - i - 1), y, color);
+        }
     }
 }
 
 /* Draws a number with the fixed 7-pixel digit glyphs (codes 2-11). */
 ADDRESS(0x800276bc, 0x244)
-void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color)
-{
+void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color) {
     u16 digit[8];
     u8 leading = 1;
     u8 neg = 0;
@@ -262,10 +292,13 @@ void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color)
         value = -num;
         neg = 1;
     }
+
     if (value == 0) {
         ui_draw_glyph(2, x + width * (n - 1), y, color);
+
         return;
     }
+
     pow = 1;
     i = n - 1;
     if (i != end) {
@@ -273,6 +306,7 @@ void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color)
             pow *= 10;
         } while (--i != -1);
     }
+
     if ((u32)value < pow) {
         div = pow;
         i = n;
@@ -283,27 +317,33 @@ void ui_draw_number_fixed(u32 num, u16 x, u16 y, CVECTOR *color)
         }
     } else {
         i = n;
-        while (i--)
+        while (i--) {
             digit[i] = 9;
+        }
     }
-    if (neg)
+
+    if (neg) {
         ui_draw_glyph(13, x - width, y, color);
-    else if (sign)
+    } else if (sign) {
         ui_draw_glyph(12, x - width, y, color);
+    }
+
     i = n;
     while (i--) {
-        if (digit[i] != 0)
+        if (digit[i] != 0) {
             leading = 0;
-        if (!leading)
+        }
+
+        if (!leading) {
             ui_draw_glyph(digit[i] + 2, x + width * (n - i - 1), y, color);
+        }
     }
 }
 
 /* Draws a small arrow pointing along `dir` (0, 1024, 2048 or 3072) at
  * `pos`, over a copy offset by one pixel. Nothing calls it. */
 ADDRESS(0x80027900, 0x418)
-void ui_draw_small_arrow(DVECTOR *pos, CVECTOR *color, u16 dir)
-{
+void ui_draw_small_arrow(DVECTOR *pos, CVECTOR *color, u16 dir) {
     POLY_F3 *p;
     StPacketBuffer *buf;
     DR_TPAGE *t;
@@ -343,6 +383,7 @@ void ui_draw_small_arrow(DVECTOR *pos, CVECTOR *color, u16 dir)
         y2 = y0;
         break;
     }
+
     NEW_PRIM(buf, p, POLY_F3);
     setlen(p, 4);
     setcode(p, 0x22);

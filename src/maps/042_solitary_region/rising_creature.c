@@ -18,27 +18,32 @@ int fdat_801ed970;
  * then the animation steps as creature_step_script does.
  */
 ADDRESS(0x801ed7b4, 0x11c)
-void map_step_creature(void)
-{
+void map_step_creature(void) {
     Creature *e = vis_table_a.current;
 
     if (fdat_801ed970 == 1 && e == &vis_table_a.entries[32] && e->anim_slot.slot != NULL) {
         e->anim_frame += e->anim_step;
         if (e->position.vy > 262143) {
             e->position.vy -= 384;
+
             return;
         }
+
         e->move_mode = 0;
         e->status.bytes[3] = 0;
         fdat_801ed970 = 0xff;
     }
+
     e->anim_frame += e->anim_step;
-    if (creature_step_hurt_timer(e) == 1)
+    if (creature_step_hurt_timer(e) == 1) {
         return;
+    }
+
     if (e->anim_step >= 0 ? (short)e->anim_frame >= 4096 : (short)e->anim_frame <= 0) {
         e->script_state = 0xff;
         map_pick_creature_move();
     }
+
     if (e->script != NULL) {
         creature_run_script_command(e);
         e->script_state = 0xf0;
@@ -48,8 +53,7 @@ void map_step_creature(void)
 /* The scene: table A entry 32 wakes (animation 2), rises 3072 into the
  * current area, and flag 1 is set. */
 ADDRESS(0x801ed8d0, 0x9c)
-void map_spawn_rising_creature(void)
-{
+void map_spawn_rising_creature(void) {
     Creature *e = &vis_table_a.entries[32];
 
     creature_spawn_now(e);

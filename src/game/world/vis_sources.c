@@ -14,8 +14,7 @@
 
 /* Adds every source whose x, y and z cell masks all hold a position. */
 ADDRESS(0x80046270, 0x2fc)
-void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c)
-{
+void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c) {
     u_long mask[16];
     u_long *x;
     u_long *y;
@@ -27,31 +26,40 @@ void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c)
     x = vis_axis_masks[0][a->vx / 4096].bits;
     y = vis_axis_masks[1][a->vy / 4096].bits;
     z = vis_axis_masks[2][a->vz / 4096].bits;
-    for (i = 0; i < ARRAY_COUNT(mask); i++)
+    for (i = 0; i < ARRAY_COUNT(mask); i++) {
         mask[i] = x[i] & z[i] & y[i];
+    }
+
     if (b) {
         u_long *bx = vis_axis_masks[0][b->vx / 4096].bits;
         u_long *by = vis_axis_masks[1][b->vy / 4096].bits;
         u_long *bz = vis_axis_masks[2][b->vz / 4096].bits;
 
-        for (i = 0; i < ARRAY_COUNT(mask); i++)
+        for (i = 0; i < ARRAY_COUNT(mask); i++) {
             mask[i] |= bx[i] & bz[i] & by[i];
+        }
     }
+
     if (c) {
         u_long *cx = vis_axis_masks[0][c->vx / 4096].bits;
         u_long *cy = vis_axis_masks[1][c->vy / 4096].bits;
         u_long *cz = vis_axis_masks[2][c->vz / 4096].bits;
 
-        for (i = 0; i < ARRAY_COUNT(mask); i++)
+        for (i = 0; i < ARRAY_COUNT(mask); i++) {
             mask[i] |= cx[i] & cz[i] & cy[i];
+        }
     }
+
     for (id = i = 0; i < ARRAY_COUNT(mask); i++) {
         for (j = 0; j < 32; j++) {
-            if ((mask[i] & 1) && (area_state.loading != 1 || !area_state.loading_world ||
-                             vis_records[id].part < ((u_long *)world_state.area_geometry[1])[1] >> 1)) {
+            if ((mask[i] & 1) &&
+                    (area_state.loading != 1 || !area_state.loading_world ||
+                            vis_records[id].part < ((u_long *)world_state.area_geometry[1])[1] >>
+                                    1)) {
                 vis_lists.sources[vis_lists.n_sources] = id;
                 vis_lists.n_sources++;
             }
+
             mask[i] >>= 1;
             id++;
         }
@@ -60,8 +68,7 @@ void vis_collect_sources(VECTOR *a, VECTOR *b, VECTOR *c)
 
 /* The cell position of each collected source. */
 ADDRESS(0x8004656c, 0x98)
-void collision_source_positions(VECTOR *out)
-{
+void collision_source_positions(VECTOR *out) {
     MapBlock *rec;
     int i;
 

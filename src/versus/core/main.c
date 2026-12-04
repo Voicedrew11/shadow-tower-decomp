@@ -38,8 +38,7 @@
 
 /* Opens the five archives versus mode reads. */
 ADDRESS(0x80014070, 0x68)
-void cd_open_vs_archives(void)
-{
+void cd_open_vs_archives(void) {
     cd_archive_open(VS_ARCHIVE_VS_CRT, "VS\\VS_CRT.T");
     cd_archive_open(VS_ARCHIVE_VS_ETC, "VS\\VS_ETC.T");
     cd_archive_open(VS_ARCHIVE_STAT, "COM\\STAT.T");
@@ -62,8 +61,7 @@ void cd_open_vs_archives(void)
  * which puts the loop's spilled offset at sp+32 in an 80-byte frame.
  */
 ADDRESS(0x800140d8, 0x3a8)
-void fighters_load_round(void)
-{
+void fighters_load_round(void) {
     RECT pos, clut; /* unused */
     int member;
     int i;
@@ -76,10 +74,12 @@ void fighters_load_round(void)
         cd_read_member(VS_ARCHIVE_VS_CRT, member + 2, (u_long *)sound_banks[i].head);
         cd_read_member(VS_ARCHIVE_VS_CRT, member + 3, (u_long *)&FIGHTER);
         sound_bank_open(i);
-        if (cd_read_member(VS_ARCHIVE_VS_CRT, member + 4, FIGHTER.effect_model))
+        if (cd_read_member(VS_ARCHIVE_VS_CRT, member + 4, FIGHTER.effect_model)) {
             model_fixup_face_indices((Model *)FIGHTER.effect_model);
-        else
+        } else {
             FIGHTER.effect_model[0] = 0;
+        }
+
         cd_read_member(VS_ARCHIVE_VS_CRT, member, (u_long *)&FIGHTER);
         if (((StAnimFile *)FIGHTER.file)->node_count) {
             FIGHTER.model_kind = 1;
@@ -88,6 +88,7 @@ void fighters_load_round(void)
             FIGHTER.model_kind = 2;
             anim_register(i, (StAnimFile *)FIGHTER.file);
         }
+
         fighter_offset_textures(i);
         FIGHTER.data = fighter_data[lineups[i].slot[round_index]];
         FIGHTER.state = FIGHTER_STATE_STAND;
@@ -107,8 +108,9 @@ void fighters_load_round(void)
         FIGHTER.guard_flash = 0;
         FIGHTER.hp_target = 0;
     }
-    if (shared_buffer.fighter[0].data.radius >= 1400
-        || shared_buffer.fighter[1].data.radius >= 1400) {
+
+    if (shared_buffer.fighter[0].data.radius >= 1400 ||
+            shared_buffer.fighter[1].data.radius >= 1400) {
         shared_buffer.fighter[0].position.vx = -3072;
         shared_buffer.fighter[1].position.vx = 3072;
     } else {
@@ -127,8 +129,7 @@ void fighters_load_round(void)
  * (src/game/gfx/display.c): the 320x240 double buffer, the GTE offset,
  * screen, back and far colours, and the two packet buffers. */
 ADDRESS(0x80014480, 0x1b4)
-void gfx_init(void)
-{
+void gfx_init(void) {
     ResetGraph(0);
     SetGraphDebug(0);
     InitGeom();
@@ -166,8 +167,7 @@ void gfx_init(void)
  * and z, and faces the target.
  */
 ADDRESS(0x80014634, 0x9ec)
-void camera_update(void)
-{
+void camera_update(void) {
     SVECTOR look;
     SVECTOR eye;
     VsFighter *f;
@@ -211,6 +211,7 @@ void camera_update(void)
             eye.vy = -500;
             eye.vz = f->position.vz + rcos(f->facing + 1536) * 3 / 4;
         }
+
         if ((u32)vs_pad_state.vsync_count < screen_start_frame + 5) {
             vs_gfx_state.camera_pos.vx = f->position.vx + rsin(f->facing + 3072) * 2;
             vs_gfx_state.camera_pos.vy = -7000;
@@ -228,9 +229,11 @@ void camera_update(void)
         dist = SquareRoot0(delta_z * delta_z + delta_x * delta_x) + 1;
         near = CAMERA_NEAR;
         far = CAMERA_FAR;
-        if (shared_buffer.fighter[0].data.height > 2500
-            || shared_buffer.fighter[1].data.height > 2500)
+        if (shared_buffer.fighter[0].data.height > 2500 ||
+                shared_buffer.fighter[1].data.height > 2500) {
             near = CAMERA_NEAR_TALL;
+        }
+
         if (dist < near) {
             eye.vy = -near * 2;
             eye.vx = look.vx + (shared_buffer.fighter[1].position.vz - look.vz) * near * 3 / dist;
@@ -244,6 +247,7 @@ void camera_update(void)
             eye.vy = -dist * 2;
             eye.vz = look.vz + (look.vx - shared_buffer.fighter[1].position.vx) * 3;
         }
+
         if (round_phase == 0) {
             if ((s32)round_timer < 34) {
                 look.vx = 0;
@@ -254,6 +258,7 @@ void camera_update(void)
             }
         }
     }
+
     eye.vx -= vs_gfx_state.camera_pos.vx;
     eye.vy -= vs_gfx_state.camera_pos.vy;
     eye.vz -= vs_gfx_state.camera_pos.vz;
@@ -261,21 +266,25 @@ void camera_update(void)
     if (dist < 200) {
         camera_speed = 0;
     } else if (dist < 1000) {
-        if (camera_speed > 100)
+        if (camera_speed > 100) {
             camera_speed -= 20;
-        else if (camera_speed < 100)
+        } else if (camera_speed < 100) {
             camera_speed += 20;
+        }
     } else if (dist < 3000) {
-        if (camera_speed > 200)
+        if (camera_speed > 200) {
             camera_speed -= 20;
-        else if (camera_speed < 200)
+        } else if (camera_speed < 200) {
             camera_speed += 20;
+        }
     } else {
-        if (camera_speed > 500)
+        if (camera_speed > 500) {
             camera_speed -= 20;
-        else if (camera_speed < 500)
+        } else if (camera_speed < 500) {
             camera_speed += 20;
+        }
     }
+
     x = eye.vx * camera_speed / dist;
     y = eye.vy * camera_speed / dist;
     z = eye.vz * camera_speed / dist;
@@ -286,31 +295,39 @@ void camera_update(void)
         vs_gfx_state.camera_pos.vy += 32767 - vs_gfx_state.camera_pos.vx;
         vs_gfx_state.camera_pos.vx = 32767;
     }
+
     if (vs_gfx_state.camera_pos.vx < -32767) {
         vs_gfx_state.camera_pos.vy += 32767 + vs_gfx_state.camera_pos.vx;
         vs_gfx_state.camera_pos.vx = -32767;
     }
+
     if (vs_gfx_state.camera_pos.vz > 32767) {
         vs_gfx_state.camera_pos.vy += 32767 - vs_gfx_state.camera_pos.vz;
         vs_gfx_state.camera_pos.vz = 32767;
     }
+
     if (vs_gfx_state.camera_pos.vz < -32767) {
         vs_gfx_state.camera_pos.vy += 32767 + vs_gfx_state.camera_pos.vz;
         vs_gfx_state.camera_pos.vz = -32767;
     }
-    if (look.vz == vs_gfx_state.camera_pos.vz)
+
+    if (look.vz == vs_gfx_state.camera_pos.vz) {
         vs_gfx_state.camera_rot.vy = 2048;
-    else
-        vs_gfx_state.camera_rot.vy = ratan2(look.vx - vs_gfx_state.camera_pos.vx,
-                                          look.vz - vs_gfx_state.camera_pos.vz);
+    } else {
+        vs_gfx_state.camera_rot.vy =
+                ratan2(look.vx - vs_gfx_state.camera_pos.vx, look.vz - vs_gfx_state.camera_pos.vz);
+    }
+
     look.vx -= vs_gfx_state.camera_pos.vx;
     look.vz -= vs_gfx_state.camera_pos.vz;
-    if (round_phase & 8)
+    if (round_phase & 8) {
         vs_gfx_state.camera_rot.vx = ratan2(vs_gfx_state.camera_pos.vy - look.vy,
-                                          SquareRoot0(look.vx * look.vx + look.vz * look.vz));
-    else
+                SquareRoot0(look.vx * look.vx + look.vz * look.vz));
+    } else {
         vs_gfx_state.camera_rot.vx = ratan2((vs_gfx_state.camera_pos.vy - look.vy) * 2 / 3,
-                                          SquareRoot0(look.vx * look.vx + look.vz * look.vz));
+                SquareRoot0(look.vx * look.vx + look.vz * look.vz));
+    }
+
     RotMatrixZYX(&vs_gfx_state.camera_rot, &vs_gfx_state.view_matrix);
     TransposeMatrix(&vs_gfx_state.view_matrix, &vs_gfx_state.view_matrix);
     vs_gfx_state.view_matrix.t[0] = 0;
@@ -334,8 +351,7 @@ void camera_update(void)
  * frame and measures its length in fields (frames_per_draw, at most 5).
  */
 ADDRESS(0x80015020, 0xe30)
-void round_draw_frame(void)
-{
+void round_draw_frame(void) {
     SVECTOR rot;
     SVECTOR pos;
     SVECTOR scale;
@@ -370,10 +386,14 @@ void round_draw_frame(void)
         screen_start_frame = vs_pad_state.vsync_count;
         while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
             ;
+
         cd_audio_set_volume(64);
     }
-    if (round_phase != 0)
+
+    if (round_phase != 0) {
         hud_draw_fighter_names(32);
+    }
+
     switch (round_phase) {
     case 1: {
         u32 end;
@@ -394,11 +414,14 @@ void round_draw_frame(void)
                 hud_draw_dialog_box(left - FRAME_CLOCK(), 0);
             }
         }
+
         end = round_timer;
-        if ((u32)FRAME_CLOCK() < end)
+        if ((u32)FRAME_CLOCK() < end) {
             hud_draw_clock(end - FRAME_CLOCK());
-        else
+        } else {
             hud_draw_clock(0);
+        }
+
         break;
     }
     case 2:
@@ -413,18 +436,23 @@ void round_draw_frame(void)
             hud_draw_banner(18, choice_slider + 6);
             hud_draw_dialog_box(16, 0);
         }
+
         hud_draw_clock(round_timer);
         break;
     case 4:
-    draw:
-        if (ELAPSED() <= 200)
+draw:
+        if (ELAPSED() <= 200) {
             hud_draw_banner(0, ELAPSED());
-        if (ELAPSED() > 200) {
-            if (round_index == round_count - 1)
-                hud_draw_banner(0, 216 - ELAPSED());
-            else
-                hud_draw_banner(0, 16);
         }
+
+        if (ELAPSED() > 200) {
+            if (round_index == round_count - 1) {
+                hud_draw_banner(0, 216 - ELAPSED());
+            } else {
+                hud_draw_banner(0, 16);
+            }
+        }
+
         hud_draw_clock(round_timer);
         break;
     case 5:
@@ -433,6 +461,7 @@ void round_draw_frame(void)
             hud_draw_clock(0);
             break;
         }
+
         if (ELAPSED() < 46) {
             u32 left = SCREEN_START();
 
@@ -441,6 +470,7 @@ void round_draw_frame(void)
             hud_draw_clock(0);
             break;
         }
+
         a = (shared_buffer.fighter[0].hp << 12) / shared_buffer.fighter[0].data.max_hp;
         b = (shared_buffer.fighter[1].hp << 12) / shared_buffer.fighter[1].data.max_hp;
         round_timer = 0;
@@ -449,6 +479,7 @@ void round_draw_frame(void)
             round_phase = 4;
             goto draw;
         }
+
         if (b < a) {
             round_phase = 8;
             fighter_set_semi_trans(1, 1);
@@ -456,6 +487,7 @@ void round_draw_frame(void)
             round_phase = 9;
             fighter_set_semi_trans(0, 1);
         }
+
         goto result;
     case 6:
     case 7:
@@ -475,22 +507,29 @@ void round_draw_frame(void)
             fighter_set_semi_trans(9 - round_phase, 1);
             goto result;
         }
+
         hud_draw_clock(round_timer);
         break;
     case 8:
     case 9:
-    result:
-        if (ELAPSED() > 30 && ELAPSED() < 159)
+result:
+        if (ELAPSED() > 30 && ELAPSED() < 159) {
             shared_buffer.fighter[~round_phase & 1].brightness =
-                screen_start_frame - (vs_pad_state.vsync_count - 158);
-        if (ELAPSED() > 100 && ELAPSED() <= 200)
-            hud_draw_banner(2, ELAPSED() - 100);
-        if (ELAPSED() > 200) {
-            if (round_index == round_count - 1)
-                hud_draw_banner(2, 216 - ELAPSED());
-            else
-                hud_draw_banner(2, 16);
+                    screen_start_frame - (vs_pad_state.vsync_count - 158);
         }
+
+        if (ELAPSED() > 100 && ELAPSED() <= 200) {
+            hud_draw_banner(2, ELAPSED() - 100);
+        }
+
+        if (ELAPSED() > 200) {
+            if (round_index == round_count - 1) {
+                hud_draw_banner(2, 216 - ELAPSED());
+            } else {
+                hud_draw_banner(2, 16);
+            }
+        }
+
         hud_draw_clock(round_timer);
         break;
     case 16:
@@ -509,8 +548,10 @@ void round_draw_frame(void)
         hud_draw_clock(round_timer);
         break;
     case 18:
-        if (ELAPSED() >= 20)
+        if (ELAPSED() >= 20) {
             goto menu;
+        }
+
         hud_draw_banner(19, 16 - ELAPSED());
         hud_draw_banner(9, 16 - ELAPSED());
         hud_draw_banner(10, ELAPSED() - 4);
@@ -547,17 +588,19 @@ void round_draw_frame(void)
             hud_draw_banner(17, ELAPSED() - 4);
             hud_draw_banner(18, ELAPSED() / 3);
         } else {
-        menu:
+menu:
             hud_draw_banner(10, 16);
             hud_draw_banner(16, 16);
             hud_draw_banner(13, 16);
             hud_draw_banner(17, 16 - choice_slider);
             hud_draw_banner(18, choice_slider + 6);
         }
+
         hud_draw_dialog_box(16, 1);
         hud_draw_clock(round_timer);
         break;
     }
+
     if (round_phase != 0) {
         for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
             current_fighter = &shared_buffer.fighter[i];
@@ -570,15 +613,19 @@ void round_draw_frame(void)
                 fighter_draw_vertex_anim();
                 break;
             }
+
             if (current_fighter->guard_flash) {
                 fighter_draw_guard_flash(i);
                 current_fighter->guard_flash--;
             }
+
             fighter_draw_shadow(i, 4096);
         }
+
         hud_draw_gauges(32);
         hud_draw_round_wins((u32)vs_pad_state.vsync_count % 96, 32);
     }
+
     round_draw_backdrop(round_phase == 2 || round_phase >= 16);
     rot.vz = 0;
     rot.vy = 0;
@@ -597,24 +644,35 @@ void round_draw_frame(void)
     model_draw_part_at(arena_model_1, 0, &rot, &rot, &scale);
     mesh_fixed_depth = 3;
     mask = 0;
-    if (vs_gfx_state.camera_pos.vz > ARENA_EDGE)
+    if (vs_gfx_state.camera_pos.vz > ARENA_EDGE) {
         mask = 0x83;
-    if (vs_gfx_state.camera_pos.vx > ARENA_EDGE)
+    }
+
+    if (vs_gfx_state.camera_pos.vx > ARENA_EDGE) {
         mask |= 0x0e;
-    if (vs_gfx_state.camera_pos.vz < -ARENA_EDGE)
+    }
+
+    if (vs_gfx_state.camera_pos.vz < -ARENA_EDGE) {
         mask |= 0x38;
-    if (vs_gfx_state.camera_pos.vx < -ARENA_EDGE)
+    }
+
+    if (vs_gfx_state.camera_pos.vx < -ARENA_EDGE) {
         mask |= 0xe0;
+    }
+
     for (i = 0; i < 8; i++) {
         mesh_semi_trans = mask & (1 << i);
         model_draw_part_at(arena_model_2, 0, &rot, &pos, &scale);
         pos.vy += 512;
     }
+
     mesh_fixed_depth = 0;
     DrawSync(0);
     frames_per_draw = VSync(0) / 256 + 1;
-    if (frames_per_draw >= 6)
+    if (frames_per_draw >= 6) {
         frames_per_draw = 5;
+    }
+
     FntFlush(-1);
     PutDispEnv(&vs_gfx_state.disp[vs_gfx_state.frame]);
     PutDrawEnv(&vs_gfx_state.draw[vs_gfx_state.frame]);
@@ -662,8 +720,7 @@ void round_draw_frame(void)
  * statistics, button 1 held for a second calls debug_pan_display.
  */
 ADDRESS(0x80015e50, 0x638)
-void round_play(void)
-{
+void round_play(void) {
     int choice;
     int ko;
     int side;
@@ -671,10 +728,12 @@ void round_play(void)
     camera_speed = 100;
     round_phase = PHASE_START;
     round_timer = 0;
-    if (requested_items[0] != -1 && requested_item_2p != -1)
+    if (requested_items[0] != -1 && requested_item_2p != -1) {
         both_items_requested = 1;
-    else
+    } else {
         both_items_requested = 0;
+    }
+
     DAT_80063310 = 0;
     fighters_load_round();
     effects_clear();
@@ -689,6 +748,7 @@ void round_play(void)
         gfx_setup_320x240();
         DrawSync(0);
     }
+
     xa_cue_bgm(round_index);
     for (;;) {
         camera_update();
@@ -696,61 +756,84 @@ void round_play(void)
             choice = 0;
             choice_slider = 0;
             for (;;) {
-                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_UP)
+                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_UP) {
                     choice = 0;
-                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_DOWN)
+                }
+
+                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) &
+                        PAD_BUTTON_DOWN) {
                     choice = 1;
-                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
+                }
+
+                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) &
+                        (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
                     round_timer += vs_pad_state.vsync_count;
                     round_phase = PHASE_FIGHT;
                     screen_start_frame = vs_pad_state.vsync_count;
                     while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
                         ;
+
                     break;
                 }
-                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & PAD_BUTTON_CROSS) {
+
+                if ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) &
+                        PAD_BUTTON_CROSS) {
                     if (choice == 0) {
                         round_timer += vs_pad_state.vsync_count;
                         round_phase = PHASE_FIGHT;
                         screen_start_frame = vs_pad_state.vsync_count;
                         while (!CdRead2(CdlModeSpeed | CdlModeRT | CdlModeSF))
                             ;
+
                         break;
                     }
+
                     round_index = round_count;
                     round_wins[0] = 0;
                     round_wins_2p = 0;
+
                     return;
                 }
+
                 if (choice) {
-                    if (++choice_slider > 10)
+                    if (++choice_slider > 10) {
                         choice_slider = 10;
+                    }
                 } else {
-                    if (--choice_slider < 0)
+                    if (--choice_slider < 0) {
                         choice_slider = 0;
+                    }
                 }
+
                 vs_pad_state.pads[0].pressed = 0;
                 vs_pad_state.pads[1].pressed = 0;
                 round_draw_frame();
             }
-        } else if (round_phase == PHASE_FIGHT
-                   && ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) & (PAD_BUTTON_SELECT | PAD_BUTTON_START))) {
+        } else if (round_phase == PHASE_FIGHT &&
+                   ((vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed) &
+                           (PAD_BUTTON_SELECT | PAD_BUTTON_START))) {
             while (!CdControl(CdlPause, 0, 0))
                 ;
+
             fight_banner = 12;
             round_phase = PHASE_PAUSE;
             round_timer -= vs_pad_state.vsync_count;
             screen_start_frame = vs_pad_state.vsync_count;
         }
-        if ((vs_pad_state.pads[0].pressed & PAD_BUTTON_SELECT)
-            && (vs_pad_state.pads[0].held & PAD_BUTTON_START))
+
+        if ((vs_pad_state.pads[0].pressed & PAD_BUTTON_SELECT) &&
+                (vs_pad_state.pads[0].held & PAD_BUTTON_START)) {
             vs_pad_state.show_frame_stats = 1 - vs_pad_state.show_frame_stats;
+        }
+
         if (vs_pad_state.pads[0].held & PAD_BUTTON_SELECT) {
-            if (++vs_pad_state.pan_hold_frames >= 60)
+            if (++vs_pad_state.pan_hold_frames >= 60) {
                 debug_pan_display();
+            }
         } else {
             vs_pad_state.pan_hold_frames = 0;
         }
+
         if (round_phase == PHASE_FIGHT) {
             if (round_timer <= (u32)vs_pad_state.vsync_count) {
                 round_phase = PHASE_TIME_UP;
@@ -777,35 +860,42 @@ void round_play(void)
                     screen_start_frame = vs_pad_state.vsync_count;
                     fighter_set_semi_trans(ko, side);
                 }
+
                 if (fighter_is_out_of_bounds(0)) {
                     round_phase = PHASE_KO_FIRST;
                     round_timer -= vs_pad_state.vsync_count;
                     screen_start_frame = vs_pad_state.vsync_count;
                 }
+
                 if (fighter_is_out_of_bounds(1)) {
                     round_phase = PHASE_KO_SECOND;
                     round_timer -= vs_pad_state.vsync_count;
                     screen_start_frame = vs_pad_state.vsync_count;
                 }
             }
-        } else if (round_phase == PHASE_DRAW || round_phase == PHASE_FIRST_WINS
-                   || round_phase == PHASE_SECOND_WINS) {
+        } else if (round_phase == PHASE_DRAW || round_phase == PHASE_FIRST_WINS ||
+                   round_phase == PHASE_SECOND_WINS) {
             pad_clear_input();
             if (vs_pad_state.vsync_count - screen_start_frame > RESULT_FRAMES) {
-                if (round_phase == PHASE_FIRST_WINS)
+                if (round_phase == PHASE_FIRST_WINS) {
                     round_wins[0]++;
-                else if (round_phase == PHASE_SECOND_WINS)
+                } else if (round_phase == PHASE_SECOND_WINS) {
                     round_wins_2p++;
+                }
+
                 round_index++;
+
                 return;
             }
         }
+
         effects_run();
         if (round_phase != PHASE_START && round_phase != PHASE_PAUSE) {
             fighter_update(round_timer & 1);
             fighter_update(1 - (round_timer & 1));
             fighters_push_apart();
         }
+
         vs_pad_state.pads[0].pressed = 0;
         vs_pad_state.pads[1].pressed = 0;
         round_draw_frame();
@@ -813,11 +903,12 @@ void round_play(void)
         vs_gfx_state.vertex_face_counts[1] = 0;
         vs_gfx_state.prim_count = 0;
         if (vs_pad_state.rate_vsync + 59 < (u32)vs_pad_state.vsync_count) {
-            vs_gfx_state.frame_rate = vs_gfx_state.drawn_frames * 60
-                                    / (vs_pad_state.vsync_count - vs_pad_state.rate_vsync);
+            vs_gfx_state.frame_rate = vs_gfx_state.drawn_frames * 60 /
+                                      (vs_pad_state.vsync_count - vs_pad_state.rate_vsync);
             vs_gfx_state.drawn_frames = 0;
             vs_pad_state.rate_vsync = vs_pad_state.vsync_count;
         }
+
         if (vs_pad_state.show_frame_stats == 1) {
             FntPrint("frm      =%d\n", vs_gfx_state.frame_rate);
             FntPrint("frm/draw =%d\n", frames_per_draw);
@@ -832,11 +923,10 @@ void round_play(void)
  * and the four arena models model_fixup_face_indices sets up, then clears
  * the round state. */
 ADDRESS(0x80016488, 0x16c)
-void match_load_resources(void)
-{
+void match_load_resources(void) {
     RECT pos;
     RECT clut;
-    RECT unused = {0, 0, 1023, 511};
+    RECT unused = { 0, 0, 1023, 511 };
     u_long *p;
 
     pos.x = 640;
@@ -872,8 +962,7 @@ void match_load_resources(void)
  * choice, 0x4000 confirms; the choice also slides choice_slider (0..10).
  */
 ADDRESS(0x800165f4, 0x248)
-void match_end_screen_run(void)
-{
+void match_end_screen_run(void) {
     int asked = 0;
     int choice;
     int bits;
@@ -889,6 +978,7 @@ void match_end_screen_run(void)
         round_draw_frame();
         DrawSync(0);
     }
+
     for (;;) {
         if (card_check_saves_changed() == 0) {
             round_phase = SCREEN_SAVE_ASK;
@@ -897,16 +987,20 @@ void match_end_screen_run(void)
             round_phase = SCREEN_RETRY_ASK;
             choice_slider = 0;
         }
+
         screen_start_frame = vs_pad_state.vsync_count;
         for (i = FADE_FRAMES - 1; i != -1; i--) {
             round_draw_frame();
             DrawSync(0);
         }
+
         if (round_phase == SCREEN_SAVE_ASK) {
             if (match_award_requested_item(round_wins[0] < round_wins_2p, asked) == 0) {
                 DrawSync(0);
+
                 return;
             }
+
             asked = 1;
             choice = 0;
             round_phase = SCREEN_SAVE;
@@ -917,33 +1011,45 @@ void match_end_screen_run(void)
                 DrawSync(0);
             }
         }
+
         vs_pad_state.pads[0].pressed = 0;
         vs_pad_state.pads[1].pressed = 0;
         for (;;) {
             bits = vs_pad_state.pads[0].pressed | vs_pad_state.pads[1].pressed;
-            if (bits & 0x10)
+            if (bits & 0x10) {
                 choice = 0;
-            if (bits & 0x40)
+            }
+
+            if (bits & 0x40) {
                 choice = 1;
+            }
+
             if (bits & 0x4000) {
                 if (choice) {
                     DrawSync(0);
+
                     return;
                 }
+
                 break;
             }
+
             if (choice) {
-                if (++choice_slider > 10)
+                if (++choice_slider > 10) {
                     choice_slider = 10;
+                }
             } else {
-                if (--choice_slider < 0)
+                if (--choice_slider < 0) {
                     choice_slider = 0;
+                }
             }
+
             vs_pad_state.pads[0].pressed = 0;
             vs_pad_state.pads[1].pressed = 0;
             round_draw_frame();
             DrawSync(0);
         }
+
         round_phase = SCREEN_FADE_OUT;
         screen_start_frame = vs_pad_state.vsync_count;
         for (i = FADE_FRAMES - 1; i != -1; i--) {
@@ -960,8 +1066,7 @@ void match_end_screen_run(void)
  * declines, and the shutdown back to TITLE.EXE (next program 1).
  */
 ADDRESS(0x8001683c, 0x40c)
-int main(void)
-{
+int main(void) {
     u8 *heap;
     u_char result[8];
     DVECTOR pos;
@@ -976,16 +1081,20 @@ int main(void)
     InitHeap((unsigned long *)heap, HEAP_TOP - heap);
     InitPAD((char *)&pad_buffers[0], 16, (char *)&pad_buffers[1], 16);
     StartPAD();
-    while (CdInit() == 0)
+    while (CdInit() == 0) {
         CdSync(0, result);
+    }
+
     CdSetDebug(0);
     InitCARD(1);
     ExitCriticalSection();
-    vs_pad_state.vsync_event = OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, (long (*)(void))vsync_handler);
+    vs_pad_state.vsync_event =
+            OpenEvent(RCntCNT3, EvSpINT, EvMdINTR, (long (*)(void))vsync_handler);
     EnableEvent(vs_pad_state.vsync_event);
     SetRCnt(RCntCNT3, 60000, RCntMdINTR);
     StartRCnt(RCntCNT3);
-    vs_pad_state.rcnt2_event = OpenEvent(RCntCNT2, EvSpINT, EvMdINTR, (long (*)(void))rcnt2_handler);
+    vs_pad_state.rcnt2_event =
+            OpenEvent(RCntCNT2, EvSpINT, EvMdINTR, (long (*)(void))rcnt2_handler);
     EnableEvent(vs_pad_state.rcnt2_event);
     SetRCnt(RCntCNT2, 60000, RCntMdINTR);
     StartRCnt(RCntCNT2);
@@ -1026,14 +1135,17 @@ int main(void)
             SsVabClose(sound_banks[0].vab);
             SsVabClose(sound_banks[1].vab);
         } while (round_index < round_count && round_wins[0] < 2 && round_wins_2p < 2);
+
         while (CdControl(CdlStop, 0, 0) == 0)
             ;
+
         if (both_items_requested != 0 && round_wins[0] != round_wins_2p) {
             match_end_screen_run();
             requested_items[0] = -1;
             requested_item_2p = -1;
         }
     }
+
     DrawSync(0);
     picture = (u_long *)&shared_buffer;
     pos2.vx = 0;
@@ -1053,5 +1165,6 @@ int main(void)
     EnterCriticalSection();
     CloseEvent(vs_pad_state.vsync_event);
     ExitCriticalSection();
+
     return StopCallback();
 }

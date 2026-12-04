@@ -21,20 +21,19 @@ DATA(0x80087f34, 0x4, ".sdata")
 static s32 area_info_blink = 0;
 
 /* Closes a page: its frame, the end of the frame and the darkened world. */
-#define PAGE_END()                     \
-    ui_draw_window(16, 36, 288, 192);   \
-    gfx_flip();                   \
-    menu_draw_backdrop();                   \
+#define PAGE_END()                    \
+    ui_draw_window(16, 36, 288, 192); \
+    gfx_flip();                       \
+    menu_draw_backdrop();             \
     gfx_draw_ot()
 
 /* The pause menu's main page. */
 ADDRESS(0x80029b74, 0x65c)
-void menu_main_draw(void)
-{
-    u16 label_x[8] = {37, 47, 20, 20, 30, 41, 34, 37};
-    DVECTOR row[4] = {{196, 94}, {274, 94}, {172, 104}, {298, 104}};
-    CVECTOR lit[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {128, 64, 0, 0}, {128, 64, 0, 0}};
-    CVECTOR dim[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 64, 128, 0}, {0, 64, 128, 0}};
+void menu_main_draw(void) {
+    u16 label_x[8] = { 37, 47, 20, 20, 30, 41, 34, 37 };
+    DVECTOR row[4] = { { 196, 94 }, { 274, 94 }, { 172, 104 }, { 298, 104 } };
+    CVECTOR lit[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 128, 64, 0, 0 }, { 128, 64, 0, 0 } };
+    CVECTOR dim[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 64, 128, 0 }, { 0, 64, 128, 0 } };
     MenuScratch *sp;
     int i;
     int kind;
@@ -50,32 +49,41 @@ void menu_main_draw(void)
     sp->style[2].b = 48;
     sp->style[2].cd = 57;
     sp->style[0].cd = 57;
-    for (i = 0; i < 11; i++)
+    for (i = 0; i < 11; i++) {
         ui_draw_text(MESSAGE(i), 24, i * 16 + 48, &sp->style[0]);
-    if (viewer.status_flags & STATUS_POISON)
+    }
+
+    if (viewer.status_flags & STATUS_POISON) {
         ui_draw_text(MESSAGE(MSG_STATUS_POISON), 106, 112, &sp->style[0]);
-    else if (viewer.status_flags & STATUS_PARALYZE)
+    } else if (viewer.status_flags & STATUS_PARALYZE) {
         ui_draw_text(MESSAGE(MSG_STATUS_PARALYZE), 93, 112, &sp->style[0]);
-    else if (viewer.status_flags & STATUS_DARK)
+    } else if (viewer.status_flags & STATUS_DARK) {
         ui_draw_text(MESSAGE(MSG_STATUS_DARK), 119, 112, &sp->style[0]);
-    else if (viewer.status_flags & STATUS_SLOW)
+    } else if (viewer.status_flags & STATUS_SLOW) {
         ui_draw_text(MESSAGE(MSG_STATUS_SLOW), 119, 112, &sp->style[0]);
-    else if (viewer.status_flags & STATUS_CURSED)
+    } else if (viewer.status_flags & STATUS_CURSED) {
         ui_draw_text(MESSAGE(MSG_STATUS_CURSED), 106, 112, &sp->style[0]);
-    else
+    } else {
         ui_draw_text(MESSAGE(MSG_STATUS_NORMAL), 106, 112, &sp->style[0]);
-    if (viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE
-        && vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_HAND]].kind2 >= 9) {
+    }
+
+    if (viewer.equipment[EQUIP_SLOT_LEFT_HAND] != EQUIP_NONE &&
+            vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_HAND]].kind2 >= 9) {
         kind = vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_HAND]].kind2;
         n = 0;
-        if (kind - 9 == 2)
+        if (kind - 9 == 2) {
             n = 14;
+        }
+
         ui_draw_text(MESSAGE(MSG_ELEMENTS - 9 + kind), 119 - n, 208, &sp->style[0]);
     } else {
         ui_draw_text(MESSAGE(MSG_ELEMENT_NONE), 119, 208, &sp->style[0]);
     }
-    for (i = 0; i < ARRAY_COUNT(label_x); i++)
+
+    for (i = 0; i < ARRAY_COUNT(label_x); i++) {
         ui_draw_text(MESSAGE(MSG_PAUSE_ROWS + i), label_x[i] + 172, i * 16 + 90, &sp->style[2]);
+    }
+
     ui_draw_number_fixed(viewer.hp | DIGITS(4), 78, 48, &sp->style[0]);
     i = 0;
     ui_draw_glyph(15, 106, 48, &sp->style[0]);
@@ -102,23 +110,25 @@ void menu_main_draw(void)
     sp->rect.h = 24;
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 1);
     for (; i < MENU_ROWS; i++) {
-        if (i == (s16)sp->main_row)
+        if (i == (s16)sp->main_row) {
             ui_draw_gouraud_quad(row, lit, 1);
-        else
+        } else {
             ui_draw_gouraud_quad(row, dim, 1);
+        }
+
         row[0].vy += 16;
         row[1].vy += 16;
         row[2].vy += 16;
         row[3].vy += 16;
     }
+
     ui_add_draw_mode(0, 0, 0);
     PAGE_END();
 }
 
 /* A scrolling list page (five rows of icon, name and count). */
 ADDRESS(0x8002a1d0, 0x3d4)
-void menu_use_item_draw(void)
-{
+void menu_use_item_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
     int id = sp->state.page_list.entries[sp->scroll + sp->cursor];
     int entry;
@@ -136,10 +146,12 @@ void menu_use_item_draw(void)
     sp->style[2].cd = 57;
     sp->style[0].cd = 57;
     sp->style[4].cd = 41;
-    if (sp->blink_phase < 16)
+    if (sp->blink_phase < 16) {
         sp->blink_level = 8 - sp->blink_phase;
-    else
+    } else {
         sp->blink_level = sp->blink_phase - 24;
+    }
+
     sp->cursor_rect.x = 23;
     sp->cursor_rect.w = 276;
     red = (u8)sp->blink_level * 4 + 96;
@@ -156,18 +168,24 @@ void menu_use_item_draw(void)
     sp->image_rect.w = 24;
     sp->image_rect.h = 24;
     rows = 5;
-    if (sp->state.page_list.count < 6)
+    if (sp->state.page_list.count < 6) {
         rows = sp->state.page_list.count;
+    }
+
     sp->style[0].cd |= 0x80;
-    if (sp->cursor < rows)
+    if (sp->cursor < rows) {
         ui_draw_text(MESSAGE_IN(sp->state.page_list.messages, 374 + id), 32, 208, &sp->style[0]);
+    }
+
     for (i = 0; i < rows; i++) {
         entry = sp->state.page_list.entries[sp->scroll + i];
-        ui_draw_text(MESSAGE_IN(sp->state.page_list.messages, entry), 54, i * 26 + 76, &sp->style[0]);
+        ui_draw_text(
+                MESSAGE_IN(sp->state.page_list.messages, entry), 54, i * 26 + 76, &sp->style[0]);
         ui_draw_number(inventory.counts[entry].count | DIGITS(2), 274, i * 26 + 76, &sp->style[4]);
         ui_draw_image(&sp->image_rect, &sp->state.icons[(sp->scroll + i) % 5 + 1], NULL, NULL, 16);
         sp->image_rect.y += 26;
     }
+
     sp->clut_pos.vx = 544;
     sp->clut_pos.vy = 511;
     sp->rect.x = 70;
@@ -188,8 +206,7 @@ void menu_use_item_draw(void)
 
 /* The attribute point screen: seven rows of two columns. */
 ADDRESS(0x8002a5a4, 0x3b0)
-void menu_attribute_points_draw(void)
-{
+void menu_attribute_points_draw(void) {
     MenuScratch *sp;
     CVECTOR *left, *left_num, *right, *right_num;
     int i;
@@ -221,6 +238,7 @@ void menu_attribute_points_draw(void)
             left = &sp->style[0];
             left_num = &sp->style[4];
         }
+
         if (sp->state.stats.selected == i + 7) {
             right = &sp->style[2];
             right_num = &sp->style[6];
@@ -228,16 +246,20 @@ void menu_attribute_points_draw(void)
             right = &sp->style[0];
             right_num = &sp->style[4];
         }
+
         ui_draw_text(MESSAGE(MSG_ATTR_STRENGTH + i), 46, i * 20 + 68, left);
         ui_draw_text(MESSAGE(MSG_ATTR_SPIRIT + i), 170, i * 20 + 68, right);
-        ui_draw_number((sp->state.stats.base[0][i] + sp->state.stats.bonus[0][i]) | DIGITS(3), 108, i * 20 + 68, left_num);
-        ui_draw_number((sp->state.stats.base[1][i] + sp->state.stats.bonus[1][i]) | DIGITS(3), 232, i * 20 + 68, right_num);
+        ui_draw_number((sp->state.stats.base[0][i] + sp->state.stats.bonus[0][i]) | DIGITS(3), 108,
+                i * 20 + 68, left_num);
+        ui_draw_number((sp->state.stats.base[1][i] + sp->state.stats.bonus[1][i]) | DIGITS(3), 232,
+                i * 20 + 68, right_num);
         sp->rect.x = 141;
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, left, 3);
         sp->rect.x = 265;
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, right, 3);
         sp->rect.y += 20;
     }
+
     sp->style[0].r = sp->style[4].r = 72;
     sp->style[0].g = sp->style[4].g = 72;
     sp->style[0].b = sp->style[4].b = 72;
@@ -262,23 +284,107 @@ void menu_attribute_points_draw(void)
 
 /* The area list page: visited areas and their completion, or the area summary. */
 ADDRESS(0x8002a954, 0x994)
-void menu_area_info_draw(void)
-{
+void menu_area_info_draw(void) {
     MenuScratch *sp = MENU_SCRATCH;
     u8 total[48] = {
-        255, 18, 25, 21, 20, 19, 20, 255, 25, 27, 29, 32, 28, 24, 26, 23,
-        255, 19, 25, 255, 27, 13, 255, 22, 24, 23, 22, 32, 24, 255, 255, 255,
-        32, 12, 255, 255, 255, 11, 4, 255, 255, 255, 255, 255, 255, 255, 255, 0,
+        255,
+        18,
+        25,
+        21,
+        20,
+        19,
+        20,
+        255,
+        25,
+        27,
+        29,
+        32,
+        28,
+        24,
+        26,
+        23,
+        255,
+        19,
+        25,
+        255,
+        27,
+        13,
+        255,
+        22,
+        24,
+        23,
+        22,
+        32,
+        24,
+        255,
+        255,
+        255,
+        32,
+        12,
+        255,
+        255,
+        255,
+        11,
+        4,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        0,
     };
     CVECTOR arrow;
     RECT unused;
-    RECT up = {159, 130, 16, 8};
-    RECT next = {296, 130, 16, 8};
-    RECT prev = {23, 130, 16, 8};
-    RECT down = {160, 130, 16, 8};
+    RECT up = { 159, 130, 16, 8 };
+    RECT next = { 296, 130, 16, 8 };
+    RECT prev = { 23, 130, 16, 8 };
+    RECT down = { 160, 130, 16, 8 };
     s16 name_x[42] = {
-        0,  42, 35, 42, 35, 28, 21, 21, 42, 21, 35, 35, 14, 14, 28, 0,  35, 42, 0,  35, 28,
-        0,  28, 42, 21, 42, 7,  42, 0,  0,  0,  35, 21, 0,  0,  0,  35, 42, 0,  42, 0,  0,
+        0,
+        42,
+        35,
+        42,
+        35,
+        28,
+        21,
+        21,
+        42,
+        21,
+        35,
+        35,
+        14,
+        14,
+        28,
+        0,
+        35,
+        42,
+        0,
+        35,
+        28,
+        0,
+        28,
+        42,
+        21,
+        42,
+        7,
+        42,
+        0,
+        0,
+        0,
+        35,
+        21,
+        0,
+        0,
+        0,
+        35,
+        42,
+        0,
+        42,
+        0,
+        0,
     };
     u32 time;
     int hours;
@@ -288,10 +394,12 @@ void menu_area_info_draw(void)
     int level;
 
     gfx_begin_frame();
-    if (area_info_blink < 16)
+    if (area_info_blink < 16) {
         sp->blink_level = 8 - area_info_blink;
-    else
+    } else {
         sp->blink_level = area_info_blink - 24;
+    }
+
     sp->style[0].r = sp->style[4].r = 72;
     sp->style[0].g = sp->style[4].g = 72;
     sp->style[0].b = sp->style[4].b = 72;
@@ -309,37 +417,48 @@ void menu_area_info_draw(void)
         for (i = 0; i < ARRAY_COUNT(sp->state.map.ids); i++) {
             id = sp->state.map.ids[i];
             if (id >= 90) {
-                if (id == 99)
+                if (id == 99) {
                     ui_draw_text(MESSAGE(MSG_WORLD_UNKNOWN), 53, i * 16 + 54, &sp->style[0]);
-                else if (id == sp->state.map.current)
-                    ui_draw_text(MESSAGE(MSG_WORLD_NAMES - 90 + id), 53, i * 16 + 54, &sp->style[2]);
-                else
-                    ui_draw_text(MESSAGE(MSG_WORLD_NAMES - 90 + id), 53, i * 16 + 54, &sp->style[0]);
+                } else if (id == sp->state.map.current) {
+                    ui_draw_text(
+                            MESSAGE(MSG_WORLD_NAMES - 90 + id), 53, i * 16 + 54, &sp->style[2]);
+                } else {
+                    ui_draw_text(
+                            MESSAGE(MSG_WORLD_NAMES - 90 + id), 53, i * 16 + 54, &sp->style[0]);
+                }
             } else if (id == 89) {
                 ui_draw_text(MESSAGE(MSG_AREA_UNKNOWN), 67, i * 16 + 54, &sp->style[0]);
             } else if (id == area_state.area) {
                 ui_draw_text(MESSAGE(MSG_AREA_NAMES + id), 67, i * 16 + 54, &sp->style[2]);
-                ui_draw_number(game_progress.area_kills[sp->state.map.ids[i]] * 100 / total[sp->state.map.ids[i]] | DIGITS(3),
-                              223, i * 16 + 54, &sp->style[6]);
+                ui_draw_number(game_progress.area_kills[sp->state.map.ids[i]] * 100 /
+                                               total[sp->state.map.ids[i]] |
+                                       DIGITS(3),
+                        223, i * 16 + 54, &sp->style[6]);
                 ui_draw_glyph(80, 256, i * 16 + 54, &sp->style[2]);
             } else {
                 ui_draw_text(MESSAGE(MSG_AREA_NAMES + id), 67, i * 16 + 54, &sp->style[0]);
-                ui_draw_number(game_progress.area_kills[sp->state.map.ids[i]] * 100 / total[sp->state.map.ids[i]] | DIGITS(3),
-                              223, i * 16 + 54, &sp->style[4]);
+                ui_draw_number(game_progress.area_kills[sp->state.map.ids[i]] * 100 /
+                                               total[sp->state.map.ids[i]] |
+                                       DIGITS(3),
+                        223, i * 16 + 54, &sp->style[4]);
                 ui_draw_glyph(80, 256, i * 16 + 54, &sp->style[0]);
             }
         }
     } else {
         ui_draw_text(MESSAGE(MSG_AREA_INFO_LABELS), 72, 53, &sp->style[2]);
-        for (i = 1; i < 5; i++)
+        for (i = 1; i < 5; i++) {
             ui_draw_text(MESSAGE(MSG_AREA_INFO_LABELS + i), 72, i * 30 + 63, &sp->style[2]);
+        }
+
         if (sp->state.map.current != -1) {
-            ui_draw_text(MESSAGE(MSG_WORLD_NAMES - 90 + sp->state.map.current), 86, 66, &sp->style[0]);
-            ui_draw_text(MESSAGE(MSG_AREA_NAMES + area_state.area), name_x[area_state.area] + 100, 79,
-                          &sp->style[0]);
+            ui_draw_text(
+                    MESSAGE(MSG_WORLD_NAMES - 90 + sp->state.map.current), 86, 66, &sp->style[0]);
+            ui_draw_text(MESSAGE(MSG_AREA_NAMES + area_state.area), name_x[area_state.area] + 100,
+                    79, &sp->style[0]);
         } else {
             ui_draw_text(MESSAGE(MSG_AREA_NAMES + area_state.area), 100, 73, &sp->style[0]);
         }
+
         ui_draw_number(viewer.cunes_found | DIGITS(3), 179, 107, &sp->style[4]);
         ui_draw_glyph(15, 213, 107, &sp->style[0]);
         ui_draw_number(99 | DIGITS(3), 221, 107, &sp->style[4]);
@@ -358,11 +477,14 @@ void menu_area_info_draw(void)
         ui_draw_number((u16)(minutes / 10) | DIGITS(1), 231, 198, &sp->style[4]);
         ui_draw_number((u16)(minutes % 10) | DIGITS(1), 241, 198, &sp->style[4]);
     }
+
     area_info_blink = (area_info_blink + 1) % 32;
-    if (area_info_blink < 16)
+    if (area_info_blink < 16) {
         level = 8 - (u16)area_info_blink;
-    else
+    } else {
         level = (u16)area_info_blink - 24;
+    }
+
     arrow.b = arrow.g = arrow.r = level * 4 + 96;
     if (area_info_list_shown != 0) {
         if (area_info_first_row != 0) {
@@ -372,6 +494,7 @@ void menu_area_info_draw(void)
             sp->rect.h = 8;
             ui_draw_arrow(&sp->rect, &sp->cursor_color, 3072);
         }
+
         if (area_info_first_row != 25) {
             sp->rect.x = 160;
             sp->rect.y = 220;
@@ -380,6 +503,7 @@ void menu_area_info_draw(void)
             ui_draw_arrow(&sp->rect, &sp->cursor_color, 1024);
         }
     }
+
     sp->rect.x = 28;
     sp->rect.y = 48;
     sp->rect.w = 264;
@@ -387,10 +511,12 @@ void menu_area_info_draw(void)
     sp->border_color.r = 80;
     sp->border_color.g = 88;
     sp->border_color.b = 96;
-    if (area_info_list_shown != 0)
+    if (area_info_list_shown != 0) {
         ui_draw_arrow(&prev, &sp->cursor_color, 2048);
-    else
+    } else {
         ui_draw_arrow(&next, &sp->cursor_color, 0);
+    }
+
     ui_add_draw_mode(1, 0, 0);
     ui_draw_rect_outline(&sp->rect, &sp->border_color, 257, 1);
     PAGE_END();
@@ -401,16 +527,15 @@ void menu_area_info_draw(void)
  * two constants.
  */
 ADDRESS(0x8002b2e8, 0x564)
-void menu_options_draw(void)
-{
-    CVECTOR black = {0};
-    CVECTOR shadow = {24, 24, 24};
-    CVECTOR light = {96, 96, 96};
-    CVECTOR wash = {32, 32, 32};
-    DVECTOR row[4] = {{48, 84}, {114, 84}, {32, 94}, {130, 94}};
-    CVECTOR lit[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {128, 64, 0, 0}, {128, 64, 0, 0}};
-    CVECTOR dim[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 64, 128, 0}, {0, 64, 128, 0}};
-    u16 label_x[6] = {15, 12, 12, 19, 19, 5};
+void menu_options_draw(void) {
+    CVECTOR black = { 0 };
+    CVECTOR shadow = { 24, 24, 24 };
+    CVECTOR light = { 96, 96, 96 };
+    CVECTOR wash = { 32, 32, 32 };
+    DVECTOR row[4] = { { 48, 84 }, { 114, 84 }, { 32, 94 }, { 130, 94 } };
+    CVECTOR lit[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 128, 64, 0, 0 }, { 128, 64, 0, 0 } };
+    CVECTOR dim[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 64, 128, 0 }, { 0, 64, 128, 0 } };
+    u16 label_x[6] = { 15, 12, 12, 19, 19, 5 };
     MenuScratch *sp;
     u8 *on;
     int i;
@@ -447,8 +572,10 @@ void menu_options_draw(void)
     sp->rect.h = 14;
     sp->tex_pos.vy = 416;
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 1);
-    for (i = 0; i < ARRAY_COUNT(label_x); y += 20, i++)
+    for (i = 0; i < ARRAY_COUNT(label_x); y += 20, i++) {
         ui_draw_text(MESSAGE(MSG_OPTION_LABELS + i), label_x[i] + 32, y, &sp->style[2]);
+    }
+
     for (on = &game_settings.walk_bob, i = 1; i < 5; on++, i++) {
         if (*on == 1) {
             ui_draw_text(MESSAGE(MSG_ON), 193, i * 20 + 80, &sp->style[2]);
@@ -458,6 +585,7 @@ void menu_options_draw(void)
             ui_draw_text(MESSAGE(MSG_OFF), 241, i * 20 + 80, &sp->style[2]);
         }
     }
+
     ui_draw_number_fixed(game_settings.sfx_volume | DIGITS(2), 280, 80, &sp->style[0]);
     ui_draw_text(MESSAGE(MSG_OPTION_HELP + sp->cursor), 64, 208, &sp->style[0]);
     sp->tex_pos.vx = 596;
@@ -470,15 +598,18 @@ void menu_options_draw(void)
     sp->rect.h = 16;
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 3);
     for (i = 0; i < 6; i++) {
-        if (i == sp->cursor)
+        if (i == sp->cursor) {
             ui_draw_gouraud_quad(row, lit, 1);
-        else
+        } else {
             ui_draw_gouraud_quad(row, dim, 1);
+        }
+
         row[0].vy += 20;
         row[1].vy += 20;
         row[2].vy += 20;
         row[3].vy += 20;
     }
+
     ui_add_draw_mode(0, 0, 0);
     PAGE_END();
 }
@@ -492,12 +623,11 @@ void menu_options_draw(void)
  * positions from being strength-reduced).
  */
 ADDRESS(0x8002b84c, 0x804)
-void menu_button_config_draw(void)
-{
-    DVECTOR row[4] = {{48, 84}, {114, 84}, {32, 94}, {130, 94}};
-    CVECTOR lit[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {128, 64, 0, 0}, {128, 64, 0, 0}};
-    CVECTOR dim[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 64, 128, 0}, {0, 64, 128, 0}};
-    u16 label_x[14] = {26, 36, 20, 16, 20, 16, 27, 20, 17, 20, 34, 16, 10, 37};
+void menu_button_config_draw(void) {
+    DVECTOR row[4] = { { 48, 84 }, { 114, 84 }, { 32, 94 }, { 130, 94 } };
+    CVECTOR lit[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 128, 64, 0, 0 }, { 128, 64, 0, 0 } };
+    CVECTOR dim[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 64, 128, 0 }, { 0, 64, 128, 0 } };
+    u16 label_x[14] = { 26, 36, 20, 16, 20, 16, 27, 20, 17, 20, 34, 16, 10, 37 };
     MenuScratch *sp;
     int i;
     u16 *mask;
@@ -511,10 +641,12 @@ void menu_button_config_draw(void)
     sp->style[3].r = 96;
     sp->style[3].b = sp->style[3].g = 32;
     sp->style[0].cd = sp->style[2].cd = sp->style[3].cd = 57;
-    if (sp->blink_phase < 16)
+    if (sp->blink_phase < 16) {
         sp->blink_level = 8 - sp->blink_phase;
-    else
+    } else {
         sp->blink_level = sp->blink_phase - 24;
+    }
+
     if (sp->scroll == 1) {
         sp->cursor_color.b = 0;
         lit[2].r += (u8)sp->blink_level * 8;
@@ -526,20 +658,29 @@ void menu_button_config_draw(void)
     } else {
         sp->cursor_color = sp->style[2];
     }
+
     mask = pad_state.buttons;
     for (i = 0; i < 6; i++) {
-        if (mask[i] & sp->state.levels.flags)
-            ui_draw_text(MESSAGE(MSG_BUTTON_FORWARD + i), label_x[i] + 32, i * 18 + 80, &sp->style[3]);
-        else
-            ui_draw_text(MESSAGE(MSG_BUTTON_FORWARD + i), label_x[i] + 32, i * 18 + 80, &sp->style[2]);
+        if (mask[i] & sp->state.levels.flags) {
+            ui_draw_text(
+                    MESSAGE(MSG_BUTTON_FORWARD + i), label_x[i] + 32, i * 18 + 80, &sp->style[3]);
+        } else {
+            ui_draw_text(
+                    MESSAGE(MSG_BUTTON_FORWARD + i), label_x[i] + 32, i * 18 + 80, &sp->style[2]);
+        }
     }
+
     mask = &pad_state.buttons[PAD_ACTION_LOOK_UP];
     for (i = 0; i < 6; i++) {
-        if (mask[i] & sp->state.levels.flags)
-            ui_draw_text(MESSAGE(MSG_BUTTON_LOOK_UP + i), label_x[i + 6] + 168, i * 18 + 80, &sp->style[3]);
-        else
-            ui_draw_text(MESSAGE(MSG_BUTTON_LOOK_UP + i), label_x[i + 6] + 168, i * 18 + 80, &sp->style[2]);
+        if (mask[i] & sp->state.levels.flags) {
+            ui_draw_text(MESSAGE(MSG_BUTTON_LOOK_UP + i), label_x[i + 6] + 168, i * 18 + 80,
+                    &sp->style[3]);
+        } else {
+            ui_draw_text(MESSAGE(MSG_BUTTON_LOOK_UP + i), label_x[i + 6] + 168, i * 18 + 80,
+                    &sp->style[2]);
+        }
     }
+
     sp->tex_pos.vy = 384;
     sp->clut_pos.vx = 544;
     for (i = 0; i < 12; i++) {
@@ -553,17 +694,22 @@ void menu_button_config_draw(void)
         } else {
             sp->tex_pos.vx = sp->state.levels.level[i] * 4 + 576;
             sp->rect.w = 16;
-            if (sp->state.levels.level[i] < 4)
+            if (sp->state.levels.level[i] < 4) {
                 sp->clut_pos.vy = 510 - sp->state.levels.level[i];
-            else
+            } else {
                 sp->clut_pos.vy = 506;
+            }
         }
-        sp->border_color.r = sp->border_color.g = sp->border_color.b = (u8)sp->blink_level * 4 - 128;
-        if (i == sp->cursor && sp->scroll == 1)
+
+        sp->border_color.r = sp->border_color.g = sp->border_color.b =
+                (u8)sp->blink_level * 4 - 128;
+        if (i == sp->cursor && sp->scroll == 1) {
             ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, &sp->border_color, 0);
-        else
+        } else {
             ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, 0);
+        }
     }
+
     sp->tex_pos.vx = 576;
     sp->tex_pos.vy = 432;
     sp->clut_pos.vx = 544;
@@ -593,25 +739,31 @@ void menu_button_config_draw(void)
             row[3].vx = 266;
             row[2].vy = row[3].vy = 94;
         }
-        if (i == sp->cursor)
+
+        if (i == sp->cursor) {
             ui_draw_gouraud_quad(row, lit, 1);
-        else
+        } else {
             ui_draw_gouraud_quad(row, dim, 1);
+        }
+
         row[0].vy += 18;
         row[1].vy += 18;
         row[2].vy += 18;
         row[3].vy += 18;
     }
+
     row[0].vx = 64;
     row[1].vx = 130;
     row[0].vy = row[1].vy = 208;
     row[2].vx = 48;
     row[3].vx = 146;
     row[2].vy = row[3].vy = 218;
-    if (sp->cursor == 12)
+    if (sp->cursor == 12) {
         ui_draw_gouraud_quad(row, lit, 1);
-    else
+    } else {
         ui_draw_gouraud_quad(row, dim, 1);
+    }
+
     ui_add_draw_mode(0, 0, 0);
     row[0].vx = 168;
     row[1].vx = 234;
@@ -619,10 +771,12 @@ void menu_button_config_draw(void)
     row[2].vx = 152;
     row[3].vx = 250;
     row[2].vy = row[3].vy = 218;
-    if (sp->cursor == 13)
+    if (sp->cursor == 13) {
         ui_draw_gouraud_quad(row, lit, 1);
-    else
+    } else {
         ui_draw_gouraud_quad(row, dim, 1);
+    }
+
     ui_add_draw_mode(0, 0, 0);
     PAGE_END();
 }

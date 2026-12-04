@@ -17,8 +17,7 @@
 #define TEXANIM_ANY_AREA 255
 
 ADDRESS(0x80016878, 0x2c)
-void texanim_clear_all(void)
-{
+void texanim_clear_all(void) {
     StTexAnim *slot = world_state.texanim;
     int i = ST_TEXANIM_SLOTS;
 
@@ -29,17 +28,19 @@ void texanim_clear_all(void)
 }
 
 ADDRESS(0x800168a4, 0x3c)
-StTexAnim *texanim_find_free(void)
-{
+StTexAnim *texanim_find_free(void) {
     StTexAnim *slot = world_state.texanim;
     int i;
 
     for (i = ST_TEXANIM_SLOTS; i != 0; i--, slot++) {
-        if (slot->type == TEXANIM_FREE)
+        if (slot->type == TEXANIM_FREE) {
             goto found;
+        }
     }
+
     return 0;
 found:
+
     return slot;
 }
 
@@ -48,8 +49,7 @@ found:
  * exit, which decides the delay slot of the switch's range branch.
  */
 ADDRESS(0x800168e0, 0x134)
-int texanim_start(RECT *rect, int period, int step, int type, short area)
-{
+int texanim_start(RECT *rect, int period, int step, int type, short area) {
     StTexAnim *slot = texanim_find_free();
     RECT unused;
 
@@ -79,8 +79,7 @@ int texanim_start(RECT *rect, int period, int step, int type, short area)
 }
 
 ADDRESS(0x80016a14, 0x5a4)
-void texanim_update(void)
-{
+void texanim_update(void) {
     StTexAnim *slot;
     RECT r;
     int i;
@@ -96,8 +95,10 @@ void texanim_update(void)
                 case 1 ... 5:
                     /* Scroll vertically. */
                     slot->phase += slot->step;
-                    if (slot->phase >= slot->src.h)
+                    if (slot->phase >= slot->src.h) {
                         slot->phase -= slot->src.h;
+                    }
+
                     x = slot->dst.x;
                     y = slot->dst.y + slot->phase;
                     r.h = slot->src.h - slot->phase;
@@ -108,21 +109,26 @@ void texanim_update(void)
                         r.h = slot->phase;
                         MoveImage(&r, x, y);
                     }
+
                     break;
                 case 6 ... 9: {
                     short row_phase, row_count;
 
                     /* Scroll each row horizontally, one more pixel per row. */
                     slot->phase += slot->step;
-                    if (slot->phase >= slot->src.w)
+                    if (slot->phase >= slot->src.w) {
                         slot->phase -= slot->src.w;
+                    }
+
                     row_count = slot->src.h;
                     r.h = 1;
                     row_phase = slot->phase;
                     y = slot->dst.y;
                     for (; row_count--;) {
-                        if (row_phase >= slot->src.w)
+                        if (row_phase >= slot->src.w) {
                             row_phase -= slot->src.w;
+                        }
+
                         x = slot->dst.x + row_phase;
                         r.x = slot->src.x;
                         r.w = slot->src.w - row_phase;
@@ -133,10 +139,12 @@ void texanim_update(void)
                             r.w = row_phase;
                             MoveImage(&r, x, y);
                         }
+
                         y++;
                         row_phase++;
                         r.y++;
                     }
+
                     break;
                 }
                 case 33 ... 37: {
@@ -144,8 +152,10 @@ void texanim_update(void)
 
                     /* Wave each column vertically. */
                     slot->phase += slot->step;
-                    if (slot->phase >= slot->src.h)
+                    if (slot->phase >= slot->src.h) {
                         slot->phase -= slot->src.h;
+                    }
+
                     column_count = slot->src.w;
                     r.w = 1;
                     column_phase = slot->phase;
@@ -153,8 +163,10 @@ void texanim_update(void)
                     for (; column_count--;) {
                         offset = slot->src.h / 2 +
                                  slot->src.h / 4 * rsin(4096 / slot->src.w * column_phase) / 4096;
-                        if (offset >= slot->src.h)
+                        if (offset >= slot->src.h) {
                             offset -= slot->src.h;
+                        }
+
                         y = slot->dst.y + offset;
                         r.y = slot->src.y;
                         r.h = slot->src.h - offset;
@@ -165,10 +177,12 @@ void texanim_update(void)
                             r.h = offset;
                             MoveImage(&r, x, y);
                         }
+
                         x++;
                         column_phase++;
                         r.x++;
                     }
+
                     break;
                 }
                 case 17 ... 20:
@@ -180,6 +194,7 @@ void texanim_update(void)
                         r.y += slot->phase * slot->src.h;
                         MoveImage(&r, slot->dst.x, slot->dst.y);
                     }
+
                     break;
                 case 49:
                     /* Entry zero is fixed; rotate the fourteen following colours. */
@@ -211,6 +226,7 @@ void texanim_update(void)
                 slot->countdown--;
             }
         }
+
         slot++;
     }
 }

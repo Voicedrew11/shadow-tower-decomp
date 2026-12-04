@@ -9,14 +9,12 @@
 
 /* In area 3, while flag 18 is clear, hands table A entry 32 to its exit. */
 ADDRESS(0x801ed950, 0x7c)
-void map_talk_on_player_death(void)
-{
+void map_talk_on_player_death(void) {
     Creature *e;
     CreatureType *r;
 
     e = &vis_table_a.entries[32];
     r = &vis_table_a.types[12];
-
     if (!(game_progress.event_flags.word >> 18 & 1) && vis_table_a.zone == 3) {
         game_progress.talk_counts[r->talk_id] = 2;
         e->flags |= CREATURE_FLAG_TALKS;

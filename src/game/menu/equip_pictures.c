@@ -27,12 +27,29 @@ SDATA(0x800880ac, 0x37)
  * picture); a two-handed weapon also copies its second half.
  */
 ADDRESS(0x80059204, 0x3d0)
-void equip_load_slot_picture(int slot)
-{
+void equip_load_slot_picture(int slot) {
     DVECTOR pos[21] = {
-        {740, 152}, {796, 152}, {852, 152}, {932, 0},   {908, 152}, {964, 152}, {740, 124},
-        {740, 180}, {796, 180}, {640, 124}, {640, 189}, {852, 180}, {788, 124}, {908, 180},
-        {964, 180}, {852, 152}, {932, 73},  {796, 208}, {852, 208}, {908, 208}, {964, 208},
+        { 740, 152 },
+        { 796, 152 },
+        { 852, 152 },
+        { 932, 0 },
+        { 908, 152 },
+        { 964, 152 },
+        { 740, 124 },
+        { 740, 180 },
+        { 796, 180 },
+        { 640, 124 },
+        { 640, 189 },
+        { 852, 180 },
+        { 788, 124 },
+        { 908, 180 },
+        { 964, 180 },
+        { 852, 152 },
+        { 932, 73 },
+        { 796, 208 },
+        { 852, 208 },
+        { 908, 208 },
+        { 964, 208 },
     };
     RECT rect;
     u16 *id = &viewer.equipment[slot];
@@ -91,8 +108,10 @@ void equip_load_slot_picture(int slot)
     case 9:
         first = 3;
         none = 93;
-        if (*id != 0xffff && vis_table_c.types[*id].category == 10)
+        if (*id != 0xffff && vis_table_c.types[*id].category == 10) {
             part = 0;
+        }
+
         break;
     case 10:
         first = 5;
@@ -114,19 +133,25 @@ void equip_load_slot_picture(int slot)
     default:
         return;
     }
-    if (slot == 6 || slot == 12)
+
+    if (slot == 6 || slot == 12) {
         file = *id != 0xffff ? *id + first : none;
-    else
+    } else {
         file = (*id != 0xffff ? *id + first : none) * 3 + 2;
+    }
+
     cd_read_member(ARCHIVE_EQUIP, file, cd_state.load_cursor);
     image = cd_state.load_cursor;
     if (part != -1) {
-        if (part == 1)
+        if (part == 1) {
             image = (u_long *)((u8 *)image + (image[0] + 4));
+        }
+
         data = image + 1;
     } else {
         data = image;
     }
+
     tim_load_images_at(data, &pos[slot], NULL, 1);
     if (*id != 0xffff && vis_table_c.types[*id].category == 9) {
         if (slot == 3) {
@@ -152,10 +177,9 @@ void equip_load_slot_picture(int slot)
 
 /* Uploads the pictures of the five quick item slots, 24 lines apart. */
 ADDRESS(0x800595d4, 0x188)
-void equip_load_item_slot_pictures(void)
-{
+void equip_load_item_slot_pictures(void) {
     u32 ids[5];
-    DVECTOR pos = {896, 256};
+    DVECTOR pos = { 896, 256 };
     RECT rect;
     int used;
     int i;
@@ -174,8 +198,10 @@ void equip_load_item_slot_pictures(void)
             cd_state.load_cursor = (u_long *)(&cd_state + 1);
             used = 0;
         }
+
         if (ids[i] != 0xffff) {
-            size = cd_read_member(ARCHIVE_ICON, vis_table_c.types[ids[i]].icon + 400, cd_state.load_cursor)
+            size = cd_read_member(
+                           ARCHIVE_ICON, vis_table_c.types[ids[i]].icon + 400, cd_state.load_cursor)
                    << 11;
             tim_load_images_at(cd_state.load_cursor, &pos, NULL, 1);
             used += size;
@@ -186,6 +212,7 @@ void equip_load_item_slot_pictures(void)
             rect.w = rect.h = 24;
             ClearImage(&rect, 0, 0, 0);
         }
+
         pos.vy += 24;
     }
 }
@@ -197,16 +224,17 @@ void equip_load_item_slot_pictures(void)
  * reloaded.
  */
 ADDRESS(0x8005975c, 0x590)
-void equip_apply_slot_change(int redraw)
-{
+void equip_apply_slot_change(int redraw) {
     MenuScratch *sp = MENU_SCRATCH;
 
-    if (redraw == 0)
+    if (redraw == 0) {
         sp->saved_equipment = *MENU_SLOTS;
-    if (viewer.equipment[EQUIP_SLOT_ARMOR] != EQUIP_NONE
-        && vis_table_c.types[viewer.equipment[EQUIP_SLOT_ARMOR]].category == 10) {
-        if (sp->cursor == 2 || sp->cursor == 16 || sp->cursor == 9 || sp->cursor == 10
-            || sp->cursor == 11) {
+    }
+
+    if (viewer.equipment[EQUIP_SLOT_ARMOR] != EQUIP_NONE &&
+            vis_table_c.types[viewer.equipment[EQUIP_SLOT_ARMOR]].category == 10) {
+        if (sp->cursor == 2 || sp->cursor == 16 || sp->cursor == 9 || sp->cursor == 10 ||
+                sp->cursor == 11) {
             viewer.equipment[EQUIP_SLOT_GLOVES] = EQUIP_NONE;
             viewer.equipment[EQUIP_SLOT_ARMOR] = EQUIP_NONE;
             viewer.equipment[EQUIP_SLOT_BOOTS] = EQUIP_NONE;
@@ -217,8 +245,9 @@ void equip_apply_slot_change(int redraw)
             }
         }
     }
-    if (viewer.equipment[EQUIP_SLOT_RIGHT_HAND] != EQUIP_NONE
-        && vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_HAND]].category == 9) {
+
+    if (viewer.equipment[EQUIP_SLOT_RIGHT_HAND] != EQUIP_NONE &&
+            vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_HAND]].category == 9) {
         if (sp->cursor == 3 || sp->cursor == 17) {
             viewer.equipment[EQUIP_SLOT_RIGHT_HAND] = EQUIP_NONE;
             viewer.equipment[EQUIP_SLOT_LEFT_HAND] = EQUIP_NONE;
@@ -228,8 +257,9 @@ void equip_apply_slot_change(int redraw)
             }
         }
     }
-    if (viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] != EQUIP_NONE
-        && vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]].category == 9) {
+
+    if (viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] != EQUIP_NONE &&
+            vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]].category == 9) {
         if (sp->cursor == 4 || sp->cursor == 18) {
             viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] = EQUIP_NONE;
             viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] = EQUIP_NONE;
@@ -239,6 +269,7 @@ void equip_apply_slot_change(int redraw)
             }
         }
     }
+
     if (sp->choice_id != -1) {
         if (vis_table_c.types[sp->choice_id].category == 10) {
             viewer.equipment[EQUIP_SLOT_GLOVES] = EQUIP_NONE;
@@ -248,18 +279,22 @@ void equip_apply_slot_change(int redraw)
                 equip_load_slot_picture(10);
             }
         }
+
         if (vis_table_c.types[sp->choice_id].category == 9) {
             if (sp->cursor == 3) {
                 viewer.equipment[EQUIP_SLOT_LEFT_HAND] = EQUIP_NONE;
-                if (redraw == 1)
+                if (redraw == 1) {
                     equip_load_slot_picture(16);
+                }
             } else if (sp->cursor == 4) {
                 viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] = EQUIP_NONE;
-                if (redraw == 1)
+                if (redraw == 1) {
                     equip_load_slot_picture(17);
+                }
             }
         }
     }
+
     if (sp->cursor == 2 || sp->cursor == 16) {
         if (sp->choice_id == -1) {
             u16 *hand = &viewer.equipment[EQUIP_SLOT_GLOVES];
@@ -269,29 +304,42 @@ void equip_apply_slot_change(int redraw)
         } else {
             viewer.equipment[EQUIP_SLOT_GLOVES] = sp->choice_id;
         }
-        if (redraw == 1)
+
+        if (redraw == 1) {
             equip_load_slot_picture(2);
+        }
     } else if (sp->cursor < 10) {
-        if (sp->choice_id == -1)
+        if (sp->choice_id == -1) {
             MENU_SLOTS->ids[sp->cursor] = 0xffff;
-        else
+        } else {
             MENU_SLOTS->ids[sp->cursor] = sp->choice_id;
-        if (redraw == 1)
+        }
+
+        if (redraw == 1) {
             equip_load_slot_picture(sp->cursor);
+        }
     } else {
-        if (sp->choice_id == -1)
+        if (sp->choice_id == -1) {
             *(MENU_SLOTS->ids - 1 + sp->cursor) = 0xffff;
-        else
+        } else {
             *(MENU_SLOTS->ids - 1 + sp->cursor) = sp->choice_id;
-        if (redraw == 1)
+        }
+
+        if (redraw == 1) {
             equip_load_slot_picture(sp->cursor - 1);
+        }
     }
-    if (sp->cursor != 0 && sp->cursor != 14)
+
+    if (sp->cursor != 0 && sp->cursor != 14) {
         return;
-    if (sp->cursor == 0)
+    }
+
+    if (sp->cursor == 0) {
         viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC] = EQUIP_NONE;
-    else
+    } else {
         viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] = EQUIP_NONE;
+    }
+
     if (redraw == 1) {
         DrawSync(0);
         equip_load_slot_picture(sp->cursor == 0 ? 6 : 12);
@@ -300,7 +348,6 @@ void equip_apply_slot_change(int redraw)
 
 /* Restores the equipment slots from the scratch copy. */
 ADDRESS(0x80059cec, 0xd4)
-void equip_restore_slots(void)
-{
+void equip_restore_slots(void) {
     *MENU_SLOTS = MENU_SCRATCH->saved_equipment;
 }

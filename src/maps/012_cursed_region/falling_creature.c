@@ -18,8 +18,7 @@
  * 7) until x 247808. Its hurt_timer runs down meanwhile.
  */
 ADDRESS(0x801edbec, 0x320)
-void map_step_falling_creature(Creature *e)
-{
+void map_step_falling_creature(Creature *e) {
     CreatureType *r = &vis_table_a.types[e->type];
     VECTOR pos;
     int d;
@@ -34,16 +33,22 @@ void map_step_falling_creature(Creature *e)
             e->status.bytes[0] = 2;
             break;
         }
+
         if ((short)e->anim_frame < 1024) {
             e->anim_frame += e->anim_step;
         } else {
-            if ((short)e->anim_frame < 1664)
+            if ((short)e->anim_frame < 1664) {
                 e->vertical_speed -= r->gravity;
+            }
+
             e->anim_frame += e->anim_step;
-            if ((short)e->anim_frame >= 4096)
+            if ((short)e->anim_frame >= 4096) {
                 e->anim_frame = 0xfff;
+            }
+
             creature_set_velocity(3072, 128);
         }
+
         pos.vx = e->position.vx + e->velocity.vx;
         pos.vz = e->position.vz + e->velocity.vz;
         d = e->player_dist_xz;
@@ -53,6 +58,7 @@ void map_step_falling_creature(Creature *e)
             viewer.position.vx += d * rcos((short)e->player_heading - 1024) >> 12;
             viewer.position.vz += d * rsin((short)e->player_heading - 1024) >> 12;
         }
+
         break;
     case 2:
         e->anim_frame += e->anim_step;
@@ -64,6 +70,7 @@ void map_step_falling_creature(Creature *e)
             e->anim_frame = 0;
             e->collision_tests &= ~2;
         }
+
         break;
     case 3: {
         int target_x = 247808;
@@ -73,19 +80,26 @@ void map_step_falling_creature(Creature *e)
             creature_despawn(e);
             break;
         }
-        creature_turn_toward(ratan2(e->position.vz - target_z, e->position.vx - target_x) + 3072, 32);
+
+        creature_turn_toward(
+                ratan2(e->position.vz - target_z, e->position.vx - target_x) + 3072, 32);
         creature_set_velocity(e->rotation.vy - 1024, 64);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 4096)
+        if ((short)e->anim_frame >= 4096) {
             e->anim_frame = 0;
+        }
+
         break;
     }
     }
+
     if (e->hurt_timer >= 0) {
         e->hurt_timer -= abs(e->anim_step);
-        if (e->hurt_timer >= 0)
+        if (e->hurt_timer >= 0) {
             return;
+        }
     }
+
     e->hurt_timer = -1;
     e->status.bytes[2] &= 0xdf;
 }

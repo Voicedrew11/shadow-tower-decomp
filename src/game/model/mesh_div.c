@@ -17,28 +17,27 @@
 #include <kf/lib/countof.h>
 
 ADDRESS(0x80019fb4, 0x40)
-void mesh_div_ft3_tint_a(CVECTOR *rgb)
-{
+void mesh_div_ft3_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x80019ff4, 0x44)
-void mesh_div_ft3_tint_b(CVECTOR *rgb)
-{
+void mesh_div_ft3_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001a038, 0x630)
-void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
-{
+void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     MeshDiv div;
     u_long *start;
@@ -59,6 +58,7 @@ void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = mesh_div_ft3_tint_b;
     }
+
     while ((t = count, count = count - 1, t)) {
         v0 = (MeshVertex *)(sp->vertices + face->i0);
         v1 = (MeshVertex *)(sp->vertices + face->i1);
@@ -79,6 +79,7 @@ void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
                             div.d3.ndiv = 3;
                         }
                     }
+
                     gte_ldv0(sp->normals + face->normal);
                     div.d3.pih = 320;
                     div.d3.piv = 240;
@@ -98,6 +99,7 @@ void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
                         div.d3.tpage = MESH_WORD_HI(face->uv1_tpage) | ((flags >> 16) & 0x60);
                         gte_strgb(&div.d3.rgbc);
                     }
+
                     div.d3.ot = ot + z;
                     div.d3.cr[0].r0 = &div.d3.r0;
                     div.d3.cr[0].r1 = &div.d3.r1;
@@ -140,39 +142,41 @@ void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags)
                         *(u_short *)&p->u2 = face->uv2;
                         gte_strgb(&p->r0);
                     }
+
                     mesh_add_prim(ot + z, p, 7);
                 }
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x8001a668, 0x40)
-void mesh_div_ft4_tint_a(CVECTOR *rgb)
-{
+void mesh_div_ft4_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001a6a8, 0x44)
-void mesh_div_ft4_tint_b(CVECTOR *rgb)
-{
+void mesh_div_ft4_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001a6ec, 0x70c)
-void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
-{
+void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     MeshDiv div;
     u_long *start;
@@ -194,6 +198,7 @@ void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = mesh_div_ft4_tint_b;
     }
+
     while ((t = count, count = count - 1, t)) {
         v0 = (MeshVertex *)(sp->vertices + face->i0);
         v1 = (MeshVertex *)(sp->vertices + face->i1);
@@ -221,6 +226,7 @@ void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
                             div.d4.ndiv = 3;
                         }
                     }
+
                     gte_ldv0(sp->normals + face->normal);
                     div.d4.pih = 320;
                     div.d4.piv = 240;
@@ -240,6 +246,7 @@ void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
                         div.d4.tpage = MESH_WORD_HI(face->uv1_tpage) | ((flags >> 16) & 0x60);
                         gte_strgb(&div.d4.rgbc);
                     }
+
                     div.d4.ot = ot + z;
                     div.d4.cr[0].r0 = &div.d4.r0;
                     div.d4.cr[0].r1 = &div.d4.r1;
@@ -286,39 +293,41 @@ void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags)
                         *(u_short *)&p->u3 = face->uv3;
                         gte_strgb(&p->r0);
                     }
+
                     mesh_add_prim(ot + z, p, 9);
                 }
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x8001adf8, 0x40)
-void mesh_div_gt3_tint_a(CVECTOR *rgb)
-{
+void mesh_div_gt3_tint_a(CVECTOR *rgb) {
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001ae38, 0x44)
-void mesh_div_gt3_tint_b(CVECTOR *rgb)
-{
+void mesh_div_gt3_tint_b(CVECTOR *rgb) {
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 ADDRESS(0x8001ae7c, 0x6dc)
-void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
-{
+void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags) {
     POLY_GT3 *p;
     int t;
     u_long *start;
@@ -339,6 +348,7 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = mesh_div_gt3_tint_b;
     }
+
     while ((t = count, count = count - 1, t)) {
         v0 = (MeshVertex *)(sp->vertices + face->i0);
         v1 = (MeshVertex *)(sp->vertices + face->i1);
@@ -359,7 +369,9 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
                             div.d3.ndiv = 3;
                         }
                     }
-                    gte_ldv3(sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
+
+                    gte_ldv3(
+                            sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
                     div.d3.pih = 320;
                     div.d3.piv = 240;
                     gte_ldrgb(&sp->rgb);
@@ -380,6 +392,7 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
                         div.d3.tpage = MESH_WORD_HI(face->uv1_tpage) | ((flags >> 16) & 0x60);
                         gte_strgb3(&div.d3.r0.c, &div.d3.r1.c, &div.d3.r2.c);
                     }
+
                     div.d3.rgbc = sp->rgb;
                     div.d3.ot = ot + z;
                     div.d3.cr[0].r0 = &div.d3.r0;
@@ -405,7 +418,8 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
                     p = (POLY_GT3 *)sp->prim;
                     sp->prim = (u_long *)(p + 1);
                     gte_stsxy3_gt3(p);
-                    gte_ldv3(sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
+                    gte_ldv3(
+                            sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
                     *(u_long *)&p->u0 = face->uv0_clut;
                     gte_ldrgb(&sp->rgb);
                     if (!(MESH_MODE & MESH_NO_DEPTH_CUE)) {
@@ -425,42 +439,44 @@ void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags)
                         *(u_short *)&p->u2 = face->uv2;
                         gte_strgb3(&p->r0, &p->r1, &p->r2);
                     }
+
                     mesh_add_prim(ot + z, p, 9);
                 }
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x8001b558, 0x40)
-void mesh_div_gt4_tint_a(CVECTOR *rgb, int depth)
-{
+void mesh_div_gt4_tint_a(CVECTOR *rgb, int depth) {
     (void)depth;
     if (rgb->b > 85) {
         rgb->b = 85;
     }
+
     rgb->r = rgb->b * 3;
     rgb->g = rgb->b * 2;
 }
 
 ADDRESS(0x8001b598, 0x44)
-void mesh_div_gt4_tint_b(CVECTOR *rgb, int depth)
-{
+void mesh_div_gt4_tint_b(CVECTOR *rgb, int depth) {
     (void)depth;
     if (rgb->r > 85) {
         rgb->r = 85;
     }
+
     rgb->b = rgb->r * 3;
     rgb->g = rgb->r * 3;
 }
 
 /* The tint callbacks get each vertex's depth too; neither reads it. */
 ADDRESS(0x8001b5dc, 0x934)
-void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
-{
+void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     MeshDiv div;
     u_long *start;
@@ -482,6 +498,7 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
     } else if (MESH_MODE & MESH_TINT_B) {
         tint = mesh_div_gt4_tint_b;
     }
+
     while ((t = count, count = count - 1, t)) {
         v0 = (MeshVertex *)(sp->vertices + face->i0);
         v1 = (MeshVertex *)(sp->vertices + face->i1);
@@ -509,7 +526,9 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
                             div.d4.ndiv = 3;
                         }
                     }
-                    gte_ldv3(sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
+
+                    gte_ldv3(
+                            sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
                     div.d4.pih = 320;
                     div.d4.piv = 240;
                     gte_ldrgb(&sp->rgb);
@@ -541,6 +560,7 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
                         div.d4.ot = ot + z;
                         gte_strgb(&div.d4.r3.c);
                     }
+
                     div.d4.cr[0].r0 = &div.d4.r0;
                     div.d4.cr[0].r1 = &div.d4.r1;
                     div.d4.cr[0].r2 = &div.d4.r2;
@@ -565,10 +585,12 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
                     if (sp->prim_end < sp->prim) {
                         return;
                     }
+
                     face = next;
                     continue;
                 } else {
-                    gte_ldv3(sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
+                    gte_ldv3(
+                            sp->normals + face->n0, sp->normals + face->n1, sp->normals + face->n2);
                     *(u_long *)&p->u0 = face->uv0_clut;
                     gte_ldrgb(&sp->rgb);
                     if (!(MESH_MODE & MESH_NO_DEPTH_CUE)) {
@@ -599,20 +621,23 @@ void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags)
                         mesh_add_prim(ot + z, p, 12);
                         gte_strgb(&p->r3);
                     }
+
                     sp->prim = (u_long *)((POLY_GT4 *)sp->prim + 1);
                 }
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     /* 12 words per primitive, although a POLY_GT4 is 13. */
-    sp->prim_count.count += (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
+    sp->prim_count.count +=
+            (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
 }
 
 ADDRESS(0x8001bf10, 0x1f0)
-void mesh_div_draw_part(u_short part, u_int flags)
-{
+void mesh_div_draw_part(u_short part, u_int flags) {
     ScratchPad *sp = SCRATCHPAD;
     int mode;
 
@@ -629,6 +654,7 @@ void mesh_div_draw_part(u_short part, u_int flags)
     } else {
         sp->rgb.r = sp->rgb.g = sp->rgb.b = 128;
     }
+
     if (MESH_MODE & MESH_TINT_A) {
         gte_SetFarColor(6, 4, 2);
     } else if (MESH_MODE & MESH_TINT_B) {
@@ -636,6 +662,7 @@ void mesh_div_draw_part(u_short part, u_int flags)
     } else {
         gte_SetFarColor(5, 5, 5);
     }
+
     sp->faces = sp->model + MODEL_HEADER_SIZE + sp->header->faces;
     mesh_div_draw_ft3(sp->header->n_ft3, (MeshFaceFT3 *)sp->faces, sp->ot, mode);
     mesh_div_draw_ft4(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot, mode);

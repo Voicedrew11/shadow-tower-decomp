@@ -20,11 +20,11 @@
 /* The body of a flat rectangle: the code (semi-transparent when `semi` is
  * 1), the tag linked in front of the ordering table's head, the corners
  * and the colour. */
-#define FILL_F4(p, semi, x0, y0, x1, y1, x2, y2, x3, y3, color)    \
-    (p)->code = (semi) == 1 ? 0x2a : 0x28;                     \
-    mesh_set_tag(world_state.ot_cur, p, 5);                    \
-    setXY4(p, x0, y0, x1, y1, x2, y2, x3, y3);                 \
-    setRGB0(p, (color)->r, (color)->g, (color)->b);            \
+#define FILL_F4(p, semi, x0, y0, x1, y1, x2, y2, x3, y3, color) \
+    (p)->code = (semi) == 1 ? 0x2a : 0x28;                      \
+    mesh_set_tag(world_state.ot_cur, p, 5);                     \
+    setXY4(p, x0, y0, x1, y1, x2, y2, x3, y3);                  \
+    setRGB0(p, (color)->r, (color)->g, (color)->b);             \
     mesh_set_ot(world_state.ot_cur, p)
 
 /* FILL_F4 over the rectangle with top left (x, y), width w and height h. */
@@ -34,8 +34,7 @@
 /* Draws a rectangle outline: bars `border & 0xff` high at the top and
  * bottom and `border >> 8` wide at the sides. */
 ADDRESS(0x80027d18, 0x508)
-void ui_draw_rect_outline(RECT *r, CVECTOR *color, u16 border, u16 semi)
-{
+void ui_draw_rect_outline(RECT *r, CVECTOR *color, u16 border, u16 semi) {
     POLY_F4 *p;
     StPacketBuffer *buf;
     short w = border >> 8;
@@ -53,8 +52,7 @@ void ui_draw_rect_outline(RECT *r, CVECTOR *color, u16 border, u16 semi)
 
 /* Fills a rectangle (semi-transparent when `semi` is 1). */
 ADDRESS(0x80028220, 0x144)
-void ui_fill_rect(RECT *r, CVECTOR *color, u16 semi)
-{
+void ui_fill_rect(RECT *r, CVECTOR *color, u16 semi) {
     POLY_F4 *p;
     StPacketBuffer *buf;
 
@@ -70,8 +68,7 @@ void ui_fill_rect(RECT *r, CVECTOR *color, u16 semi)
  * depth, bits 5-6 flip (1 horizontal, 2 vertical).
  */
 ADDRESS(0x80028364, 0x344)
-void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mode)
-{
+void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mode) {
     POLY_FT4 *p;
     StPacketBuffer *buf;
     int semi = mode & 1;
@@ -87,22 +84,29 @@ void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mod
     u0 = tex->vx & 0x3f;
     v0 = tex->vy;
     if (tp == 0) {
-        if (u0 < 64)
+        if (u0 < 64) {
             u0 *= 4;
-        else
+        } else {
             u0 = 255;
+        }
     } else if (tp == 1) {
-        if (u0 < 128)
+        if (u0 < 128) {
             u0 *= 2;
-        else
+        } else {
             u0 = 255;
+        }
     }
+
     u1 = 255;
-    if (u0 + r->w < 256)
+    if (u0 + r->w < 256) {
         u1 = u0 + r->w;
+    }
+
     v1 = 255;
-    if (v0 + r->h < 256)
+    if (v0 + r->h < 256) {
         v1 = v0 + r->h;
+    }
+
     p->tpage = GetTPage(tp, abr, tx, ty);
     p->clut = GetClut(clut->vx, clut->vy);
     if (color == NULL) {
@@ -110,14 +114,17 @@ void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mod
     } else {
         setRGB0(p, color->r, color->g, color->b);
     }
+
     p->tag = (*world_state.ot_cur & 0xffffff) | 0x09000000;
     setXY4(p, r->x, r->y, r->x + r->w, r->y, r->x, r->y + r->h, r->x + r->w, r->y + r->h);
-    if (flip == 1)
+    if (flip == 1) {
         setUV4(p, u1 - 1, v0, u0 - 1, v0, u1 - 1, v1, u0 - 1, v1);
-    else if (flip == 2)
+    } else if (flip == 2) {
         setUV4(p, u0, v1 - 1, u1, v1 - 1, u0, v0 - 1, u1, v0 - 1);
-    else
+    } else {
         setUV4(p, u0, v0, u1, v0, u0, v1, u1, v1);
+    }
+
     p->code = semi ? 0x2e : 0x2c;
     mesh_set_ot(world_state.ot_cur, p);
 }
@@ -125,8 +132,7 @@ void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mod
 /* Adds a draw-mode primitive selecting the texture page at (x, y) with
  * blend rate `abr`. */
 ADDRESS(0x800286a8, 0xdc)
-void ui_add_draw_mode(int abr, int x, int y)
-{
+void ui_add_draw_mode(int abr, int x, int y) {
     DR_MODE *p;
     StPacketBuffer *buf;
 
@@ -150,28 +156,32 @@ void ui_add_draw_mode(int abr, int x, int y)
  * talk_fade_length the fade length).
  */
 ADDRESS(0x80028784, 0x4a8)
-void talk_draw_overlay(void)
-{
-    RECT screen = {0, 0, 320, 240};
-    RECT card = {32, 132, 255, 255};
+void talk_draw_overlay(void) {
+    RECT screen = { 0, 0, 320, 240 };
+    RECT card = { 32, 132, 255, 255 };
     CVECTOR fill;
     CVECTOR tint;
-    DVECTOR tex = {960, 256};
-    DVECTOR clut = {560, 495};
+    DVECTOR tex = { 960, 256 };
+    DVECTOR clut = { 560, 495 };
 
     if (world_state.talk_overlay_mode == 1) {
         tex.vy = 0;
         clut.vx = 0;
         clut.vy = 511;
     }
-    if (world_state.talk_fade_length == 0)
+
+    if (world_state.talk_fade_length == 0) {
         world_state.talk_fade_length = 1;
+    }
+
     switch (world_state.talk_overlay_state) {
     case CARD_FADE_IN:
-        if (world_state.talk_overlay_mode != 3)
+        if (world_state.talk_overlay_mode != 3) {
             fill.r = fill.g = fill.b = (world_state.talk_frame << 4) / world_state.talk_fade_length;
-        else
+        } else {
             fill.r = fill.g = fill.b = 255;
+        }
+
         ui_fill_rect(&screen, &fill, 1);
         ui_add_draw_mode(2, 0, 0);
         break;
@@ -179,61 +189,72 @@ void talk_draw_overlay(void)
         if (game_settings.subtitles == 1 || world_state.talk_overlay_mode == 2) {
             tint.r = tint.g = tint.b = world_state.talk_frame << 3;
             ui_draw_image(&card, &tex, &clut, &tint, 3);
-            if (world_state.talk_frame >= 16)
+            if (world_state.talk_frame >= 16) {
                 world_state.talk_overlay_state = CARD_SHOW;
+            }
         } else {
             world_state.talk_overlay_state = CARD_SHOW;
         }
+
         break;
     case CARD_SHOW:
         if (game_settings.subtitles == 1 || world_state.talk_overlay_mode == 2) {
             tint.r = tint.g = tint.b = 128;
-            if (talk_stream_file == 25 || talk_stream_file == 30 || talk_stream_file == 5)
+            if (talk_stream_file == 25 || talk_stream_file == 30 || talk_stream_file == 5) {
                 ui_draw_image(&card, &tex, &clut, &tint, 2);
-            else
+            } else {
                 ui_draw_image(&card, &tex, &clut, &tint, 3);
+            }
         }
+
         break;
     case CARD_SHOW_OUT:
         if (game_settings.subtitles == 1 || world_state.talk_overlay_mode == 2) {
             tint.r = tint.g = tint.b = (16 - world_state.talk_frame) << 3;
             ui_draw_image(&card, &tex, &clut, &tint, 3);
-            if (world_state.talk_frame >= 16)
+            if (world_state.talk_frame >= 16) {
                 world_state.talk_overlay_state = CARD_DONE;
+            }
         } else {
             world_state.talk_overlay_state = CARD_DONE;
         }
+
         break;
     case CARD_FADE_OUT:
-        if (world_state.talk_overlay_mode != 3)
+        if (world_state.talk_overlay_mode != 3) {
             fill.r = fill.g = fill.b =
-                ((world_state.talk_fade_length - world_state.talk_frame) << 4) / world_state.talk_fade_length;
-        else
+                    ((world_state.talk_fade_length - world_state.talk_frame) << 4) /
+                    world_state.talk_fade_length;
+        } else {
             fill.r = fill.g = fill.b = 255;
+        }
+
         ui_fill_rect(&screen, &fill, 1);
         ui_add_draw_mode(2, 0, 0);
         break;
     default:
         return;
     }
+
     if (world_state.talk_overlay_mode == 0 && world_state.talk_overlay_state >= CARD_SHOW_IN &&
-        world_state.talk_overlay_state < CARD_FADE_OUT) {
+            world_state.talk_overlay_state < CARD_FADE_OUT) {
         fill.r = fill.g = fill.b = 16;
         ui_fill_rect(&screen, &fill, 1);
         ui_add_draw_mode(2, 0, 0);
     }
+
     if (world_state.talk_overlay_mode == 3) {
         fill.r = fill.g = fill.b = 255;
         ui_fill_rect(&screen, &fill, 1);
         ui_add_draw_mode(2, 0, 0);
     }
+
     world_state.talk_frame++;
 }
 
 /* Draws a Gouraud quad: corner positions and colours in setXY4 order. */
 ADDRESS(0x80028c2c, 0x18c)
-void ui_draw_gouraud_quad(DVECTOR *xy, CVECTOR *rgb, int semi)
-{
+void ui_draw_gouraud_quad(DVECTOR *xy, CVECTOR *rgb, int semi) {
     StPacketBuffer *buf;
     POLY_G4 *p;
 
@@ -251,8 +272,7 @@ void ui_draw_gouraud_quad(DVECTOR *xy, CVECTOR *rgb, int semi)
 /* Fills `r` with a vertical gradient from `edge` at the top and bottom to
  * `mid` across the middle. */
 ADDRESS(0x80028db8, 0x3b4)
-void ui_fill_rect_gradient(RECT *r, CVECTOR *mid, CVECTOR *edge, int semi)
-{
+void ui_fill_rect_gradient(RECT *r, CVECTOR *mid, CVECTOR *edge, int semi) {
     StPacketBuffer *buf;
     StPacketBuffer *lower;
     POLY_G4 *p;
@@ -286,8 +306,7 @@ void ui_fill_rect_gradient(RECT *r, CVECTOR *mid, CVECTOR *edge, int semi)
 /* Draws a triangle filling `r` that points along `dir` (0, 1024, 2048 or
  * 3072), over a copy offset by one pixel. */
 ADDRESS(0x8002916c, 0x320)
-void ui_draw_arrow(RECT *r, CVECTOR *color, u16 dir)
-{
+void ui_draw_arrow(RECT *r, CVECTOR *color, u16 dir) {
     short x0 = 0, x1 = 0, x2 = 0, y0 = 0, y1 = 0, y2 = 0;
     StPacketBuffer *buf;
     POLY_F3 *p;
@@ -326,6 +345,7 @@ void ui_draw_arrow(RECT *r, CVECTOR *color, u16 dir)
         y2 = y0;
         break;
     }
+
     NEW_PRIM(buf, p, POLY_F3);
     setlen(p, 4);
     setcode(p, 0x22);
@@ -342,10 +362,9 @@ void ui_draw_arrow(RECT *r, CVECTOR *color, u16 dir)
 
 /* Copies the screen into the spare buffer's image and darkens it. */
 ADDRESS(0x8002948c, 0xbc)
-void menu_draw_backdrop(void)
-{
-    RECT screen = {0, 0, 320, 240};
-    CVECTOR shade = {32, 32, 32};
+void menu_draw_backdrop(void) {
+    RECT screen = { 0, 0, 320, 240 };
+    CVECTOR shade = { 32, 32, 32 };
 
     LoadImage(&world_state.draw[world_state.frame].clip, world_state.packets[1].end);
     ui_fill_rect(&screen, &shade, 1);
@@ -354,8 +373,7 @@ void menu_draw_backdrop(void)
 
 /* Draws a menu panel: a dark fill over a lighter border, both blended. */
 ADDRESS(0x80029548, 0xd0)
-void ui_draw_panel(int x, int y, int w, int h)
-{
+void ui_draw_panel(int x, int y, int w, int h) {
     MENU_SCRATCH->border_color.g = 80;
     MENU_SCRATCH->border_color.r = 80;
     MENU_SCRATCH->border_color.b = 96;
@@ -386,11 +404,10 @@ void ui_draw_panel(int x, int y, int w, int h)
  * edges, an inner bevel and the filled middle, then a grey blended wash.
  */
 ADDRESS(0x80029618, 0x55c)
-void ui_draw_window(short x, short y, short w, short h)
-{
+void ui_draw_window(short x, short y, short w, short h) {
     MenuScratch *sp = MENU_SCRATCH;
     RECT r;
-    CVECTOR wash = {48, 48, 48};
+    CVECTOR wash = { 48, 48, 48 };
     int rows, columns;
 
     sp->rect.w = 16;
@@ -422,7 +439,6 @@ void ui_draw_window(short x, short y, short w, short h)
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, TILE);
     sp->rect.y = y + h - 32;
     ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, TILE_VFLIP);
-
     sp->rect.y = y + 32;
     sp->rect.x = x;
     sp->tex_pos.vx = 624;
@@ -434,6 +450,7 @@ void ui_draw_window(short x, short y, short w, short h)
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, TILE);
         sp->rect.y += 16;
     }
+
     sp->rect.x = x + 16;
     sp->tex_pos.vx = 616;
     columns = w / 16 - 2;
@@ -444,6 +461,7 @@ void ui_draw_window(short x, short y, short w, short h)
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, TILE_VFLIP);
         sp->rect.x += 16;
     }
+
     sp->rect.x = x + 16;
     sp->tex_pos.vx = 608;
     columns = w / 16 - 2;
@@ -454,6 +472,7 @@ void ui_draw_window(short x, short y, short w, short h)
         ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, TILE_VFLIP);
         sp->rect.x += 16;
     }
+
     sp->rect.y = y + 32;
     sp->tex_pos.vx = 600;
     rows = h / 16 - 4;
@@ -464,8 +483,10 @@ void ui_draw_window(short x, short y, short w, short h)
             ui_draw_image(&sp->rect, &sp->tex_pos, &sp->clut_pos, NULL, TILE);
             sp->rect.x += 16;
         }
+
         sp->rect.y += 16;
     }
+
     r.x = x;
     r.y = y;
     r.w = w;

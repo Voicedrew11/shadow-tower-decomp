@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_202_H
 #define ST_FDAT_202_H
 
-
 /* src/maps/202_burning_cavern/map.c */
 void map_update_switch_objects(void);
-
 #endif

@@ -6,9 +6,7 @@
 #ifndef ST_FDAT_172_H
 #define ST_FDAT_172_H
 
-
 /* src/maps/172_screeching_area/map.c */
 void map_slide_ground_item(void);
 void creatures_restart_fade_in(void);
-
 #endif

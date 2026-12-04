@@ -15,26 +15,26 @@
 
 /* One save file listed on a card: its name and three header values. */
 typedef struct {
-    char name[21];       /* 0x00: the directory entry's name */
-    u8 area;             /* 0x15: header byte 0x3d */
-    u16 sp_total;        /* 0x16: header halfword 0x3e */
-    u16 items_found;     /* 0x18: header halfword 0x40 */
+    char name[21]; /* 0x00: the directory entry's name */
+    u8 area; /* 0x15: header byte 0x3d */
+    u16 sp_total; /* 0x16: header halfword 0x3e */
+    u16 items_found; /* 0x18: header halfword 0x40 */
     u8 unk1A[2];
 } VsCardFileEntry;
 
 /* One card slot: up to 7 listed save files and the scan results. */
 typedef struct {
     VsCardFileEntry files[7]; /* 0x00 */
-    u16 status;          /* 0xc4: 0 ready, 1 new card, 2 error, 3, 4 no file, 5 full */
-    s16 count;           /* 0xc6: save files found */
-    s16 has_room;        /* 0xc8: set while the card has room */
+    u16 status; /* 0xc4: 0 ready, 1 new card, 2 error, 3, 4 no file, 5 full */
+    s16 count; /* 0xc6: save files found */
+    s16 has_room; /* 0xc8: set while the card has room */
 } VsCardDirectory;
 
 /* The card screens' state at the head of the menu scratchpad block. */
 typedef struct {
     u8 unk0[4];
-    long sw_events[4];   /* 0x04: SwCARD IOE, ERROR, TIMOUT, NEW */
-    long hw_events[4];   /* 0x14: HwCARD IOE, ERROR, TIMOUT, NEW */
+    long sw_events[4]; /* 0x04: SwCARD IOE, ERROR, TIMOUT, NEW */
+    long hw_events[4]; /* 0x14: HwCARD IOE, ERROR, TIMOUT, NEW */
     VsCardDirectory ports[2]; /* 0x24 */
 } VsCardState;
 
@@ -45,11 +45,9 @@ KF_RETAIL_LAYOUT(VsCardStateSize, sizeof(VsCardState) == 0x1b8);
 /* The two players' card file names (0x801a0a30, bss). */
 extern char save_file_names[2][40];
 extern StSaveData saves[2];
-
 /* The file list rows the two players' saves were loaded from
  * (card_screen_run; bss). */
 extern u16 save_source_rows[2];
-
 /* The card file headers of the two players' saves (0x8015ffc0, bss). */
 extern CardHeader save_headers[2];
 
@@ -65,5 +63,4 @@ int card_load_game(StSaveData *save);
 int card_save_game(StSaveData *save);
 void card_format(int port);
 int card_overwrite_player_save(StSaveData *save);
-
 #endif

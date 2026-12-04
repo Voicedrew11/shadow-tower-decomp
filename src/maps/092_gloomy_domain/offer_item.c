@@ -16,16 +16,17 @@
 
 /* Plays script 1 of table A entry 48 to its end. */
 ADDRESS(0x801ede14, 0x90)
-void map_play_creature_script(void)
-{
+void map_play_creature_script(void) {
     Creature *e = &vis_table_a.entries[48];
 
     creature_start_script(e, 1);
     do {
         creature_update_script_sound(e);
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 4096)
+        if ((short)e->anim_frame >= 4096) {
             e->anim_frame = 0xfff;
+        }
+
         world_run_frame(NULL, NULL, 0);
     } while ((short)e->anim_frame != 0xfff);
 }
@@ -34,8 +35,7 @@ void map_play_creature_script(void)
  * Drops table C item 5 (kind 48) at the viewer once its model is loaded.
  */
 ADDRESS(0x801edea4, 0xb0)
-void map_offer_item_at_player(void)
-{
+void map_offer_item_at_player(void) {
     StAnimFile *file;
     GroundItem *item = &vis_table_c.entries[5];
     ItemType *kind = &vis_table_c.types[48];
@@ -45,9 +45,12 @@ void map_offer_item_at_player(void)
     item->depth_bias -= 3;
     for (;;) {
         anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
-        if (file != NULL)
+        if (file != NULL) {
             break;
+        }
+
         world_run_frame(NULL, NULL, 0);
     }
+
     ground_item_pick_up(item, 1);
 }

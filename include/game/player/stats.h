@@ -12,16 +12,14 @@
 
 typedef struct {
     u8 unk0[0x1ec];
-    u16 attributes[14];  /* 0x1ec: copied to viewer.attributes */
+    u16 attributes[14]; /* 0x1ec: copied to viewer.attributes */
     u16 attribute_bonuses[14]; /* 0x208: copied to viewer.attribute_bonuses */
 } StatsScratch;
 
 #define STATS_SCRATCH ((StatsScratch *)KF_SCRATCHPAD_ADDR)
 
 void player_store_attributes(void);
-
 /* src/game/player/player_stats.c */
 void player_total_attributes(void);
 void player_compute_derived_stats(int arg);
-
 #endif

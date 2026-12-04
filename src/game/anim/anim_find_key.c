@@ -15,8 +15,7 @@
  */
 ADDRESS_AT("ST", 0x80033cfc, 0xbc)
 ADDRESS_AT("VS", 0x80027f30, 0xbc)
-StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *frac)
-{
+StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *frac) {
     StAnimKey *k = NULL;
     int i = 0;
     int end = 0;
@@ -39,13 +38,16 @@ StAnimKey *anim_find_key(StAnimFile *file, int clip, int frame, int *key, int *f
             f = ((frame - start) << 12) / length;
             goto found;
         }
+
         start = end;
         i++;
     }
+
     i--;
     f = 4096;
 found:
     *key = i;
     *frac = f;
+
     return k;
 }

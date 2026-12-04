@@ -16,31 +16,24 @@ RODATA(0x801eb560, 0x24c)
 /* 0xff once the gate scene (flag 44) ran. */
 DATA(0x801edf54, 0x4, ".bss")
 static int fdat_801edf54;
-
 /* 0xff once table B entries 5/6 are open (flag 46). */
 DATA(0x801edf58, 0x4, ".bss")
 static int fdat_801edf58;
-
 /* 0xff once table B entries 7/8 are open (flag 45). */
 DATA(0x801edf5c, 0x4, ".bss")
 static int fdat_801edf5c;
-
 /* 1 once both pairs are open, 0xff after the lighting change. */
 DATA(0x801edf60, 0x4, ".bss")
 static int fdat_801edf60;
-
 /* Table A entry 39's stage: 0 asleep, 1 rising, 2 sinking, 0xff done. */
 DATA(0x801edf64, 0x4, ".bss")
 static int fdat_801edf64;
-
 /* Table A entry 38's stage, as fdat_801edf64. */
 DATA(0x801edf68, 0x4, ".bss")
 static int fdat_801edf68;
-
 /* Entry 39's resting height. */
 DATA(0x801edf6c, 0x4, ".bss")
 static int fdat_801edf6c;
-
 /* Entry 38's resting height. */
 DATA(0x801edf70, 0x4, ".bss")
 static int fdat_801edf70;
@@ -48,17 +41,40 @@ static int fdat_801edf70;
 const FdatHeader fdat_header = {
     14,
     {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        creature_pick_move, creature_step_script,
-        {
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none,
-        },
+            map_hook_none,
+            map_update_events,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_restore_progress,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            creature_pick_move,
+            creature_step_script,
+            {
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+            },
     },
     65,
 };

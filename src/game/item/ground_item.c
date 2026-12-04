@@ -21,8 +21,7 @@ RODATA(0x80012738, 0x14)
 
 /* Frees every table C entry and clears the group counts and id bits. */
 ADDRESS(0x80052ca4, 0x6c)
-void ground_items_clear(void)
-{
+void ground_items_clear(void) {
     GroundItem *c = vis_table_c.entries;
     int i;
 
@@ -36,6 +35,7 @@ void ground_items_clear(void)
         c->state = GROUND_ITEM_NONE;
         c++;
     }
+
     /* Ten words each; the tenth of collected_bits is the first of model_slots. */
     i = 10;
     while (i--) {
@@ -46,33 +46,36 @@ void ground_items_clear(void)
 
 /* Unassigns every ItemType slot. */
 ADDRESS(0x80052d10, 0x30)
-void item_model_slots_clear(void)
-{
+void item_model_slots_clear(void) {
     int i = 128;
 
-    while (i--)
+    while (i--) {
         vis_table_c.model_slots[i] = 0xff;
+    }
+
     vis_table_c.next_model_slot = 0;
 }
 
 /* 0 when id has been collected (ids below ITEM_CUNES keep a bit), else 1. */
 ADDRESS(0x80052d40, 0x58)
-int item_is_uncollected(int id)
-{
+int item_is_uncollected(int id) {
     if (id < ITEM_CUNES) {
-        if (vis_table_c.collected_bits[id / 32] & (1 << (id % 32)))
+        if (vis_table_c.collected_bits[id / 32] & (1 << (id % 32))) {
             return 0;
+        }
     }
+
     return 1;
 }
 
 /* Counts the pick-up of item *id and marks it collected. */
 ADDRESS(0x80052d98, 0xb8)
-void item_record_pickup(u16 *id)
-{
+void item_record_pickup(u16 *id) {
     inventory.counts[*id].count++;
-    if (*id == ITEM_CUNES)
+    if (*id == ITEM_CUNES) {
         viewer.cunes_found++;
+    }
+
     if (*id < ITEM_CUNES) {
         viewer.items_found++;
         vis_table_c.collected_bits[*id >> 5] |= 1 << (*id & 0x1f);
@@ -81,8 +84,7 @@ void item_record_pickup(u16 *id)
 
 /* Removes an entry, closing up the rest of its group (32..47 or 48..63). */
 ADDRESS(0x80052e50, 0xe0)
-void ground_item_remove(GroundItem *c)
-{
+void ground_item_remove(GroundItem *c) {
     int i = ((u8 *)c - (u8 *)vis_table_c.entries) / sizeof(GroundItem);
     int n;
 
@@ -96,19 +98,20 @@ void ground_item_remove(GroundItem *c)
             n = 63 - i;
             vis_table_c.ground_item_counts[3]--;
         }
+
         while (n--) {
             c[0] = c[1];
             c++;
         }
     }
+
     c->state = GROUND_ITEM_NONE;
 }
 
 /* Loads the first 32 entries from an area file, then drops the collected
  * ones of the 16 from entry 32. */
 ADDRESS(0x80052f30, 0x244)
-void ground_items_load(GroundItemFileEntry *src)
-{
+void ground_items_load(GroundItemFileEntry *src) {
     GroundItem *c = vis_table_c.entries;
     ItemType *rec;
     int i;
@@ -129,33 +132,38 @@ void ground_items_load(GroundItemFileEntry *src)
             c->state = GROUND_ITEM_NONE;
             continue;
         }
+
         rec = &vis_table_c.types[c->item];
         c->area = area_state.area;
         c->depth_bias = rec->ground_depth_bias;
         vis_table_c.placed_bits[c->item >> 5] |= 1 << (c->item & 0x1f);
         vis_table_c.ground_item_counts[1]++;
         vis_table_c.ground_item_counts[0]++;
-        if (vis_table_c.model_slots[rec->model] == 0xff)
+        if (vis_table_c.model_slots[rec->model] == 0xff) {
             vis_table_c.model_slots[rec->model] = vis_table_c.next_model_slot++;
-        if (i >= 28 || item_is_uncollected(c->item))
+        }
+
+        if (i >= 28 || item_is_uncollected(c->item)) {
             c->state = GROUND_ITEM_RESTING;
-        else
+        } else {
             c->state = GROUND_ITEM_NONE;
+        }
     }
+
     c = &vis_table_c.entries[32];
     for (i = 0; i < 16; i++) {
-        if (item_is_uncollected(c->item) == 0)
+        if (item_is_uncollected(c->item) == 0) {
             ground_item_remove(c);
-        else
+        } else {
             c++;
+        }
     }
 }
 
 /* The nearest lying item in view of the viewer within the request's reach
  * (its record's radius plus req->radius); -1 when none. */
 ADDRESS(0x80053174, 0x1e8)
-int ground_item_find_in_reach(CollisionRequest *req, int unused)
-{
+int ground_item_find_in_reach(CollisionRequest *req, int unused) {
     GroundItem *c;
     ItemType *rec;
     int best = -1;
@@ -166,41 +174,57 @@ int ground_item_find_in_reach(CollisionRequest *req, int unused)
     int dist;
 
     (void)unused;
-
     c = vis_table_c.entries;
     for (i = 0; i < 64; i++, c++) {
-        if (c->state != GROUND_ITEM_FALLING && c->state != GROUND_ITEM_RESTING)
+        if (c->state != GROUND_ITEM_FALLING && c->state != GROUND_ITEM_RESTING) {
             continue;
-        if (c->area != area_state.area)
+        }
+
+        if (c->area != area_state.area) {
             continue;
+        }
+
         rec = &vis_table_c.types[c->item];
-        if (rec->pickup_radius == 0)
+        if (rec->pickup_radius == 0) {
             continue;
-        if (c->position.vy < viewer.position.vy - 1024 || c->position.vy > viewer.position.vy + 2624)
+        }
+
+        if (c->position.vy < viewer.position.vy - 1024 ||
+                c->position.vy > viewer.position.vy + 2624) {
             continue;
+        }
+
         if (!angle_within(viewer.view_rot.vy,
-                           angle_from_xz(c->position.vx - viewer.position.vx, c->position.vz - viewer.position.vz), 300))
+                    angle_from_xz(c->position.vx - viewer.position.vx,
+                            c->position.vz - viewer.position.vz),
+                    300)) {
             continue;
+        }
+
         dx = c->position.vx - req->position.vx;
-        if (dx < -10240 || dx > 10240)
+        if (dx < -10240 || dx > 10240) {
             continue;
+        }
+
         dz = c->position.vz - req->position.vz;
-        if (dz < -10240 || dz > 10240)
+        if (dz < -10240 || dz > 10240) {
             continue;
+        }
+
         dist = SquareRoot0(dx * dx + dz * dz);
         if (dist < rec->pickup_radius * 256 + req->radius && dist < nearest) {
             nearest = dist;
             best = i;
         }
     }
+
     return best;
 }
 
 /* Shows entry c in front of the viewer until a button takes it (bit 10)
  * or puts it back (bit 11, unless forced). */
 ADDRESS(0x8005335c, 0x748)
-void ground_item_pick_up(GroundItem *c, int forced)
-{
+void ground_item_pick_up(GroundItem *c, int forced) {
     GroundItem save;
     VECTOR a;
     VECTOR b;
@@ -244,15 +268,24 @@ void ground_item_pick_up(GroundItem *c, int forced)
         r.vz = viewer.rotation.vx - 256;
         break;
     }
+
     r.vy += viewer.rotation.vy;
-    if (r.vx - c->rotation.vx > 2048)
+    if (r.vx - c->rotation.vx > 2048) {
         r.vx -= 4096;
-    if (r.vx - c->rotation.vx < -2048)
+    }
+
+    if (r.vx - c->rotation.vx < -2048) {
         r.vx += 4096;
-    if (r.vy - c->rotation.vy > 2048)
+    }
+
+    if (r.vy - c->rotation.vy > 2048) {
         r.vy -= 4096;
-    if (r.vy - c->rotation.vy < -2048)
+    }
+
+    if (r.vy - c->rotation.vy < -2048) {
         r.vy += 4096;
+    }
+
     i = 16;
     c->depth_bias -= 8;
     while (1) {
@@ -265,6 +298,7 @@ void ground_item_pick_up(GroundItem *c, int forced)
             i = 16 - i;
             break;
         }
+
         if ((pad_state.pressed & pad_state.buttons[PAD_ACTION_EVENT]) && !pad_state.combo_timer) {
             take = 1;
             a = c->position;
@@ -275,6 +309,7 @@ void ground_item_pick_up(GroundItem *c, int forced)
             i = 16;
             break;
         }
+
         j = 16 - i;
         c->position.vx = (i * save.position.vx + j * a.vx) >> 4;
         c->position.vy = (i * save.position.vy + j * a.vy) >> 4;
@@ -288,11 +323,14 @@ void ground_item_pick_up(GroundItem *c, int forced)
             c->rotation.vy = r.vy;
             c->rotation.vz = (i * save.rotation.vz + (8 - i) * r.vz) >> 3;
         }
+
         world_render_frame(0, 0);
         player_update_status(0);
-        if (i > 0)
+        if (i > 0) {
             i--;
+        }
     }
+
     pad_state.pressed = 0;
     while (i--) {
         j = 16 - i;
@@ -308,9 +346,11 @@ void ground_item_pick_up(GroundItem *c, int forced)
             c->rotation.vy = (i * r.vy + (8 - i) * r2.vy) >> 3;
             c->rotation.vz = r2.vz;
         }
+
         world_render_frame(0, 0);
         player_update_status(0);
     }
+
     c->depth_bias += 8;
     if (!take) {
         *c = save;
@@ -323,8 +363,7 @@ void ground_item_pick_up(GroundItem *c, int forced)
 
 /* The per-frame table C pass: drops fall and bounce, a pick-up runs. */
 ADDRESS(0x80053aa4, 0x294)
-void ground_items_update(void)
-{
+void ground_items_update(void) {
     CollisionRequest req;
     GroundItem *c = vis_table_c.entries;
     ItemType *rec;
@@ -336,10 +375,12 @@ void ground_items_update(void)
             c++;
             continue;
         }
+
         rec = &vis_table_c.types[c->item];
         c->draw_flags = 0;
-        c->player_dist_xz = SquareRoot0((c->position.vx - viewer.position.vx) * (c->position.vx - viewer.position.vx)
-                               + (c->position.vz - viewer.position.vz) * (c->position.vz - viewer.position.vz));
+        c->player_dist_xz = SquareRoot0(
+                (c->position.vx - viewer.position.vx) * (c->position.vx - viewer.position.vx) +
+                (c->position.vz - viewer.position.vz) * (c->position.vz - viewer.position.vz));
         switch (c->state) {
         case GROUND_ITEM_NONE:
         case GROUND_ITEM_RESTING:
@@ -361,28 +402,35 @@ void ground_items_update(void)
                 h = vis_lists.next_floor_dist - 512;
                 if (h > 0) {
                     c->position.vy += c->vertical_speed;
-                    if (c->vertical_speed < 256)
+                    if (c->vertical_speed < 256) {
                         c->vertical_speed += 8;
+                    }
                 } else {
                     h = 0;
                     c->bounces++;
                     c->position.vy -= 512 - vis_lists.next_floor_dist;
                     c->vertical_speed = -(c->vertical_speed >> 1);
                 }
-                if (viewer.position.vy + 0x8000 < c->position.vy)
+
+                if (viewer.position.vy + 0x8000 < c->position.vy) {
                     ground_item_remove(c);
-                if (c->item < 71)
+                }
+
+                if (c->item < 71) {
                     c->rotation.vx = h;
+                }
             } else if (c->bounces == 4) {
                 c->state = GROUND_ITEM_RESTING;
                 c->rotation.vx = 0;
             }
+
             break;
         case GROUND_ITEM_PICKED_UP:
             ground_item_pick_up(c, 0);
             viewer.state = VIEWER_STATE_NORMAL;
             break;
         }
+
         c++;
     }
 }

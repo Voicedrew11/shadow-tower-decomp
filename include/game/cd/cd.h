@@ -33,6 +33,7 @@ typedef void (*StCdDone)(void);
 
 /* The request's eight-byte image/bank payload. */
 struct StSoundBuf;
+
 typedef struct StCdBankPayload {
     s16 slot;
     s16 member;
@@ -65,7 +66,8 @@ typedef struct {
     s16 stream_sectors;
     s16 stream_left;
     volatile u8 status; /* completion state the callbacks set; stores keep their own slot */
-    volatile u8 bank_step; /* bank requests (src/game/sound/sound.c): load step; stores keep their own slot */
+    volatile u8
+            bank_step; /* bank requests (src/game/sound/sound.c): load step; stores keep their own slot */
     u8 unk12[2];
     CdlLOC read_loc; /* copied from loc as a read starts */
     CdlLOC loc;
@@ -100,7 +102,6 @@ KF_RETAIL_LAYOUT(StCdRequestSectorsLeftAt0x24, offsetof(StCdRequest, sectors_lef
 KF_RETAIL_LAYOUT(StCdRequestSectorsAt0x28, offsetof(StCdRequest, sectors) == 0x28);
 KF_RETAIL_LAYOUT(StCdRequestDoneAt0x2C, offsetof(StCdRequest, done) == 0x2c);
 KF_RETAIL_LAYOUT(StCdRequestUnk30At0x30, offsetof(StCdRequest, unk30) == 0x30);
-
 
 /* A file's CD position and byte size (CdlFILE's first two fields). */
 typedef struct {
@@ -148,7 +149,6 @@ KF_RETAIL_LAYOUT(StCdArchivesAt0x9dc, offsetof(StCdState, archives) == 0x9dc);
 KF_RETAIL_LAYOUT(StCdArchivesSize, sizeof(((StCdState *)0)->archives) == 12 * 12);
 KF_RETAIL_LAYOUT(StCdLoadingFileAt0xa6c, offsetof(StCdState, loading_file) == 0xa6c);
 
-
 extern StCdState cd_state;
 
 /* src/game/cd/cd_request.c */
@@ -163,12 +163,10 @@ int bcd_to_int(u8 bcd);
 int int_to_bcd(u8 value);
 u32 cd_loc_to_sector(CdlLOC *pos);
 void cd_sector_to_loc(volatile CdlLOC *pos, u32 sector);
-
 /* src/game/cd/cd_wait.c */
 void cd_loc_add_sectors(CdlLOC *pos, int offset, CdlLOC *out);
 void cd_wait_idle(void);
 void cd_request_wait_free(StCdRequest *request);
-
 /* src/game/cd/cd_file.c */
 int cd_checksum_mismatch(void *data, int sectors);
 StCdRequest *cd_request_queue(int kind, CdlLOC *loc, u32 size, u8 *dest, StCdDone done);
@@ -179,11 +177,13 @@ void cd_queue_stream_member(int archive, int member, u8 *dest, StCdDone done);
 int cd_archive_member_size(u16 archive, u16 member);
 void cd_read_sectors(CdlLOC *loc, u_long *buf, int sectors);
 void cd_read_file_extent(u_long *buf, StFileExtent *file, u32 size);
+
 /* VS.EXE's callers declare their own cd_read_member with int or no
  * parameters; VS units define VS_EXE. */
 #ifndef VS_EXE
 int cd_read_member(u16 archive, u16 member, u_long *buf);
 #endif
+
 u_long *load_st_file_alloc(char *name);
 int load_st_file(u_long *buf, char *name, u32 size);
 void cd_stop_drive(void);
@@ -192,10 +192,8 @@ void cd_init(void);
 void cd_shutdown(void);
 void frame_rate_update(void);
 void fade_reset(void);
-
 /* src/game/cd/image_stream.c */
 void image_stream_queue(int archive, int member, StCdDone done);
 void image_stream_next_run(StCdRequest *request);
 void image_stream_update(void);
-
 #endif

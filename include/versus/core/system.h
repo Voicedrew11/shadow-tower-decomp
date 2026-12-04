@@ -5,9 +5,7 @@
 #ifndef VS_SYSTEM_H
 #define VS_SYSTEM_H
 
-
 /* src/versus/core/system.c */
 void rcnt2_handler(void);
 void debug_pan_display(void);
-
 #endif

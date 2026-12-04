@@ -15,8 +15,7 @@ int fdat_801edad0;
 /* Sets up the area: done when flag 25 is set, ready once record 6's stream
  * counter reached 2, else table A entries 48 and 49 set up for the scene. */
 ADDRESS(0x801ed4a0, 0x74)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     Creature *e48 = &vis_table_a.entries[48];
     Creature *e49 = &vis_table_a.entries[49];
     CreatureType *r = &vis_table_a.types[6];
@@ -35,8 +34,7 @@ void map_restore_progress(void)
 /* Once the viewer stands on record 39, entry 49 leaves and entry 48 is
  * marked; when record 2's stream counter reaches 3 the scene plays. */
 ADDRESS(0x801ed514, 0xe8)
-void map_update_events(void)
-{
+void map_update_events(void) {
     Creature *e48 = &vis_table_a.entries[48];
     CreatureType *r = &vis_table_a.types[2];
     Creature *e49 = &vis_table_a.entries[49];
@@ -48,6 +46,7 @@ void map_update_events(void)
         e48->spawn_chance = 100;
         fdat_801edad0 = 1;
     }
+
     if (fdat_801edad0 == 1 && game_progress.talk_counts[r->talk_id] == 3) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         map_hand_over_item();

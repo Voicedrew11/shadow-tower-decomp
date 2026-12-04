@@ -19,5 +19,4 @@ extern u32 xa_stream_lengths[48][6];
 void xa_ready_callback(u8 intr, u8 *result);
 /* The channel travels as a word; playback uses its low byte. */
 void xa_start_stream(u8 file, int channel);
-
 #endif

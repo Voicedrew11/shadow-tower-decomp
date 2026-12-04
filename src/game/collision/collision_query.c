@@ -19,8 +19,7 @@
  * hit_body_height).
  */
 ADDRESS(0x800492f4, 0x250)
-void collision_locate_hit_body(VECTOR *pos)
-{
+void collision_locate_hit_body(VECTOR *pos) {
     CollisionState *v = &vis_lists;
     Creature *a;
     AreaObject *b;
@@ -51,10 +50,12 @@ void collision_locate_hit_body(VECTOR *pos)
         v->hit_body_dist = SquareRoot0(dx * dx + dz * dz);
         v->hit_body_position = b->position;
         n = b->flags;
-        if (n & 0x10)
+        if (n & 0x10) {
             v->hit_body_radius = r->radius * b->params.b[0] >> 7;
-        else
+        } else {
             v->hit_body_radius = r->radius;
+        }
+
         vis_lists.hit_body_height = r->height;
     }
 }
@@ -66,37 +67,52 @@ void collision_locate_hit_body(VECTOR *pos)
  * bits that hit.
  */
 ADDRESS(0x80049544, 0x184)
-int collision_query(CollisionState *req)
-{
+int collision_query(CollisionState *req) {
     int hits = 0;
 
-    if (req->tests & 2)
+    if (req->tests & 2) {
         hits = collision_test_map(req);
+    }
+
     req->position.vy += req->height;
     if (req->tests & 0x10) {
-        if ((vis_lists.creature_in_reach = creature_find_in_reach((CollisionRequest *)req, (req->tests & 0x400) ? 2 : 0)) != -1)
+        if ((vis_lists.creature_in_reach = creature_find_in_reach(
+                     (CollisionRequest *)req, (req->tests & 0x400) ? 2 : 0)) != -1) {
             hits |= 0x10;
-    } else
+        }
+    } else {
         vis_lists.creature_in_reach = -1;
+    }
+
     if (req->tests & 0x40) {
-        if ((vis_lists.creature_touching = creature_find_touching(req)) != -1)
+        if ((vis_lists.creature_touching = creature_find_touching(req)) != -1) {
             hits |= 0x10;
-    } else
+        }
+    } else {
         vis_lists.creature_touching = -1;
+    }
+
     if (req->tests & 0x20) {
-        if ((vis_lists.object_in_reach = object_find_in_reach((CollisionRequest *)req)) != -1)
+        if ((vis_lists.object_in_reach = object_find_in_reach((CollisionRequest *)req)) != -1) {
             hits |= 0x40;
-    } else
+        }
+    } else {
         vis_lists.object_in_reach = -1;
+    }
+
     if (req->tests & 0x80) {
         if (req->tests & 0x800) {
             req->radius += 512;
-            if (player_distance_in_reach(req) != -1)
+            if (player_distance_in_reach(req) != -1) {
                 hits |= 0x80;
-        } else if (player_distance_in_reach(req) != -1)
+            }
+        } else if (player_distance_in_reach(req) != -1) {
             hits |= 0x80;
+        }
     }
+
     req->position.vy -= req->height;
     vis_lists.hits = hits;
+
     return hits;
 }

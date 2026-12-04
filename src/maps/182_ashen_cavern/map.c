@@ -18,8 +18,7 @@ int fdat_801edc50;
 
 /* Clears the scene statics. */
 ADDRESS(0x801ed4a0, 0x14)
-void map_reset_scene_state(void)
-{
+void map_reset_scene_state(void) {
     fdat_801edc50 = 0;
     fdat_801edc54 = 0;
 }
@@ -30,14 +29,15 @@ void map_reset_scene_state(void)
  * dies.
  */
 ADDRESS(0x801ed4b4, 0x150)
-void map_update_events(void)
-{
+void map_update_events(void) {
     Creature *e = &vis_table_a.entries[32];
 
-    if (fdat_801edc50 == 1)
+    if (fdat_801edc50 == 1) {
         map_warp_player(0);
-    else if (fdat_801edc50 == 2)
+    } else if (fdat_801edc50 == 2) {
         map_warp_player(1);
+    }
+
     if (!(game_progress.event_flags.word >> 18 & 1) && e->hp == 0) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         game_progress.event_flags.word |= 0x40000;
@@ -47,6 +47,7 @@ void map_update_events(void)
         lighting.area_mode[AREA_ASHEN_CAVERN] = 0x11;
         fdat_801edc54 = 1;
     }
+
     if (fdat_801edc54 == 1) {
         player_update_hand_action(0);
         player_update_hand_action(1);
@@ -62,13 +63,14 @@ void map_update_events(void)
 
 /* Event 305 opens a gate: 2 when the viewer stands in area 3, else 1. */
 ADDRESS(0x801ed604, 0x58)
-void map_use_item_request_warp(short id)
-{
+void map_use_item_request_warp(short id) {
     if (id == 305 && fdat_801edc50 == 0) {
-        if (viewer.block_record->zone == 3)
+        if (viewer.block_record->zone == 3) {
             fdat_801edc50 = 2;
-        else
+        } else {
             fdat_801edc50 = 1;
+        }
+
         game_progress.item_use_result = 1;
     }
 }

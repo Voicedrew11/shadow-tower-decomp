@@ -25,8 +25,7 @@
  * TITLE.EXE) when the first choice is confirmed, else 0.
  */
 ADDRESS(0x80063078, 0x134)
-int menu_end_game_run(void)
-{
+int menu_end_game_run(void) {
     MenuScratch *sp = MENU_SCRATCH;
 
     sp->cursor = 1;
@@ -37,29 +36,38 @@ int menu_end_game_run(void)
             pad_state.pressed = 0;
             break;
         }
+
         if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
             play_cursor_sound();
             pad_state.pressed_repeat = 0;
             sp->cursor = 0;
         }
+
         if (pad_state.pressed_repeat & PAD_BUTTON_RIGHT) {
             play_cursor_sound();
             pad_state.pressed_repeat = 0;
             sp->cursor = 1;
         }
+
         if (pad_state.pressed & PAD_BUTTON_CROSS) {
             play_confirm_sound();
             pad_state.pressed = 0;
-            if (sp->cursor != 0)
+            if (sp->cursor != 0) {
                 break;
+            }
+
             game_exit_request = 2;
+
             return 1;
         }
+
         frame_rate_update();
         menu_end_game_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
     }
+
     pad_clear_input();
+
     return 0;
 }
 
@@ -70,8 +78,7 @@ int menu_end_game_run(void)
  * top-tested wait keeps the button read before each pair of frame calls.
  */
 ADDRESS(0x800631ac, 0xb4)
-void pause_screen_run(void)
-{
+void pause_screen_run(void) {
     s32 seconds = viewer.play_seconds;
     u8 frames = viewer.play_frames;
     PadState *pad;
@@ -82,8 +89,10 @@ void pause_screen_run(void)
     DrawSync(0);
     pad = &pad_state;
 pause_wait:
-    if (pad->pressed & PAD_BUTTON_START)
+    if (pad->pressed & PAD_BUTTON_START) {
         goto pause_done;
+    }
+
     frame_rate_update();
     pause_screen_draw();
     goto pause_wait;
@@ -99,8 +108,7 @@ pause_done:
  * the choice.
  */
 ADDRESS(0x80063260, 0x174)
-int menu_game_over_run(void)
-{
+int menu_game_over_run(void) {
     MenuScratch *sp = MENU_SCRATCH;
     u8 *p;
 
@@ -123,22 +131,27 @@ int menu_game_over_run(void)
             pad_state.pressed = 0;
             break;
         }
+
         if (pad_state.pressed_repeat & PAD_BUTTON_DOWN) {
             play_cursor_sound();
             pad_state.pressed_repeat = 0;
             sp->state.word = 1;
         }
+
         if (pad_state.pressed_repeat & PAD_BUTTON_UP) {
             play_cursor_sound();
             pad_state.pressed_repeat = 0;
             sp->state.word = 0;
         }
+
         sp->font_mode = MENU_FONT_LOW_RES;
         frame_rate_update();
         menu_game_over_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
     }
+
     pad_clear_input();
+
     return sp->state.word;
 }
 
@@ -148,10 +161,9 @@ int menu_game_over_run(void)
  * screen (card_screen_run) and returns once it reports 1.
  */
 ADDRESS(0x800633d4, 0x264)
-void menu_save_prompt_run(void)
-{
+void menu_save_prompt_run(void) {
     MenuScratch *sp = MENU_SCRATCH;
-    RECT clear = {0, 0, 320, 480};
+    RECT clear = { 0, 0, 320, 480 };
     u_long *image;
     int result;
 
@@ -177,8 +189,10 @@ void menu_save_prompt_run(void)
         if (pad_state.pressed & PAD_BUTTON_CROSS) {
             pad_state.pressed = 0;
             play_confirm_sound();
-            if (sp->main_row != 0)
+            if (sp->main_row != 0) {
                 break;
+            }
+
             ClearImage(&clear, 0, 0, 0);
             cd_wait_idle();
             area_save_snapshot(area_state.loaded_area);
@@ -190,24 +204,29 @@ void menu_save_prompt_run(void)
             result = card_screen_run(0);
             pad_clear_input();
             card_screen_close();
-            if (result == 1)
+            if (result == 1) {
                 break;
+            }
         }
+
         if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
             play_cursor_sound();
             pad_state.pressed_repeat = 0;
             sp->main_row = 0;
         }
+
         if (pad_state.pressed_repeat & PAD_BUTTON_RIGHT) {
             play_cursor_sound();
             pad_state.pressed_repeat = 0;
             sp->main_row = 1;
         }
+
         sp->font_mode = MENU_FONT_LOW_RES;
         frame_rate_update();
         menu_save_prompt_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
     }
+
     pad_clear_input();
     ClearImage(&clear, 0, 0, 0);
 }

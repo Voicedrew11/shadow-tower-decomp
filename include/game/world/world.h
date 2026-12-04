@@ -14,7 +14,6 @@ void world_draw_ft3_far(VECTOR *trans);
 void world_draw_ft4_far(VECTOR *trans);
 void world_draw_gt3_far(VECTOR *trans);
 void world_draw_gt4_far(VECTOR *trans);
-
 /* src/game/world/world_draw_near.c */
 void world_transform_parts(VECTOR *trans);
 void world_project_parts(VECTOR *trans);
@@ -50,5 +49,4 @@ int world_render_frame(VECTOR *pos, SVECTOR *rot);
 int world_run_frame(VECTOR *pos, SVECTOR *rot, int arg);
 void gfx_store_screen(void);
 void gfx_restore_buffers(void);
-
 #endif

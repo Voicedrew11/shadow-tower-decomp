@@ -35,19 +35,18 @@ typedef struct {
     u8 rebuild_matrices; /* 0x02: set when the light matrices need rebuilding */
     u8 column_request;
     u8 row_request;
-    u8 columns;          /* 0x05: column flags last applied */
-    u8 rows;             /* 0x06: row flags last applied */
-    u8 last_area;        /* 0x07: area last seen */
+    u8 columns; /* 0x05: column flags last applied */
+    u8 rows; /* 0x06: row flags last applied */
+    u8 last_area; /* 0x07: area last seen */
     u8 entry_step;
     u8 force_first_column;
     u8 paused;
     u8 unkB;
-    s16 area_mode[48];   /* 0x0c */
-    StLight light[64];   /* 0x6c */
+    s16 area_mode[48]; /* 0x0c */
+    StLight light[64]; /* 0x6c */
 } StLighting;
 
 extern StLighting lighting;
-
 /* The 64 default environments in the load image (0x8007f78c). */
 extern StLightInit lighting_defaults[64];
 
@@ -68,5 +67,4 @@ void lighting_blend_far(StLightInit *init, StLight *light, short t);
 /* Old-style definition; its promoted prototype. */
 void lighting_blend_back_ranges(int r, int g, int b, int depth_cue_near, int depth_cue_far, int t);
 void lighting_blend_matrices(StLightMatrix color, StLightMatrix matrix, short t);
-
 #endif

@@ -21,7 +21,6 @@ void hud_draw_dialog_box(int level, int wide);
 void hud_draw_fighter_names(int level);
 int round_draw_opening(int frame);
 void model_draw_part_at(u8 *model, int part, SVECTOR *pos, SVECTOR *rot, SVECTOR *scale);
-
 /* src/versus/ui/ui_draw.c */
 void menu_draw_background_lowres(void);
 

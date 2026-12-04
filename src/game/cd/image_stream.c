@@ -17,18 +17,16 @@
 
 /* The unit z vector vector_from_angles_zyx turns (src/game/math/math.c). */
 DATA(0x8008809c, 0x8, ".sdata")
-SVECTOR unit_vector_z = {0, 0, 4096, 0};
+SVECTOR unit_vector_z = { 0, 0, 4096, 0 };
 
 ADDRESS(0x80045f90, 0x28)
-void image_stream_queue(int archive, int member, StCdDone done)
-{
+void image_stream_queue(int archive, int member, StCdDone done) {
     cd_queue_stream_member(archive, member, (u8 *)cd_file_buffer, done);
 }
 
 /* Takes the next run of at most 16 sectors from the request's count. */
 ADDRESS(0x80045fb8, 0x44)
-void image_stream_next_run(StCdRequest *request)
-{
+void image_stream_next_run(StCdRequest *request) {
     int n = request->stream_left;
 
     if (n > 16) {
@@ -49,8 +47,7 @@ void image_stream_next_run(StCdRequest *request)
  * the next run.
  */
 ADDRESS(0x80045ffc, 0x274)
-void image_stream_update(void)
-{
+void image_stream_update(void) {
     StCdRequest *request = cd_state.current;
     u16 *p;
     int used;
@@ -59,8 +56,10 @@ void image_stream_update(void)
     u16 h;
     s16 rows;
 
-    if (request->kind != CD_REQUEST_STREAM || request->status != 1)
+    if (request->kind != CD_REQUEST_STREAM || request->status != 1) {
         return;
+    }
+
     used = 0;
     p = (u16 *)request->dest;
     request->status = 0;
@@ -77,8 +76,10 @@ void image_stream_update(void)
                     request->payload.image.h = h - rows;
                     request->payload.image.y += rows;
                 }
+
                 break;
             }
+
             request->payload.image.h = h;
             LoadImage(&request->payload.image, (u_long *)p);
             used += n * 2;
@@ -86,10 +87,13 @@ void image_stream_update(void)
             request->payload.image.h = 0;
             continue;
         }
-        if (left < 16)
+
+        if (left < 16) {
             break;
+        }
+
         if (p[0] != p[4] || p[1] != p[5] || p[2] != p[6] || p[3] != p[7] || p[2] == 0 ||
-            p[3] == 0) {
+                p[3] == 0) {
             request->payload.image.h = 0;
             request->status = 0;
             request->stream_left = request->stream_sectors;
@@ -97,8 +101,10 @@ void image_stream_update(void)
             request->step = CD_STEP_SEEK;
             while (!CdControl(CdlSeekL, (u_char *)&request->loc, 0))
                 ;
+
             return;
         }
+
         used += 16;
         if (p[0] == 0xffff) {
             DrawSync(0);
@@ -106,14 +112,17 @@ void image_stream_update(void)
             request->sectors_left = 0;
             ((void (*)(StCdRequest *))request->done)(request);
             cd_request_retire(request);
+
             return;
         }
+
         request->payload.image.x = p[0];
         request->payload.image.y = p[1];
         request->payload.image.w = p[2];
         request->payload.image.h = p[3];
         p += 8;
     }
+
     cd_loc_add_sectors(&request->loc, request->sectors, &request->loc);
     image_stream_next_run(request);
     request->step = CD_STEP_SEEK;

@@ -79,16 +79,16 @@ typedef struct {
  * ModelPart views the same 40-byte records from 12 bytes later (its
  * retail code addresses them that way). */
 typedef struct {
-    u32 vertices;        /* 0x00: model-space vertex array offset */
-    u32 n_vertices;      /* 0x04: its vertex count (8 bytes each once transformed) */
-    u32 normals;         /* 0x08 */
+    u32 vertices; /* 0x00: model-space vertex array offset */
+    u32 n_vertices; /* 0x04: its vertex count (8 bytes each once transformed) */
+    u32 normals; /* 0x08 */
     u8 unk0c[4];
-    u32 faces;           /* 0x10 */
+    u32 faces; /* 0x10 */
     u8 unk14[4];
-    u_short n_ft3;       /* 0x18 */
-    u_short n_gt3;       /* 0x1a */
-    u_short n_ft4;       /* 0x1c */
-    u_short n_gt4;       /* 0x1e */
+    u_short n_ft3; /* 0x18 */
+    u_short n_gt3; /* 0x1a */
+    u_short n_ft4; /* 0x1c */
+    u_short n_gt4; /* 0x1e */
     u8 unk20[8];
 } MeshHeader;
 
@@ -131,7 +131,9 @@ void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags);
 void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 #endif
+
 void mesh_draw_part(u_short part, u_int flags);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags);
@@ -140,12 +142,12 @@ void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 void mesh_draw_part_nccs(u_short part, u_int flags);
 #endif
+
 void mesh_div_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot, int flags);
 void mesh_div_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot, int flags);
 void mesh_div_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot, int flags);
 void mesh_div_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot, int flags);
 void mesh_div_draw_part(u_short part, u_int flags);
-
 /*
  * The model renderers (src/game/model/model_draw.c). A model block (a
  * world_state.model_files slot) is a StAnimFile (game/anim/anim.h): its part data is
@@ -154,14 +156,15 @@ void mesh_div_draw_part(u_short part, u_int flags);
  */
 
 void player_draw_equipment_model(u8 slot);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 void model_draw_list(u8 flags, SVECTOR *rot);
 #endif
-void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale, StAnimState *anim,
-                MATRIX *view, u16 part, u16 arg8, short light, short unused10, u8 flags,
-                int z);
 
+void model_draw(int unused0, u16 model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale,
+        StAnimState *anim, MATRIX *view, u16 part, u16 arg8, short light, short unused10, u8 flags,
+        int z);
 /* src/game/model/mesh.c */
 void model_offset_textures(Model *model, DVECTOR *uv, DVECTOR *clut, u8 count);
 void func_80017c5c(u16 index, void *p);
@@ -175,7 +178,6 @@ void mesh_gt3_tint_a(CVECTOR *rgb);
 void mesh_gt3_tint_b(CVECTOR *rgb);
 void mesh_gt4_tint_a(CVECTOR *rgb);
 void mesh_gt4_tint_b(CVECTOR *rgb);
-
 /* src/game/model/mesh_div.c */
 void mesh_div_ft3_tint_a(CVECTOR *rgb);
 void mesh_div_ft3_tint_b(CVECTOR *rgb);
@@ -185,5 +187,4 @@ void mesh_div_gt3_tint_a(CVECTOR *rgb);
 void mesh_div_gt3_tint_b(CVECTOR *rgb);
 void mesh_div_gt4_tint_a(CVECTOR *rgb, int depth);
 void mesh_div_gt4_tint_b(CVECTOR *rgb, int depth);
-
 #endif

@@ -27,8 +27,7 @@ RODATA(0x8001274c, 0x108)
 
 /* Uses item `id` and leaves the use result. */
 ADDRESS(0x80054a54, 0x848)
-void item_use(int id)
-{
+void item_use(int id) {
     VECTOR pos;
     int i;
     int points;
@@ -47,6 +46,7 @@ void item_use(int id)
             viewer.timers.halves[5][0] = 0;
             viewer.status_flags |= 0x10000;
         }
+
         break;
     case 269:
         if (!(viewer.status_flags & 0x30000)) {
@@ -55,6 +55,7 @@ void item_use(int id)
             viewer.timers.halves[5][0] = 0;
             viewer.status_flags |= 0x20000;
         }
+
         break;
     case ITEM_SACRED_FEATHER:
         if (area_state.area != AREA_VOID && viewer.save_point.area != 0xff) {
@@ -64,6 +65,7 @@ void item_use(int id)
             USE_RESULT = 1;
             ((void (*)(int))area_state.hooks->item_used)(id);
         }
+
         break;
     case 272:
     case 273:
@@ -90,21 +92,27 @@ void item_use(int id)
                 USE_RESULT = 2;
                 goto done;
             case 1:
-                if (id == 276)
+                if (id == 276) {
                     ((void (*)(int))area_state.hooks->item_used)(i | 0x4000);
-                else
+                } else {
                     play_unlock_sound();
+                }
+
                 USE_RESULT = 1;
-                if (id == 276 || id == 278)
+                if (id == 276 || id == 278) {
                     goto used;
+                }
+
                 goto done;
             case 3:
                 play_cancel_sound();
                 USE_RESULT = 1;
                 goto done;
             }
+
             i++;
         }
+
         break;
     case 284:
         if (viewer.hp < viewer.max_hp) {
@@ -112,6 +120,7 @@ void item_use(int id)
             USE_RESULT = 1;
             sound_play(SOUND_RECOVER, 128);
         }
+
         break;
     case 285:
         if (viewer.mp < viewer.max_mp) {
@@ -119,6 +128,7 @@ void item_use(int id)
             USE_RESULT = 1;
             sound_play(SOUND_RECOVER, 128);
         }
+
         break;
     case 286:
         if (viewer.status_flags & STATUS_POISON) {
@@ -128,6 +138,7 @@ void item_use(int id)
             USE_RESULT = 1;
             sound_play(SOUND_RECOVER, 128);
         }
+
         break;
     case 287:
         if (viewer.status_flags & STATUS_PARALYZE) {
@@ -137,6 +148,7 @@ void item_use(int id)
             USE_RESULT = 1;
             sound_play(SOUND_RECOVER, 128);
         }
+
         break;
     case ITEM_DIVINE_SYMBOL:
         if (viewer.status_flags & STATUS_CURSED) {
@@ -146,6 +158,7 @@ void item_use(int id)
             USE_RESULT = 1;
             sound_play(SOUND_RECOVER, 128);
         }
+
         break;
     case 290:
         if (!(viewer.status_flags & STATUS_CREATURES_HALTED)) {
@@ -154,6 +167,7 @@ void item_use(int id)
             viewer.status_flags |= STATUS_CREATURES_HALTED;
             USE_RESULT = 1;
         }
+
         break;
     case 291:
         if (!(viewer.status_flags & STATUS_FIRE_WARD)) {
@@ -162,6 +176,7 @@ void item_use(int id)
             viewer.status_flags |= STATUS_FIRE_WARD;
             USE_RESULT = 1;
         }
+
         break;
     case 292:
         if (!(viewer.status_flags & STATUS_POISON_WARD)) {
@@ -170,6 +185,7 @@ void item_use(int id)
             viewer.status_flags |= STATUS_POISON_WARD;
             USE_RESULT = 1;
         }
+
         break;
     case 293:
         if (!(viewer.status_flags & STATUS_ATTACK_BOOST)) {
@@ -178,6 +194,7 @@ void item_use(int id)
             viewer.status_flags |= STATUS_ATTACK_BOOST;
             USE_RESULT = 1;
         }
+
         break;
     case 294:
         if (!(viewer.status_flags & 0x400000)) {
@@ -186,6 +203,7 @@ void item_use(int id)
             viewer.status_flags |= 0x400000;
             USE_RESULT = 1;
         }
+
         break;
     case 295:
         if (!(viewer.status_flags & STATUS_ACID_WARD)) {
@@ -194,6 +212,7 @@ void item_use(int id)
             viewer.status_flags |= STATUS_ACID_WARD;
             USE_RESULT = 1;
         }
+
         break;
     case 296:
         if (!(viewer.status_flags & 0x800)) {
@@ -202,15 +221,22 @@ void item_use(int id)
             viewer.status_flags |= 0x800;
             USE_RESULT = 1;
         }
+
         break;
     case 302: {
         u16 *ids[12] = {
-            &viewer.equipment[EQUIP_SLOT_RIGHT_RING], &viewer.equipment[EQUIP_SLOT_GLOVES],
-                &viewer.equipment[EQUIP_SLOT_RIGHT_HAND], &viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE],
-            &viewer.equipment[EQUIP_SLOT_HELMET], &viewer.equipment[EQUIP_SLOT_ARMOR],
-                &viewer.equipment[EQUIP_SLOT_BOOTS], &viewer.equipment[EQUIP_SLOT_LEFT_RING],
-            &viewer.equipment[EQUIP_SLOT_GLOVES_MIRROR], &viewer.equipment[EQUIP_SLOT_LEFT_HAND],
-                &viewer.equipment[EQUIP_SLOT_LEFT_RESERVE], NULL,
+            &viewer.equipment[EQUIP_SLOT_RIGHT_RING],
+            &viewer.equipment[EQUIP_SLOT_GLOVES],
+            &viewer.equipment[EQUIP_SLOT_RIGHT_HAND],
+            &viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE],
+            &viewer.equipment[EQUIP_SLOT_HELMET],
+            &viewer.equipment[EQUIP_SLOT_ARMOR],
+            &viewer.equipment[EQUIP_SLOT_BOOTS],
+            &viewer.equipment[EQUIP_SLOT_LEFT_RING],
+            &viewer.equipment[EQUIP_SLOT_GLOVES_MIRROR],
+            &viewer.equipment[EQUIP_SLOT_LEFT_HAND],
+            &viewer.equipment[EQUIP_SLOT_LEFT_RESERVE],
+            NULL,
         };
         u16 **p;
         ItemType *c;
@@ -224,15 +250,20 @@ void item_use(int id)
             if (**p != 0xffff) {
                 c = &vis_table_c.types[**p];
                 n = c->max_durability * points / 100;
-                if (n == 0)
+                if (n == 0) {
                     n = 1;
-                if (c->durability + n > c->max_durability)
+                }
+
+                if (c->durability + n > c->max_durability) {
                     c->durability = c->max_durability;
-                else
+                } else {
                     c->durability += n;
+                }
+
                 USE_RESULT = 1;
             }
         }
+
         player_update_durability_warning();
         break;
     }
@@ -263,23 +294,29 @@ void item_use(int id)
         USE_RESULT = menu_attribute_points_run(14);
         break;
     }
+
 used:
-    if (USE_RESULT == 1)
+    if (USE_RESULT == 1) {
         item_take(id);
+    }
+
 done:
     player_stop_motion();
     {
         /* the quick-use slots drop an item used up */
         u16 *slots[5] = {
-            &viewer.equipment[EQUIP_SLOT_QUICK_1], &viewer.equipment[EQUIP_SLOT_QUICK_2],
-                &viewer.equipment[EQUIP_SLOT_QUICK_3], &viewer.equipment[EQUIP_SLOT_QUICK_4],
+            &viewer.equipment[EQUIP_SLOT_QUICK_1],
+            &viewer.equipment[EQUIP_SLOT_QUICK_2],
+            &viewer.equipment[EQUIP_SLOT_QUICK_3],
+            &viewer.equipment[EQUIP_SLOT_QUICK_4],
             &viewer.equipment[EQUIP_SLOT_QUICK_5],
         };
         int slot;
 
         for (slot = 0; slot < ARRAY_COUNT(slots); slot++) {
-            if (*slots[slot] == id && !inventory.counts[*slots[slot]].count)
+            if (*slots[slot] == id && !inventory.counts[*slots[slot]].count) {
                 *slots[slot] = 0xffff;
+            }
         }
     }
 }

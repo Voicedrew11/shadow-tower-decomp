@@ -50,8 +50,7 @@
  * 48..63 (the oldest drops out when all 16 are used).
  */
 ADDRESS(0x801eda38, 0x1b4)
-void map_start_creature_fall(Creature *e)
-{
+void map_start_creature_fall(Creature *e) {
     GroundItem *c;
     CreatureType *r;
     u16 info;
@@ -76,8 +75,10 @@ void map_start_creature_fall(Creature *e)
     e->vertical_speed = 0;
     e->flags = range & ~CREATURE_FLAG_TALKS;
     e->collision_tests = collision & ~0x80;
-    if (game_progress.talk_counts[r->talk_id] != 4)
+    if (game_progress.talk_counts[r->talk_id] != 4) {
         return;
+    }
+
     if (vis_table_c.ground_item_counts[3] == 16) {
         c = &vis_table_c.entries[48];
         i = 15;
@@ -89,6 +90,7 @@ void map_start_creature_fall(Creature *e)
         c = &vis_table_c.entries[48 + vis_table_c.ground_item_counts[3]];
         vis_table_c.ground_item_counts[3]++;
     }
+
     c->item = ITEM_CUNES;
     c->block = e->block;
     c->anim_slot.slot = NULL;

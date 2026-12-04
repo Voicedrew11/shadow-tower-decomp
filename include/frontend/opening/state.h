@@ -7,5 +7,4 @@
 
 /* 0 start the music, 1..3 the three scroll parts, 4 finished, 5 leave. */
 extern int opening_state;
-
 #endif

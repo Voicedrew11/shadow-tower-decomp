@@ -6,11 +6,9 @@
 #ifndef ST_FDAT_332_H
 #define ST_FDAT_332_H
 
-
 /* src/maps/332_hostile_rock_cavern/kill_open_warp.c */
 void map_kill_creature_open_warp(void);
 
 /* Overlay words one unit defines and a later unit reads. */
 extern int fdat_801edb3c; /* src/maps/332_hostile_rock_cavern/map.c */
-
 #endif

@@ -23,8 +23,7 @@
 
 /* Plays sound `id` at the effect's position. */
 ADDRESS(0x80035cc8, 0x3c)
-void effect_play_sound(StEffect *e, int id)
-{
+void effect_play_sound(StEffect *e, int id) {
     sound_play_at_range(id, &e->position, 128, 28000, 29000, 0);
 }
 
@@ -35,8 +34,7 @@ void effect_play_sound(StEffect *e, int id)
  * 0 while counting down or for a kind without attacks.
  */
 ADDRESS(0x80035d04, 0x194)
-int effect_attack(int arg0, u_long height, int drop)
-{
+int effect_attack(int arg0, u_long height, int drop) {
     StEffect *e = effects.cur;
     CollisionState *req;
     VECTOR pos;
@@ -68,9 +66,12 @@ int effect_attack(int arg0, u_long height, int drop)
         default:
             return 0;
         }
+
         return collision_query(req);
     }
+
     e->attack_delay--;
+
     return 0;
 }
 
@@ -82,8 +83,7 @@ int effect_attack(int arg0, u_long height, int drop)
  * are options: 0x10000 marks the target, 0x20000 picks the second channel.
  */
 ADDRESS(0x80035e98, 0x2b8)
-void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
-{
+void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos) {
     u16 levels[12];
     u16 bias[6];
     u16 *src;
@@ -100,26 +100,37 @@ void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
     second = (kind & 0x20) >> 5;
     options = flags & 0x000f0000;
     flags &= ~0x000f0000;
-    if (flags & 0x80)
+    if (flags & 0x80) {
         player_hit(def->physical_damage, 4096, def->hit_effect, (long *)pos);
-    if (!(flags & 0x10))
+    }
+
+    if (!(flags & 0x10)) {
         return;
+    }
+
     target = &vis_table_a.entries[vis_lists.creature_in_reach];
     if (pos != NULL) {
         if (!angle_within(target->rotation.vy,
-                           angle_from_xz(target->position.vx - pos->vx, target->position.vz - pos->vz) + 2048,
-                           2048))
+                    angle_from_xz(target->position.vx - pos->vx, target->position.vz - pos->vz) +
+                            2048,
+                    2048)) {
             return;
+        }
     }
+
     kind &= 0xc0;
-    if (options & 0x20000)
+    if (options & 0x20000) {
         kind |= 0x10;
-    else
+    } else {
         kind |= 0x20;
-    if (second)
+    }
+
+    if (second) {
         value = viewer.equipment[EQUIP_SLOT_LEFT_MAGIC];
-    else
+    } else {
         value = viewer.equipment[EQUIP_SLOT_RIGHT_MAGIC];
+    }
+
     level = value / 6;
     if (level < 6) {
         /* As retail: levels 3-5 write past the six bias entries. */
@@ -128,38 +139,46 @@ void effect_emit(u_long flags, int kind, StEffectDef *def, int arg, VECTOR *pos)
     } else {
         base = 0;
     }
+
     src = level < 6 ? def->physical_damage : viewer.weapon_attack;
-    for (i = 0; i < 3; i++, src++)
+    for (i = 0; i < 3; i++, src++) {
         levels[i] = *src;
+    }
+
     src = def->element_damage;
     for (i = 0; i < ARRAY_COUNT(bias); i++, src++) {
-        if (*src == 0)
+        if (*src == 0) {
             levels[3 + i] = 0;
-        else
+        } else {
             levels[3 + i] = *src + base + bias[i] / 6;
+        }
     }
-    if (level < 6)
+
+    if (level < 6) {
         result = creature_take_damage(target, 1, arg, levels, 1);
-    else
+    } else {
         result = creature_take_damage(target, 1, arg, levels, 0);
-    if (kind & 0x40)
+    }
+
+    if (kind & 0x40) {
         hud_queue_damage_number(result);
-    if (options & 0x10000)
+    }
+
+    if (options & 0x10000) {
         target->flags |= 0x800;
+    }
 }
 
 /* effect_emit for the current effect. */
 ADDRESS(0x80036150, 0x3c)
-void effect_emit_current(u_long flags, int arg, VECTOR *pos)
-{
+void effect_emit_current(u_long flags, int arg, VECTOR *pos) {
     effect_emit(flags, effects.cur->flags, effects.def, arg, pos);
 }
 
 /* effect_emit for the current effect from a point behind it along its
  * velocity. */
 ADDRESS(0x8003618c, 0x8c)
-void effect_emit_behind(u_long flags)
-{
+void effect_emit_behind(u_long flags) {
     StEffect *e = effects.cur;
     VECTOR pos;
 
@@ -172,8 +191,7 @@ void effect_emit_behind(u_long flags)
 /* Vertex `index` of the effect's model, scaled by `scale` (4096ths) and
  * turned by its rotation (half a turn added to the yaw), into *out. */
 ADDRESS(0x80036218, 0xe8)
-void effect_vertex(StEffect *e, int index, VECTOR *out, SVECTOR *scale)
-{
+void effect_vertex(StEffect *e, int index, VECTOR *out, SVECTOR *scale) {
     SVECTOR rot;
     SVECTOR v;
 
@@ -189,8 +207,7 @@ void effect_vertex(StEffect *e, int index, VECTOR *out, SVECTOR *scale)
 
 /* effect_vertex moved to the effect's position. */
 ADDRESS(0x80036300, 0x70)
-void effect_vertex_world(StEffect *e, int index, VECTOR *out, SVECTOR *scale)
-{
+void effect_vertex_world(StEffect *e, int index, VECTOR *out, SVECTOR *scale) {
     effect_vertex(e, index, out, scale);
     out->vx += e->position.vx;
     out->vy += e->position.vy;
@@ -199,28 +216,30 @@ void effect_vertex_world(StEffect *e, int index, VECTOR *out, SVECTOR *scale)
 
 /* A free effect slot, or NULL. */
 ADDRESS(0x80036370, 0x44)
-StEffect *effect_alloc(void)
-{
+StEffect *effect_alloc(void) {
     StEffect *e = effects.slots;
     u16 i;
 
     i = ST_EFFECT_SLOTS;
     do {
-        if (e->flags == ST_EFFECT_FREE)
+        if (e->flags == ST_EFFECT_FREE) {
             return e;
+        }
+
         e++;
     } while (--i);
+
     return NULL;
 }
 
 /* Slot presets. The spawner (src/game/effect/effect_spawn.c) passes their
  * arguments unconverted, so they take ints and narrow them on entry. */
 ADDRESS(0x800363b4, 0x38)
-void effect_preset_1(StEffect *e, int a_arg, int scale_arg, int b_arg)
-{
+void effect_preset_1(StEffect *e, int a_arg, int scale_arg, int b_arg) {
     s16 a = a_arg;
     s16 scale = scale_arg;
     u8 b = b_arg;
+
     e->draw_mode = 1;
     e->part = 128;
     e->unk9 = 52;
@@ -231,11 +250,11 @@ void effect_preset_1(StEffect *e, int a_arg, int scale_arg, int b_arg)
 }
 
 ADDRESS(0x800363ec, 0x38)
-void effect_preset_5(StEffect *e, int a_arg, int scale_arg, int b_arg)
-{
+void effect_preset_5(StEffect *e, int a_arg, int scale_arg, int b_arg) {
     s16 a = a_arg;
     s16 scale = scale_arg;
     u8 b = b_arg;
+
     e->draw_mode = 5;
     e->part = 128;
     e->unk9 = 51;
@@ -246,10 +265,10 @@ void effect_preset_5(StEffect *e, int a_arg, int scale_arg, int b_arg)
 }
 
 ADDRESS(0x80036424, 0x60)
-void effect_preset_14(StEffect *e, int a_arg, int yaw_arg, int height)
-{
+void effect_preset_14(StEffect *e, int a_arg, int yaw_arg, int height) {
     s16 a = a_arg;
     s16 yaw = yaw_arg;
+
     e->draw_mode = 14;
     e->part = 128;
     e->draw_flags = 5;

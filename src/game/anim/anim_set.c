@@ -18,15 +18,13 @@
 #include <game/anim/anim_local.h>
 
 ADDRESS(0x80034f0c, 0x3c)
-void anim_set_register(u16 id, StAnimFile *file)
-{
+void anim_set_register(u16 id, StAnimFile *file) {
     world_state.model_files[id] = file;
     SCRATCHPAD->model = ANIM_MODEL(file);
 }
 
 ADDRESS(0x80034f48, 0x7c)
-void anim_sets_init(void)
-{
+void anim_sets_init(void) {
     StAnimSet *set = world_state.anim_sets;
     u16 i;
 
@@ -53,23 +51,23 @@ void anim_sets_init(void)
 }
 
 ADDRESS(0x80034fc4, 0x44)
-void anim_sets_retire(void)
-{
+void anim_sets_retire(void) {
     StAnimSet *set = world_state.anim_sets;
     u16 i;
 
     i = 16;
     do {
-        if (set->state & ~8)
+        if (set->state & ~8) {
             set->state = 9;
+        }
+
         set++;
     } while (--i);
 }
 
 /* Frees a slot: clears its owner's pointer and its node buffer. */
 ADDRESS(0x80035008, 0x94)
-void anim_set_free(StAnimSet *set)
-{
+void anim_set_free(StAnimSet *set) {
     if (set != NULL && (set->state & 8)) {
         set->state = 8;
         *set->owner = NULL;
@@ -87,43 +85,45 @@ void anim_set_free(StAnimSet *set)
             mem_free(set->nodes);
             set->nodes = NULL;
         }
+
         set->owner = NULL;
     }
 }
 
 /* Frees the slots in state 1. */
 ADDRESS(0x8003509c, 0x84)
-void anim_sets_free_idle(void)
-{
+void anim_sets_free_idle(void) {
     StAnimSet *set = world_state.anim_sets;
     u16 i;
 
     i = 16;
     do {
-        if ((set->state & ~8) == 1)
+        if ((set->state & ~8) == 1) {
             anim_set_free(set);
+        }
+
         set++;
     } while (--i);
 }
 
 /* Frees every slot in use. */
 ADDRESS(0x80035120, 0x70)
-void anim_sets_free_all(void)
-{
+void anim_sets_free_all(void) {
     StAnimSet *set = world_state.anim_sets;
     s16 i;
 
     for (i = 16; i != 0; i--) {
-        if (set->state & ~8)
+        if (set->state & ~8) {
             anim_set_free(set);
+        }
+
         set++;
     }
 }
 
 /* Finds a free slot (freeing the state-1 slots when none is), or NULL. */
 ADDRESS(0x80035190, 0xd0)
-void anim_set_alloc(StAnimSet **out)
-{
+void anim_set_alloc(StAnimSet **out) {
     u16 i;
 
     *out = world_state.anim_sets;
@@ -131,19 +131,25 @@ void anim_set_alloc(StAnimSet **out)
     do {
         if (!((*out)->state & ~8)) {
             (*out)->clip = 255;
+
             return;
         }
+
         (*out)++;
     } while (--i);
+
     anim_sets_free_idle();
     *out = world_state.anim_sets;
     i = 16;
     do {
         if (!((*out)->state & ~8)) {
             (*out)->clip = 255;
+
             return;
         }
+
         (*out)++;
     } while (--i);
+
     *out = NULL;
 }

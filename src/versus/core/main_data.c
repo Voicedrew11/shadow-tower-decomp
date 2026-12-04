@@ -28,7 +28,7 @@ RODATA(0x80011000, 0x110)
 /* The model renderers' light scale (fighter_draw_skeletal, fighter_draw_vertex_anim and
  * model_draw_part_at scale their light matrix by it). */
 DATA(0x8005b2a8, 0x10, ".data")
-VECTOR light_scale = {ONE, ONE, ONE, 0};
+VECTOR light_scale = { ONE, ONE, ONE, 0 };
 
 /*
  * An identity matrix nothing references (retail keeps it after the scale).
@@ -38,7 +38,7 @@ VECTOR light_scale = {ONE, ONE, ONE, 0};
  * instead, which leaves this one unused.
  */
 DATA(0x8005b2b8, 0x20, ".data")
-MATRIX identity_matrix = {{{ONE, 0, 0}, {0, ONE, 0}, {0, 0, ONE}}, {0, 0, 0}};
+MATRIX identity_matrix = { { { ONE, 0, 0 }, { 0, ONE, 0 }, { 0, 0, ONE } }, { 0, 0, 0 } };
 
 /* Rotation offsets the model draw adds to the fighter's x and y angles
  * (the model renderers read them absolutely: they are not theirs). */
@@ -46,7 +46,6 @@ DATA(0x80063218, 0x4, ".sdata")
 s32 light_rot_x = 0;
 DATA(0x8006321c, 0x4, ".sdata")
 s32 light_rot_y = 0;
-
 /* The module's initialized small data. */
 DATA(0x80063220, 0x4, ".sdata")
 s32 frames_per_draw = 0;

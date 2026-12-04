@@ -9,8 +9,8 @@
 #define ST_UI_NUMBER_H
 
 #define DIGITS(n) ((n) << 24)
-#define NUMBER_PLUS 0x10000000       /* the flag callers set */
+#define NUMBER_PLUS 0x10000000 /* the flag callers set */
 #define NUMBER_DIGITS(num) (((num) >> 24) & 0xf)
-#define NUMBER_SIGNED 0xf0000000     /* the flag bits ui_draw_number tests */
+#define NUMBER_SIGNED 0xf0000000 /* the flag bits ui_draw_number tests */
 
 #endif

@@ -11,8 +11,7 @@
 /* Moves the two fighters apart along the line between them until their hit
  * radii no longer overlap; returns 1 when they did. */
 ADDRESS(0x8002dcd8, 0x1ec)
-int fighters_push_apart(void)
-{
+int fighters_push_apart(void) {
     VsFighter *a = &shared_buffer.fighter[0];
     VsFighter *b = &shared_buffer.fighter[1];
     SVECTOR d;
@@ -33,11 +32,14 @@ int fighters_push_apart(void)
             d.vx = reach / 2;
             d.vz = 0;
         }
+
         a->position.vx += d.vx;
         a->position.vz += d.vz;
         b->position.vx -= d.vx;
         b->position.vz -= d.vz;
+
         return 1;
     }
+
     return 0;
 }

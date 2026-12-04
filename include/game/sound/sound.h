@@ -34,17 +34,14 @@ s16 sound_key_on(int id, int left, int right, int note);
 void sound_key_off(short voice, int id, int note);
 StSoundBuf *sound_bank_find_buffer(int first, int count, int buf, int bufs, int *index);
 void sound_bank_read_done(StCdRequest *request);
-
 /* src/game/sound/sound.c */
 void play_death_sound(void);
 void sound_init(void);
 void sound_shutdown(void);
 void sound_set_listener(VECTOR *a, SVECTOR *b);
 s16 sound_play(int sound, int volume);
-
 /* src/game/sound/sound_bank.c */
 void sound_stop(s16 voice, int sound);
 void sound_bank_transfer_body(void);
 void sound_bank_load(int archive, int index, int slot);
-
 #endif

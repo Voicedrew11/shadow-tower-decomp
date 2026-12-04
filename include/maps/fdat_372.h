@@ -7,5 +7,4 @@
  * file-scope extern would change that overlay's .bss layout).
  */
 extern int fdat_801eda3c; /* src/maps/372_white_rain_area/map.c */
-
 #endif

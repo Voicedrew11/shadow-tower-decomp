@@ -16,8 +16,7 @@
  * fight.
  */
 ADDRESS(0x8002e114, 0x200)
-void fighter_apply_hit(int id, VsHit *hit)
-{
+void fighter_apply_hit(int id, VsHit *hit) {
     u16 damage[9];
     VsFighter *base = shared_buffer.fighter;
     VsFighter *f = base + (1 - id);
@@ -32,13 +31,16 @@ void fighter_apply_hit(int id, VsHit *hit)
     damage[3 + hit->kind] = hit->amount;
     for (i = 0; i < ARRAY_COUNT(damage); i++) {
         if (damage[i]) {
-            if (*resist == 0)
+            if (*resist == 0) {
                 total += damage[i] * 100000 / (1000 - damage[i]);
-            else
+            } else {
                 total += damage[i] * 50000 / (*resist * (1000 - damage[i]));
+            }
         }
+
         resist++;
     }
+
     if (total < f->hp) {
         f->hp_target = f->hp - total;
         f->state = FIGHTER_STATE_HURT;
@@ -46,6 +48,7 @@ void fighter_apply_hit(int id, VsHit *hit)
         f->hp_target = 0;
         f->state = FIGHTER_STATE_DOWN;
     }
+
     f->anim_step = 0;
     f->anim_frame = 0;
 }
@@ -53,8 +56,7 @@ void fighter_apply_hit(int id, VsHit *hit)
 /* Damages the opponent of fighter `id` with that fighter's attack
  * `attack`, as fighter_apply_hit. */
 ADDRESS(0x8002e314, 0x1fc)
-void fighter_apply_attack_hit(int id_arg, int attack_arg)
-{
+void fighter_apply_attack_hit(int id_arg, int attack_arg) {
     u8 id = id_arg;
     u8 attack = attack_arg;
     VsFighter *self = &shared_buffer.fighter[id];
@@ -66,14 +68,17 @@ void fighter_apply_attack_hit(int id_arg, int attack_arg)
 
     for (i = 0; i < 9; i++) {
         if (*damage) {
-            if (*resist == 0)
+            if (*resist == 0) {
                 total += *damage * 100000 / (1000 - *damage);
-            else
+            } else {
                 total += *damage * 50000 / (*resist * (1000 - *damage));
+            }
         }
+
         damage++;
         resist++;
     }
+
     if (total < f->hp) {
         f->hp_target = f->hp - total;
         f->state = FIGHTER_STATE_HURT;
@@ -81,6 +86,7 @@ void fighter_apply_attack_hit(int id_arg, int attack_arg)
         f->hp_target = 0;
         f->state = FIGHTER_STATE_DOWN;
     }
+
     f->anim_step = 0;
     f->anim_frame = 0;
 }
@@ -88,15 +94,16 @@ void fighter_apply_attack_hit(int id_arg, int attack_arg)
 /* 1 when fighter `id` is outside the central 20000-unit square and its
  * distance measure passes 15500 squared. */
 ADDRESS(0x8002e510, 0xd4)
-int fighter_is_out_of_bounds(int id)
-{
+int fighter_is_out_of_bounds(int id) {
     VsFighter *f = &shared_buffer.fighter[id];
 
     if (f->position.vx < -10000 || f->position.vx > 10000 || f->position.vz < -10000 ||
-        f->position.vz > 10000) {
+            f->position.vz > 10000) {
         if (f->position.vx * f->position.vx + f->position.vz * f->position.vz + f->data.radius >
-            15500 * 15500)
+                15500 * 15500) {
             return 1;
+        }
     }
+
     return 0;
 }

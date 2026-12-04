@@ -13,8 +13,7 @@
 #include <versus/save/card.h>
 
 ADDRESS(0x8001f960, 0x40)
-void card_draw_checking(void)
-{
+void card_draw_checking(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
 
     ui_draw_text(VS_MESSAGE(MSG_CARD_CHECKING), 32, 74, &sp->style[0]);
@@ -26,8 +25,7 @@ void card_draw_checking(void)
  * picture at (896, 512).
  */
 ADDRESS(0x8001f9a0, 0x1f8)
-void card_draw_port_choice(void)
-{
+void card_draw_port_choice(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     int i;
 
@@ -35,16 +33,19 @@ void card_draw_port_choice(void)
     sp->cursor_rect.x = 112;
     sp->cursor_rect.w = 100;
     sp->cursor_rect.h = 18;
-    if (sp->mode == 2)
+    if (sp->mode == 2) {
         sp->cursor_rect.y = 140;
-    else
+    } else {
         sp->cursor_rect.y = 164;
+    }
+
     ui_draw_rect_outline(&sp->cursor_rect, &sp->cursor_color, 257, 1);
     ui_add_draw_mode(1, 0, 0);
     for (i = 0; i < ARRAY_COUNT(file_row_clipped); i++) {
         file_row_clipped[i] = 0;
         DAT_80117598[i] = 0;
     }
+
     sp->tex_pos.vx = 896;
     sp->tex_pos.vy = 512;
     sp->clut_pos.vx = 544;
@@ -69,8 +70,7 @@ void card_draw_port_choice(void)
 }
 
 ADDRESS(0x8001fb98, 0x114)
-void card_draw_format_prompt(void)
-{
+void card_draw_format_prompt(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
 
     if (sp->state.menu.half[1] == 0) {
@@ -100,17 +100,61 @@ void card_draw_format_prompt(void)
  * after its table; VS added the two arrow rectangles behind it.
  */
 ADDRESS(0x8001fcac, 0x6d8)
-void card_draw_file_list(void)
-{
+void card_draw_file_list(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     s32 picture[48] = {
-        -1, 0, 5, 2, 0, 0, 0, -1, 4, 4, 3, 1, 1, 4, 6, 1,
-        -1, 5, 2, -1, 2, 3, -1, 6, 2, 6, 6, 1, 1, -1, -1, -1,
-        3, 1, -1, -1, -1, 3, 4, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+        -1,
+        0,
+        5,
+        2,
+        0,
+        0,
+        0,
+        -1,
+        4,
+        4,
+        3,
+        1,
+        1,
+        4,
+        6,
+        1,
+        -1,
+        5,
+        2,
+        -1,
+        2,
+        3,
+        -1,
+        6,
+        2,
+        6,
+        6,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        3,
+        1,
+        -1,
+        -1,
+        -1,
+        3,
+        4,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
     };
     RECT unused;
-    RECT unused_left = {25, 93, 16, 8};
-    RECT unused_right = {294, 93, 16, 8};
+    RECT unused_left = { 25, 93, 16, 8 };
+    RECT unused_right = { 294, 93, 16, 8 };
     VsCardFileEntry *file;
     int rows;
     int i;
@@ -118,10 +162,12 @@ void card_draw_file_list(void)
     if (sp->state.menu.half[1] == 1) {
         int message;
 
-        if (sp->mode & 0xff)
+        if (sp->mode & 0xff) {
             message = MSG_CARD_LOAD_PROMPT;
-        else
+        } else {
             message = MSG_CARD_SAVE_PROMPT;
+        }
+
         ui_draw_text(VS_MESSAGE(message), 68, 128, &sp->style[0]);
         sp->style[0].b = sp->style[0].g = sp->style[0].r = 24;
         if (sp->dialog_choice) {
@@ -131,6 +177,7 @@ void card_draw_file_list(void)
             ui_draw_text(VS_MESSAGE(MSG_CARD_YES), 120, 150, &sp->style[0]);
             ui_draw_text(VS_MESSAGE(MSG_CARD_NO), 190, 150, &sp->style[1]);
         }
+
         sp->style[0].b = sp->style[0].g = sp->style[0].r = 72;
         sp->rect.x = 60;
         sp->rect.y = 120;
@@ -146,6 +193,7 @@ void card_draw_file_list(void)
         ui_add_draw_mode(2, 0, 0);
         ui_fill_rect(&sp->rect, &sp->border_color, 0);
     }
+
     if (sp->row_count >= 4) {
         if (sp->first_row > 0) {
             sp->rect.x = 152;
@@ -155,6 +203,7 @@ void card_draw_file_list(void)
             ui_draw_arrow(&sp->rect, &sp->cursor_color, 3072);
             ui_add_draw_mode(1, 0, 0);
         }
+
         if (sp->first_row < sp->row_count - 3) {
             sp->rect.x = 152;
             sp->rect.y = 215;
@@ -164,6 +213,7 @@ void card_draw_file_list(void)
             ui_add_draw_mode(1, 0, 0);
         }
     }
+
     sp->cursor_rect.x = 32;
     sp->cursor_rect.w = 256;
     sp->cursor_rect.h = 40;
@@ -172,43 +222,52 @@ void card_draw_file_list(void)
     ui_add_draw_mode(1, 0, 0);
     sp->cursor_rect.y = 74;
     rows = 3;
-    if (sp->row_count < 3)
+    if (sp->row_count < 3) {
         rows = sp->row_count;
+    }
+
     for (i = 0; i < rows; i++) {
         if ((s16)sp->has_new_row == 1 && i + sp->first_row == sp->row_count - 1) {
             ui_draw_text(VS_MESSAGE(MSG_CARD_NEW_DATA), 64, sp->cursor_rect.y + 6, &sp->style[0]);
         } else {
-            if (sp->mode & 0xff00)
+            if (sp->mode & 0xff00) {
                 ui_draw_number_fixed(0x2000000 | ((s16)save_source_rows[sp->port] + 1), 38,
-                              sp->cursor_rect.y + 6, &sp->style[0]);
-            else
+                        sp->cursor_rect.y + 6, &sp->style[0]);
+            } else {
                 ui_draw_number_fixed(0x2000000 | (u16)(sp->first_row + i + 1), 38,
-                              sp->cursor_rect.y + 6, &sp->style[0]);
+                        sp->cursor_rect.y + 6, &sp->style[0]);
+            }
+
             ui_draw_text(VS_MESSAGE(MSG_CARD_SP), 218, sp->cursor_rect.y + 6, &sp->style[0]);
             text_scroll_mode = 1;
             text_clip_on = 0;
             text_clip_left = 0;
             text_clip_right = 280;
             file = &sp->card->files[i + sp->first_row];
-            if (picture[file->area] == -1)
+            if (picture[file->area] == -1) {
                 goto no_picture;
-            ui_draw_text(VS_MESSAGE(610 + picture[file->area]), 64, sp->cursor_rect.y + 6,
-                          &sp->style[0]);
-            file = &sp->card->files[i + sp->first_row];
-            if (picture[file->area] != -1)
-                ui_draw_text(VS_MESSAGE(700 + file->area), text_clip_advance + 64,
-                              sp->cursor_rect.y + 22, &sp->style[0]);
-            else {
-            no_picture:
-                ui_draw_text(VS_MESSAGE(700 + sp->card->files[i + sp->first_row].area),
-                              text_clip_advance + 64, sp->cursor_rect.y + 6, &sp->style[0]);
             }
+
+            ui_draw_text(VS_MESSAGE(610 + picture[file->area]), 64, sp->cursor_rect.y + 6,
+                    &sp->style[0]);
+            file = &sp->card->files[i + sp->first_row];
+            if (picture[file->area] != -1) {
+                ui_draw_text(VS_MESSAGE(700 + file->area), text_clip_advance + 64,
+                        sp->cursor_rect.y + 22, &sp->style[0]);
+            } else {
+no_picture:
+                ui_draw_text(VS_MESSAGE(700 + sp->card->files[i + sp->first_row].area),
+                        text_clip_advance + 64, sp->cursor_rect.y + 6, &sp->style[0]);
+            }
+
             ui_draw_number_fixed(0x4000000 | sp->card->files[i + sp->first_row].sp_total, 248,
-                          sp->cursor_rect.y + 6, &sp->style[0]);
+                    sp->cursor_rect.y + 6, &sp->style[0]);
         }
+
         file_row_clipped[i + sp->first_row] = text_clip_dropped;
         ui_draw_rect_outline(&sp->cursor_rect, &sp->border_color, 257, 1);
         sp->cursor_rect.y += 48;
     }
+
     ui_add_draw_mode(1, 0, 0);
 }

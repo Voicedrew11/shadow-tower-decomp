@@ -22,8 +22,7 @@
  * random draw.
  */
 ADDRESS(0x801ed454, 0x228)
-void map_pick_shopkeeper_line(void)
-{
+void map_pick_shopkeeper_line(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = &vis_table_a.types[e->type];
     int least;
@@ -31,22 +30,28 @@ void map_pick_shopkeeper_line(void)
     int i;
     int n;
 
-    if (fdat_801ed8c4 != 0)
+    if (fdat_801ed8c4 != 0) {
         return;
+    }
+
     fdat_801ed8c4 = 1;
     least = 0xffff;
     none = 1;
     for (i = 0; i < ITEM_CUNES; i++) {
-        if (inventory.counts[i].count != 0
-            && vis_table_c.types[i].max_durability != vis_table_c.types[i].durability) {
-            n = vis_table_c.types[i].repair_price * 2 / 3
-                * (vis_table_c.types[i].max_durability - vis_table_c.types[i].durability);
-            if (n < least)
+        if (inventory.counts[i].count != 0 &&
+                vis_table_c.types[i].max_durability != vis_table_c.types[i].durability) {
+            n = vis_table_c.types[i].repair_price * 2 / 3 *
+                (vis_table_c.types[i].max_durability - vis_table_c.types[i].durability);
+            if (n < least) {
                 least = n;
-            if (vis_table_c.types[i].max_durability != vis_table_c.types[i].durability)
+            }
+
+            if (vis_table_c.types[i].max_durability != vis_table_c.types[i].durability) {
                 none = 0;
+            }
         }
     }
+
     if (least != 0xffff && least >= viewer.hp) {
         fdat_801ed8cc = 1;
         creature_start_script(e, 1);
@@ -65,6 +70,7 @@ void map_pick_shopkeeper_line(void)
         creature_start_script(e, 4);
         fdat_801ed8c4 = 4;
     }
+
     if (fdat_801ed8cc != 4) {
         cd_wait_idle();
         talk_load_image(r->talk_id * 6 + fdat_801ed8cc, 1);
@@ -77,16 +83,17 @@ void map_pick_shopkeeper_line(void)
  * 5 done) by the XA stream state in the world block.
  */
 ADDRESS(0x801ed67c, 0x248)
-void map_run_shop_visit(void)
-{
+void map_run_shop_visit(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = vis_table_a.current_type;
     MenuScratch *menu = MENU_SCRATCH;
 
     e->status.bytes[2] &= 0xf2;
     e->fade = -1;
-    if (e->anim_slot.slot == NULL)
+    if (e->anim_slot.slot == NULL) {
         return;
+    }
+
     if (fdat_801ed8c4 == 2 && xa_stream_finished()) {
         if (world_state.talk_overlay_state == 3) {
             xa_stop_stream();
@@ -94,18 +101,23 @@ void map_run_shop_visit(void)
             world_state.talk_overlay_state = 4;
         }
     }
+
     if (world_state.talk_overlay_state == 5) {
         fdat_801ed8c4 = 3;
         world_state.talk_overlay_state = 0;
     }
+
     e->anim_frame += e->anim_step;
     if ((short)e->anim_frame >= 4096) {
         e->anim_frame = 0;
-        if (fdat_801ed8c4 == 2 && (fdat_801ed8cc == 0 || fdat_801ed8cc == 2))
+        if (fdat_801ed8c4 == 2 && (fdat_801ed8cc == 0 || fdat_801ed8cc == 2)) {
             creature_start_script(e, 4);
+        }
     }
+
     if (fdat_801ed8c4 == 1) {
         int ending = fdat_801ed8cc;
+
         if (ending != 0 || (short)e->anim_frame >= 1536) {
             viewer.unk1E4 = 0;
             xa_start_stream(r->talk_id, ending);
@@ -117,10 +129,11 @@ void map_run_shop_visit(void)
             player_enter_frozen_state();
         }
     } else if (fdat_801ed8c4 == 3) {
-        if (fdat_801ed8cc == 2)
+        if (fdat_801ed8cc == 2) {
             fdat_801ed8c4 = 5;
-        else
+        } else {
             fdat_801ed8c4 = 4;
+        }
     } else if (fdat_801ed8c4 == 4) {
         pad_state.pressed = 0;
         menu->mode = SHOP_MODE_REPAIR;

@@ -21,8 +21,7 @@
  * attack was made, else 0.
  */
 ADDRESS(0x80037e10, 0x1e8)
-int effect_accelerate(int scale, int limit, int attack, int height, SVECTOR *accel)
-{
+int effect_accelerate(int scale, int limit, int attack, int height, SVECTOR *accel) {
     StEffect *e = effects.cur;
     int length;
 
@@ -36,11 +35,14 @@ int effect_accelerate(int scale, int limit, int attack, int height, SVECTOR *acc
         e->velocity.vy = e->velocity.vy * limit / length;
         e->velocity.vz = e->velocity.vz * limit / length;
     }
+
     e->position.vx += e->velocity.vx;
     e->position.vy += e->velocity.vy;
     e->position.vz += e->velocity.vz;
-    if (height != -1 && effect_attack(attack, height, 0))
+    if (height != -1 && effect_attack(attack, height, 0)) {
         return -1;
+    }
+
     return 0;
 }
 
@@ -51,9 +53,8 @@ int effect_accelerate(int scale, int limit, int attack, int height, SVECTOR *acc
  * `scale_near` instead of `scale` while the target is within `near`.
  */
 ADDRESS(0x80037ff8, 0x1b0)
-int effect_home(int limit, int scale, int turn, int attack, int height, int near,
-                int scale_near, int range)
-{
+int effect_home(int limit, int scale, int turn, int attack, int height, int near, int scale_near,
+        int range) {
     StEffect *e = effects.cur;
     VECTOR target;
     SVECTOR dir;
@@ -62,30 +63,38 @@ int effect_home(int limit, int scale, int turn, int attack, int height, int near
     Creature *t;
 
     if (e->flags & 0x40) {
-        t = creature_find_in_cone(&e->position, e->rotation.vy, e->rotation.vx, 24000, range, range, &dist, 0);
-        if (t == NULL)
+        t = creature_find_in_cone(
+                &e->position, e->rotation.vy, e->rotation.vx, 24000, range, range, &dist, 0);
+        if (t == NULL) {
             goto move;
+        }
+
         target.vx = t->position.vx;
         target.vy = t->position.vy - (t->height >> 1);
         target.vz = t->position.vz;
-    aim:
+aim:
         vector_to_angles(target.vx - e->position.vx, target.vy - e->position.vy,
-                      target.vz - e->position.vz, &dir);
+                target.vz - e->position.vz, &dir);
         e->rotation.vx = angle_step_toward(e->rotation.vx, dir.vx, turn);
         e->rotation.vy = angle_step_toward(e->rotation.vy, dir.vy, turn);
     } else {
         dist = player_distance_in_arc(&e->position, e->rotation.vy, 24000, 4096);
-        if (dist == -1)
+        if (dist == -1) {
             goto move;
+        }
+
         target.vx = viewer.position.vx;
         target.vy = viewer.position.vy;
         target.vz = viewer.position.vz;
         goto aim;
     }
+
 move:
     vector_from_angles(&e->rotation, &v);
-    if (dist >= 0 && near >= dist)
+    if (dist >= 0 && near >= dist) {
         scale = scale_near;
+    }
+
     return effect_accelerate(scale, limit, attack, height, &v);
 }
 
@@ -96,8 +105,7 @@ move:
  * taken, else 0.
  */
 ADDRESS(0x800381a8, 0x158)
-int effect_fire(int arg0, int height, int spin)
-{
+int effect_fire(int arg0, int height, int spin) {
     StEffect *e = effects.cur;
     CollisionState *req;
     int fired = 0;
@@ -119,14 +127,14 @@ int effect_fire(int arg0, int height, int spin)
     } else {
         e->attack_delay--;
     }
+
     return fired;
 }
 
 /* effect_attack, then moves the current effect and turns its roll by
  * `spin`; returns the attack's result. */
 ADDRESS(0x80038300, 0x7c)
-int effect_attack_move(int arg0, u_long height, int spin)
-{
+int effect_attack_move(int arg0, u_long height, int spin) {
     StEffect *e = effects.cur;
     int result = effect_attack(arg0, height, 0);
 
@@ -134,13 +142,13 @@ int effect_attack_move(int arg0, u_long height, int spin)
     e->position.vy += e->velocity.vy;
     e->position.vz += e->velocity.vz;
     e->rotation.vz = (e->rotation.vz - spin) & 0xfff;
+
     return result;
 }
 
 /* Moves the current effect back by its velocity (no direct callers). */
 ADDRESS(0x8003837c, 0x40)
-void effect_step_back(void)
-{
+void effect_step_back(void) {
     StEffect *e = effects.cur;
 
     e->position.vx -= e->velocity.vx;
@@ -151,8 +159,7 @@ void effect_step_back(void)
 /* Moves the current effect back by half its velocity (no direct
  * callers). */
 ADDRESS(0x800383bc, 0x7c)
-void effect_step_back_half(void)
-{
+void effect_step_back_half(void) {
     StEffect *e = effects.cur;
 
     e->position.vx -= e->velocity.vx / 2;

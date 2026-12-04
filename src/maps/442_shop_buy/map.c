@@ -23,8 +23,7 @@
  * figures and a random draw choose 2, 3, 4 or 5 (no stream).
  */
 ADDRESS(0x801ed454, 0x1e8)
-void map_pick_shopkeeper_line(void)
-{
+void map_pick_shopkeeper_line(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = &vis_table_a.types[e->type];
     int sum;
@@ -32,8 +31,10 @@ void map_pick_shopkeeper_line(void)
     int i;
     Inventory *items;
 
-    if (fdat_801ed8c4 != 0)
+    if (fdat_801ed8c4 != 0) {
         return;
+    }
+
     fdat_801ed8c4 = 1;
     items = &inventory;
     if (!(*(u16 *)&items->counts[ITEM_CUNES] & 0x7f)) {
@@ -48,8 +49,10 @@ void map_pick_shopkeeper_line(void)
             game_progress.event_flags2.word &= ~1;
         } else {
             sum = 0;
-            for (i = 0; i < ARRAY_COUNT(inventory.shop_stock); i++)
+            for (i = 0; i < ARRAY_COUNT(inventory.shop_stock); i++) {
                 sum += inventory.shop_stock[i];
+            }
+
             if (sum == 0) {
                 fdat_801ed8c8 = 2;
                 creature_start_script(e, 2);
@@ -66,6 +69,7 @@ void map_pick_shopkeeper_line(void)
             }
         }
     }
+
     if (fdat_801ed8c8 != 5) {
         cd_wait_idle();
         talk_load_image(r->talk_id * 6 + fdat_801ed8c8, 1);
@@ -78,16 +82,17 @@ void map_pick_shopkeeper_line(void)
  * 5 done) by the XA stream state in the world block.
  */
 ADDRESS(0x801ed63c, 0x284)
-void map_run_shop_visit(void)
-{
+void map_run_shop_visit(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = vis_table_a.current_type;
     MenuScratch *menu = MENU_SCRATCH;
 
     e->status.bytes[2] &= 0xf2;
     e->fade = -1;
-    if (e->anim_slot.slot == NULL)
+    if (e->anim_slot.slot == NULL) {
         return;
+    }
+
     if (fdat_801ed8c4 == 2 && xa_stream_finished()) {
         if (world_state.talk_overlay_state == 3) {
             xa_stop_stream();
@@ -95,18 +100,23 @@ void map_run_shop_visit(void)
             world_state.talk_overlay_state = 4;
         }
     }
+
     if (world_state.talk_overlay_state == 5) {
         fdat_801ed8c4 = 3;
         world_state.talk_overlay_state = 0;
     }
+
     e->anim_frame += e->anim_step;
     if ((short)e->anim_frame >= 4096) {
         e->anim_frame = 0;
-        if (fdat_801ed8c4 == 2 && fdat_801ed8c8 == 0)
+        if (fdat_801ed8c4 == 2 && fdat_801ed8c8 == 0) {
             creature_start_script(e, 1);
+        }
     }
+
     if (fdat_801ed8c4 == 1) {
         int ending = fdat_801ed8c8;
+
         if (ending != 0 || (short)e->anim_frame >= 1536) {
             viewer.unk1E4 = 0;
             xa_start_stream(r->talk_id, ending);
@@ -118,10 +128,11 @@ void map_run_shop_visit(void)
             player_enter_frozen_state();
         }
     } else if (fdat_801ed8c4 == 3) {
-        if (fdat_801ed8c8 == 1 || fdat_801ed8c8 == 2)
+        if (fdat_801ed8c8 == 1 || fdat_801ed8c8 == 2) {
             fdat_801ed8c4 = 5;
-        else
+        } else {
             fdat_801ed8c4 = 4;
+        }
     } else if (fdat_801ed8c4 == 4) {
         pad_state.pressed = 0;
         menu->mode = SHOP_MODE_BUY;
@@ -133,6 +144,7 @@ void map_run_shop_visit(void)
             game_progress.event_flags.word &= 0x7fffffff;
             game_progress.event_flags2.word |= 1;
         }
+
         game_progress.warp_back_request = 1;
     }
 }

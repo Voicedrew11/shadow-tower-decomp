@@ -20,13 +20,13 @@
 RODATA(0x800114cc, 0x3d8)
 
 /* A frame 0-2 of the model, at random. */
-#define RANDOM_FRAME(frame)                                                    \
-    frame = rand() * 3 / 32768;                                                \
-    if (frame > 2)                                                             \
-        frame = 2
+#define RANDOM_FRAME(frame)     \
+    frame = rand() * 3 / 32768; \
+    if (frame > 2)              \
+    frame = 2
 
 /* The spell's sound at the effect: 28, or 36 with flag 0x20. */
-#define EFFECT_SOUND(e)                                                        \
+#define EFFECT_SOUND(e) \
     sound_play_at_range((((e)->flags & 0x20) >> 2) + 28, &(e)->position, 128, 28000, 29000, 0)
 
 /*
@@ -37,8 +37,7 @@ RODATA(0x800114cc, 0x3d8)
  * without one, or NULL when the pool is full.
  */
 ADDRESS(0x80036484, 0x198c)
-StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...)
-{
+StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...) {
     int *args = (int *)&dir;
     u8 second = (flags & 0x20) >> 5;
     StEffect *e;
@@ -52,12 +51,16 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
     if (e != NULL) {
         e->flags = flags;
         e->kind = kind;
-        if (pos != NULL)
+        if (pos != NULL) {
             e->position = *pos;
-        if (dir != NULL)
+        }
+
+        if (dir != NULL) {
             e->velocity = *dir;
-        else
+        } else {
             e->velocity.vx = e->velocity.vy = e->velocity.vz = 0;
+        }
+
         SCALE(e, 4096);
         e->draw_mode = 1;
         e->unk9 = 255;
@@ -181,7 +184,7 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->state.ub[0] = 0;
             e->reach = e->scale.vx / 16;
             e->attack_height = (e->scale.vy / 16) | 0x80000000;
-        bolt:
+bolt:
             EFFECT_SOUND(e);
             e->life = 50;
             e->part = 128;
@@ -297,35 +300,51 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
         case 0xa3:
         case 0xa5:
             e->draw_mode = 5;
-            if (e->kind == 0x87)
+            if (e->kind == 0x87) {
                 e->life = 128;
-            else
+            } else {
                 e->life = 64;
+            }
+
             RANDOM_FRAME(frame);
-            if (e->kind == 0x60)
+            if (e->kind == 0x60) {
                 frame += 4;
-            if (e->kind == 0x99)
+            }
+
+            if (e->kind == 0x99) {
                 frame += 3;
-            if (e->kind == 0x79)
+            }
+
+            if (e->kind == 0x79) {
                 frame += 2;
-            if (e->kind == 0x85)
+            }
+
+            if (e->kind == 0x85) {
                 frame += 4;
-            if (e->kind == 0xa3)
+            }
+
+            if (e->kind == 0xa3) {
                 frame += 2;
+            }
+
             e->part = frame | 0x80;
             e->model = (u8)args[2] + 16;
-            if (e->kind == 0x34 || e->kind == 0x8f || e->kind == 0x85 || e->kind == 0x4b
-                || e->kind == 0x73 || e->kind == 0x99)
+            if (e->kind == 0x34 || e->kind == 0x8f || e->kind == 0x85 || e->kind == 0x4b ||
+                    e->kind == 0x73 || e->kind == 0x99) {
                 e->draw_flags = 14;
-            else
+            } else {
                 e->draw_flags = 15;
+            }
+
             e->light = 4096;
             SCALE(e, args[1]);
             REACH(e, e->scale.vx / 8);
-            if (e->kind == 0x56 || e->kind == 0x5f || e->kind == 0x79 || e->kind == 0x70)
+            if (e->kind == 0x56 || e->kind == 0x5f || e->kind == 0x79 || e->kind == 0x70) {
                 e->state.b[0] = (rand() >> 9) - 128;
-            else
+            } else {
                 e->state.b[0] = (rand() >> 11) + 16;
+            }
+
             break;
         case 0xc8:
         case 0xd3:
@@ -501,8 +520,10 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->draw_mode = 1;
             e->life = 64;
             e->part = 131;
-            if (e->kind == 0xa4)
+            if (e->kind == 0xa4) {
                 e->part = 133;
+            }
+
             e->model = (u8)args[3] + 16;
             e->draw_flags = 13;
             e->light = 4096;
@@ -518,7 +539,7 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->draw_mode = 0;
             owner = (Creature *)args[1];
             entry = owner;
-        mark_owner:
+mark_owner:
             e->owner.entry = owner;
             entry->unk24 = 4096;
             entry->status.bytes[2] = 13;
@@ -570,7 +591,8 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->light = 4096;
             SCALE(e, args[1]);
             REACH(e, e->scale.vx * 1536 / 4096);
-            effect_spawn(10, e->flags, 0xd6, &e->position, &e->velocity, e->scale.vx, e->model - 16, e);
+            effect_spawn(
+                    10, e->flags, 0xd6, &e->position, &e->velocity, e->scale.vx, e->model - 16, e);
             break;
         case 0xd6:
             e->draw_mode = 5;
@@ -683,15 +705,21 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->draw_mode = 1;
             e->life = 64;
             e->part = 128;
-            if (e->kind == 0xa8)
+            if (e->kind == 0xa8) {
                 e->part = 132;
-            if (e->kind == 0x40)
+            }
+
+            if (e->kind == 0x40) {
                 e->part = 132;
+            }
+
             e->model = (u8)args[3] + 16;
-            if (e->kind == 0x40)
+            if (e->kind == 0x40) {
                 e->draw_flags = 14;
-            else
+            } else {
                 e->draw_flags = 13;
+            }
+
             e->light = 4096;
             SCALE(e, args[1]);
             e->rotation = *(SVECTOR *)args[2];
@@ -751,5 +779,6 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             break;
         }
     }
+
     return e;
 }

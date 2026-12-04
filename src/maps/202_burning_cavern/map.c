@@ -14,8 +14,7 @@
  * of records 41, 43 and 148; the lighting of area 20 unless flag 18 is
  * set. */
 ADDRESS(0x801ed4a0, 0xc0)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     AreaObject *door = &vis_table_b.entries[33];
     AreaObject *b;
     int i;
@@ -24,17 +23,22 @@ void map_restore_progress(void)
         b = vis_table_b.entries;
         i = 240;
         while (i--) {
-            if (b->type == 41 || b->type == 43 || b->type == 148)
+            if (b->type == 41 || b->type == 43 || b->type == 148) {
                 b->kind = OBJECT_KIND_NONE;
+            }
+
             b++;
         }
+
         fdat_801eda08 = 0xff;
-        if (!game_progress.event_flags.bit.f18)
+        if (!game_progress.event_flags.bit.f18) {
             lighting.area_mode[AREA_BURNING_CAVERN] = 0x41;
+        }
     } else {
         fdat_801eda08 = 0;
-        if (!game_progress.event_flags.bit.f18)
+        if (!game_progress.event_flags.bit.f18) {
             lighting.area_mode[AREA_BURNING_CAVERN] = 0x22;
+        }
     }
 }
 
@@ -51,13 +55,13 @@ void map_restore_progress(void)
  * the first store and the flags gives the same bytes.
  */
 ADDRESS(0x801ed560, 0x1b0)
-void map_update_switch_objects(void)
-{
+void map_update_switch_objects(void) {
     AreaObject *sw = &vis_table_b.entries[33];
     int i;
 
     if (fdat_801eda08 == 0 && sw->state == 0xff) {
         AreaObject *b;
+
         for (i = 239, b = vis_table_b.entries; i != -1; i--, b++) {
             if (b->type == 41 || b->type == 43 || b->type == 148) {
                 b->kind = OBJECT_KIND_NONE;
@@ -71,16 +75,23 @@ void map_update_switch_objects(void)
                 b->type = 0xffff;
             }
         }
+
         fdat_801eda08 = 0xff;
-        if (!(game_progress.event_flags.word >> 18 & 1))
+        if (!(game_progress.event_flags.word >> 18 & 1)) {
             lighting.area_mode[AREA_BURNING_CAVERN] = 0x41;
+        }
     } else if (fdat_801eda08 == 0xff && sw->state == 0) {
         AreaObject *b;
+
         for (i = 239, b = vis_table_b.entries; i != -1; i--, b++) {
-            if (b->type == 41)
+            if (b->type == 41) {
                 b->kind = 3;
-            if (b->type == 43)
+            }
+
+            if (b->type == 43) {
                 b->kind = 5;
+            }
+
             if (b->type == 148) {
                 b->kind = 2;
                 b->state = 0;
@@ -93,8 +104,10 @@ void map_update_switch_objects(void)
                 b->kind_data.b[0] = 0;
             }
         }
+
         fdat_801eda08 = 0;
-        if (!(game_progress.event_flags.word >> 18 & 1))
+        if (!(game_progress.event_flags.word >> 18 & 1)) {
             lighting.area_mode[AREA_BURNING_CAVERN] = 0x22;
+        }
     }
 }

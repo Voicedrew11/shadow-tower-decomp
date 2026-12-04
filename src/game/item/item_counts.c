@@ -11,11 +11,12 @@
 /* Clears the counts: each byte (count and flag) whole, which lets the
  * compiler reverse the loop (one store, no reads). */
 ADDRESS(0x80055990, 0x2c)
-void item_counts_clear(void)
-{
+void item_counts_clear(void) {
     int i;
 
-    for (i = 0; i < ITEM_TYPES; i++)
+    for (i = 0; i < ITEM_TYPES; i++) {
         *(u8 *)&inventory.counts[i] = 0;
+    }
+
     viewer.cunes_found = 0;
 }

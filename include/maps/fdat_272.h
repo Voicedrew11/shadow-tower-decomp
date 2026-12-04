@@ -6,7 +6,6 @@
 #ifndef ST_FDAT_272_H
 #define ST_FDAT_272_H
 
-
 /* src/maps/272_poisonous_cavern/map.c */
 void map_object_take_equipment(void);
 void map_take_equipment_raise_object(void);
@@ -18,5 +17,4 @@ void map_open_object(void);
 void map_turn_view_during_script(void);
 void map_walk_creature_off(void);
 void map_fade_palette_row(void);
-
 #endif

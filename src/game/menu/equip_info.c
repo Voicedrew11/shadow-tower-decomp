@@ -32,11 +32,10 @@
  * 16 from the display through a translucent quad without clearing.
  */
 ADDRESS(0x8005aa80, 0x280)
-void fade_screen_to_black(void)
-{
+void fade_screen_to_black(void) {
     POLY_F4 poly;
     DR_MODE mode;
-    RECT clear = {0, 0, 320, 480};
+    RECT clear = { 0, 0, 320, 480 };
     u_long ot[1];
     int n;
 
@@ -72,6 +71,7 @@ void fade_screen_to_black(void)
         VSync(0);
         DrawOTag(ot);
     }
+
     world_state.draw[0].isbg = 1;
     world_state.draw[1].isbg = 1;
 }
@@ -95,13 +95,12 @@ void fade_screen_to_black(void)
  * against 1, as retail does.
  */
 ADDRESS(0x8005ad00, 0x1afc)
-void menu_equip_info_run(void)
-{
+void menu_equip_info_run(void) {
     MenuScratch *sp = MENU_SCRATCH;
-    DVECTOR picture = {640, 0};
+    DVECTOR picture = { 640, 0 };
     RECT unused[4];
-    DVECTOR image = {896, 448};
-    DVECTOR clut = {544, 502};
+    DVECTOR image = { 896, 448 };
+    DVECTOR clut = { 544, 502 };
     DVECTOR unused2;
     CdlLOC loc;
     u_long *p;
@@ -161,37 +160,49 @@ void menu_equip_info_run(void)
     sp->category_lists[8] = (s16 *)mem_alloc(40);
     sp->category_lists[9] = (s16 *)mem_alloc(92);
     sp->choices = (s16 *)mem_alloc(140);
-    sp->category_counts[0] = sp->category_counts[1] = sp->category_counts[2] = sp->category_counts[3] = sp->category_counts[4]
-        = sp->category_counts[5] = sp->category_counts[6] = sp->category_counts[7] = sp->category_counts[8] = sp->category_counts[9] = 0;
+    sp->category_counts[0] = sp->category_counts[1] = sp->category_counts[2] =
+            sp->category_counts[3] = sp->category_counts[4] = sp->category_counts[5] =
+                    sp->category_counts[6] = sp->category_counts[7] = sp->category_counts[8] =
+                            sp->category_counts[9] = 0;
     for (i = 0; i < ITEM_TYPES; i++) {
-        if (inventory.counts[i].count == 0 || inventory.counts[i].in_bag)
+        if (inventory.counts[i].count == 0 || inventory.counts[i].in_bag) {
             continue;
-        if (vis_table_c.types[i].category == 0xff)
+        }
+
+        if (vis_table_c.types[i].category == 0xff) {
             continue;
+        }
+
         if (vis_table_c.types[i].category == 9) {
             sp->category_lists[6][sp->category_counts[6]++] = i;
         } else if (vis_table_c.types[i].category == 10) {
             sp->category_lists[1][sp->category_counts[1]++] = i;
         } else if (vis_table_c.types[i].category == 20 || vis_table_c.types[i].category == 30) {
-            if (i == ITEM_CUNES || i == 310 || i == 311 || i == 312 || i == 313)
+            if (i == ITEM_CUNES || i == 310 || i == 311 || i == 312 || i == 313) {
                 continue;
+            }
+
             sp->category_lists[9][sp->category_counts[9]++] = i;
         } else {
             {
-            s16 *list = sp->category_lists[vis_table_c.types[i].category];
-            s16 *len = &sp->category_counts[vis_table_c.types[i].category];
-            list[(*len)++] = i;
+                s16 *list = sp->category_lists[vis_table_c.types[i].category];
+                s16 *len = &sp->category_counts[vis_table_c.types[i].category];
+
+                list[(*len)++] = i;
             }
         }
     }
+
     clear_vram();
     DrawSync(0);
     gfx_setup_640x240();
     sp->bar_scale = -1;
     for (i = 0; i < ATTRIBUTES; i++) {
-        if (sp->bar_scale < viewer.attributes[i])
+        if (sp->bar_scale < viewer.attributes[i]) {
             sp->bar_scale = viewer.attributes[i];
+        }
     }
+
     prev = 0;
     sp->mode = 1;
     sp->show_item_values = 0;
@@ -203,8 +214,8 @@ void menu_equip_info_run(void)
     pad_clear_input();
     menu_second_page = 0;
     {
-        RECT clear = {640, 0, 384, 256};
-        int slots[20] = {3, 4, 8, 9, 2, 10, 16, 17, 0, 13, 1, 14, 7, 5, 11, 18, 19, 20, 6, 12};
+        RECT clear = { 640, 0, 384, 256 };
+        int slots[20] = { 3, 4, 8, 9, 2, 10, 16, 17, 0, 13, 1, 14, 7, 5, 11, 18, 19, 20, 6, 12 };
         int j;
 
         ClearImage(&clear, 0, 0, 0);
@@ -215,15 +226,16 @@ void menu_equip_info_run(void)
         equip_load_slot_picture(slots[0]);
         menu_equip_info_draw();
         for (j = 1; j < ARRAY_COUNT(slots); j++) {
-            if ((viewer.equipment[EQUIP_SLOT_RIGHT_HAND] == EQUIP_NONE
-                || vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_HAND]].category != 9
-                 || slots[j] != 16)
-                && (viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] == EQUIP_NONE
-                || vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]].category != 9
-                    || slots[j] != 17)
-                && (viewer.equipment[EQUIP_SLOT_ARMOR] == EQUIP_NONE
-                || vis_table_c.types[viewer.equipment[EQUIP_SLOT_ARMOR]].category != 10
-                    || (slots[j] != 2 && slots[j] != 10 && slots[j] != 15))) {
+            if ((viewer.equipment[EQUIP_SLOT_RIGHT_HAND] == EQUIP_NONE ||
+                        vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_HAND]].category != 9 ||
+                        slots[j] != 16) &&
+                    (viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] == EQUIP_NONE ||
+                            vis_table_c.types[viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]]
+                                            .category != 9 ||
+                            slots[j] != 17) &&
+                    (viewer.equipment[EQUIP_SLOT_ARMOR] == EQUIP_NONE ||
+                            vis_table_c.types[viewer.equipment[EQUIP_SLOT_ARMOR]].category != 10 ||
+                            (slots[j] != 2 && slots[j] != 10 && slots[j] != 15))) {
                 equip_load_slot_picture(slots[j]);
                 menu_equip_info_draw();
                 play_cursor_sound();
@@ -238,45 +250,58 @@ void menu_equip_info_run(void)
             pad_state.pressed_repeat = 0;
             debounce--;
         }
+
         if (sp->mode == 1) {
-            if (pad_state.pressed & PAD_BUTTON_R1)
+            if (pad_state.pressed & PAD_BUTTON_R1) {
                 menu_second_page = 1;
-            else if (pad_state.pressed & PAD_BUTTON_L1)
+            } else if (pad_state.pressed & PAD_BUTTON_L1) {
                 menu_second_page = 0;
+            }
+
             if (pad_state.held & PAD_BUTTON_TRIANGLE) {
-                if (sp->show_item_values == 0)
+                if (sp->show_item_values == 0) {
                     play_confirm_sound();
+                }
+
                 sp->show_item_values = 1;
             } else {
                 sp->show_item_values = 0;
             }
+
             if (pad_state.pressed & PAD_BUTTON_CIRCLE) {
                 play_cancel_sound();
                 pad_state.pressed = 0;
                 break;
             }
+
             if (pad_state.pressed & PAD_BUTTON_CROSS) {
                 pad_state.pressed = 0;
                 sp->mode = 2;
                 held = sp->cursor;
-                if (held == 16)
+                if (held == 16) {
                     cur = *(viewer.equipment + 2);
-                else if (held < 10)
+                } else if (held < 10) {
                     cur = *(viewer.equipment + held);
-                else
+                } else {
                     cur = *(viewer.equipment + held - 1);
+                }
+
                 sp->choice_count = 0;
                 switch (sp->cursor) {
                 case 3:
                 case 4:
                     n = sp->category_counts[6];
                     for (k = 0; k < n; k++) {
-                        if ((sp->cursor == 3
-                            && sp->category_lists[6][k] != viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE])
-                            || (sp->cursor == 4
-                            && sp->category_lists[6][k] != viewer.equipment[EQUIP_SLOT_RIGHT_HAND]))
+                        if ((sp->cursor == 3 &&
+                                    sp->category_lists[6][k] !=
+                                            viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE]) ||
+                                (sp->cursor == 4 &&
+                                        sp->category_lists[6][k] !=
+                                                viewer.equipment[EQUIP_SLOT_RIGHT_HAND])) {
                             sp->choices[sp->choice_count++] = sp->category_lists[6][k];
+                        }
                     }
+
                     play_confirm_sound();
                     sp->list_kind = 6;
                     base = 0;
@@ -286,12 +311,16 @@ void menu_equip_info_run(void)
                 case 18:
                     n = sp->category_counts[7];
                     for (k = 0; k < n; k++) {
-                        if ((sp->cursor == 17
-                            && sp->category_lists[7][k] != viewer.equipment[EQUIP_SLOT_LEFT_RESERVE])
-                            || (sp->cursor == 18
-                            && sp->category_lists[7][k] != viewer.equipment[EQUIP_SLOT_LEFT_HAND]))
+                        if ((sp->cursor == 17 &&
+                                    sp->category_lists[7][k] !=
+                                            viewer.equipment[EQUIP_SLOT_LEFT_RESERVE]) ||
+                                (sp->cursor == 18 &&
+                                        sp->category_lists[7][k] !=
+                                                viewer.equipment[EQUIP_SLOT_LEFT_HAND])) {
                             sp->choices[sp->choice_count++] = sp->category_lists[7][k];
+                        }
                     }
+
                     play_confirm_sound();
                     sp->list_kind = 7;
                     base = 166;
@@ -299,8 +328,10 @@ void menu_equip_info_run(void)
                     break;
                 case 8:
                     n = sp->category_counts[0];
-                    for (k = 0; k < n; k++)
+                    for (k = 0; k < n; k++) {
                         sp->choices[sp->choice_count++] = sp->category_lists[0][k];
+                    }
+
                     play_confirm_sound();
                     sp->list_kind = 0;
                     base = 72;
@@ -309,8 +340,10 @@ void menu_equip_info_run(void)
                 case 9:
                 case 10:
                     n = sp->category_counts[1];
-                    for (k = 0; k < n; k++)
+                    for (k = 0; k < n; k++) {
                         sp->choices[sp->choice_count++] = sp->category_lists[1][k];
+                    }
+
                     play_confirm_sound();
                     sp->list_kind = 1;
                     offset = 3;
@@ -319,8 +352,10 @@ void menu_equip_info_run(void)
                 case 2:
                 case 16:
                     n = sp->category_counts[2];
-                    for (k = 0; k < n; k++)
+                    for (k = 0; k < n; k++) {
                         sp->choices[sp->choice_count++] = sp->category_lists[2][k];
+                    }
+
                     play_confirm_sound();
                     sp->list_kind = 2;
                     offset = 4;
@@ -328,8 +363,10 @@ void menu_equip_info_run(void)
                     break;
                 case 11:
                     n = sp->category_counts[3];
-                    for (k = 0; k < n; k++)
+                    for (k = 0; k < n; k++) {
                         sp->choices[sp->choice_count++] = sp->category_lists[3][k];
+                    }
+
                     play_confirm_sound();
                     sp->list_kind = 3;
                     offset = 5;
@@ -339,12 +376,15 @@ void menu_equip_info_run(void)
                 case 14:
                     n = sp->category_counts[4];
                     for (k = 0; k < n; k++) {
-                        if ((sp->cursor == 0
-                            && sp->category_lists[4][k] != viewer.equipment[EQUIP_SLOT_LEFT_RING])
-                            || (sp->cursor == 14
-                            && sp->category_lists[4][k] != viewer.equipment[EQUIP_SLOT_RIGHT_RING]))
+                        if ((sp->cursor == 0 && sp->category_lists[4][k] !=
+                                                        viewer.equipment[EQUIP_SLOT_LEFT_RING]) ||
+                                (sp->cursor == 14 &&
+                                        sp->category_lists[4][k] !=
+                                                viewer.equipment[EQUIP_SLOT_RIGHT_RING])) {
                             sp->choices[sp->choice_count++] = sp->category_lists[4][k];
+                        }
                     }
+
                     play_confirm_sound();
                     sp->list_kind = 4;
                     offset = 7;
@@ -354,12 +394,16 @@ void menu_equip_info_run(void)
                 case 15:
                     n = sp->category_counts[8];
                     for (k = 0; k < n; k++) {
-                        if ((sp->cursor == 1
-                            && sp->category_lists[8][k] != viewer.equipment[EQUIP_SLOT_LEFT_BRACELET])
-                            || (sp->cursor == 15
-                            && sp->category_lists[8][k] != viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET]))
+                        if ((sp->cursor == 1 &&
+                                    sp->category_lists[8][k] !=
+                                            viewer.equipment[EQUIP_SLOT_LEFT_BRACELET]) ||
+                                (sp->cursor == 15 &&
+                                        sp->category_lists[8][k] !=
+                                                viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET])) {
                             sp->choices[sp->choice_count++] = sp->category_lists[8][k];
+                        }
                     }
+
                     play_confirm_sound();
                     sp->list_kind = 8;
                     offset = 8;
@@ -367,8 +411,10 @@ void menu_equip_info_run(void)
                     break;
                 case 7:
                     n = sp->category_counts[5];
-                    for (k = 0; k < n; k++)
+                    for (k = 0; k < n; k++) {
                         sp->choices[sp->choice_count++] = sp->category_lists[5][k];
+                    }
+
                     play_confirm_sound();
                     sp->list_kind = 5;
                     offset = 9;
@@ -381,23 +427,33 @@ void menu_equip_info_run(void)
                 case 21:
                     n = sp->category_counts[9];
                     for (k = 0; k < n; k++) {
-                        if ((sp->category_lists[9][k] != viewer.equipment[EQUIP_SLOT_QUICK_1]
-                            && sp->category_lists[9][k] != viewer.equipment[EQUIP_SLOT_QUICK_2]
-                             && sp->category_lists[9][k] != viewer.equipment[EQUIP_SLOT_QUICK_3]
-                             && sp->category_lists[9][k] != viewer.equipment[EQUIP_SLOT_QUICK_4]
-                             && sp->category_lists[9][k] != viewer.equipment[EQUIP_SLOT_QUICK_5])
-                            || (sp->cursor == 5
-                            && sp->category_lists[9][k] == viewer.equipment[EQUIP_SLOT_QUICK_1])
-                            || (sp->cursor == 20
-                            && sp->category_lists[9][k] == viewer.equipment[EQUIP_SLOT_QUICK_2])
-                            || (sp->cursor == 12
-                            && sp->category_lists[9][k] == viewer.equipment[EQUIP_SLOT_QUICK_3])
-                            || (sp->cursor == 21
-                            && sp->category_lists[9][k] == viewer.equipment[EQUIP_SLOT_QUICK_4])
-                            || (sp->cursor == 19
-                            && sp->category_lists[9][k] == viewer.equipment[EQUIP_SLOT_QUICK_5]))
+                        if ((sp->category_lists[9][k] != viewer.equipment[EQUIP_SLOT_QUICK_1] &&
+                                    sp->category_lists[9][k] !=
+                                            viewer.equipment[EQUIP_SLOT_QUICK_2] &&
+                                    sp->category_lists[9][k] !=
+                                            viewer.equipment[EQUIP_SLOT_QUICK_3] &&
+                                    sp->category_lists[9][k] !=
+                                            viewer.equipment[EQUIP_SLOT_QUICK_4] &&
+                                    sp->category_lists[9][k] !=
+                                            viewer.equipment[EQUIP_SLOT_QUICK_5]) ||
+                                (sp->cursor == 5 && sp->category_lists[9][k] ==
+                                                            viewer.equipment[EQUIP_SLOT_QUICK_1]) ||
+                                (sp->cursor == 20 &&
+                                        sp->category_lists[9][k] ==
+                                                viewer.equipment[EQUIP_SLOT_QUICK_2]) ||
+                                (sp->cursor == 12 &&
+                                        sp->category_lists[9][k] ==
+                                                viewer.equipment[EQUIP_SLOT_QUICK_3]) ||
+                                (sp->cursor == 21 &&
+                                        sp->category_lists[9][k] ==
+                                                viewer.equipment[EQUIP_SLOT_QUICK_4]) ||
+                                (sp->cursor == 19 &&
+                                        sp->category_lists[9][k] ==
+                                                viewer.equipment[EQUIP_SLOT_QUICK_5])) {
                             sp->choices[sp->choice_count++] = sp->category_lists[9][k];
+                        }
                     }
+
                     play_confirm_sound();
                     sp->list_kind = 9;
                     offset = 10;
@@ -405,19 +461,24 @@ void menu_equip_info_run(void)
                     break;
                 case 6:
                 case 13:
-                    if ((sp->cursor == 6 && viewer.equipment[EQUIP_SLOT_RIGHT_RING] != EQUIP_NONE)
-                        || (sp->cursor == 13 && viewer.equipment[EQUIP_SLOT_LEFT_RING] != EQUIP_NONE)) {
+                    if ((sp->cursor == 6 &&
+                                viewer.equipment[EQUIP_SLOT_RIGHT_RING] != EQUIP_NONE) ||
+                            (sp->cursor == 13 &&
+                                    viewer.equipment[EQUIP_SLOT_LEFT_RING] != EQUIP_NONE)) {
                         play_confirm_sound();
                     } else {
                         play_refuse_sound();
                         sp->mode = 1;
                         goto next;
                     }
+
                     sp->list_kind = 10;
-                    if (cur == 0xffff)
+                    if (cur == 0xffff) {
                         sp->choice_index = 0;
-                    else
+                    } else {
                         sp->choice_index = cur;
+                    }
+
                     offset = 977;
                     base = 976;
                     sp->choice_id = sp->choice_index;
@@ -428,13 +489,18 @@ void menu_equip_info_run(void)
                     base = 0;
                     break;
                 }
+
                 if (sp->list_kind == 10) {
                     sp->tex_pos.vx = 640;
                     sp->tex_pos.vy = 0;
-                    if (sp->cursor == 6)
-                        sp->ring_magic = sp->ring_magic_bits + (viewer.equipment[EQUIP_SLOT_RIGHT_RING] - 196);
-                    else
-                        sp->ring_magic = sp->ring_magic_bits + (viewer.equipment[EQUIP_SLOT_LEFT_RING] - 196);
+                    if (sp->cursor == 6) {
+                        sp->ring_magic = sp->ring_magic_bits +
+                                         (viewer.equipment[EQUIP_SLOT_RIGHT_RING] - 196);
+                    } else {
+                        sp->ring_magic = sp->ring_magic_bits +
+                                         (viewer.equipment[EQUIP_SLOT_LEFT_RING] - 196);
+                    }
+
                     cd_read_member(ARCHIVE_EQUIP, 975, CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->tex_pos, NULL, 1);
                     cd_read_member(ARCHIVE_EQUIP, sp->choice_index + 995, CD_BUFFER);
@@ -450,6 +516,7 @@ void menu_equip_info_run(void)
                             }
                         }
                     }
+
                     sel = sp->choice_index;
                     if (sel == -1) {
                         sp->choice_id = sel;
@@ -458,6 +525,7 @@ void menu_equip_info_run(void)
                         sp->choice_id = sp->choices[sel];
                         file = sp->choice_id + offset;
                     }
+
                     cd_read_member(ARCHIVE_EQUIP, file * 3, CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->state.vram[0], &sp->state.vram[1], 1);
                     DrawSync(0);
@@ -465,9 +533,11 @@ void menu_equip_info_run(void)
                     tim_load_images_at(CD_BUFFER, &picture, NULL, 1);
                     player_compute_derived_stats(0);
                 }
+
                 pad_state.pressed = 0;
                 goto moved;
             }
+
             if (pad_state.pressed_repeat & PAD_BUTTON_RIGHT) {
                 debounce = 1;
                 switch (sp->cursor) {
@@ -496,8 +566,10 @@ void menu_equip_info_run(void)
                     sp->cursor = 19;
                     break;
                 default:
-                    if (sp->cursor < 14)
+                    if (sp->cursor < 14) {
                         sp->cursor += 7;
+                    }
+
                     break;
                 }
             } else if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
@@ -528,8 +600,10 @@ void menu_equip_info_run(void)
                     sp->cursor = 5;
                     break;
                 default:
-                    if (sp->cursor > 5)
+                    if (sp->cursor > 5) {
                         sp->cursor -= 7;
+                    }
+
                     break;
                 }
             } else if (pad_state.pressed_repeat & PAD_BUTTON_DOWN) {
@@ -545,9 +619,11 @@ void menu_equip_info_run(void)
                     sp->cursor = 15;
                     break;
                 default:
-                    if (sp->cursor != 5 && sp->cursor != 20 && sp->cursor != 12 && sp->cursor != 21
-                        && sp->cursor != 19)
+                    if (sp->cursor != 5 && sp->cursor != 20 && sp->cursor != 12 &&
+                            sp->cursor != 21 && sp->cursor != 19) {
                         sp->cursor++;
+                    }
+
                     break;
                 }
             } else if (pad_state.pressed_repeat & PAD_BUTTON_UP) {
@@ -561,19 +637,22 @@ void menu_equip_info_run(void)
                     sp->cursor = 11;
                     break;
                 default:
-                    if (sp->cursor != 0 && sp->cursor != 6 && sp->cursor != 7 && sp->cursor != 13
-                        && sp->cursor != 14)
+                    if (sp->cursor != 0 && sp->cursor != 6 && sp->cursor != 7 && sp->cursor != 13 &&
+                            sp->cursor != 14) {
                         sp->cursor--;
+                    }
+
                     break;
                 }
             } else {
                 goto idle;
             }
+
             pad_state.pressed_repeat = 0;
             sp->blink_phase = 0;
-    idle:
+idle:
             pad_state.pressed = 0;
-    moved:
+moved:
             if (sp->cursor != prev) {
                 play_cursor_sound();
                 prev = sp->cursor;
@@ -582,19 +661,23 @@ void menu_equip_info_run(void)
             if (sp->list_kind != 10) {
                 if (pad_state.pressed & PAD_BUTTON_CROSS) {
                     sel = sp->choice_id;
-                    if (sel != -1 && vis_table_c.types[sel].max_durability != 0
-                        && vis_table_c.types[sel].durability == 0
-                        && vis_table_c.types[sel].category != 4) {
+                    if (sel != -1 && vis_table_c.types[sel].max_durability != 0 &&
+                            vis_table_c.types[sel].durability == 0 &&
+                            vis_table_c.types[sel].category != 4) {
                         play_refuse_sound();
                         pad_state.pressed = 0;
                     } else {
                         play_confirm_sound();
                         equip_apply_slot_change(1);
                         player_compute_derived_stats(0);
-                        if (viewer.max_hp < sp->hp_before)
+                        if (viewer.max_hp < sp->hp_before) {
                             viewer.hp = viewer.max_hp;
-                        if (viewer.max_mp < sp->mp_before)
+                        }
+
+                        if (viewer.max_mp < sp->mp_before) {
                             viewer.mp = viewer.max_mp;
+                        }
+
                         sp->mode = 1;
                         pad_state.pressed = 0;
                     }
@@ -609,25 +692,31 @@ void menu_equip_info_run(void)
                     }
                 } else if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
                     play_cursor_sound();
-                    if (sp->choice_index >= 0)
+                    if (sp->choice_index >= 0) {
                         sp->choice_index--;
-                    else
+                    } else {
                         sp->choice_index = sp->choice_count - 1;
+                    }
+
                     {
                         int at = sp->choice_index;
 
-                        if (at == -1)
+                        if (at == -1) {
                             sp->choice_id = at;
-                        else
+                        } else {
                             sp->choice_id = sp->choices[at];
+                        }
                     }
                 }
+
                 if (pad_state.pressed_repeat & (PAD_BUTTON_RIGHT | PAD_BUTTON_LEFT)) {
                     debounce = 3;
-                    if (sp->choice_index == -1)
+                    if (sp->choice_index == -1) {
                         file = base;
-                    else
+                    } else {
                         file = sp->choice_id + offset;
+                    }
+
                     cd_read_member(ARCHIVE_EQUIP, file * 3, CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->state.vram[0], &sp->state.vram[1], 1);
                     cd_read_member(ARCHIVE_EQUIP, file * 3 + 1, CD_BUFFER);
@@ -641,26 +730,30 @@ void menu_equip_info_run(void)
                     debounce = 1;
                     play_cursor_sound();
                     pad_state.pressed_repeat = 0;
-                    if (sp->choice_index < 15)
+                    if (sp->choice_index < 15) {
                         sp->choice_index += 3;
+                    }
                 } else if (pad_state.pressed_repeat & PAD_BUTTON_LEFT) {
                     debounce = 1;
                     play_cursor_sound();
                     pad_state.pressed_repeat = 0;
-                    if (sp->choice_index > 1)
+                    if (sp->choice_index > 1) {
                         sp->choice_index -= 3;
+                    }
                 } else if (pad_state.pressed_repeat & PAD_BUTTON_UP) {
                     debounce = 1;
                     play_cursor_sound();
                     pad_state.pressed_repeat = 0;
-                    if (sp->choice_index % 3 != 0)
+                    if (sp->choice_index % 3 != 0) {
                         sp->choice_index--;
+                    }
                 } else if (pad_state.pressed_repeat & PAD_BUTTON_DOWN) {
                     debounce = 1;
                     play_cursor_sound();
                     pad_state.pressed_repeat = 0;
-                    if (sp->choice_index % 3 != 1)
+                    if (sp->choice_index % 3 != 1) {
                         sp->choice_index++;
+                    }
                 } else if (pad_state.pressed & PAD_BUTTON_CROSS) {
                     pad_state.pressed = 0;
                     if (*sp->ring_magic & (1 << sp->choice_index)) {
@@ -676,12 +769,14 @@ void menu_equip_info_run(void)
                             viewer.equipment[EQUIP_SLOT_LEFT_MAGIC] = sp->choice_index;
                             MoveImage(&sp->rect, 788, 124);
                         }
+
                         sp->mode = 1;
                         player_compute_derived_stats(0);
                     } else {
                         play_refuse_sound();
                     }
                 }
+
                 if (row != sp->choice_index) {
                     cd_read_member(ARCHIVE_EQUIP, sp->choice_index + 995, CD_BUFFER);
                     tim_load_images_at(CD_BUFFER, &sp->state.vram[0], &sp->state.vram[1], 1);
@@ -689,6 +784,7 @@ void menu_equip_info_run(void)
                     player_compute_derived_stats(1);
                 }
             }
+
             if (pad_state.pressed & PAD_BUTTON_CIRCLE) {
                 play_cancel_sound();
                 pad_state.pressed = 0;
@@ -696,20 +792,24 @@ void menu_equip_info_run(void)
                 sp->mode = 1;
             } else if (sp->list_kind != 10) {
                 if (pad_state.held & PAD_BUTTON_TRIANGLE) {
-                    if (sp->show_item_values == 0)
+                    if (sp->show_item_values == 0) {
                         play_confirm_sound();
+                    }
+
                     sp->show_item_values = 1;
                 } else {
                     sp->show_item_values = 0;
                 }
             }
         }
-    next:
+
+next:
         menu_page_arrow_shown = 1;
         frame_rate_update();
         menu_equip_info_draw();
         sp->blink_phase = (sp->blink_phase + 1) % 32;
     }
+
     mem_free(sp->category_lists[0]);
     mem_free(sp->category_lists[1]);
     mem_free(sp->category_lists[2]);

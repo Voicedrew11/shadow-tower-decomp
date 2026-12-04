@@ -10,5 +10,4 @@
 
 /* src/maps/112_rotting_cavern/leaving_creature.c */
 void map_step_leaving_creature(Creature *e);
-
 #endif

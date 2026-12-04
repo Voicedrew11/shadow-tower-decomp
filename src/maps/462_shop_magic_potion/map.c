@@ -23,37 +23,49 @@
  * stream starts.
  */
 ADDRESS(0x801ed454, 0x30c)
-void map_pick_shopkeeper_line(void)
-{
+void map_pick_shopkeeper_line(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = &vis_table_a.types[e->type];
     int none;
     int i;
 
-    if (fdat_801ed8c4 != 0)
+    if (fdat_801ed8c4 != 0) {
         return;
+    }
+
     fdat_801ed8c4 = 1;
     none = 1;
     for (i = 0; i < ITEM_CUNES; i++) {
-        if (inventory.counts[i].count == 0)
+        if (inventory.counts[i].count == 0) {
             continue;
-        if (i == viewer.equipment[EQUIP_SLOT_RIGHT_RING] || i == viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET]
-            || i == viewer.equipment[EQUIP_SLOT_GLOVES]
-            || i == viewer.equipment[EQUIP_SLOT_RIGHT_HAND]
-            || i == viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] || i == viewer.equipment[EQUIP_SLOT_QUICK_1]
-            || i == viewer.equipment[EQUIP_SLOT_AMULET] || i == viewer.equipment[EQUIP_SLOT_HELMET]
-            || i == viewer.equipment[EQUIP_SLOT_ARMOR]
-            || i == viewer.equipment[EQUIP_SLOT_BOOTS] || i == viewer.equipment[EQUIP_SLOT_QUICK_3]
-            || i == viewer.equipment[EQUIP_SLOT_LEFT_RING]
-            || i == viewer.equipment[EQUIP_SLOT_LEFT_BRACELET]
-            || i == viewer.equipment[EQUIP_SLOT_GLOVES_MIRROR] || i == viewer.equipment[EQUIP_SLOT_LEFT_HAND]
-            || i == viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] || i == viewer.equipment[EQUIP_SLOT_QUICK_5]
-            || i == viewer.equipment[EQUIP_SLOT_QUICK_2]
-            || i == viewer.equipment[EQUIP_SLOT_QUICK_4])
+        }
+
+        if (i == viewer.equipment[EQUIP_SLOT_RIGHT_RING] ||
+                i == viewer.equipment[EQUIP_SLOT_RIGHT_BRACELET] ||
+                i == viewer.equipment[EQUIP_SLOT_GLOVES] ||
+                i == viewer.equipment[EQUIP_SLOT_RIGHT_HAND] ||
+                i == viewer.equipment[EQUIP_SLOT_RIGHT_RESERVE] ||
+                i == viewer.equipment[EQUIP_SLOT_QUICK_1] ||
+                i == viewer.equipment[EQUIP_SLOT_AMULET] ||
+                i == viewer.equipment[EQUIP_SLOT_HELMET] ||
+                i == viewer.equipment[EQUIP_SLOT_ARMOR] ||
+                i == viewer.equipment[EQUIP_SLOT_BOOTS] ||
+                i == viewer.equipment[EQUIP_SLOT_QUICK_3] ||
+                i == viewer.equipment[EQUIP_SLOT_LEFT_RING] ||
+                i == viewer.equipment[EQUIP_SLOT_LEFT_BRACELET] ||
+                i == viewer.equipment[EQUIP_SLOT_GLOVES_MIRROR] ||
+                i == viewer.equipment[EQUIP_SLOT_LEFT_HAND] ||
+                i == viewer.equipment[EQUIP_SLOT_LEFT_RESERVE] ||
+                i == viewer.equipment[EQUIP_SLOT_QUICK_5] ||
+                i == viewer.equipment[EQUIP_SLOT_QUICK_2] ||
+                i == viewer.equipment[EQUIP_SLOT_QUICK_4]) {
             continue;
+        }
+
         none = 0;
         break;
     }
+
     if (none) {
         fdat_801ed9a8 = 1;
         creature_start_script(e, 0);
@@ -76,6 +88,7 @@ void map_pick_shopkeeper_line(void)
             fdat_801ed8c4 = 4;
         }
     }
+
     if (fdat_801ed9a8 != 4) {
         cd_wait_idle();
         talk_load_image(r->talk_id * 6 + fdat_801ed9a8, 1);
@@ -88,16 +101,17 @@ void map_pick_shopkeeper_line(void)
  * 5 done) by the XA stream state in the world block.
  */
 ADDRESS(0x801ed760, 0x240)
-void map_run_shop_visit(void)
-{
+void map_run_shop_visit(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = vis_table_a.current_type;
     MenuScratch *menu = MENU_SCRATCH;
 
     e->status.bytes[2] &= 0xf2;
     e->fade = -1;
-    if (e->anim_slot.slot == NULL)
+    if (e->anim_slot.slot == NULL) {
         return;
+    }
+
     if (fdat_801ed8c4 == 2 && xa_stream_finished()) {
         if (world_state.talk_overlay_state == 3) {
             xa_stop_stream();
@@ -105,18 +119,23 @@ void map_run_shop_visit(void)
             world_state.talk_overlay_state = 4;
         }
     }
+
     if (world_state.talk_overlay_state == 5) {
         fdat_801ed8c4 = 3;
         world_state.talk_overlay_state = 0;
     }
+
     e->anim_frame += e->anim_step;
     if ((short)e->anim_frame >= 4096) {
         e->anim_frame = 0;
-        if (fdat_801ed8c4 == 2 && (unsigned)fdat_801ed9a8 < 2)
+        if (fdat_801ed8c4 == 2 && (unsigned)fdat_801ed9a8 < 2) {
             creature_start_script(e, 3);
+        }
     }
+
     if (fdat_801ed8c4 == 1) {
         int ending = fdat_801ed9a8;
+
         if (ending != 0 || (short)e->anim_frame >= 1536) {
             viewer.unk1E4 = 0;
             xa_start_stream(r->talk_id, ending);
@@ -128,10 +147,11 @@ void map_run_shop_visit(void)
             player_enter_frozen_state();
         }
     } else if (fdat_801ed8c4 == 3) {
-        if (fdat_801ed9a8 == 1)
+        if (fdat_801ed9a8 == 1) {
             fdat_801ed8c4 = 5;
-        else
+        } else {
             fdat_801ed8c4 = 4;
+        }
     } else if (fdat_801ed8c4 == 4) {
         pad_state.pressed = 0;
         menu->mode = SHOP_MODE_TRADE_MAGIC_POTION;

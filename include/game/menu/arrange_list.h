@@ -13,14 +13,14 @@
  * entries and its anchor. WIP extent.
  */
 typedef struct {
-    u8 grid;             /* 0x00: 104 or 98 */
+    u8 grid; /* 0x00: 104 or 98 */
     u8 unk1;
-    s16 shown_id;        /* 0x02: -1 when unset */
-    u8 range_held;       /* 0x04: nonzero while a range is held */
+    s16 shown_id; /* 0x02: -1 when unset */
+    u8 range_held; /* 0x04: nonzero while a range is held */
     u8 unk5[3];
-    s32 range_start;     /* 0x08: range start, -1 when unset */
-    s32 range_end;       /* 0x0c: range end */
-    s32 range_anchor;    /* 0x10 */
+    s32 range_start; /* 0x08: range start, -1 when unset */
+    s32 range_end; /* 0x0c: range end */
+    s32 range_anchor; /* 0x10 */
 } ArrangeListState;
 
 extern ArrangeListState arrange_list_state;
@@ -29,6 +29,7 @@ extern ArrangeListState arrange_list_state;
 #ifndef VS_EXE
 s16 cd_queue_busy(void);
 #endif
+
 void menu_arrange_list_upload_image(void);
 void menu_arrange_list_queue_image(u16 archive, u16 member);
 void menu_arrange_list_open(void);
@@ -38,8 +39,6 @@ void menu_arrange_list_draw_details(void);
 void menu_arrange_list_draw_list(u8 grid);
 void menu_arrange_list_draw(void);
 void debug_pan_display(void);
-
 /* src/game/menu/arrange_list.c */
 void menu_arrange_list_run(void);
-
 #endif

@@ -23,56 +23,69 @@ typedef struct {
 
 /* Table A entries that must all be beaten for flag 13 (map_update_events). */
 DATA(0x801ef504, 0x18, ".data")
-static int fdat_801ef504[6] = {16, 17, 18, 19, 20, 21};
+static int fdat_801ef504[6] = { 16, 17, 18, 19, 20, 21 };
 
 /* Steps of the blend left; at 32 the two rows are read first. */
 DATA(0x801ef51c, 0x4, ".data")
 static int fdat_801ef51c = 32;
-
 DATA(0x801ef520, 0x200, ".bss")
 static ClutPair fdat_801ef520[128];
-
 DATA(0x801ef720, 0x200, ".bss")
 static ClutPair fdat_801ef720[128];
-
 DATA(0x801ef920, 0x4, ".bss")
 static int fdat_801ef920;
-
 DATA(0x801ef924, 0x4, ".bss")
 static int fdat_801ef924;
-
 DATA(0x801ef928, 0x4, ".bss")
 static int fdat_801ef928;
-
 DATA(0x801ef92c, 0x4, ".bss")
 static int fdat_801ef92c;
-
 DATA(0x801ef930, 0x4, ".bss")
 static int fdat_801ef930;
-
 DATA(0x801ef934, 0x4, ".bss")
 static int fdat_801ef934;
-
 DATA(0x801ef938, 0x4, ".bss")
 static int fdat_801ef938;
-
 DATA(0x801ef93c, 0x4, ".bss")
 static int fdat_801ef93c;
 
 const FdatHeader fdat_header = {
     32,
     {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_object_take_equipment, map_hook_none, map_hook_none,
-        (AreaHook)map_use_item_on_creature, map_hook_none, map_hook_none, map_hook_none,
-        map_pick_creature_move, map_step_creature,
-        {
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none,
-        },
+            map_hook_none,
+            map_update_events,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_restore_progress,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_object_take_equipment,
+            map_hook_none,
+            map_hook_none,
+            (AreaHook)map_use_item_on_creature,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_pick_creature_move,
+            map_step_creature,
+            {
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+            },
     },
     83,
 };

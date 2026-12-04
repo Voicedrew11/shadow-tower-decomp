@@ -6,9 +6,7 @@
 #ifndef ST_FDAT_262_H
 #define ST_FDAT_262_H
 
-
 /* src/maps/262_undead_layer/map.c */
 void map_slide_ground_item(int which);
 void map_redrop_ground_item(int which);
-
 #endif

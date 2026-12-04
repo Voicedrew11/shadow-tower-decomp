@@ -17,24 +17,25 @@ int fdat_801ed96c;
 /* Plays the scene once door 19 of table B is raised past 2560, unless
  * flag 1 is set. */
 ADDRESS(0x801ed4a0, 0x60)
-void map_update_events(void)
-{
+void map_update_events(void) {
     AreaObject *door = &vis_table_b.entries[19];
 
-    if (!game_progress.event_flags.bit.f1 && door->anim_frame > 2560 && fdat_801ed96c == -1)
+    if (!game_progress.event_flags.bit.f1 && door->anim_frame > 2560 && fdat_801ed96c == -1) {
         map_spawn_rising_creature();
+    }
 }
 
 /* Sets up the area: table A entry 32 by flag 1, and arms the scene. */
 ADDRESS(0x801ed500, 0x68)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     Creature *e = &vis_table_a.entries[32];
 
     if (e->spawn_chance == 0xff) {
         fdat_801ed96c = 0;
+
         return;
     }
+
     if (!game_progress.event_flags.bit.f1) {
         e->spawn_chance = 0;
         fdat_801ed970 = 0;
@@ -42,6 +43,7 @@ void map_restore_progress(void)
         e->spawn_chance = 100;
         fdat_801ed970 = 0xff;
     }
+
     fdat_801ed96c = -1;
 }
 
@@ -50,8 +52,7 @@ void map_restore_progress(void)
  * stay as they are when no script was picked.
  */
 ADDRESS(0x801ed568, 0x24c)
-void map_pick_creature_move(void)
-{
+void map_pick_creature_move(void) {
     Creature *e = vis_table_a.current;
     u16 wall;
     int d;
@@ -60,11 +61,15 @@ void map_pick_creature_move(void)
     short dx;
     short dz;
 
-    if (e->script_state == 0xf0 || e->script_state == 0)
+    if (e->script_state == 0xf0 || e->script_state == 0) {
         return;
+    }
+
     creature_choose_action();
-    if (!creature_pick_weighted_script())
+    if (!creature_pick_weighted_script()) {
         return;
+    }
+
     switch (e->action) {
     case CREATURE_ACTION_TURN_AWAY:
         wall = e->wall_heading;
@@ -72,11 +77,13 @@ void map_pick_creature_move(void)
             e->unk5A = e->target_heading = (e->player_heading + 2048) & 0xfff;
         } else {
             d = (((e->player_heading + 2048) & 0xfff) - wall + 1024) & 0xfff;
-            if (d < 1024 || d > 3072)
+            if (d < 1024 || d > 3072) {
                 e->unk5A = e->target_heading = (wall + 3072) & 0xfff;
-            else
+            } else {
                 e->unk5A = e->target_heading = (wall + 1024) & 0xfff;
+            }
         }
+
         break;
     case 2:
     case 4:
@@ -88,8 +95,11 @@ void map_pick_creature_move(void)
         e->unk5A = e->target_heading = e->rotation.vy;
         break;
     }
-    if (e->action != CREATURE_ACTION_TURN_AWAY)
+
+    if (e->action != CREATURE_ACTION_TURN_AWAY) {
         e->wall_heading = 0x7fff;
+    }
+
     if (vis_records[e->block].heading_bias_x != 0 || vis_records[e->block].heading_bias_z != 0) {
         x = rcos(e->target_heading - 1024) >> 5;
         z = rsin(e->target_heading - 1024) >> 5;

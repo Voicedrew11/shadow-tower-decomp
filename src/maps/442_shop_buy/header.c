@@ -19,7 +19,6 @@ static int fdat_801ed8c0 __attribute__((unused));
 /* The visit state: 0 until the shopkeeper's line is picked (map_enter_shop clears it). */
 DATA(0x801ed8c4, 0x4, ".bss")
 static int fdat_801ed8c4;
-
 /* Which line the shopkeeper says, by the viewer's state (see map_pick_shopkeeper_line). */
 DATA(0x801ed8c8, 0x4, ".bss")
 static int fdat_801ed8c8;
@@ -27,17 +26,40 @@ static int fdat_801ed8c8;
 const FdatHeader fdat_header = {
     49,
     {
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_enter_shop, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_pick_shopkeeper_line, map_run_shop_visit,
-        {
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none,
-        },
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_enter_shop,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_pick_shopkeeper_line,
+            map_run_shop_visit,
+            {
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+            },
     },
     100,
 };

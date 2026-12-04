@@ -15,23 +15,24 @@ int fdat_801edfac;
 
 /* Removes table A entry 48 (creature_despawn) when it is in use but not active. */
 ADDRESS(0x801ed4a0, 0x48)
-void map_remove_fallen_creature(void)
-{
+void map_remove_fallen_creature(void) {
     Creature *e = &vis_table_a.entries[48];
 
-    if (e->status.bytes[0] != 0 && e->state == CREATURE_STATE_WAITING)
+    if (e->status.bytes[0] != 0 && e->state == CREATURE_STATE_WAITING) {
         creature_despawn(e);
+    }
 }
 
 /* Sets up the area: the scene state from flag 0, entry 48's range bits. */
 ADDRESS(0x801ed4e8, 0x40)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     Creature *e = &vis_table_a.entries[48];
 
-    if (game_progress.event_flags.bit.f0)
+    if (game_progress.event_flags.bit.f0) {
         fdat_801edfac = 3;
-    else
+    } else {
         fdat_801edfac = 0;
+    }
+
     e->status.bytes[3] = 2;
 }

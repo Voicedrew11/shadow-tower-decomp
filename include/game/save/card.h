@@ -16,23 +16,23 @@
 /* The header's 64-byte title: Shift-JIS text, then the game's own bytes,
  * which card_read_file_headers copies into the file's CardFileEntry. */
 typedef struct {
-    u8 text[57];       /* 0x00 */
-    u8 area;             /* 0x39: the area saved in */
-    u16 sp_total;        /* 0x3a: viewer.sp_total */
-    u16 items_found;     /* 0x3c: viewer.items_found */
-    u8 data_sum;         /* 0x3e: the sum of the data frames' sums */
+    u8 text[57]; /* 0x00 */
+    u8 area; /* 0x39: the area saved in */
+    u16 sp_total; /* 0x3a: viewer.sp_total */
+    u16 items_found; /* 0x3c: viewer.items_found */
+    u8 data_sum; /* 0x3e: the sum of the data frames' sums */
     u8 unk3F;
 } CardTitle;
 
 typedef struct {
-    char magic[2];       /* 0x00: "SC" */
-    u8 icon;             /* 0x02: 0x12: two icon frames */
-    u8 blocks;           /* 0x03 */
-    CardTitle title;     /* 0x04 */
-    u8 reserved[0x1c];   /* 0x44: reserved, zero (card_save_game) */
-    u16 clut[16];        /* 0x60: the icon CLUT */
-    u8 icons[256];     /* 0x80: two 16x16 4-bit icon frames */
-    u8 unk180[0x80];     /* 0x180 */
+    char magic[2]; /* 0x00: "SC" */
+    u8 icon; /* 0x02: 0x12: two icon frames */
+    u8 blocks; /* 0x03 */
+    CardTitle title; /* 0x04 */
+    u8 reserved[0x1c]; /* 0x44: reserved, zero (card_save_game) */
+    u16 clut[16]; /* 0x60: the icon CLUT */
+    u8 icons[256]; /* 0x80: two 16x16 4-bit icon frames */
+    u8 unk180[0x80]; /* 0x180 */
 } CardHeader;
 
 void card_clear_sw_events(void);
@@ -44,18 +44,23 @@ int card_wait_hw_event(void);
 void card_read_directory(int port);
 void card_probe(int port, int mode);
 int card_check_inserted(int port);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 int card_ask_yes_no(void);
 int card_choose_port(void);
 #endif
+
 int card_read_file_headers(void);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 int card_choose_file(void);
 #endif
+
 int card_write_blocks(int fd, int offset, u8 *data, int size);
 int card_read_blocks(int fd, int offset, u8 *data, int size);
+
 /* VS.EXE has its own port under this name, with another signature; VS units define VS_EXE. */
 #ifndef VS_EXE
 int card_load_game(u8 *data);
@@ -74,5 +79,4 @@ void card_draw_finished(void);
 void card_draw_message(void);
 void menu_draw_background(void);
 void card_screen_draw(void);
-
 #endif

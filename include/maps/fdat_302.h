@@ -13,5 +13,4 @@ void map_shift_player_and_creatures(int up);
 void map_warp_player(void);
 void map_set_block_zones(u8 zone);
 void map_transform_creature(void);
-
 #endif

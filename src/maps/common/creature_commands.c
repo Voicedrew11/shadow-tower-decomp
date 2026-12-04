@@ -13,8 +13,9 @@
 #include <maps/fdat.h>
 
 /* A hit window of a script: frame `f` is passed during this step. */
-#define FDAT_PASSES(e, f) \
-    ((f) != 0xffff && (short)(e)->anim_frame - (e)->anim_step < (f) && (short)(e)->anim_frame >= (f))
+#define FDAT_PASSES(e, f)                                              \
+    ((f) != 0xffff && (short)(e)->anim_frame - (e)->anim_step < (f) && \
+            (short)(e)->anim_frame >= (f))
 
 /*
  * Runs the movement or attack of the entry's current script command.
@@ -22,8 +23,7 @@
  * window's end and the second window's start, `outer` the other two bounds.
  */
 ADDRESS(0x801ebec4, 0x7e0)
-void creature_run_script_command(Creature *e)
-{
+void creature_run_script_command(Creature *e) {
     int speed = abs(e->anim_step);
     CreatureScript *s = e->script;
     int turn;
@@ -39,10 +39,12 @@ void creature_run_script_command(Creature *e)
     case 1:
     case 2:
         e->anim = s->anim;
-        if (e->command == 0)
+        if (e->command == 0) {
             creature_turn_toward(e->target_heading, s->arg.s[0] * speed >> 12);
-        else if (e->command == 1 && ((short)e->anim_frame & 0x7ff) < 1024)
+        } else if (e->command == 1 && ((short)e->anim_frame & 0x7ff) < 1024) {
             creature_turn_toward(e->target_heading, s->arg.s[0] * speed >> 10);
+        }
+
         break;
     case 22:
         e->anim = s->anim;
@@ -53,10 +55,12 @@ void creature_run_script_command(Creature *e)
     case 17:
     case 18:
         e->anim = s->anim;
-        if ((((short)e->anim_frame - s->arg.s[3] + 4096) & 0x7ff) < 1024)
+        if ((((short)e->anim_frame - s->arg.s[3] + 4096) & 0x7ff) < 1024) {
             creature_set_velocity(e->rotation.vy + s->arg.u[2] - 1024, s->arg.s[0] * speed >> 11);
-        else
+        } else {
             creature_turn_toward(e->target_heading, s->arg.s[1] * speed >> 11);
+        }
+
         break;
     case 19:
     case 20:
@@ -70,25 +74,31 @@ void creature_run_script_command(Creature *e)
         } else {
             creature_turn_toward(e->target_heading, s->arg.s[2] * speed / (4096 - s->arg.s[5]));
         }
+
         break;
     case 32:
         e->anim = s->anim;
         push = 0;
-        if (e->contact_hit == 1)
+        if (e->contact_hit == 1) {
             break;
-        if (s->arg.u[11] != 0xffff && (frame = (short)e->anim_frame) >= (outer = s->arg.u[11])
-            && (inner = s->arg.u[12]) >= frame) {
+        }
+
+        if (s->arg.u[11] != 0xffff && (frame = (short)e->anim_frame) >= (outer = s->arg.u[11]) &&
+                (inner = s->arg.u[12]) >= frame) {
             push = s->arg.s[10] * speed / (inner - outer);
             creature_set_velocity(e->rotation.vy - 1024, push);
         }
-        if (s->arg.u[14] != 0xffff && (frame = (short)e->anim_frame) >= (inner = s->arg.u[14])
-            && frame <= (outer = s->arg.u[15])) {
+
+        if (s->arg.u[14] != 0xffff && (frame = (short)e->anim_frame) >= (inner = s->arg.u[14]) &&
+                frame <= (outer = s->arg.u[15])) {
             push = s->arg.s[13] * speed / (outer - inner);
             creature_set_velocity(e->rotation.vy + 1024, push);
         }
+
         if (s->arg.w[1] == -1 && s->arg.u[4] == 0xffff) {
-            if (e->contact_hit == 0 && e->touched_player == 1 && push != 0
-                && (short)e->player_bearing <= s->arg.u[1] && (short)e->player_bearing >= -s->arg.u[1]) {
+            if (e->contact_hit == 0 && e->touched_player == 1 && push != 0 &&
+                    (short)e->player_bearing <= s->arg.u[1] &&
+                    (short)e->player_bearing >= -s->arg.u[1]) {
                 creature_hit_player(e, s);
                 e->attack_miss = 0;
                 e->contact_hit = 1;
@@ -96,32 +106,38 @@ void creature_run_script_command(Creature *e)
                 vis_table_a.push_x += push * rcos((short)e->player_heading - 1024) >> 11;
                 vis_table_a.push_z += push * rsin((short)e->player_heading - 1024) >> 11;
             }
-        } else if (FDAT_PASSES(e, s->arg.u[2]) || FDAT_PASSES(e, s->arg.u[3])
-                   || FDAT_PASSES(e, s->arg.u[4])) {
-            if (e->player_dist_xz >= e->radius + s->arg.u[0] + 768
-                || e->position.vy - e->height >= viewer.position.vy + 1600 || viewer.position.vy >= e->position.vy)
+        } else if (FDAT_PASSES(e, s->arg.u[2]) || FDAT_PASSES(e, s->arg.u[3]) ||
+                   FDAT_PASSES(e, s->arg.u[4])) {
+            if (e->player_dist_xz >= e->radius + s->arg.u[0] + 768 ||
+                    e->position.vy - e->height >= viewer.position.vy + 1600 ||
+                    viewer.position.vy >= e->position.vy) {
                 e->attack_miss = 1;
-            else if ((short)e->player_bearing > s->arg.u[1] || (short)e->player_bearing < -s->arg.u[1])
+            } else if ((short)e->player_bearing > s->arg.u[1] ||
+                       (short)e->player_bearing < -s->arg.u[1]) {
                 e->attack_miss = 2;
-            else {
+            } else {
                 creature_hit_player(e, s);
                 e->attack_miss = 0;
             }
         }
+
         break;
     case 48:
         e->anim = s->anim;
-        if (FDAT_PASSES(e, s->arg.u[2]) || FDAT_PASSES(e, s->arg.u[3])
-            || FDAT_PASSES(e, s->arg.u[4])) {
+        if (FDAT_PASSES(e, s->arg.u[2]) || FDAT_PASSES(e, s->arg.u[3]) ||
+                FDAT_PASSES(e, s->arg.u[4])) {
             if (e->player_dist_xz < e->radius + s->arg.u[0] + 512) {
-                if ((short)e->player_bearing <= s->arg.u[1] && (short)e->player_bearing >= -s->arg.u[1])
+                if ((short)e->player_bearing <= s->arg.u[1] &&
+                        (short)e->player_bearing >= -s->arg.u[1]) {
                     creature_spawn_attack_hits(e, s);
-                else
+                } else {
                     e->attack_miss = 2;
+                }
             } else {
                 e->attack_miss = 1;
             }
         }
+
         break;
     case 64:
         e->anim = s->anim;
@@ -131,8 +147,10 @@ void creature_run_script_command(Creature *e)
         e->anim = s->anim;
         break;
     }
-    if (e->move_mode == 4)
+
+    if (e->move_mode == 4) {
         creature_steer_height(viewer.position.vy, 16);
+    }
 }
 
 /*
@@ -140,8 +158,7 @@ void creature_run_script_command(Creature *e)
  * action from the viewer's range and bearing (range_bits keeps the range bits).
  */
 ADDRESS(0x801ec6a4, 0x528)
-void creature_choose_action(void)
-{
+void creature_choose_action(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = vis_table_a.current_type;
     u32 range;
@@ -156,64 +173,89 @@ void creature_choose_action(void)
         u32 reach = e->script->wake_range * e->script->wake_range;
 
         e->status.bytes[3] = 2;
-        if (e->player_dist_sq < reach << 16 || e->hit != 0)
+        if (e->player_dist_sq < reach << 16 || e->hit != 0) {
             e->action = CREATURE_ACTION_WAKING;
+        }
+
         e->hit = 0;
+
         return;
     }
+
     e->hit = 0;
-    if (e->action == CREATURE_ACTION_WAKING)
+    if (e->action == CREATURE_ACTION_WAKING) {
         e->status.bytes[3] = 0;
+    }
+
     range = (r->alert_range * r->alert_range) << 16;
     if (e->status.bytes[1] == 0) {
         if (range < e->player_dist_sq) {
-            if (e->command == 64)
+            if (e->command == 64) {
                 e->status.bytes[1] = 2;
-            else
+            } else {
                 e->status.bytes[1] = 0;
+            }
         } else {
-            if (abs((short)e->player_bearing) < 1024)
+            if (abs((short)e->player_bearing) < 1024) {
                 n = 4096 - (e->player_dist_sq << 12) / range;
-            else
+            } else {
                 n = (4096 - (e->player_dist_sq << 12) / range) >> 1;
-            if (rand() >> 3 <= n)
+            }
+
+            if (rand() >> 3 <= n) {
                 e->status.bytes[1] = 1;
+            }
         }
     } else {
-        if (e->status.bytes[1] == 2 && range >= e->player_dist_sq)
+        if (e->status.bytes[1] == 2 && range >= e->player_dist_sq) {
             e->status.bytes[1] = 1;
-        if (e->status.bytes[1] == 1 && range < e->player_dist_sq)
+        }
+
+        if (e->status.bytes[1] == 1 && range < e->player_dist_sq) {
             e->status.bytes[1] = 0;
+        }
     }
+
     n = 0;
-    if (e->aggressive == 0xffff || (e->command == 64 && rand() >> 14))
+    if (e->aggressive == 0xffff || (e->command == 64 && rand() >> 14)) {
         n = 1;
+    }
+
     if (n) {
         if (r->aggression == 255) {
             e->aggressive = 1;
         } else if (r->aggression == 1) {
-            if (e->command == 64)
+            if (e->command == 64) {
                 e->aggressive = 0;
+            }
         } else {
             n = (e->hp << 12) / r->max_hp;
-            if (n < 3072)
+            if (n < 3072) {
                 n = 3072;
-            if (rand() >> 7 < r->aggression * n >> 12)
+            }
+
+            if (rand() >> 7 < r->aggression * n >> 12) {
                 e->aggressive = 1;
-            else
+            } else {
                 e->aggressive = 0;
+            }
         }
     }
+
     near = (r->near_range * r->near_range) << 16;
     bearing = abs((short)e->player_bearing);
     alert = e->status.bytes[1] != 0;
     state = (s32)e->player_dist_sq < near ? alert | 2 : alert;
-    if (bearing < 512)
+    if (bearing < 512) {
         state |= 4;
-    if (e->attack_miss == 1)
+    }
+
+    if (e->attack_miss == 1) {
         state &= 0xfffd;
-    else if (e->attack_miss == 2)
+    } else if (e->attack_miss == 2) {
         state &= 0xfffb;
+    }
+
     e->attack_miss = 0;
     if (!(state & 1)) {
         e->action = CREATURE_ACTION_DEFAULT;
@@ -221,10 +263,11 @@ void creature_choose_action(void)
         if (state & 4) {
             if (r->actions & 0x10) {
                 if (e->aggressive) {
-                    if (rand() < 24576)
+                    if (rand() < 24576) {
                         e->action = 16;
-                    else
+                    } else {
                         e->action = CREATURE_ACTION_DEFAULT;
+                    }
                 } else if (!(r->actions & CREATURE_ACTION_TURN_AWAY)) {
                     e->action = 16;
                 } else if (rand() < 4096) {
@@ -241,10 +284,11 @@ void creature_choose_action(void)
             if (!(r->actions & CREATURE_ACTION_TURN_AWAY)) {
                 e->action = 2;
             } else if (e->aggressive) {
-                if (rand() < 4096)
+                if (rand() < 4096) {
                     e->action = CREATURE_ACTION_TURN_AWAY;
-                else
+                } else {
                     e->action = 2;
+                }
             } else if (rand() < 4096) {
                 e->action = 2;
             } else {
@@ -258,12 +302,13 @@ void creature_choose_action(void)
     } else if (state & 4) {
         if (e->aggressive) {
             if (r->actions & 0x20) {
-                if (!(r->actions & 4))
+                if (!(r->actions & 4)) {
                     e->action = 32;
-                else if (rand() <= 16384)
+                } else if (rand() <= 16384) {
                     e->action = 4;
-                else
+                } else {
                     e->action = 32;
+                }
             } else if (r->actions & 4) {
                 e->action = 4;
             } else {
@@ -275,18 +320,20 @@ void creature_choose_action(void)
             e->action = CREATURE_ACTION_DEFAULT;
         }
     } else if (r->actions & 2) {
-        if (!(r->actions & CREATURE_ACTION_TURN_AWAY))
+        if (!(r->actions & CREATURE_ACTION_TURN_AWAY)) {
             e->action = 2;
-        else if (e->aggressive)
+        } else if (e->aggressive) {
             e->action = 2;
-        else if (rand() < 16384)
+        } else if (rand() < 16384) {
             e->action = 2;
-        else
+        } else {
             e->action = CREATURE_ACTION_TURN_AWAY;
+        }
     } else if (r->actions & CREATURE_ACTION_TURN_AWAY) {
         e->action = CREATURE_ACTION_TURN_AWAY;
     } else {
         e->action = CREATURE_ACTION_DEFAULT;
     }
+
     e->range_bits = state;
 }

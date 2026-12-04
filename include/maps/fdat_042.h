@@ -6,12 +6,10 @@
 #ifndef ST_FDAT_042_H
 #define ST_FDAT_042_H
 
-
 /* src/maps/042_solitary_region/rising_creature.c */
 void map_spawn_rising_creature(void);
 
 /* Overlay words one unit defines and a later unit reads. */
 extern int fdat_801ed96c; /* src/maps/042_solitary_region/map.c */
 extern int fdat_801ed970; /* src/maps/042_solitary_region/rising_creature.c */
-
 #endif

@@ -20,8 +20,7 @@ int fdat_801edb84;
 /* Sets up the area by flag 15: table B entries 5..9 shown and item 11 in
  * place, or all hidden and item 11 already moved. */
 ADDRESS(0x801ed4a0, 0x90)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     AreaObject *d = &vis_table_b.entries[5];
     GroundItem *item = &vis_table_c.entries[11];
 
@@ -40,8 +39,7 @@ void map_restore_progress(void)
 /* Plays the armed scene: moves item 11, hides table B entries 5..9, sets
  * the area lighting unless flag 16 is set, and sets flag 15. */
 ADDRESS(0x801ed530, 0xb0)
-void map_update_events(void)
-{
+void map_update_events(void) {
     AreaObject *d = &vis_table_b.entries[5];
 
     if (fdat_801edb84 == 1) {
@@ -55,6 +53,7 @@ void map_update_events(void)
             lighting.area_mode[AREA_FALSE_PIT_CAVERN] = 0x24;
             lighting.area_mode[AREA_HOSTILE_ROCK_CAVERN] = 0x24;
         }
+
         fdat_801edb84 = 2;
         game_progress.event_flags.bit.f15 = 1;
     }
@@ -62,15 +61,12 @@ void map_update_events(void)
 
 /* An empty handler between the others. */
 ADDRESS(0x801ed5e0, 0x8)
-void map_object_hook_none(void)
-{
-}
+void map_object_hook_none(void) {}
 
 /* Item 304 used in front of table B entry 4 sets fdat_801edb84; the
  * result is 1 then, else 2. */
 ADDRESS(0x801ed5e8, 0xc8)
-void map_use_item_on_object(short id)
-{
+void map_use_item_on_object(short id) {
     VECTOR p;
     CollisionRequest req;
 

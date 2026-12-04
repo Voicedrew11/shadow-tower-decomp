@@ -6,10 +6,8 @@
 #ifndef ST_FDAT_282_H
 #define ST_FDAT_282_H
 
-
 /* src/maps/282_stone_cavern/doors.c */
 void map_open_object_drop_item(void);
 void map_talk_then_open_door(int id);
 void map_open_door_then_play_script(void);
-
 #endif

@@ -28,38 +28,38 @@
 #include <game/sound/sound_ids.h>
 
 ADDRESS(0x8005529c, 0x20)
-int item_is_held(int id)
-{
+int item_is_held(int id) {
     return inventory.counts[id].count != 0;
 }
 
 /* Takes one of item `id`; nonzero when there was none. */
 ADDRESS(0x800552bc, 0x44)
-int item_take(int id)
-{
+int item_take(int id) {
     if (inventory.counts[id].count != 0) {
         inventory.counts[id].count--;
+
         return 0;
     }
+
     return 1;
 }
 
 /* Adds one of item `id`; nonzero when 99 are already held. */
 ADDRESS(0x80055300, 0x74)
-int item_add(int id)
-{
+int item_add(int id) {
     if (inventory.counts[id].count < 99) {
         inventory.counts[id].count++;
         ((void (*)(int))area_state.hooks->item_added)(id);
+
         return 0;
     }
+
     return 1;
 }
 
 /* The examine action at `pos` facing `rot` (vx: yaw, vy: pitch). */
 ADDRESS(0x80055374, 0x61c)
-void player_examine(long *pos, SVECTOR *rot)
-{
+void player_examine(long *pos, SVECTOR *rot) {
     VECTOR p;
     CollisionRequest req;
     int i;
@@ -94,27 +94,40 @@ void player_examine(long *pos, SVECTOR *rot)
         c = &vis_table_c.entries[i];
         c->prev_state = c->state;
         c->state = GROUND_ITEM_PICKED_UP;
+
         return;
     }
+
     i = creature_find_in_reach(&req, 1);
     if (i != first_result) {
         a = &vis_table_a.entries[i];
         up = ratan2(a->position.vy - a->height - viewer.position.vy, a->player_dist_xz);
         down = ratan2(a->position.vy - (a->height >> 1) - viewer.position.vy, a->player_dist_xz);
-        if (up > 2048)
+        if (up > 2048) {
             up -= 2048;
-        if (down > 2048)
+        }
+
+        if (down > 2048) {
             up -= 2048;
-        if (up > 96)
+        }
+
+        if (up > 96) {
             up = 96;
-        if (down < 160)
+        }
+
+        if (down < 160) {
             down = 160;
+        }
+
         if (angle_is_after((short)down, rot->vx) && angle_is_after(rot->vx, (short)up)) {
-            if (angle_within(rot->vy, a->rotation.vy, 512))
+            if (angle_within(rot->vy, a->rotation.vy, 512)) {
                 creature_talk(a, 0, 0);
+            }
+
             return;
         }
     }
+
     i = 0;
     req.radius = 256;
     vis_lists.position = p;
@@ -134,8 +147,10 @@ void player_examine(long *pos, SVECTOR *rot)
         kind = def->kind;
         switch (kind) {
         case 254:
-            if (b->state == 0)
+            if (b->state == 0) {
                 b->state = 1;
+            }
+
             break;
         /* An empty case above 226: retail's compare tree splits its four
          * upper cases at 226, which takes a fifth node on that side. */
@@ -159,14 +174,19 @@ void player_examine(long *pos, SVECTOR *rot)
                     b->params.door.lock = DOOR_UNLOCKED;
                 }
             }
+
             if (b->params.door.lock == DOOR_UNLOCKED) {
-                if (b->state == DOOR_STATE_SHUT)
+                if (b->state == DOOR_STATE_SHUT) {
                     b->state = DOOR_STATE_OPENING;
-                if (b->state == 7)
+                }
+
+                if (b->state == 7) {
                     b->state = 8;
+                }
             } else if (b->params.door.lock < 0xf0 || b->params.door.lock > 0xf3) {
                 play_locked_sound();
             }
+
             break;
         case OBJECT_KIND_GROUP_GATE:
             if (b->params.door.lock == DOOR_UNLOCKED) {
@@ -174,16 +194,21 @@ void player_examine(long *pos, SVECTOR *rot)
                     b->state = DOOR_STATE_OPENING;
                     b->anim = 0;
                 }
-                if (b->state == DOOR_STATE_HELD_OPEN && b->params.door.mode != DOOR_MODE_STAY_OPEN) {
+
+                if (b->state == DOOR_STATE_HELD_OPEN &&
+                        b->params.door.mode != DOOR_MODE_STAY_OPEN) {
                     b->state = DOOR_STATE_CLOSING;
                     b->anim = 1;
                 }
             }
+
             break;
         case OBJECT_KIND_MESSAGE:
             d = (u16)(b->rotation.vy - b->player_heading) & 0xfff;
-            if (d < 512 || d > 3584)
+            if (d < 512 || d > 3584) {
                 talk_show_message(b->params.b[0]);
+            }
+
             break;
         case OBJECT_KIND_HEALING:
             viewer.hp = viewer.max_hp;
@@ -205,16 +230,20 @@ void player_examine(long *pos, SVECTOR *rot)
                         sound_stop(b->kind_data.snd.voice, b->params.snd.sound + 1108);
                         b->kind_data.snd.voice = -1;
                     }
+
                     b++;
                 }
+
                 card_screen_open(1, 1);
                 card_screen_run(1);
                 lighting.paused = 2;
                 pad_clear_input();
                 card_screen_close();
             }
+
             break;
         }
     }
+
     ((void (*)(VECTOR *, SVECTOR *))area_state.hooks->examine)(&p, rot);
 }

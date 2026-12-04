@@ -23,8 +23,7 @@ SDATA(0x80088040, 0x10)
 SDATA(0x80088054, 0x10)
 
 ADDRESS(0x8003cae4, 0xa4)
-void player_reset_stats(void)
-{
+void player_reset_stats(void) {
     int i;
 
     viewer.sp_total = 0;
@@ -34,6 +33,7 @@ void player_reset_stats(void)
         viewer.attributes[i] = 50;
         viewer.attribute_bonuses[i] = 0;
     }
+
     viewer.unk26 = 0;
     viewer.max_mp = 0;
     viewer.max_hp = 0;
@@ -65,8 +65,7 @@ void player_reset_stats(void)
  * 11, 12 and 15) into the viewer's derived stats.
  */
 ADDRESS(0x8003cb88, 0x354)
-void player_sum_equipment_bonuses(void)
-{
+void player_sum_equipment_bonuses(void) {
     int kind[4];
     int amount[3];
     int i;
@@ -95,18 +94,23 @@ void player_sum_equipment_bonuses(void)
         if (i >= 4 && i <= 6) {
             continue;
         }
+
         if (i == 11) {
             continue;
         }
+
         if (i == 12) {
             continue;
         }
+
         if (i == 15) {
             continue;
         }
+
         if (*slot == 0xffff) {
             continue;
         }
+
         item = &vis_table_c.types[*slot];
         kind[0] = item->kind0;
         kind[1] = item->kind1;
@@ -121,18 +125,21 @@ void player_sum_equipment_bonuses(void)
                 if (a1 > 100) {
                     a1 = 100;
                 }
+
                 break;
             case 2:
                 a2 += amount[j];
                 if (a2 > 100) {
                     a2 = 100;
                 }
+
                 break;
             case 3:
                 a3 += amount[j];
                 if (a3 > 20) {
                     a3 = 20;
                 }
+
                 break;
             case 4:
                 if (a4 >= 0) {
@@ -142,24 +149,28 @@ void player_sum_equipment_bonuses(void)
                         a4 = -1;
                     }
                 }
+
                 break;
             case 5:
                 a5 += amount[j];
                 if (a5 > 100) {
                     a5 = 100;
                 }
+
                 break;
             case 6:
                 a6 += amount[j];
                 if (a6 > 100) {
                     a6 = 100;
                 }
+
                 break;
             case 7:
                 a7 += amount[j];
                 if (a7 > 100) {
                     a7 = 100;
                 }
+
                 break;
             case 8:
                 a8 = 1;
@@ -167,16 +178,19 @@ void player_sum_equipment_bonuses(void)
             }
         }
     }
+
     if (a1) {
         viewer.hp_regen_interval = 100 / a1;
     } else {
         viewer.hp_regen_interval = 0;
     }
+
     if (a2) {
         viewer.mp_regen_interval = 100 / a2;
     } else {
         viewer.mp_regen_interval = 0;
     }
+
     viewer.double_damage_chance = a3 * 5;
     if (a4 < 0) {
         viewer.equipment_light = -1;
@@ -185,6 +199,7 @@ void player_sum_equipment_bonuses(void)
     } else {
         viewer.equipment_light = 0;
     }
+
     viewer.status_time_scale = 100 - a5 * 80 / 100;
     viewer.hp_drain_percent = a6;
     viewer.mp_drain_percent = a7;
@@ -192,16 +207,14 @@ void player_sum_equipment_bonuses(void)
 }
 
 ADDRESS(0x8003cedc, 0x4c)
-void player_recalc_stats(void)
-{
+void player_recalc_stats(void) {
     player_sum_equipment_bonuses();
     player_compute_derived_stats(0);
     PLAYER_CLAMP_HP();
 }
 
 ADDRESS(0x8003cf28, 0x6c)
-void player_add_hp(int delta)
-{
+void player_add_hp(int delta) {
     int hp;
 
     hp = viewer.hp + delta;
@@ -211,12 +224,12 @@ void player_add_hp(int delta)
     } else if (viewer.max_hp < hp) {
         hp = viewer.max_hp;
     }
+
     viewer.hp = hp;
 }
 
 ADDRESS(0x8003cf94, 0x48)
-void player_add_mp(int delta)
-{
+void player_add_mp(int delta) {
     int mp;
 
     mp = viewer.mp + delta;
@@ -225,12 +238,12 @@ void player_add_mp(int delta)
     } else if (viewer.max_mp < mp) {
         mp = viewer.max_mp;
     }
+
     viewer.mp = mp;
 }
 
 ADDRESS(0x8003cfdc, 0x54)
-void player_check_item_durability(int id)
-{
+void player_check_item_durability(int id) {
     int v;
 
     v = vis_table_c.types[id].durability;
@@ -244,13 +257,16 @@ void player_check_item_durability(int id)
 /* Clears the durability-warning flag, then sets it again if any worn item
  * (weapons and armour slots) is nearly broken. */
 ADDRESS(0x8003d030, 0xd4)
-void player_update_durability_warning(void)
-{
+void player_update_durability_warning(void) {
     u16 *slots[10] = {
-        &viewer.equipment[EQUIP_SLOT_RIGHT_RING], &viewer.equipment[EQUIP_SLOT_GLOVES],
-            &viewer.equipment[EQUIP_SLOT_RIGHT_HAND],  &viewer.equipment[EQUIP_SLOT_HELMET],
-        &viewer.equipment[EQUIP_SLOT_ARMOR], &viewer.equipment[EQUIP_SLOT_BOOTS],
-            &viewer.equipment[EQUIP_SLOT_LEFT_RING], &viewer.equipment[EQUIP_SLOT_LEFT_HAND],
+        &viewer.equipment[EQUIP_SLOT_RIGHT_RING],
+        &viewer.equipment[EQUIP_SLOT_GLOVES],
+        &viewer.equipment[EQUIP_SLOT_RIGHT_HAND],
+        &viewer.equipment[EQUIP_SLOT_HELMET],
+        &viewer.equipment[EQUIP_SLOT_ARMOR],
+        &viewer.equipment[EQUIP_SLOT_BOOTS],
+        &viewer.equipment[EQUIP_SLOT_LEFT_RING],
+        &viewer.equipment[EQUIP_SLOT_LEFT_HAND],
     };
     u16 **p;
 
@@ -267,29 +283,32 @@ void player_update_durability_warning(void)
  * broken item is unequipped (except in slots 0 and 13) and its model
  * dropped. */
 ADDRESS(0x8003d104, 0x184)
-void player_wear_item(int amount, u16 *slot)
-{
+void player_wear_item(int amount, u16 *slot) {
     int left;
 
     if (*slot == 0xffff) {
         return;
     }
+
     left = vis_table_c.types[*slot].durability;
     if (left == 0) {
         return;
     }
+
     left -= amount;
     if (left <= 0) {
         sound_play(SOUND_ITEM_BROKEN, 128);
         vis_table_c.types[*slot].durability = 0;
-        if (slot != &viewer.equipment[EQUIP_SLOT_RIGHT_RING]
-            && slot != &viewer.equipment[EQUIP_SLOT_LEFT_RING]) {
+        if (slot != &viewer.equipment[EQUIP_SLOT_RIGHT_RING] &&
+                slot != &viewer.equipment[EQUIP_SLOT_LEFT_RING]) {
             *slot = 0xffff;
         }
+
         if (slot == &viewer.equipment[EQUIP_SLOT_RIGHT_HAND]) {
             if (viewer.slot_model_ids[0] >= 31 && viewer.slot_model_ids[0] <= 34) {
                 player_load_equipment_model(0xffff, 1, 0);
             }
+
             player_load_equipment_model(0xffff, 0, 0);
         } else if (slot == &viewer.equipment[EQUIP_SLOT_LEFT_HAND]) {
             player_load_equipment_model(0xffff, 1, 0);
@@ -298,21 +317,22 @@ void player_wear_item(int amount, u16 *slot)
         } else if (slot == &viewer.equipment[EQUIP_SLOT_LEFT_RESERVE]) {
             player_load_equipment_model(0xffff, 3, 0);
         }
+
         player_sum_equipment_bonuses();
         player_compute_derived_stats(0);
         PLAYER_CLAMP_HP();
     } else {
         vis_table_c.types[*slot].durability = left;
     }
+
     player_update_durability_warning();
 }
 
 /* Wears the shield (slot 16) while it is raised, and the armour. */
 ADDRESS(0x8003d288, 0x30c)
-void player_wear_armour(int damage, u16 flags)
-{
-    u16 *armour[4] = {&viewer.equipment[EQUIP_SLOT_HELMET], &viewer.equipment[EQUIP_SLOT_ARMOR],
-        &viewer.equipment[EQUIP_SLOT_BOOTS], &viewer.equipment[EQUIP_SLOT_GLOVES]};
+void player_wear_armour(int damage, u16 flags) {
+    u16 *armour[4] = { &viewer.equipment[EQUIP_SLOT_HELMET], &viewer.equipment[EQUIP_SLOT_ARMOR],
+        &viewer.equipment[EQUIP_SLOT_BOOTS], &viewer.equipment[EQUIP_SLOT_GLOVES] };
     int wear;
     int n;
     int shield;
@@ -329,9 +349,11 @@ void player_wear_armour(int damage, u16 flags)
             if (n <= 0) {
                 return;
             }
+
             viewer.shield_wear += n * 2;
             viewer.armour_wear += n;
         }
+
         a = viewer.shield_wear;
         b = viewer.armour_wear;
         shield = a / 5;
@@ -342,41 +364,49 @@ void player_wear_armour(int damage, u16 flags)
             shield <<= 1;
             wear <<= 1;
         }
+
         if (flags & 0x1000) {
             shield *= 5;
             wear *= 5;
         }
+
         player_wear_item(shield, &viewer.equipment[EQUIP_SLOT_LEFT_HAND]);
         pick = -1;
     } else {
         if (damage * 20 < viewer.max_hp) {
             return;
         }
+
         n = damage * 10 / viewer.max_hp + 1;
         if (n <= 0) {
             return;
         }
+
         viewer.armour_wear += n * 2;
         wear = viewer.armour_wear / 5;
         viewer.armour_wear -= wear * 5;
         if ((flags & 0x400) && !(viewer.status_flags & STATUS_ACID_WARD)) {
             wear <<= 1;
         }
+
         if (flags & 0x1000) {
             wear *= 5;
         }
+
         pick = rand() * 5 >> 15;
         if (pick >= 5) {
             pick = 4;
         }
     }
+
     i = 3;
     do {
         if (*armour[i] != 0xffff) {
-            if (i == pick)
+            if (i == pick) {
                 player_wear_item(wear * 2, armour[i]);
-            else
+            } else {
                 player_wear_item(wear, armour[i]);
+            }
         }
     } while (--i != -1);
 }

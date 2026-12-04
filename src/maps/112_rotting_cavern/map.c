@@ -11,14 +11,15 @@
 /* Sets up the area: table C item 7, and table A entry 48 by flags 14 and 7
  * and the count of item 303. */
 ADDRESS(0x801ed4a0, 0x8c)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     Creature *e;
 
     vis_table_c.entries[7].state = GROUND_ITEM_HIDDEN;
     e = &vis_table_a.entries[48];
-    if (game_progress.event_flags.bit.f14 == 1 || inventory.counts[303].count == 1)
+    if (game_progress.event_flags.bit.f14 == 1 || inventory.counts[303].count == 1) {
         e->state = CREATURE_STATE_GONE;
+    }
+
     if (game_progress.event_flags.bit.f7 == 1) {
         e->status.bytes[3] = 0;
         e->flags &= ~CREATURE_FLAG_TALKS;

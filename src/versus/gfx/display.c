@@ -18,8 +18,7 @@ SDATA(0x80063234, 0x8)
 
 /* Reads `size` bytes of host file `name` into `buf` (PC file server). */
 ADDRESS(0x80016c48, 0x60)
-void pc_read_file(char *name, void *buf, int size)
-{
+void pc_read_file(char *name, void *buf, int size) {
     int fd = PCopen(name, 0, 0);
 
     PCread(fd, (char *)buf, size);
@@ -27,8 +26,7 @@ void pc_read_file(char *name, void *buf, int size)
 }
 
 ADDRESS(0x80016ca8, 0xec)
-void gfx_setup_640x240(void)
-{
+void gfx_setup_640x240(void) {
     int h = 240;
 
     gte_SetGeomOffset(320, 120);
@@ -47,8 +45,7 @@ void gfx_setup_640x240(void)
 
 /* The 320-wide setup; unlike ST.EXE's copy it also clears the background. */
 ADDRESS(0x80016d94, 0x124)
-void gfx_setup_320x240(void)
-{
+void gfx_setup_320x240(void) {
     int h = 240;
 
     gte_SetGeomOffset(160, 120);
@@ -73,10 +70,9 @@ void gfx_setup_320x240(void)
  * the loading picture calls left out: ResetGraph only; the two locals are
  * unused, as there. Nothing in VS.EXE calls it. */
 ADDRESS(0x80016eb8, 0x58)
-void menu_show_loading_screen(void)
-{
-    RECT rect = {576, 384, 64, 16};
-    DVECTOR size = {576, 480};
+void menu_show_loading_screen(void) {
+    RECT rect = { 576, 384, 64, 16 };
+    DVECTOR size = { 576, 480 };
 
     ResetGraph(1);
 }

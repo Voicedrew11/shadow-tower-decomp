@@ -14,8 +14,7 @@
 #include <kf/lib/countof.h>
 
 ADDRESS(0x800194c4, 0x1fc)
-void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags)
-{
+void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     u_long *start;
     MeshVertex *v0;
@@ -53,15 +52,16 @@ void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot, int flags)
                 gte_strgb(&p->r0);
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT3);
 }
 
 ADDRESS(0x800196c0, 0x234)
-void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot, int flags)
-{
+void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     u_long *start;
     MeshVertex *v0;
@@ -103,15 +103,16 @@ void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot, int flags)
                 gte_strgb(&p->r0);
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_FT4);
 }
 
 ADDRESS(0x800198f4, 0x240)
-void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot, int flags)
-{
+void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     u_long *start;
     MeshVertex *v0;
@@ -149,15 +150,16 @@ void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot, int flags)
                 gte_strgb3(&p->r0, &p->r1, &p->r2);
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     sp->prim_count.count += (sp->prim - start) / WORD_COUNT(POLY_GT3);
 }
 
 ADDRESS(0x80019b34, 0x294)
-void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot, int flags)
-{
+void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot, int flags) {
     ScratchPad *sp = SCRATCHPAD;
     u_long *start;
     MeshVertex *v0;
@@ -204,16 +206,18 @@ void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot, int flags)
                 gte_strgb(&p->r3);
             }
         }
+
         face = next;
     }
+
     sp->faces = (u8 *)face;
     /* 12 words per primitive, although a POLY_GT4 is 13. */
-    sp->prim_count.count += (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
+    sp->prim_count.count +=
+            (sp->prim - start) / 12; /* 12, not WORD_COUNT(POLY_GT4) = 13: retail's count */
 }
 
 ADDRESS(0x80019dc8, 0x1ec)
-void mesh_draw_part_nccs(u_short part, u_int flags)
-{
+void mesh_draw_part_nccs(u_short part, u_int flags) {
     ScratchPad *sp = SCRATCHPAD;
     int mode;
 
@@ -231,6 +235,7 @@ void mesh_draw_part_nccs(u_short part, u_int flags)
     } else {
         sp->rgb.r = sp->rgb.g = sp->rgb.b = 128;
     }
+
     if (MESH_MODE & MESH_TINT_A) {
         gte_SetFarColor(6, 4, 2);
     } else if (MESH_MODE & MESH_TINT_B) {
@@ -238,6 +243,7 @@ void mesh_draw_part_nccs(u_short part, u_int flags)
     } else {
         gte_SetFarColor(5, 5, 5);
     }
+
     mesh_draw_ft3_nccs(sp->header->n_ft3, (MeshFaceFT3 *)sp->faces, sp->ot, mode);
     mesh_draw_ft4_nccs(sp->header->n_ft4, (MeshFaceFT4 *)sp->faces, sp->ot, mode);
     mesh_draw_gt3_nccs(sp->header->n_gt3, (MeshFaceGT3 *)sp->faces, sp->ot, mode);

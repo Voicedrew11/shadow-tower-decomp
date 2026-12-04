@@ -13,37 +13,40 @@
 /* Table A entry 32 beaten: 0 not yet, 1 this visit, 0xff (flag 28). */
 DATA(0x801edb94, 0x4, ".bss")
 static int fdat_801edb94;
-
 /* 1 while the viewer's status 0x188 is held at 30. */
 DATA(0x801edb98, 0x4, ".bss")
 static int fdat_801edb98;
-
 /* The entry scene: 0 waiting for the fade, 1 due, 0xff done. */
 DATA(0x801edb9c, 0x4, ".bss")
 static int fdat_801edb9c;
 
 /* Sets up the area by flag 28 and record 12's stream counter. */
 ADDRESS(0x801ed4a0, 0xfc)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     CreatureType *r = &vis_table_a.types[12];
 
-    if (!(game_progress.event_flags.word >> 28 & 1))
+    if (!(game_progress.event_flags.word >> 28 & 1)) {
         fdat_801edb94 = 0;
-    else
+    } else {
         fdat_801edb94 = 0xff;
-    if (game_progress.talk_counts[r->talk_id] >= 2)
+    }
+
+    if (game_progress.talk_counts[r->talk_id] >= 2) {
         r->actions &= ~0x180;
+    }
+
     if (game_progress.talk_counts[r->talk_id] == 0) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         fdat_801edb9c = 0;
     } else {
         fdat_801edb9c = 0xff;
     }
-    if (game_progress.talk_counts[r->talk_id] != 0 && !(game_progress.event_flags.word >> 28 & 1))
+
+    if (game_progress.talk_counts[r->talk_id] != 0 && !(game_progress.event_flags.word >> 28 & 1)) {
         fdat_801edb98 = 1;
-    else
+    } else {
         fdat_801edb98 = 0;
+    }
 }
 
 /*
@@ -53,14 +56,15 @@ void map_restore_progress(void)
  * leaves (flag 28).
  */
 ADDRESS(0x801ed59c, 0x23c)
-void map_update_events(void)
-{
+void map_update_events(void) {
     Creature *e = &vis_table_a.entries[32];
     CreatureType *r = &vis_table_a.types[12];
     int n;
 
-    if (fdat_801edb9c == 0 && area_state.entry_fade_start == -1 && area_state.load_step != 0)
+    if (fdat_801edb9c == 0 && area_state.entry_fade_start == -1 && area_state.load_step != 0) {
         fdat_801edb9c = 1;
+    }
+
     if (fdat_801edb9c == 1) {
         e->flags |= CREATURE_FLAG_TALKS;
         creature_force_talk(e, 1, 0);
@@ -68,10 +72,12 @@ void map_update_events(void)
         fdat_801edb9c = 0xff;
         viewer.state = VIEWER_STATE_NORMAL;
     }
+
     if (fdat_801edb98 == 1 && !(viewer.status_flags & 0x800)) {
         viewer.magic_gauge_delay = 30;
         viewer.magic_gauge = 0;
     }
+
     n = game_progress.talk_counts[r->talk_id];
     if (n == 1 && viewer.position.vx > 311296 && viewer.position.vz > 348160) {
         viewer.state = VIEWER_STATE_SCRIPTED;
@@ -81,10 +87,12 @@ void map_update_events(void)
         e->flags &= ~CREATURE_FLAG_TALKS;
         r->actions &= ~0x180;
     }
+
     if (fdat_801edb94 == 0 && e->hp == 0) {
         fdat_801edb94 = 1;
         game_progress.event_flags.word |= 0x10000000;
     }
+
     if (fdat_801edb94 == 1 && e->state == CREATURE_STATE_GONE) {
         viewer.state = VIEWER_STATE_SCRIPTED;
         e->flags |= CREATURE_FLAG_TALKS;
@@ -100,8 +108,7 @@ void map_update_events(void)
  * (action 128) until its record's stream counter reaches 2.
  */
 ADDRESS(0x801ed7d8, 0x280)
-void map_pick_creature_move(void)
-{
+void map_pick_creature_move(void) {
     Creature *e = vis_table_a.current;
     CreatureType *r = vis_table_a.current_type;
     u16 wall;
@@ -111,11 +118,15 @@ void map_pick_creature_move(void)
     short dx;
     short dz;
 
-    if (e->script_state == 0xf0 || e->script_state == 0)
+    if (e->script_state == 0xf0 || e->script_state == 0) {
         return;
+    }
+
     creature_choose_action();
-    if (e->type == 12 && game_progress.talk_counts[r->talk_id] < 2)
+    if (e->type == 12 && game_progress.talk_counts[r->talk_id] < 2) {
         e->action = CREATURE_ACTION_DORMANT;
+    }
+
     creature_pick_weighted_script();
     switch (e->action) {
     case CREATURE_ACTION_TURN_AWAY:
@@ -124,11 +135,13 @@ void map_pick_creature_move(void)
             e->unk5A = e->target_heading = (e->player_heading + 2048) & 0xfff;
         } else {
             d = (((e->player_heading + 2048) & 0xfff) - wall + 1024) & 0xfff;
-            if (d < 1024 || d > 3072)
+            if (d < 1024 || d > 3072) {
                 e->unk5A = e->target_heading = (wall + 3072) & 0xfff;
-            else
+            } else {
                 e->unk5A = e->target_heading = (wall + 1024) & 0xfff;
+            }
         }
+
         break;
     case 2:
     case 4:
@@ -140,8 +153,11 @@ void map_pick_creature_move(void)
         e->unk5A = e->target_heading = e->rotation.vy;
         break;
     }
-    if (e->action != CREATURE_ACTION_TURN_AWAY)
+
+    if (e->action != CREATURE_ACTION_TURN_AWAY) {
         e->wall_heading = 0x7fff;
+    }
+
     if (vis_records[e->block].heading_bias_x != 0 || vis_records[e->block].heading_bias_z != 0) {
         x = rcos(e->target_heading - 1024) >> 5;
         z = rsin(e->target_heading - 1024) >> 5;

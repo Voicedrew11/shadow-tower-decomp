@@ -17,17 +17,18 @@
 /* Slides table C item 28 (`which` 0) or 29 512 along z (horizontal),
  * 24 a frame while its model is loaded. */
 ADDRESS(0x801edbd0, 0x104)
-void map_slide_ground_item(int which)
-{
+void map_slide_ground_item(int which) {
     int step = 24;
     GroundItem *item;
     ItemType *kind;
     int end;
 
-    if (which == 0)
+    if (which == 0) {
         item = &vis_table_c.entries[28];
-    else
+    } else {
         item = &vis_table_c.entries[29];
+    }
+
     item->state = GROUND_ITEM_SCRIPTED;
     kind = &vis_table_c.types[item->item];
     end = item->position.vz + 512;
@@ -35,14 +36,21 @@ void map_slide_ground_item(int which)
     for (;;) {
         StAnimFile *file;
 
-        if (item->position.vz == end)
+        if (item->position.vz == end) {
             break;
+        }
+
         anim_get_file(kind->model + MODEL_SLOT_ITEMS, &file);
-        if (file != NULL)
+        if (file != NULL) {
             item->position.vz += step;
-        if (item->position.vz > end)
+        }
+
+        if (item->position.vz > end) {
             item->position.vz = end;
+        }
+
         world_run_frame(NULL, NULL, 0);
     }
+
     play_unlock_sound();
 }

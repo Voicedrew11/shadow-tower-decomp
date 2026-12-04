@@ -9,16 +9,16 @@
 
 /* One 16-byte placement record as placements_expand reads it. */
 typedef struct {
-    u16 id;              /* 0xffff: empty */
+    u16 id; /* 0xffff: empty */
     u8 frame_count;
     u8 frame_period;
     u8 kind;
-    u8 bx;               /* 0x05: coordinate blocks of 4096 */
+    u8 bx; /* 0x05: coordinate blocks of 4096 */
     u8 by;
     u8 bz;
     u8 turn;
     u8 unk9;
-    s16 x;               /* 0x0a: offsets inside the blocks */
+    s16 x; /* 0x0a: offsets inside the blocks */
     s16 y;
     s16 z;
 } StPlacement;
@@ -43,9 +43,7 @@ typedef struct {
 
 void placements_expand(StPlacement *src);
 int tim_load_images(u_long *buf, u_long size);
-
 /* src/game/gfx/tim.c */
 void clear_vram(void);
 void pause_screen_draw(void);
-
 #endif

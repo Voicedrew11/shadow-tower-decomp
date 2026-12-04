@@ -18,8 +18,7 @@
  * picture over the shared frame tile, and the two background strips.
  */
 ADDRESS(0x80021984, 0x290)
-void lineup_screen_draw(void)
-{
+void lineup_screen_draw(void) {
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     s32 *slot = lineups[0].slot;
     CVECTOR black;
@@ -40,6 +39,7 @@ void lineup_screen_draw(void)
             } else {
                 ui_draw_image(&sp->image_rect, &sp->state.creature_select.pos[i], NULL, NULL, 272);
             }
+
             sp->image_rect.y += 48;
             if (i == 2) {
                 sp->image_rect.x = 216;
@@ -54,6 +54,7 @@ void lineup_screen_draw(void)
         sp->image_rect.y = 96;
         ui_draw_image(&sp->image_rect, &sp->state.creature_select.pos[3], NULL, NULL, 272);
     }
+
     sp->image_rect.w = 28;
     sp->image_rect.h = 28;
     sp->image_rect.x = 20;
@@ -67,9 +68,11 @@ void lineup_screen_draw(void)
         } else {
             ui_draw_image(&sp->image_rect, &sp->state.creature_select.pos[6 + i], NULL, NULL, 272);
         }
+
         ui_draw_image(&sp->image_rect, &sp->state.creature_select.pos[8], NULL, NULL, 272);
         sp->image_rect.x = 272;
     }
+
     sp->image_rect.w = 160;
     sp->image_rect.h = 240;
     sp->image_rect.x = 0;

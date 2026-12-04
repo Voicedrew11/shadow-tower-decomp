@@ -11,12 +11,12 @@
 /* Spawns table B kind 150 for entry e and returns it; e->spawned_object remembers it
  * as 106 + its index. */
 ADDRESS(0x800549c8, 0x8c)
-AreaObject *creature_alloc_object(Creature *e, int id)
-{
+AreaObject *creature_alloc_object(Creature *e, int id) {
     AreaObject *b = object_alloc(150, 10, -1);
 
     e->unk48.b.spawned_object = b - vis_table_b.entries + 106;
     b->type = id;
     b->params.b[0] = 0;
+
     return b;
 }

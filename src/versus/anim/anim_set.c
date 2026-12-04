@@ -41,8 +41,7 @@ SDATA(0x800632d0, 0x4)
  * semi-transparency bit is ignored for the switch.
  */
 ADDRESS(0x8002345c, 0x308)
-void model_fixup_face_indices(Model *model)
-{
+void model_fixup_face_indices(Model *model) {
     VsModelPart *part = (VsModelPart *)((u8 *)model + MODEL_HEADER_SIZE);
     int n = model->parts_count;
     int count;
@@ -144,8 +143,10 @@ void model_fixup_face_indices(Model *model)
                 break;
             }
             }
+
             p += tag.len;
         }
+
         part++;
     }
 }
@@ -164,15 +165,13 @@ void model_fixup_face_indices(Model *model)
 /* VS's first copy of anim_register; the second is anim_register
  * (src/versus/anim/anim_slots.c). */
 ADDRESS(0x80023764, 0x3c)
-void anim_set_register(u16 id, StAnimFile *file)
-{
+void anim_set_register(u16 id, StAnimFile *file) {
     vs_gfx_state.model_files[id] = file;
     SCRATCHPAD->model = ANIM_MODEL(file);
 }
 
 ADDRESS(0x800237a0, 0x44)
-void anim_sets_init(void)
-{
+void anim_sets_init(void) {
     StAnimSet *set = vs_gfx_state.anim_sets;
     u16 i;
 
@@ -189,15 +188,16 @@ void anim_sets_init(void)
 
 /* Puts every used slot in state 1. */
 ADDRESS(0x800237e4, 0x3c)
-void anim_sets_retire(void)
-{
+void anim_sets_retire(void) {
     StAnimSet *set = vs_gfx_state.anim_sets;
     u16 i;
 
     i = 12;
     do {
-        if (set->state)
+        if (set->state) {
             set->state = 1;
+        }
+
         set++;
     } while (--i);
 }
@@ -205,22 +205,24 @@ void anim_sets_retire(void)
 /* Frees a slot: clears its state and its owner's pointer and frees its four
  * buffers (ST.EXE's anim_set_free frees one node buffer). */
 ADDRESS(0x80023820, 0xa0)
-void anim_set_free(StAnimSet *set)
-{
+void anim_set_free(StAnimSet *set) {
     set->state = 0;
     *set->owner = NULL;
     if (set->nodes != NULL) {
         free(set->nodes);
         set->nodes = NULL;
     }
+
     if (set->records != NULL) {
         free(set->records);
         set->records = NULL;
     }
+
     if (set->sub_records != NULL) {
         free(set->sub_records);
         set->sub_records = NULL;
     }
+
     if (set->list != NULL) {
         free(set->list);
         set->list = NULL;
@@ -229,30 +231,32 @@ void anim_set_free(StAnimSet *set)
 
 /* Frees every slot in state 1. */
 ADDRESS(0x800238c0, 0x6c)
-void anim_sets_free_idle(void)
-{
+void anim_sets_free_idle(void) {
     StAnimSet *set = vs_gfx_state.anim_sets;
     u16 i;
 
     i = 12;
     do {
-        if (set->state == 1)
+        if (set->state == 1) {
             anim_set_free(set);
+        }
+
         set++;
     } while (--i);
 }
 
 /* Frees every slot in use. */
 ADDRESS(0x8002392c, 0x60)
-void anim_sets_free_all(void)
-{
+void anim_sets_free_all(void) {
     StAnimSet *set = vs_gfx_state.anim_sets;
     s16 i;
 
     i = 12;
     do {
-        if (set->state)
+        if (set->state) {
             anim_set_free(set);
+        }
+
         set++;
     } while (--i);
 }
@@ -260,11 +264,12 @@ void anim_sets_free_all(void)
 /* The C library's malloc, or NULL when the result is not in main RAM: a
  * second copy of mem_alloc_checked (src/versus/core/memory.c). */
 ADDRESS(0x8002398c, 0x44)
-void *mem_alloc_main_ram(u32 size)
-{
+void *mem_alloc_main_ram(u32 size) {
     u8 *p = (u8 *)malloc(size);
 
-    if ((u32)(p - (u8 *)KF_KSEG0_BASE) > KF_MAIN_RAM_BYTES - 1)
+    if ((u32)(p - (u8 *)KF_KSEG0_BASE) > KF_MAIN_RAM_BYTES - 1) {
         return NULL;
+    }
+
     return p;
 }

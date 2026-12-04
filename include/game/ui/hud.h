@@ -42,5 +42,4 @@ void hud_set_number(int value, int first, u8 width);
 void hud_update(void);
 void hud_draw_records(u8 first);
 void hud_queue_damage_number(short value);
-
 #endif

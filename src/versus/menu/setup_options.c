@@ -17,16 +17,15 @@ RODATA(0x80011260, 0x30)
 /* The dimmed text colour for options that do not apply. */
 SDATA(0x800632c4, 0x4)
 
-CVECTOR DAT_800632c4 = {48, 48, 48, 73};
+CVECTOR DAT_800632c4 = { 48, 48, 48, 73 };
 
 /* Whether each player has a fighter for the options (bss, unowned). */
 
 ADDRESS(0x80022a00, 0x514)
-void menu_vs_setup_draw_options(void)
-{
-    DVECTOR bar[4] = {{96, 60}, {234, 60}, {64, 70}, {246, 70}};
-    CVECTOR lit[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {128, 64, 0, 0}, {128, 64, 0, 0}};
-    CVECTOR dim[4] = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 64, 128, 0}, {0, 64, 128, 0}};
+void menu_vs_setup_draw_options(void) {
+    DVECTOR bar[4] = { { 96, 60 }, { 234, 60 }, { 64, 70 }, { 246, 70 } };
+    CVECTOR lit[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 128, 64, 0, 0 }, { 128, 64, 0, 0 } };
+    CVECTOR dim[4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 64, 128, 0 }, { 0, 64, 128, 0 } };
     DVECTOR tex;
     VsMenuScratch *sp = VS_MENU_SCRATCH;
     int i;
@@ -45,38 +44,48 @@ void menu_vs_setup_draw_options(void)
     for (i = 0; i < 7; i++) {
         switch (i) {
         case 3:
-            if (save_loaded_1p)
+            if (save_loaded_1p) {
                 ui_draw_text(VS_MESSAGE(i), 59, i * 20 + 56, &sp->style[0]);
-            else
+            } else {
                 ui_draw_text(VS_MESSAGE(i), 59, i * 20 + 56, &DAT_800632c4);
+            }
+
             break;
         case 4:
-            if (save_loaded_2p)
+            if (save_loaded_2p) {
                 ui_draw_text(VS_MESSAGE(i), 59, i * 20 + 56, &sp->style[0]);
-            else
+            } else {
                 ui_draw_text(VS_MESSAGE(i), 59, i * 20 + 56, &DAT_800632c4);
+            }
+
             break;
         case 5:
         case 6:
-            if (save_loaded_1p && save_loaded_2p)
+            if (save_loaded_1p && save_loaded_2p) {
                 ui_draw_text(VS_MESSAGE(i), 84, i * 20 + 56, &sp->style[0]);
-            else
+            } else {
                 ui_draw_text(VS_MESSAGE(i), 84, i * 20 + 56, &DAT_800632c4);
+            }
+
             break;
         default:
             ui_draw_text(VS_MESSAGE(i), 94, i * 20 + 56, &sp->style[0]);
             break;
         }
-        if (i == sp->main_row)
+
+        if (i == sp->main_row) {
             ui_draw_gouraud_quad(bar, lit, 1);
-        else
+        } else {
             ui_draw_gouraud_quad(bar, dim, 1);
+        }
+
         ui_add_draw_mode(1, 0, 0);
         bar[0].vy += 20;
         bar[1].vy += 20;
         bar[2].vy += 20;
         bar[3].vy += 20;
     }
+
     ui_draw_text(VS_MESSAGE(8), 296, 64, &sp->style[0]);
     sp->image_rect.x = 396;
     sp->image_rect.y = 84;
@@ -88,6 +97,7 @@ void menu_vs_setup_draw_options(void)
         sp->style[0].cd &= 0x7f;
         ui_draw_image(&sp->image_rect, &tex, NULL, NULL, 16);
     }
+
     sp->rect.x = 280;
     sp->rect.y = 60;
     sp->rect.w = 292;
@@ -106,6 +116,7 @@ void menu_vs_setup_draw_options(void)
         sp->style[0].cd &= 0x7f;
         ui_draw_image(&sp->image_rect, &tex, NULL, NULL, 16);
     }
+
     sp->rect.y = 140;
     ui_draw_rect_outline(&sp->rect, &sp->border_color, 513, 1);
     ui_add_draw_mode(1, 0, 0);

@@ -17,8 +17,7 @@
 #include <kf/lib/countof.h>
 
 ADDRESS(0x8001c100, 0x164)
-void vis_build_visible(u8 *arg)
-{
+void vis_build_visible(u8 *arg) {
     u_long mask[16];
     u_long unused[4];
     u_long *bits;
@@ -37,6 +36,7 @@ void vis_build_visible(u8 *arg)
             mask[j] |= *bits++;
         }
     }
+
     vis_lists.n_visible = 0;
     for (id = j = 0; j < ARRAY_COUNT(mask); j++) {
         for (k = 0; k < 32; k++) {
@@ -46,6 +46,7 @@ void vis_build_visible(u8 *arg)
                     vis_lists.n_visible++;
                 }
             }
+
             mask[j] >>= 1;
             id++;
         }
@@ -58,8 +59,7 @@ void vis_build_visible(u8 *arg)
  * the pitch (folded to 0..2048).
  */
 ADDRESS(0x8001c264, 0x264)
-void vis_build_planes(void)
-{
+void vis_build_planes(void) {
     ScratchPad *sp = SCRATCHPAD;
     Viewer *cam = &viewer;
     int yaw;
@@ -89,6 +89,7 @@ void vis_build_planes(void)
     } else {
         half = pitch;
     }
+
     half = half * 584 / 1024 + 512;
     c = rcos(yaw);
     s = rsin(yaw);
@@ -123,8 +124,7 @@ void vis_build_planes(void)
  * written out on both paths; the compiler merges the copies.
  */
 ADDRESS(0x8001c4c8, 0x144)
-int vis_measure_position(void)
-{
+int vis_measure_position(void) {
     ScratchPad *sp = SCRATCHPAD;
     Viewer *cam = &viewer;
     int x;
@@ -140,21 +140,24 @@ int vis_measure_position(void)
     if (sp->no_plane_test) {
         sp->offset_y = -(sp->pitch_sin * 8) >> 12;
         y = (sp->y - cam->position.vy) / 2048;
+
         return (x - ox) * (x - ox) + (z - oz) * (z - oz) + y * y;
     }
+
     a = sp->plane[0] * x - sp->plane[2] * z + sp->plane[4];
     c = sp->plane[1] * x - sp->plane[3] * z + sp->plane[5];
     if (a > 0 || c < 0) {
         return 256;
     }
+
     sp->offset_y = -(sp->pitch_sin * 8) >> 12;
     y = (sp->y - cam->position.vy) / 2048;
+
     return (x - ox) * (x - ox) + (z - oz) * (z - oz) + y * y;
 }
 
 ADDRESS(0x8001c60c, 0x1f4)
-void vis_cull_by_range(void)
-{
+void vis_cull_by_range(void) {
     ScratchPad *sp = SCRATCHPAD;
     MapBlock *rec;
     int range_near;
@@ -189,8 +192,7 @@ void vis_cull_by_range(void)
 }
 
 ADDRESS(0x8001c800, 0x8c)
-int vis_record_is_visible(int a, int b, int c)
-{
+int vis_record_is_visible(int a, int b, int c) {
     MapBlock *rec;
     int i;
 
@@ -201,12 +203,12 @@ int vis_record_is_visible(int a, int b, int c)
             return 1;
         }
     }
+
     return 0;
 }
 
 ADDRESS(0x8001c88c, 0x54)
-int vis_id_is_visible(u16 id)
-{
+int vis_id_is_visible(u16 id) {
     int i;
 
     i = vis_lists.n_visible;
@@ -215,12 +217,12 @@ int vis_id_is_visible(u16 id)
             return 1;
         }
     }
+
     return 0;
 }
 
 ADDRESS(0x8001c8e0, 0xe8)
-void vis_collect_creatures(void)
-{
+void vis_collect_creatures(void) {
     Creature *e;
     int i;
 
@@ -228,23 +230,25 @@ void vis_collect_creatures(void)
     e = vis_table_a.entries;
     i = 64;
     while (i--) {
-        if (e->visibility != 2 && (e->state == CREATURE_STATE_ACTIVE || e->state == CREATURE_STATE_DYING)
-            && (e->visibility == 1 || vis_id_is_visible(e->block))) {
+        if (e->visibility != 2 &&
+                (e->state == CREATURE_STATE_ACTIVE || e->state == CREATURE_STATE_DYING) &&
+                (e->visibility == 1 || vis_id_is_visible(e->block))) {
             if (vis_table_a.count >= 12) {
                 return;
             }
+
             vis_table_a.list[vis_table_a.count] = 63 - i;
             vis_table_a.count++;
         } else {
             e->draw_state = 0;
         }
+
         e++;
     }
 }
 
 ADDRESS(0x8001c9c8, 0xf0)
-void vis_collect_objects(void)
-{
+void vis_collect_objects(void) {
     AreaObject *e;
     int i;
 
@@ -258,6 +262,7 @@ void vis_collect_objects(void)
                 if (vis_table_b.count >= 96) {
                     return;
                 }
+
                 e->flags |= 0x80;
                 vis_table_b.list[vis_table_b.count] = 239 - i;
                 vis_table_b.count++;
@@ -265,13 +270,13 @@ void vis_collect_objects(void)
         } else {
             e->drawn = 0;
         }
+
         e++;
     }
 }
 
 ADDRESS(0x8001cab8, 0xd0)
-void vis_collect_ground_items(void)
-{
+void vis_collect_ground_items(void) {
     GroundItem *e;
     int i;
 
@@ -283,6 +288,7 @@ void vis_collect_ground_items(void)
             vis_table_c.list[vis_table_c.count] = 63 - i;
             vis_table_c.count++;
         }
+
         e++;
     }
 }

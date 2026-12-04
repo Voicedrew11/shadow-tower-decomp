@@ -6,8 +6,6 @@
 #ifndef ST_FDAT_152_H
 #define ST_FDAT_152_H
 
-
 /* src/maps/152_false_pit_cavern/slide_ground_item.c */
 void map_slide_ground_item(void);
-
 #endif

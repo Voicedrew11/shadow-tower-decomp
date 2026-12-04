@@ -20,8 +20,7 @@
 SDATA(0x800632e8, 0xb)
 
 ADDRESS(0x8002efcc, 0x48)
-void cd_stop_drive(void)
-{
+void cd_stop_drive(void) {
     u_char param[16];
 
     CdControl(CdlStop, 0, 0);
@@ -35,8 +34,7 @@ void cd_stop_drive(void)
  * loads its start-sector table.
  */
 ADDRESS(0x8002f014, 0xe0)
-void cd_archive_open(u16 archive, char *name)
-{
+void cd_archive_open(u16 archive, char *name) {
     struct {
         u16 count;
         u16 sectors[1055];
@@ -53,6 +51,7 @@ void cd_archive_open(u16 archive, char *name)
     strcat(path, ";1");
     while (!CdSearchFile(&file, path))
         ;
+
     a->file.pos = file.pos;
     a->file.size = file.size;
     cd_read_file_extent((u_long *)&header, &a->file, CD_SECTOR_SIZE);
@@ -65,8 +64,7 @@ void cd_archive_open(u16 archive, char *name)
 
 /* Resets the CD request ring and callbacks, then stops the drive. */
 ADDRESS(0x8002f0f4, 0x80)
-void cd_init(void)
-{
+void cd_init(void) {
     StCdRequest *r;
     int i;
 
@@ -79,6 +77,7 @@ void cd_init(void)
         r->step = CD_STEP_SEEK;
         r++;
     } while (i < VS_CD_REQUESTS);
+
     vs_cd_state.next_free = vs_cd_state.requests;
     vs_cd_state.current = vs_cd_state.requests;
     CdSyncCallback(0);
@@ -91,8 +90,7 @@ void cd_init(void)
 /* A random offset (x and z within +-8, y below `height`) and `pos` minus it
  * (y plus `dy`). */
 ADDRESS(0x8002f174, 0xf0)
-void effect_random_offset(SVECTOR *offset, VECTOR *out, VECTOR *pos, short dy, short height)
-{
+void effect_random_offset(SVECTOR *offset, VECTOR *out, VECTOR *pos, short dy, short height) {
     offset->vx = 8 - rand() / 2048;
     offset->vy = height - rand() / 1024;
     offset->vz = 8 - rand() / 2048;

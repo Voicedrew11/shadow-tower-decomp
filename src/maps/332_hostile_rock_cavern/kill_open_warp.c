@@ -20,8 +20,7 @@
  * drops (20/30/100 percent), dies (animation 12) and table B entry 3
  * opens; the area's history is reset (scene word 2). */
 ADDRESS(0x801ed9e8, 0x154)
-void map_kill_creature_open_warp(void)
-{
+void map_kill_creature_open_warp(void) {
     Creature *e;
     AreaObject *d3;
     SVECTOR rot; /* unused */
@@ -32,10 +31,13 @@ void map_kill_creature_open_warp(void)
     player_turn_to_creature(e);
     for (;;) {
         e->anim_frame += e->anim_step;
-        if ((short)e->anim_frame >= 4096)
+        if ((short)e->anim_frame >= 4096) {
             goto animation_done;
+        }
+
         world_run_frame(NULL, NULL, 0);
     }
+
 animation_done:
     creature_force_talk(e, 0, 0);
     creature_force_talk(e, 0, 0);

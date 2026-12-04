@@ -23,8 +23,7 @@
  * set.
  */
 ADDRESS(0x801ed8f0, 0x1e0)
-void map_hand_over_item(void)
-{
+void map_hand_over_item(void) {
     Creature *e = &vis_table_a.entries[48];
     GroundItem *c5 = &vis_table_c.entries[5];
     GroundItem *c6 = &vis_table_c.entries[6];
@@ -34,22 +33,30 @@ void map_hand_over_item(void)
 
     creature_start_script(e, 6);
     c = c5;
-    if (vis_table_c.collected_bits[c5->item / 32] & (1 << (c5->item % 32)))
+    if (vis_table_c.collected_bits[c5->item / 32] & (1 << (c5->item % 32))) {
         c = c6;
+    }
+
     do {
         e->anim_frame += e->anim_step;
-        if ((s16)e->anim_frame >= 4096)
+        if ((s16)e->anim_frame >= 4096) {
             e->anim_frame = 0xfff;
+        }
+
         anim_get_vertex(e->model_slot + 128, e->anim, (s16)e->anim_frame, 346, &v);
         c->position.vx = e->position.vx - v.vz;
         c->position.vy = e->position.vy + v.vy;
         c->position.vz = e->position.vz + v.vx;
         world_run_frame(NULL, &viewer.view_rot, 0);
     } while ((s16)e->anim_frame != 0xfff);
+
     c->state = GROUND_ITEM_RESTING;
-    viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch + viewer.fall_pitch;
-    viewer.rotation.vy = viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
-    viewer.rotation.vz = viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.roll_adjust;
+    viewer.rotation.vx = viewer.view_rot.vx + viewer.rot_offset.halves[0] + viewer.shake_pitch +
+                         viewer.fall_pitch;
+    viewer.rotation.vy =
+            viewer.view_rot.vy + viewer.rot_offset.halves[1] + viewer.shake_yaw + viewer.yaw_adjust;
+    viewer.rotation.vz =
+            viewer.view_rot.vz + viewer.roll_offset + viewer.shake_roll + viewer.roll_adjust;
     viewer.camera_rot.vx = 4096 - viewer.rotation.vx;
     viewer.camera_rot.vy = 4096 - viewer.rotation.vy;
     viewer.camera_rot.vz = 4096 - viewer.rotation.vz;

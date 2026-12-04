@@ -9,7 +9,7 @@
 #ifndef ST_AREA_IDS_H
 #define ST_AREA_IDS_H
 
-#define AREA_SHADOW_TOWER_START 0      /* "shadow tower": a new game starts here */
+#define AREA_SHADOW_TOWER_START 0 /* "shadow tower": a new game starts here */
 #define AREA_CURSED_REGION 1
 #define AREA_FALSE_EYE_AREA 2
 #define AREA_PHOENIX_CAVE 3
@@ -40,13 +40,13 @@
 #define AREA_WHITE_RAIN_AREA 37
 #define AREA_DREAM_DOMAIN 38
 #define AREA_SHADOW_TOWER_FIRE_WATER 40 /* "shadow tower" */
-#define AREA_SHADOW_TOWER_VOID_GATE 41  /* "shadow tower" */
-#define AREA_SHOP_BUY 44                /* the first shop area: no status HUD, no entry fade */
+#define AREA_SHADOW_TOWER_VOID_GATE 41 /* "shadow tower" */
+#define AREA_SHOP_BUY 44 /* the first shop area: no status HUD, no entry fade */
 #define AREA_SHOP_HEALING_POTION 45
 #define AREA_SHOP_MAGIC_POTION 46
 #define AREA_SHOP_REPAIR 47
-#define AREAS 48                        /* game_progress.area_kills/areas_visited, lighting.area_mode */
-#define AREA_NONE 99                    /* area_state.loaded_area: nothing loaded, forces a reload */
-#define AREA_KEEP 0xff                  /* an area_request_load argument: keep what is loaded */
+#define AREAS 48 /* game_progress.area_kills/areas_visited, lighting.area_mode */
+#define AREA_NONE 99 /* area_state.loaded_area: nothing loaded, forces a reload */
+#define AREA_KEEP 0xff /* an area_request_load argument: keep what is loaded */
 
 #endif

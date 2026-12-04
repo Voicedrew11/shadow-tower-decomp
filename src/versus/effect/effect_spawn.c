@@ -20,10 +20,10 @@
 RODATA(0x800118c4, 0x670)
 
 /* A frame 0-2 of the model, at random. */
-#define RANDOM_FRAME(frame)                                                    \
-    frame = rand() * 3 / 32768;                                                \
-    if (frame > 2)                                                             \
-        frame = 2
+#define RANDOM_FRAME(frame)     \
+    frame = rand() * 3 / 32768; \
+    if (frame > 2)              \
+    frame = 2
 
 /*
  * Spawns an effect of kind `kind` for attack `attack` of fighter `n` at
@@ -33,8 +33,7 @@ RODATA(0x800118c4, 0x670)
  * the pool is full.
  */
 ADDRESS(0x80032404, 0xf38)
-StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...)
-{
+StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...) {
     int *args = (int *)&dir;
     StEffect *e;
     VECTOR a;
@@ -45,12 +44,16 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
     if (e != NULL) {
         e->flags = flags;
         e->kind = kind;
-        if (pos != NULL)
+        if (pos != NULL) {
             e->position = *pos;
-        if (dir != NULL)
+        }
+
+        if (dir != NULL) {
             e->velocity = *dir;
-        else
+        } else {
             e->velocity.vx = e->velocity.vy = e->velocity.vz = 0;
+        }
+
         SCALE(e, 4096);
         e->draw_mode = 1;
         e->unk9 = 255;
@@ -148,34 +151,50 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
         case 0xa3:
         case 0xa5:
             e->draw_mode = 5;
-            if (e->kind == 0x87)
+            if (e->kind == 0x87) {
                 e->life = 128;
-            else
+            } else {
                 e->life = 64;
+            }
+
             RANDOM_FRAME(frame);
-            if (e->kind == 0x60)
+            if (e->kind == 0x60) {
                 frame += 4;
-            if (e->kind == 0x99)
+            }
+
+            if (e->kind == 0x99) {
                 frame += 3;
-            if (e->kind == 0x79)
+            }
+
+            if (e->kind == 0x79) {
                 frame += 2;
-            if (e->kind == 0x85)
+            }
+
+            if (e->kind == 0x85) {
                 frame += 4;
-            if (e->kind == 0xa3)
+            }
+
+            if (e->kind == 0xa3) {
                 frame += 2;
+            }
+
             e->part = frame | 0x80;
-            if (e->kind == 0x34 || e->kind == 0x8f || e->kind == 0x85 || e->kind == 0x4b
-                || e->kind == 0x73)
+            if (e->kind == 0x34 || e->kind == 0x8f || e->kind == 0x85 || e->kind == 0x4b ||
+                    e->kind == 0x73) {
                 e->draw_flags = 14;
-            else
+            } else {
                 e->draw_flags = 15;
+            }
+
             e->light = 4096;
             SCALE(e, args[1]);
             REACH(e, e->scale.vx / 8);
-            if (e->kind == 0x56 || e->kind == 0x5f || e->kind == 0x79 || e->kind == 0x70)
+            if (e->kind == 0x56 || e->kind == 0x5f || e->kind == 0x79 || e->kind == 0x70) {
                 e->state.b[0] = (rand() >> 9) - 128;
-            else
+            } else {
                 e->state.b[0] = (rand() >> 11) + 16;
+            }
+
             e->attack_delay = args[2];
             break;
         case 0xc8:
@@ -262,10 +281,12 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->state.h = -896;
             REACH(e, e->scale.vx);
             e->parent = (StEffect *)args[3];
-            if (e->kind == 0x7e || e->kind == 0x81)
+            if (e->kind == 0x7e || e->kind == 0x81) {
                 e->position.vy = shared_buffer.fighter[e->owner.vs.fighter].data.height + 1600;
-            else
+            } else {
                 e->position.vy = shared_buffer.fighter[e->owner.vs.fighter].data.height;
+            }
+
             e->rotation.vy = 0;
             e->velocity.vx = 0;
             e->velocity.vy = 0;
@@ -336,10 +357,14 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->draw_mode = 1;
             e->life = 64;
             e->part = 131;
-            if (e->kind == 0x5e)
+            if (e->kind == 0x5e) {
                 e->part = 128;
-            if (e->kind == 0xa4)
+            }
+
+            if (e->kind == 0xa4) {
                 e->part = 133;
+            }
+
             e->draw_flags = 13;
             e->light = 4096;
             SCALE(e, args[1]);
@@ -378,7 +403,8 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->light = 4096;
             SCALE(e, args[1]);
             REACH(e, e->scale.vx * 1536 / 4096);
-            effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xd6, &e->position, &e->velocity, e->scale.vx, e);
+            effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xd6,
+                    &e->position, &e->velocity, e->scale.vx, e);
             e->attack_delay = 1;
             break;
         case 0xd6:
@@ -491,14 +517,20 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             e->draw_mode = 1;
             e->life = 64;
             e->part = 128;
-            if (e->kind == 0xa8)
+            if (e->kind == 0xa8) {
                 e->part = 132;
-            if (e->kind == 0x40)
+            }
+
+            if (e->kind == 0x40) {
                 e->part = 132;
-            if (e->kind == 0x40)
+            }
+
+            if (e->kind == 0x40) {
                 e->draw_flags = 14;
-            else
+            } else {
                 e->draw_flags = 13;
+            }
+
             e->light = 4096;
             SCALE(e, args[1]);
             e->rotation = *(SVECTOR *)args[2];
@@ -539,8 +571,10 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             a.vy = e->position.vy + e->scale.vx * rsin(e->rotation.vz) / 4096;
             b.vx = e->position.vx + e->scale.vx * rcos(e->rotation.vz + 2048) / 4096;
             b.vy = e->position.vy + e->scale.vx * rsin(e->rotation.vz + 2048) / 4096;
-            effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xe9, &e->position, &e->velocity, e->scale.vx, e);
-            effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xea, &e->position, &e->velocity, e->scale.vx, e);
+            effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xe9,
+                    &e->position, &e->velocity, e->scale.vx, e);
+            effect_spawn(e->owner.vs.fighter, e->owner.vs.attack_index, e->flags, 0xea,
+                    &e->position, &e->velocity, e->scale.vx, e);
             e->attack_delay = 1;
             break;
         case 0xe9:
@@ -559,5 +593,6 @@ StEffect *effect_spawn(int n, u8 attack, u8 flags, u8 kind, VECTOR *pos, SVECTOR
             break;
         }
     }
+
     return e;
 }

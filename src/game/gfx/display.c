@@ -20,8 +20,7 @@
 #define PACKET_WORDS (0x20000 / 4)
 
 ADDRESS(0x80016fb8, 0x210)
-void gfx_init(void)
-{
+void gfx_init(void) {
     int h = 240;
     int i;
     u8 *p;
@@ -55,8 +54,10 @@ void gfx_init(void)
     world_state.unk1ECCE = 0;
     p = world_state.unk1ECC5;
     i = 8;
-    while (i--)
+    while (i--) {
         *p++ = 255;
+    }
+
     texanim_clear_all();
     world_state.unk1ECD2 = 255;
     world_state.unk1ECC3 = 13;
@@ -73,8 +74,7 @@ void gfx_init(void)
 }
 
 ADDRESS(0x800171c8, 0xf4)
-void gfx_setup_640x480(void)
-{
+void gfx_setup_640x480(void) {
     int h = 480;
 
     gte_SetGeomOffset(320, 240);
@@ -94,8 +94,7 @@ void gfx_setup_640x480(void)
 }
 
 ADDRESS(0x800172bc, 0xec)
-void gfx_setup_640x240(void)
-{
+void gfx_setup_640x240(void) {
     int h = 240;
 
     gte_SetGeomOffset(320, 120);
@@ -113,8 +112,7 @@ void gfx_setup_640x240(void)
 }
 
 ADDRESS(0x800173a8, 0x11c)
-void gfx_setup_320x240(void)
-{
+void gfx_setup_320x240(void) {
     int h = 240;
 
     gte_SetGeomOffset(160, 120);
@@ -134,8 +132,7 @@ void gfx_setup_320x240(void)
 }
 
 ADDRESS(0x800174c4, 0xe0)
-void gfx_begin_frame(void)
-{
+void gfx_begin_frame(void) {
     world_state.frame = !world_state.frame;
     world_state.packet = &world_state.packets[world_state.frame];
     world_state.packet->cur = world_state.packet->start;
@@ -143,8 +140,8 @@ void gfx_begin_frame(void)
     ClearOTagR(world_state.ot_cur, OT_LENGTH);
     world_state.ot2_cur = world_state.ot2[world_state.frame];
     ClearOTagR(world_state.ot2_cur, OT2_LENGTH);
-    world_state.vertex_face_counts[0] = world_state.vertex_face_counts[1] =
-        world_state.prim_count = world_state.prim_alloc_count = 0;
+    world_state.vertex_face_counts[0] = world_state.vertex_face_counts[1] = world_state.prim_count =
+            world_state.prim_alloc_count = 0;
     world_state.div_prim_count = 0;
     world_state.unk8330 = 0;
     world_state.unk8338[0] = 0;
@@ -155,8 +152,7 @@ void gfx_begin_frame(void)
 }
 
 ADDRESS(0x800175a4, 0x90)
-void gfx_flip(void)
-{
+void gfx_flip(void) {
     DrawSync(0);
     VSync(3);
     PutDispEnv(&world_state.disp[world_state.frame]);
@@ -164,29 +160,29 @@ void gfx_flip(void)
 }
 
 ADDRESS(0x80017634, 0x4c)
-void gfx_draw_ot(void)
-{
-    AddPrims(world_state.ot_cur, &world_state.ot2_cur[OT2_LENGTH - 1],
-             world_state.ot2_cur);
+void gfx_draw_ot(void) {
+    AddPrims(world_state.ot_cur, &world_state.ot2_cur[OT2_LENGTH - 1], world_state.ot2_cur);
     DrawOTag(&world_state.ot_cur[OT_LENGTH - 1]);
 }
 
 ADDRESS(0x80017680, 0x28)
-void gfx_end_frame(void)
-{
+void gfx_end_frame(void) {
     gfx_flip();
     gfx_draw_ot();
 }
 
 ADDRESS(0x800176a8, 0xf8)
-void gfx_set_camera(VECTOR *pos, SVECTOR *rot)
-{
+void gfx_set_camera(VECTOR *pos, SVECTOR *rot) {
     SVECTOR angle;
 
-    if (pos)
+    if (pos) {
         world_state.camera_pos = *pos;
-    if (rot)
+    }
+
+    if (rot) {
         world_state.camera_rot = *rot;
+    }
+
     angle.vx = world_state.camera_rot.vx;
     angle.vz = world_state.camera_rot.vz;
     angle.vy = world_state.camera_rot.vy;

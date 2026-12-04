@@ -15,8 +15,7 @@
  * record's kind (byte 0) sets its state, unknown kinds go to the area's
  * handler. */
 ADDRESS(0x8004eebc, 0x680)
-void objects_load(u8 *src)
-{
+void objects_load(u8 *src) {
     AreaObject *e;
     AreaObjectType *rec;
     int now;
@@ -36,10 +35,12 @@ void objects_load(u8 *src)
         table->push_x = 0;
     }
     for (i = 239; i != -1; i--) {
-        if (*(u16 *)(src + 4) == 0xffff)
+        if (*(u16 *)(src + 4) == 0xffff) {
             e->type = 0xffff;
-        else
+        } else {
             e->type = *(u16 *)(src + 4);
+        }
+
         e->kind = OBJECT_KIND_NONE;
         if (e->type != 0xffff) {
             u16 parameter = *(u16 *)(src + 14);
@@ -70,6 +71,7 @@ void objects_load(u8 *src)
             } else {
                 e->height = rec->height;
             }
+
             e->position.vx = src[0] * 4096 + *(s16 *)(src + 8);
             e->position.vy = src[1] * 4096 + *(s16 *)(src + 10);
             e->position.vz = src[2] * 4096 + *(s16 *)(src + 12);
@@ -84,43 +86,54 @@ void objects_load(u8 *src)
                     u8 t = vis_records[e->params.door.block_b + n].part;
 
                     vis_records[e->params.door.block_b + n].part =
-                        vis_records[e->params.door.block_a + n].part;
+                            vis_records[e->params.door.block_a + n].part;
                     vis_records[e->params.door.block_a + n].part = t;
                 }
+
                 e->kind = rec->kind;
-                if (!(e->params.door.mode & DOOR_MODE_REVERSE))
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE)) {
                     e->anim = e->params.door.mode;
-                else
+                } else {
                     e->anim = 0;
+                }
+
                 state = e->params.door.mode;
-                if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN || state == DOOR_MODE_AUTO)
+                if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN ||
+                        state == DOOR_MODE_AUTO) {
                     e->state = DOOR_STATE_SHUT;
-                else if (state == 0xf8)
+                } else if (state == 0xf8) {
                     e->state = 11;
-                else
+                } else {
                     e->state = DOOR_STATE_SHUT;
+                }
+
                 break;
             case OBJECT_KIND_GATE:
             case OBJECT_KIND_ITEM_GATE:
                 e->kind = kind;
-                if (!(e->params.door.mode & DOOR_MODE_REVERSE))
+                if (!(e->params.door.mode & DOOR_MODE_REVERSE)) {
                     e->anim = e->params.door.mode;
-                else
+                } else {
                     e->anim = 0;
+                }
+
                 state = e->params.door.mode;
-                if (state == 0xfe)
+                if (state == 0xfe) {
                     e->state = 4;
-                else if (state == 0xfd)
+                } else if (state == 0xfd) {
                     e->state = 5;
-                else if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN || state == DOOR_MODE_AUTO)
+                } else if (state == DOOR_MODE_STAY_OPEN || state == DOOR_MODE_AUTO_STAY_OPEN ||
+                           state == DOOR_MODE_AUTO) {
                     e->state = DOOR_STATE_SHUT;
-                else if (state == 0xfb) {
+                } else if (state == 0xfb) {
                     e->visibility = 2;
                     e->state = 9;
-                } else if (state == 0xf8)
+                } else if (state == 0xf8) {
                     e->state = 11;
-                else
+                } else {
                     e->state = DOOR_STATE_SHUT;
+                }
+
                 e->kind_data.part.h50 = 0;
                 break;
             case OBJECT_KIND_GROUP_GATE:
@@ -163,6 +176,7 @@ void objects_load(u8 *src)
                     e->kind_data.b[2] = e->params.b[2] - (u8)(src[2] - 64);
                     e->params.b[7] -= *(s16 *)(src + 10) / 128;
                 }
+
                 break;
             case OBJECT_KIND_WARP:
             case OBJECT_KIND_WALK_IN_WARP:
@@ -199,6 +213,7 @@ void objects_load(u8 *src)
                 break;
             }
         }
+
         src += 24;
         e++;
     }

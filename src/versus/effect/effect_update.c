@@ -24,33 +24,34 @@
 #include <game/effect/effect_local.h>
 
 /* Fades the effect in over its last 32 frames. */
-#define FADE_IN(e)                                                             \
-    if ((e)->life < 32)                                                       \
-        (e)->light = (e)->life * 128
+#define FADE_IN(e)      \
+    if ((e)->life < 32) \
+    (e)->light = (e)->life * 128
 
 /* The owner's attack hits its opponent. */
 #define HIT(e) fighter_apply_attack_hit((e)->owner.vs.fighter, (e)->owner.vs.attack_index)
 
 /* A hit, while the effect has hits left. */
-#define HIT_COUNTED(e, reached)                                                \
-    if ((reached) && (e)->attack_delay) {                                              \
-        HIT(e);                                                                \
-        (e)->attack_delay--;                                                           \
+#define HIT_COUNTED(e, reached)           \
+    if ((reached) && (e)->attack_delay) { \
+        HIT(e);                           \
+        (e)->attack_delay--;              \
     }
 
 /* A hit that ends the effect. */
-#define HIT_ONCE(e, reached)                                                   \
-    if (reached) {                                                             \
-        HIT(e);                                                                \
-        (e)->flags = ST_EFFECT_FREE;                                            \
+#define HIT_ONCE(e, reached)         \
+    if (reached) {                   \
+        HIT(e);                      \
+        (e)->flags = ST_EFFECT_FREE; \
     }
 
 /* Spawns an effect of kind `kind` for the current effect's owner with the
  * remaining arguments. */
-#define SPAWN(e, kind, args...) effect_spawn((e)->owner.vs.fighter, (e)->owner.vs.attack_index, (e)->flags, kind, args)
+#define SPAWN(e, kind, args...) \
+    effect_spawn((e)->owner.vs.fighter, (e)->owner.vs.attack_index, (e)->flags, kind, args)
 
 /* The two effects a kind turns into, at its place. */
-#define SPAWN_PAIR(e, first, second)                                           \
+#define SPAWN_PAIR(e, first, second)                                                   \
     SPAWN(e, first, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, e); \
     SPAWN(e, second, &(e)->position, &(e)->velocity, (e)->scale.vx, &(e)->rotation, e)
 
@@ -65,8 +66,7 @@
  * only the ring kinds' block gives its slots back.
  */
 ADDRESS(0x800335e8, 0x1ce4)
-void effect_update(void)
-{
+void effect_update(void) {
     StEffect *e = vs_effects.cur;
     int kind = e->kind;
     VECTOR unused[2];
@@ -147,6 +147,7 @@ void effect_update(void)
         HIT_COUNTED(e, effect_attack_move(e->reach, e->attack_height, 32));
         if (e->position.vy > 0)
             e->flags = ST_EFFECT_FREE;
+
         FADE_IN(e);
         e->velocity.vy += 2;
         break;
@@ -170,6 +171,7 @@ void effect_update(void)
                 SPAWN(e, 0xd4, &e->position, &e->velocity, e->scale.vx, &e->rotation, child);
             }
         }
+
         if (e->life < 16) {
             e->scale.vx -= 64;
             e->scale.vy -= 64;
@@ -179,6 +181,7 @@ void effect_update(void)
             e->scale.vy += 64;
             e->scale.vz += 64;
         }
+
         FADE_IN(e);
         break;
     case 0xc9:
@@ -189,6 +192,7 @@ void effect_update(void)
         FADE_IN(e);
         if (e->parent->flags == ST_EFFECT_FREE)
             e->flags = ST_EFFECT_FREE;
+
         break;
     case 0x35:
     case 0x53:
@@ -196,9 +200,10 @@ void effect_update(void)
     case 0x8d:
         e->scale.vz += 224;
         HIT_COUNTED(e, effect_attack_move(e->reach, e->attack_height, 32));
-        if (e->position.vx < -30000 || e->position.vx > 30000 || e->position.vz > 30000
-            || e->position.vz < -30000)
+        if (e->position.vx < -30000 || e->position.vx > 30000 || e->position.vz > 30000 ||
+                e->position.vz < -30000)
             e->flags = ST_EFFECT_FREE;
+
         FADE_IN(e);
         break;
     case 0x3a:
@@ -207,6 +212,7 @@ void effect_update(void)
             e->draw_flags = 13;
             e->light = e->life * 128;
         }
+
         e->velocity.vy += 2;
         break;
     case 0x3e:
@@ -239,12 +245,15 @@ void effect_update(void)
                 else if (kind == 0x7a)
                     SPAWN(e, 0x7b, &pos, &dir, 1536, i & 1);
             }
+
             e->flags = ST_EFFECT_FREE;
         }
+
         if (e->life < 32) {
             e->draw_flags = 13;
             e->light = e->life * 128;
         }
+
         e->velocity.vy += 8;
         break;
     case 0xca:
@@ -267,14 +276,16 @@ void effect_update(void)
             if (f->data.attacks[e->owner.vs.attack_index].offset_x == -32768) {
                 if (f->model_kind == 2) {
                     anim_get_vertex(e->owner.vs.fighter, f->anim, f->anim_frame,
-                                  f->data.attacks[e->owner.vs.attack_index].offset_z, &v);
+                            f->data.attacks[e->owner.vs.attack_index].offset_z, &v);
                 } else {
-                    anim_set_node_vertex(e->owner.vs.fighter, f->data.attacks[e->owner.vs.attack_index].offset_y,
-                                  f->data.attacks[e->owner.vs.attack_index].offset_z, &vec);
+                    anim_set_node_vertex(e->owner.vs.fighter,
+                            f->data.attacks[e->owner.vs.attack_index].offset_y,
+                            f->data.attacks[e->owner.vs.attack_index].offset_z, &vec);
                     v.vx = vec.vx;
                     v.vy = vec.vy;
                     v.vz = vec.vz;
                 }
+
                 rot.vx = 0;
                 rot.vy = f->facing;
                 rot.vz = 0;
@@ -306,6 +317,7 @@ void effect_update(void)
                 SPAWN_PAIR(e, 0xdf, 0x7e);
             }
         }
+
         if (e->life < 24) {
             e->scale.vx -= 64;
             e->scale.vy -= 64;
@@ -315,6 +327,7 @@ void effect_update(void)
             e->scale.vy += 64;
             e->scale.vz += 64;
         }
+
         FADE_IN(e);
         break;
     case 0x3d:
@@ -334,12 +347,15 @@ void effect_update(void)
         e->state.h += 32;
         if (e->state.h >= -128)
             e->state.h = -128;
+
         if (e->kind == 0x7e || e->kind == 0x81)
-            len = (current_fighter->position.vy + current_fighter->data.origin_height - e->parent->position.vy)
-                * rcos(e->state.h) / rsin(e->state.h);
+            len = (current_fighter->position.vy + current_fighter->data.origin_height -
+                          e->parent->position.vy) *
+                  rcos(e->state.h) / rsin(e->state.h);
         else
-            len = (current_fighter->position.vy - e->parent->position.vy) * rcos(e->state.h)
-                / rsin(e->state.h);
+            len = (current_fighter->position.vy - e->parent->position.vy) * rcos(e->state.h) /
+                  rsin(e->state.h);
+
         e->position.vx = e->parent->position.vx - len * rcos(e->parent->rotation.vy + 1024) / 4096;
         e->position.vz = e->parent->position.vz + len * rsin(e->parent->rotation.vy + 1024) / 4096;
         e->position.vy = 0;
@@ -369,6 +385,7 @@ void effect_update(void)
             SPAWN(e, 0xdd, &pos, &dir, 512, 256, 6, 3);
         else if (kind == 0x7e)
             SPAWN(e, 0xe0, &pos, &dir, 512, 256, 6, 3);
+
         break;
     }
     case 0xcb:
@@ -386,26 +403,29 @@ void effect_update(void)
         e->state.h += 32;
         if (e->state.h >= -128)
             e->state.h = -128;
+
         {
             int dy;
             int len;
 
             if (e->kind == 0xdf || e->kind == 0xe2) {
-                len = (current_fighter->position.vy + current_fighter->data.origin_height
-                       - e->parent->position.vy)
-                      * rcos(e->state.h) / rsin(e->state.h);
-                dy = current_fighter->position.vy + current_fighter->data.origin_height
-                     - e->parent->position.vy;
+                len = (current_fighter->position.vy + current_fighter->data.origin_height -
+                              e->parent->position.vy) *
+                      rcos(e->state.h) / rsin(e->state.h);
+                dy = current_fighter->position.vy + current_fighter->data.origin_height -
+                     e->parent->position.vy;
             } else {
-                len = (current_fighter->position.vy - e->parent->position.vy) * rcos(e->state.h)
-                      / rsin(e->state.h);
+                len = (current_fighter->position.vy - e->parent->position.vy) * rcos(e->state.h) /
+                      rsin(e->state.h);
                 dy = current_fighter->position.vy - e->parent->position.vy;
             }
+
             e->scale.vz = SquareRoot0(len * len + dy * dy);
         }
         e->rotation.vx = -e->state.h;
         if (e->life < 8)
             e->light = e->life * 512;
+
         break;
     case 0xcc:
     case 0xcf:
@@ -425,6 +445,7 @@ void effect_update(void)
             e->scale.vy = e->scale.vx * 2;
         else
             e->scale.vy -= e->state.h;
+
         e->step++;
         break;
     case 0x47:
@@ -441,9 +462,11 @@ void effect_update(void)
         } else {
             e->attack_delay--;
         }
+
         shake = (rand() - 16384) >> ((64 - e->life) / 8 + 9);
         if (shake < -2 || shake > 2)
             vs_gfx_state.camera_pos.vy += shake * 10;
+
         break;
     case 0x57:
     case 0x58:
@@ -475,9 +498,11 @@ void effect_update(void)
             pos.vz = e->position.vz - dir.vz;
             SPAWN(e, 0xd7, &pos, &dir, 512);
         }
+
         FADE_IN(e);
         if (e->position.vy > 0)
             e->flags = ST_EFFECT_FREE;
+
         break;
     case 0xd6:
         e->position.vx = e->parent->position.vx;
@@ -490,6 +515,7 @@ void effect_update(void)
         FADE_IN(e);
         if (e->parent->flags == ST_EFFECT_FREE)
             e->flags = ST_EFFECT_FREE;
+
         break;
     case 0xd7:
         e->scale.vx += 96;
@@ -517,6 +543,7 @@ void effect_update(void)
             pos.vz = e->position.vz - dir.vz;
             SPAWN(e, 0xd5, &pos, &dir, 4096);
         }
+
         FADE_IN(e);
         e->velocity.vy += 2;
         break;
@@ -550,6 +577,7 @@ void effect_update(void)
         FADE_IN(e);
         if (e->position.vy > 0)
             e->flags = ST_EFFECT_FREE;
+
         break;
     case 0x7c:
     case 0x83:
@@ -569,12 +597,14 @@ void effect_update(void)
             e->flags = ST_EFFECT_FREE;
             break;
         }
+
         r = e->parent->scale.vx * rcos(e->parent->rotation.vz) / 4096;
         x = r * rcos(e->parent->rotation.vy) / 4096;
         z = r * rsin(e->parent->rotation.vy) / 4096;
         y = rsin(e->parent->rotation.vz);
         e->position.vx = e->parent->position.vx + x;
-        e->position.vy = e->parent->position.vy + e->parent->scale.vx * rsin(e->parent->rotation.vz) / 4096;
+        e->position.vy =
+                e->parent->position.vy + e->parent->scale.vx * rsin(e->parent->rotation.vz) / 4096;
         e->position.vz = e->parent->position.vz + z;
         FADE_IN(e);
         break;
@@ -583,13 +613,14 @@ void effect_update(void)
             e->flags = ST_EFFECT_FREE;
             break;
         }
+
         r = e->parent->scale.vx * rcos(e->parent->rotation.vz + 2048) / 4096;
         x = r * rcos(e->parent->rotation.vy) / 4096;
         z = r * rsin(e->parent->rotation.vy) / 4096;
         y = rsin(e->parent->rotation.vz + 2048);
         e->position.vx = e->parent->position.vx + x;
-        e->position.vy = e->parent->position.vy
-                      + e->parent->scale.vx * rsin(e->parent->rotation.vz + 2048) / 4096;
+        e->position.vy = e->parent->position.vy +
+                         e->parent->scale.vx * rsin(e->parent->rotation.vz + 2048) / 4096;
         e->position.vz = e->parent->position.vz + z;
         FADE_IN(e);
         break;
@@ -605,6 +636,7 @@ void effect_update(void)
     case 0xa8:
         if (kind != 0x5e)
             e->rotation.vy += rsin(64 - e->life);
+
         e->scale.vx += 128;
         e->scale.vy += 128;
         e->scale.vz += 128;
@@ -622,8 +654,7 @@ void effect_update(void)
  * ST.EXE's src/game/effect/effect_run.c functions.
  */
 ADDRESS(0x800352cc, 0x30)
-void effects_clear(void)
-{
+void effects_clear(void) {
     StEffect *e = vs_effects.slots;
     u16 i;
 
@@ -636,8 +667,7 @@ void effects_clear(void)
 /* Runs every live effect for one frame through the interpreter, freeing
  * those whose time is up. */
 ADDRESS(0x800352fc, 0xd4)
-void effects_run(void)
-{
+void effects_run(void) {
     StEffect *e = vs_effects.slots;
 
     for (vs_effects.index = 0; vs_effects.index < ST_EFFECT_SLOTS; vs_effects.index++) {
@@ -649,6 +679,7 @@ void effects_run(void)
             else
                 effect_update();
         }
+
         e++;
     }
 }
@@ -659,52 +690,49 @@ void effects_run(void)
 /* Projects the current part's vertices: RTPT in threes, the first group
  * ahead of the loop so each pass stores one group and starts the next, then
  * RTPS for the rest. */
-#define PROJECT(sp, out, in, n)                                                \
-    {                                                                          \
-        (sp)->vertex_count += (sp)->header->n_vertices;                                \
-        out = (MeshVertex *)(sp)->vertices;                                    \
-        in = (SVECTOR *)(sp)->local_vertices;                                  \
-        n = (sp)->header->n_vertices / 3;                                      \
-        if (n--) {                                                             \
-            gte_ldv3c(in);                                                     \
-            gte_rtpt();                                                        \
-            in += 3;                                                           \
-            for (;;) {                                                         \
-                gte_stsxy3(&out[0].sxy, &out[1].sxy, &out[2].sxy);             \
-                gte_stsz3(&out[0].z, &out[1].z, &out[2].z);                    \
-                out += 3;                                                      \
-                if (!n--)                                                      \
-                    break;                                                     \
-                gte_ldv3c(in);                                                 \
-                in += 3;                                                       \
-                gte_rtpt();                                                    \
-            }                                                                  \
-        }                                                                      \
-        n = (sp)->header->n_vertices % 3;                                      \
-        while (n--) {                                                          \
-            gte_ldv0(in);                                                      \
-            gte_rtps();                                                        \
-            in++;                                                              \
-            gte_stsxy(&out->sxy);                                              \
-            gte_stsz(&out->z);                                                 \
-            out++;                                                             \
-        }                                                                      \
+#define PROJECT(sp, out, in, n)                                    \
+    {                                                              \
+        (sp)->vertex_count += (sp)->header->n_vertices;            \
+        out = (MeshVertex *)(sp)->vertices;                        \
+        in = (SVECTOR *)(sp)->local_vertices;                      \
+        n = (sp)->header->n_vertices / 3;                          \
+        if (n--) {                                                 \
+            gte_ldv3c(in);                                         \
+            gte_rtpt();                                            \
+            in += 3;                                               \
+            for (;;) {                                             \
+                gte_stsxy3(&out[0].sxy, &out[1].sxy, &out[2].sxy); \
+                gte_stsz3(&out[0].z, &out[1].z, &out[2].z);        \
+                out += 3;                                          \
+                if (!n--)                                          \
+                    break;                                         \
+                gte_ldv3c(in);                                     \
+                in += 3;                                           \
+                gte_rtpt();                                        \
+            }                                                      \
+        }                                                          \
+        n = (sp)->header->n_vertices % 3;                          \
+        while (n--) {                                              \
+            gte_ldv0(in);                                          \
+            gte_rtps();                                            \
+            in++;                                                  \
+            gte_stsxy(&out->sxy);                                  \
+            gte_stsz(&out->z);                                     \
+            out++;                                                 \
+        }                                                          \
     }
 
 ADDRESS(0x800353d0, 0x798)
 void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale, MATRIX *view,
-                   u8 part, short light, u8 flags, int z)
-{
+        u8 part, short light, u8 flags, int z) {
     VsScratchPad *sp = VS_SCRATCHPAD;
     SVECTOR rel;
     VECTOR s;
     MATRIX work0;
     MATRIX work1;
-    VsLights lights = {
-        {{3000, -3700, -1500}, {-2000, -3700, -3000}, {0, 1000, 0}}, 0,
-        {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, 0,
-        {200, 200, 200, 0}, {-1, -1}};
-    MATRIX unit = {{{4096, 0, 0}, {0, 4096, 0}, {0, 0, 4096}}, {0, 0, 0}};
+    VsLights lights = { { { 3000, -3700, -1500 }, { -2000, -3700, -3000 }, { 0, 1000, 0 } }, 0,
+        { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, 0, { 200, 200, 200, 0 }, { -1, -1 } };
+    MATRIX unit = { { { 4096, 0, 0 }, { 0, 4096, 0 }, { 0, 0, 4096 } }, { 0, 0, 0 } };
     long flag;
     MeshVertex *out;
     SVECTOR *in;
@@ -712,7 +740,6 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
 
     (void)flags;
     (void)z;
-
     sp->vertices = (u8 *)vs_gfx_state.projected_vertices;
     sp->unk48 = (u8 *)vs_gfx_state.projected_vertices;
     sp->vertex_count = vs_gfx_state.vertex_face_counts[0];
@@ -733,6 +760,7 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
         sp->matrix.t[1] = pos->vy;
         sp->matrix.t[2] = pos->vz;
     }
+
     RotMatrixYXZ(rot, &sp->matrix);
     gte_SetColorMatrix(&lights.lc);
     gte_SetLightMatrix(&lights.l);
@@ -742,9 +770,11 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
         s.vz = scale->vz;
         ScaleMatrix(&sp->matrix, &s);
     }
+
     if (view) {
         gte_MulMatrix0(view, &sp->matrix, &sp->matrix);
     }
+
     gte_SetRotMatrix(&sp->matrix);
     SetTransMatrix(&sp->matrix);
     sp->model = model;
@@ -755,6 +785,7 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
     } else {
         PROJECT(sp, out, in, n);
     }
+
     sp->rgb.r = light / 32;
     sp->rgb.g = light / 32;
     sp->rgb.b = light / 32;
@@ -772,18 +803,19 @@ void effect_draw_model_part(u8 *model, VECTOR *pos, SVECTOR *rot, SVECTOR *scale
  * world_draw_effects_placements, src/game/world/world_objects.c): kind 0
  * through the camera, kind 4 without a view. */
 ADDRESS(0x80035b68, 0x204)
-void effects_draw(void)
-{
+void effects_draw(void) {
     VsScratchPad *sp = VS_SCRATCHPAD;
     StEffect *o = vs_effects.slots;
-    MATRIX unit = {{{ONE, 0, 0}, {0, ONE, 0}, {0, 0, ONE}}};
+    MATRIX unit = { { { ONE, 0, 0 }, { 0, ONE, 0 }, { 0, 0, ONE } } };
     int i;
 
     for (i = 127; i != -1; o++, i--) {
         if (o->flags == ST_EFFECT_FREE)
             continue;
+
         if ((o->draw_mode & 3) == 0)
             continue;
+
         sp->effect_pos = o->position;
         sp->clut_base = o->clut_base;
         switch (o->draw_mode & 0xc) {
@@ -791,15 +823,17 @@ void effects_draw(void)
             sp->near_z = 11;
             sp->far_z = 4103;
             sp->ot = vs_gfx_state.ot_cur - 7;
-            effect_draw_model_part((u8 *)shared_buffer.fighter[o->owner.vs.fighter].effect_model, &o->position, &o->rotation,
-                          &o->scale, &vs_gfx_state.view_matrix, o->part & 0x7f, o->light, o->draw_flags, 0);
+            effect_draw_model_part((u8 *)shared_buffer.fighter[o->owner.vs.fighter].effect_model,
+                    &o->position, &o->rotation, &o->scale, &vs_gfx_state.view_matrix,
+                    o->part & 0x7f, o->light, o->draw_flags, 0);
             break;
         case 4:
             sp->near_z = 11;
             sp->far_z = 4103;
             sp->ot = vs_gfx_state.ot_cur - 7;
-            effect_draw_model_part((u8 *)shared_buffer.fighter[o->owner.vs.fighter].effect_model, &o->position, &o->rotation,
-                          &o->scale, &unit, o->part & 0x7f, o->light, o->draw_flags, 0);
+            effect_draw_model_part((u8 *)shared_buffer.fighter[o->owner.vs.fighter].effect_model,
+                    &o->position, &o->rotation, &o->scale, &unit, o->part & 0x7f, o->light,
+                    o->draw_flags, 0);
             break;
         case 8:
         case 12:

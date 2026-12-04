@@ -17,8 +17,7 @@ RODATA(0x800122b4, 0x31c)
 
 /* Entry e attacks with effect kind `kind` from pos. */
 ADDRESS(0x8004cee8, 0x874)
-void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
-{
+void effect_spawn_attack(Creature *e, int kind, VECTOR *pos) {
     VECTOR p;
     SVECTOR dir;
     SVECTOR rot;
@@ -48,18 +47,22 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
             rot.vx = 0;
             rot.vz = 0;
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 256, &rot, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 3;
+            }
         }
+
         break;
     case 0x3a:
         for (i = 0; i < 3; i++) {
             creature_aim_shot(e, target, 512 + i * 128, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 4096, &rot, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 0;
+            }
         }
+
         break;
     case 0x3e:
     case 0x48:
@@ -73,9 +76,11 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
             creature_aim_shot(e, target, 256, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, &rot, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 3;
+            }
         }
+
         break;
     case 0x57:
     case 0x61:
@@ -83,8 +88,10 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0x74:
         creature_aim_shot(e, target, 384, &p, &dir, &rot, -1, 16, 1);
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1024, e->model_slot);
-        if (fx)
+        if (fx) {
             fx->attack_delay = 0;
+        }
+
         break;
     case 0x40:
     case 0x5d:
@@ -104,8 +111,10 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xa8:
         creature_aim_shot(e, target, 384, &p, &dir, &rot, -1, 16, 1);
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 4096, &rot, e->model_slot);
-        if (fx)
+        if (fx) {
             fx->attack_delay = 0;
+        }
+
         break;
     case 0x58:
     case 0x5c:
@@ -118,8 +127,10 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0x9e:
         creature_aim_shot(e, target, 512, &p, &dir, &rot, -1, 16, 1);
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, e->model_slot);
-        if (fx)
+        if (fx) {
             fx->attack_delay = 0;
+        }
+
         break;
     case 0x41:
         effect_random_offset(&dir, &p, pos, (int)e, 0, 48);
@@ -127,8 +138,10 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         rot.vy = 0;
         rot.vz = 0;
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, &rot, e->model_slot);
-        if (fx)
+        if (fx) {
             fx->attack_delay = 3;
+        }
+
         break;
     case 0x56:
     case 0x5f:
@@ -137,17 +150,21 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
             creature_aim_shot(e, target, 512, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1024, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 0;
+            }
         }
+
         break;
     case 0x55:
     case 0x59:
     case 0x97:
         creature_aim_shot(e, target, 256, &p, &dir, &rot, -1, 16, 1);
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, e->model_slot);
-        if (fx)
+        if (fx) {
             fx->velocity.vy = 0;
+        }
+
         break;
     case 0x31:
     case 0x32:
@@ -155,9 +172,11 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         for (i = 0; i < 4; i++) {
             effect_random_offset(&dir, &p, pos, (int)e, -e->height, -48);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 3;
+            }
         }
+
         break;
     case 0x47:
     case 0x6b:
@@ -166,9 +185,11 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         for (i = 0; i < 4; i++) {
             effect_random_offset(&dir, &p, pos, (int)e, 0, -48);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1536, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 3;
+            }
         }
+
         break;
     case 0x33:
     case 0x34:
@@ -202,9 +223,11 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
             creature_aim_shot(e, target, 32, &p, &dir, &rot, -1, 16, 1);
             effect_jitter_offset(&dir, &p, pos);
             fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 1024, e->model_slot);
-            if (fx)
+            if (fx) {
                 fx->attack_delay = 3;
+            }
         }
+
         break;
     case 0xc8:
     case 0xca:
@@ -221,8 +244,10 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xee:
         creature_aim_shot(e, target, 768, &p, &dir, &rot, -1, 16, 1);
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 2048, &rot, e->model_slot, e);
-        if (fx)
+        if (fx) {
             fx->attack_delay = 3;
+        }
+
         break;
     case 0x3b:
     case 0x50:
@@ -238,7 +263,7 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
         goto hit;
     case 0xf6:
         effect = STATUS_DARK;
-    hit:
+hit:
         player_hit(dmg, 4096, effect, from);
         break;
     case 0x9a:
@@ -261,8 +286,10 @@ void effect_spawn_attack(Creature *e, int kind, VECTOR *pos)
     case 0xa9:
         creature_aim_shot(e, target, 384, &p, &dir, &rot, -1, 16, 1);
         fx = effect_spawn(r->unk08, 0x81, kind, &p, &dir, 512, &rot, e->model_slot);
-        if (fx)
+        if (fx) {
             fx->attack_delay = 0;
+        }
+
         break;
     }
 }

@@ -56,5 +56,4 @@ u16 heap_get_slot(void *data);
 void *mem_alloc_checked(u32 size);
 void *mem_alloc(u32 size);
 void mem_free(void *p);
-
 #endif

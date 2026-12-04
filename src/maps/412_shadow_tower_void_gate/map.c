@@ -11,10 +11,10 @@
  * is set. FDAT_302.BIN map_update_events sets it with the ending request, so
  * the flag means the game was cleared. */
 ADDRESS(0x801ed4a0, 0x2c)
-void map_restore_progress(void)
-{
+void map_restore_progress(void) {
     AreaObject *b = &vis_table_b.entries[21];
 
-    if (game_progress.event_flags2.bit.f7)
+    if (game_progress.event_flags2.bit.f7) {
         b->kind = OBJECT_KIND_NONE;
+    }
 }

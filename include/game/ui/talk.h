@@ -13,5 +13,4 @@ void xa_stop_stream(void);
 void talk_load_image(int id, int full);
 void creature_talk(Creature *e, int fixed, int arg2);
 void talk_show_message(int id);
-
 #endif

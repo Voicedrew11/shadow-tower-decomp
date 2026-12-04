@@ -16,23 +16,18 @@ RODATA(0x801eb560, 0x24c)
  * 28). */
 DATA(0x801ee46c, 0x4, ".bss")
 static int fdat_801ee46c;
-
 /* The viewer's progress through the hall (0..3). */
 DATA(0x801ee470, 0x4, ".bss")
 static int fdat_801ee470;
-
 /* Entry 0's dying scene: 0, 1 dying, 2 due, 0xff done. */
 DATA(0x801ee474, 0x4, ".bss")
 static int fdat_801ee474;
-
 /* Table A entry 3 beaten: 0, 1 this visit, 0xff gone. */
 DATA(0x801ee478, 0x4, ".bss")
 static int fdat_801ee478;
-
 /* Table A entry 5's walk: 0, 1 walking, 0xff gone. */
 DATA(0x801ee47c, 0x4, ".bss")
 static int fdat_801ee47c;
-
 /* Table A entry 5's stage: 0, 1 hit, 2 fleeing, 3 beaten, 0xff gone. */
 DATA(0x801ee480, 0x4, ".bss")
 static int fdat_801ee480;
@@ -40,17 +35,40 @@ static int fdat_801ee480;
 const FdatHeader fdat_header = {
     35,
     {
-        map_hook_none, map_update_events, map_hook_none, map_hook_none,
-        map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
-        map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_hook_none, map_talk_on_player_death, map_hook_none, map_hook_none,
-        creature_pick_move, map_step_creature,
-        {
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-            map_hook_none, map_hook_none,
-        },
+            map_hook_none,
+            map_update_events,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_restore_progress,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_hook_none,
+            map_talk_on_player_death,
+            map_hook_none,
+            map_hook_none,
+            creature_pick_move,
+            map_step_creature,
+            {
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+                    map_hook_none,
+            },
     },
     86,
 };

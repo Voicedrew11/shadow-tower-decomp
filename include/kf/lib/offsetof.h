@@ -13,7 +13,7 @@
 #if defined(__cplusplus) || (defined(__GNUC__) && __GNUC__ > 2)
 #define offsetof(type, member) __builtin_offsetof(type, member)
 #else
-#define offsetof(type, member) ((u32)&((type *)NULL)->member)
+#define offsetof(type, member) ((u32) & ((type *)NULL)->member)
 #endif
 #endif
 

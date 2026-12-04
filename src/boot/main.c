@@ -13,9 +13,14 @@ RODATA(0x80010000, 0x68)
 
 DATA(0x80010350, 0x18, ".data")
 static char *program_paths[] = {
-    "cdrom:STR.EXE;1", "cdrom:TITLE.EXE;1", "cdrom:OPTXT.EXE;1",
-    "cdrom:ST.EXE;1", "cdrom:END.EXE;1", "cdrom:VS.EXE;1",
+    "cdrom:STR.EXE;1",
+    "cdrom:TITLE.EXE;1",
+    "cdrom:OPTXT.EXE;1",
+    "cdrom:ST.EXE;1",
+    "cdrom:END.EXE;1",
+    "cdrom:VS.EXE;1",
 };
+
 DATA(0x80010394, 0x4, ".sdata")
 int program_index = 0;
 DATA(0x80010398, 0x4, ".sdata")
@@ -28,8 +33,7 @@ DATA(0x800103b0, 0x3c, ".bss")
 struct EXEC program_header;
 
 ADDRESS(0x80010068, 0xe8)
-int main(void)
-{
+int main(void) {
     _96_remove();
     _96_init();
     *next_program = 0;
@@ -48,5 +52,6 @@ int main(void)
             _96_init();
         }
     }
+
     return 0;
 }

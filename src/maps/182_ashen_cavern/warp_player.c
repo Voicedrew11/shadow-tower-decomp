@@ -32,8 +32,7 @@ int fdat_801edc54;
  * started, is handed to its exit; otherwise it is set to run.
  */
 ADDRESS(0x801ed9cc, 0x284)
-void map_warp_player(int gate)
-{
+void map_warp_player(int gate) {
     Creature *e = &vis_table_a.entries[32];
     CreatureType *r = &vis_table_a.types[12];
     int index;
@@ -53,6 +52,7 @@ void map_warp_player(int gate)
         viewer.position.vz = 225280;
         viewer.view_rot.vy = 0;
     }
+
     viewer.state = VIEWER_STATE_NORMAL;
     viewer.shake_roll = 0;
     viewer.shake_yaw = 0;
@@ -66,13 +66,16 @@ void map_warp_player(int gate)
         index = e->type;
         slot = e->model_slot + 128;
         creature_spawn_now(e);
-        if (world_state.model_files[slot] == NULL)
+        if (world_state.model_files[slot] == NULL) {
             creature_model_load(ARCHIVE_CHR, index * 5, slot, e->vram_tag & 0xf);
+        }
+
         e->fade = -1;
         e->status.bytes[2] &= 0xf2;
         creature_start_script(e, 9);
         vis_table_a.zone = 3;
     }
+
     cd_wait_idle();
     play_warp_sound();
     fade_run_frames(2, 4096, 0, -256);
@@ -83,6 +86,7 @@ void map_warp_player(int gate)
     } else {
         e->action = CREATURE_ACTION_DORMANT;
     }
+
     vis_table_a.current = e;
     vis_table_a.current_type = r;
     creature_pick_move();

@@ -23,8 +23,7 @@
  * creature_step_script does, with each kind's own next move.
  */
 ADDRESS(0x801ed770, 0x420)
-void map_step_creature(void)
-{
+void map_step_creature(void) {
     CreatureTable *a = &vis_table_a;
     GroundItem *c7 = &vis_table_c.entries[7];
     Creature *e = a->current;
@@ -44,6 +43,7 @@ void map_step_creature(void)
             creature_despawn(e);
             goto next;
         }
+
         if (!(game_progress.event_flags.word >> 7 & 1) && e->hit != 0) {
             viewer.timers.halves[4][1] = 6000;
             viewer.timers.halves[4][0] = 0;
@@ -55,6 +55,7 @@ void map_step_creature(void)
             game_progress.event_flags.word |= 0x20000000;
         }
     }
+
 next:
     if (e->type == 5) {
         if (e->status.bytes[0] == 0 && game_progress.talk_counts[r->talk_id] == 1) {
@@ -63,6 +64,7 @@ next:
             viewer.state = VIEWER_STATE_SCRIPTED;
             c7->state = GROUND_ITEM_RESTING;
         }
+
         if (e->status.bytes[0] == 1) {
             if ((short)e->anim_frame > 2560) {
                 anim_set_node_vertex(e->anim_slot.set, e->model_slot + 128, 7, 13, &v);
@@ -73,15 +75,19 @@ next:
         } else if (e->status.bytes[0] == 2) {
             viewer.state = VIEWER_STATE_SCRIPTED;
             map_step_leaving_creature(e);
+
             return;
         } else if (e->hit != 0) {
             c7->state = GROUND_ITEM_RESTING;
             c7->depth_bias += 32;
         }
     }
+
     e->anim_frame += e->anim_step;
-    if (creature_step_hurt_timer(e) == 1)
+    if (creature_step_hurt_timer(e) == 1) {
         return;
+    }
+
     if (e->anim_step >= 0 ? (short)e->anim_frame >= 4096 : (short)e->anim_frame <= 0) {
         e->script_state = 0xff;
         if (e->type == 10) {
@@ -116,6 +122,7 @@ next:
             creature_pick_move();
         }
     }
+
     if (e->script != NULL) {
         creature_run_script_command(e);
         e->script_state = 0xf0;

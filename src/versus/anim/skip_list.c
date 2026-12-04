@@ -13,8 +13,7 @@
  * NULL when the index is skipped or past the end.
  */
 ADDRESS(0x80027eb4, 0x7c)
-short *skip_list_entry(short *list, int index)
-{
+short *skip_list_entry(short *list, int index) {
     int i = 0;
     int count = *list++;
 
@@ -22,14 +21,18 @@ short *skip_list_entry(short *list, int index)
         if (*list == -32768) {
             list++;
             i += *list++;
-            if (index < i)
+            if (index < i) {
                 return NULL;
+            }
         } else {
-            if (i == index)
+            if (i == index) {
                 return list;
+            }
+
             i++;
             list += 3;
         }
     }
+
     return NULL;
 }

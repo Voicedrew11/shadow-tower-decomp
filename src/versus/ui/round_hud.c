@@ -35,7 +35,6 @@ SDATA(0x800632dc, 0x4)
  * A full-screen semi-transparent overlay.
  */
 u_long model_part_rgb = 0x808080;
-
 /* The overlay's texture quarter, stepped 0..5 by each frame that asks. */
 DATA(0x800632e0, 0x4, ".sdata")
 static s32 backdrop_frame = 0;
@@ -46,8 +45,7 @@ static s32 backdrop_frame = 0;
  * when `hold` is 0.
  */
 ADDRESS(0x80028fcc, 0x208)
-void round_draw_backdrop(int hold)
-{
+void round_draw_backdrop(int hold) {
     StPacketBuffer *packet = vs_gfx_state.packet;
     POLY_FT4 *p = (POLY_FT4 *)packet->cur;
 
@@ -78,46 +76,48 @@ void round_draw_backdrop(int hold)
         setUV4(p, 128, 0, 255, 0, 128, 127, 255, 127);
         break;
     }
+
     setRGB0(p, 100, 100, 100);
     addPrim(&vs_gfx_state.ot_cur[VS_OT_LENGTH - 1], p);
     if (hold == 0) {
-        if (++backdrop_frame >= 6)
+        if (++backdrop_frame >= 6) {
             backdrop_frame = 0;
+        }
     }
 }
 
 /* Projects the current part's vertices: RTPT in threes, the first group
  * ahead of the loop so each pass stores one group and starts the next, then
  * RTPS for the rest. */
-#define PROJECT(sp, out, in, n)                                                \
-    {                                                                          \
-        out = (MeshVertex *)(sp)->vertices;                                    \
-        in = (SVECTOR *)(sp)->local_vertices;                                  \
-        n = (sp)->header->n_vertices / 3;                                      \
-        if (n--) {                                                             \
-            gte_ldv3c(in);                                                     \
-            gte_rtpt();                                                        \
-            in += 3;                                                           \
-            for (;;) {                                                         \
-                gte_stsxy3(&out[0].sxy, &out[1].sxy, &out[2].sxy);             \
-                gte_stsz3(&out[0].z, &out[1].z, &out[2].z);                    \
-                out += 3;                                                      \
-                if (!n--)                                                      \
-                    break;                                                     \
-                gte_ldv3c(in);                                                 \
-                in += 3;                                                       \
-                gte_rtpt();                                                    \
-            }                                                                  \
-        }                                                                      \
-        n = (sp)->header->n_vertices % 3;                                      \
-        while (n--) {                                                          \
-            gte_ldv0(in);                                                      \
-            gte_rtps();                                                        \
-            in++;                                                              \
-            gte_stsxy(&out->sxy);                                              \
-            gte_stsz(&out->z);                                                 \
-            out++;                                                             \
-        }                                                                      \
+#define PROJECT(sp, out, in, n)                                    \
+    {                                                              \
+        out = (MeshVertex *)(sp)->vertices;                        \
+        in = (SVECTOR *)(sp)->local_vertices;                      \
+        n = (sp)->header->n_vertices / 3;                          \
+        if (n--) {                                                 \
+            gte_ldv3c(in);                                         \
+            gte_rtpt();                                            \
+            in += 3;                                               \
+            for (;;) {                                             \
+                gte_stsxy3(&out[0].sxy, &out[1].sxy, &out[2].sxy); \
+                gte_stsz3(&out[0].z, &out[1].z, &out[2].z);        \
+                out += 3;                                          \
+                if (!n--)                                          \
+                    break;                                         \
+                gte_ldv3c(in);                                     \
+                in += 3;                                           \
+                gte_rtpt();                                        \
+            }                                                      \
+        }                                                          \
+        n = (sp)->header->n_vertices % 3;                          \
+        while (n--) {                                              \
+            gte_ldv0(in);                                          \
+            gte_rtps();                                            \
+            in++;                                                  \
+            gte_stsxy(&out->sxy);                                  \
+            gte_stsz(&out->z);                                     \
+            out++;                                                 \
+        }                                                          \
     }
 
 /*
@@ -125,15 +125,12 @@ void round_draw_backdrop(int hold)
  * with rotation `rot` scaled by `scale` (4096ths), lit like the fighters.
  */
 ADDRESS(0x800291d4, 0x628)
-void model_draw_part_at(u8 *model, int part, SVECTOR *pos, SVECTOR *rot, SVECTOR *scale)
-{
+void model_draw_part_at(u8 *model, int part, SVECTOR *pos, SVECTOR *rot, SVECTOR *scale) {
     VsScratchPad *sp = VS_SCRATCHPAD;
-    VsLights lights = {
-        {{3000, -3700, -1500}, {-2000, -3700, -3000}, {0, 1000, 0}}, 0,
-        {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, 0,
-        {200, 200, 200, 0}, {-1, -1}};
-    MATRIX m = {{{ONE, 0, 0}, {0, ONE, 0}, {0, 0, ONE}}, {0, 0, 0}};
-    MATRIX unused = {{{ONE, 0, 0}, {0, ONE, 0}, {0, 0, ONE}}, {0, 0, 0}};
+    VsLights lights = { { { 3000, -3700, -1500 }, { -2000, -3700, -3000 }, { 0, 1000, 0 } }, 0,
+        { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } }, 0, { 200, 200, 200, 0 }, { -1, -1 } };
+    MATRIX m = { { { ONE, 0, 0 }, { 0, ONE, 0 }, { 0, 0, ONE } }, { 0, 0, 0 } };
+    MATRIX unused = { { { ONE, 0, 0 }, { 0, ONE, 0 }, { 0, 0, ONE } }, { 0, 0, 0 } };
     MeshVertex *out;
     SVECTOR *in;
     int n;
@@ -180,8 +177,10 @@ void model_draw_part_at(u8 *model, int part, SVECTOR *pos, SVECTOR *rot, SVECTOR
     *(u_long *)&sp->rgb = model_part_rgb;
     PROJECT(sp, out, in, n);
     mesh_mirror = 0;
-    if (mesh_fixed_depth != 3)
+    if (mesh_fixed_depth != 3) {
         mesh_semi_trans = 0;
+    }
+
     mesh_draw_part_nccs(part);
     vs_gfx_state.packet->cur = sp->prim;
     vs_gfx_state.packet->end = sp->prim_end;
@@ -198,8 +197,7 @@ void model_draw_part_at(u8 *model, int part, SVECTOR *pos, SVECTOR *rot, SVECTOR
  * of each second, reddening over the last 14 seconds.
  */
 ADDRESS(0x800297fc, 0x314)
-void hud_draw_clock(int time)
-{
+void hud_draw_clock(int time) {
     int frame;
     int warn;
     int i;
@@ -211,18 +209,22 @@ void hud_draw_clock(int time)
     frame = time % 60;
     time /= 60;
     warn = (14 - time) * 2;
-    if (warn < 0)
+    if (warn < 0) {
         warn = 0;
-    if (warn > 8)
+    }
+
+    if (warn > 8) {
         warn = 8;
+    }
+
     for (i = 0; i < 4; i++) {
         packet = vs_gfx_state.packet;
         p = (POLY_FT4 *)packet->cur;
         packet->cur = (u_long *)(p + 1);
         setPolyFT4(p);
         setSemiTrans(p, 1);
-        setXY4(p, i % 2 * 32 + 128, 16, i % 2 * 32 + 160, 16,
-               i % 2 * 32 + 128, 48, i % 2 * 32 + 160, 48);
+        setXY4(p, i % 2 * 32 + 128, 16, i % 2 * 32 + 160, 16, i % 2 * 32 + 128, 48,
+                i % 2 * 32 + 160, 48);
         switch (i) {
         case 0:
             digit = time / 10;
@@ -237,14 +239,14 @@ void hud_draw_clock(int time)
             digit = (time - 1) % 10;
             break;
         }
+
         if (digit < 5) {
-            setUV4(p, digit * 32, 0, digit * 32 + 32, 0,
-                   digit * 32, 32, digit * 32 + 32, 32);
+            setUV4(p, digit * 32, 0, digit * 32 + 32, 0, digit * 32, 32, digit * 32 + 32, 32);
         } else {
             digit -= 5;
-            setUV4(p, digit * 32, 32, digit * 32 + 32, 32,
-                   digit * 32, 64, digit * 32 + 32, 64);
+            setUV4(p, digit * 32, 32, digit * 32 + 32, 32, digit * 32, 64, digit * 32 + 32, 64);
         }
+
         p->clut = 32290;
         p->tpage = 61;
         if (i < 2) {
@@ -256,10 +258,10 @@ void hud_draw_clock(int time)
         } else if (frame >= 16) {
             setRGB0(p, 0, 0, 0);
         } else {
-            setRGB0(p, warn * 16 + 127 - frame * (warn + 8),
-                    -128 - warn * 16 - frame * (8 - warn),
+            setRGB0(p, warn * 16 + 127 - frame * (warn + 8), -128 - warn * 16 - frame * (8 - warn),
                     -128 - warn * 16 - frame * (8 - warn));
         }
+
         addPrim(&vs_gfx_state.ot_cur[3], p);
     }
 }
@@ -278,8 +280,7 @@ static u8 gauge_blink = 0;
  * one, its second gauge under it; `level` (at most 32) scales the colours.
  */
 ADDRESS(0x80029b10, 0x418)
-void hud_draw_gauges(int level)
-{
+void hud_draw_gauges(int level) {
     int i = 0;
     int w;
     VsFighter *f;
@@ -287,8 +288,10 @@ void hud_draw_gauges(int level)
     StPacketBuffer *packet;
 
     gauge_blink = 1 - gauge_blink;
-    if (level > 32)
+    if (level > 32) {
         level = 32;
+    }
+
     for (; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
         f = &shared_buffer.fighter[i];
         packet = vs_gfx_state.packet;
@@ -297,10 +300,12 @@ void hud_draw_gauges(int level)
         setPolyG4(p);
         setSemiTrans(p, 1);
         w = f->hp * 100 / f->data.max_hp;
-        if (i == 0)
+        if (i == 0) {
             setXY4(p, 115 - w, 20, 115, 20, 120 - w, 25, 120, 25);
-        else
+        } else {
             setXY4(p, w + 205, 20, 205, 20, w + 200, 25, 200, 25);
+        }
+
         setRGB0(p, 0, 0, 0);
         setRGB1(p, 0, 0, 0);
         if (w >= 31 || gauge_blink != 0) {
@@ -310,8 +315,10 @@ void hud_draw_gauges(int level)
             setRGB3(p, 200, 200, 200);
             setRGB2(p, 200, 200, 200);
         }
+
         addPrim(&vs_gfx_state.ot_cur[1], p);
     }
+
     for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
         f = &shared_buffer.fighter[i];
         if (f->data.max_gauge != 0) {
@@ -321,10 +328,12 @@ void hud_draw_gauges(int level)
             setPolyG4(p);
             setSemiTrans(p, 1);
             w = f->gauge * 100 / f->data.max_gauge;
-            if (i == 0)
+            if (i == 0) {
                 setXY4(p, 118 - w, 25, 118, 25, 120 - w, 28, 120, 28);
-            else
+            } else {
                 setXY4(p, w + 202, 25, 202, 25, w + 200, 28, 200, 28);
+            }
+
             setRGB0(p, 0, 0, 0);
             setRGB1(p, 0, 0, 0);
             setRGB3(p, level * 250 / 32, 0, 0);
@@ -346,8 +355,7 @@ void hud_draw_gauges(int level)
  * (0..95) cycles the gradient, `scale` its brightness.
  */
 ADDRESS(0x80029f28, 0x1fc)
-void hud_draw_round_wins(int phase, int scale)
-{
+void hud_draw_round_wins(int phase, int scale) {
     POLY_G4 *p;
     int i;
     int j;
@@ -365,16 +373,19 @@ void hud_draw_round_wins(int phase, int scale)
         bottom = 64;
         top = 192 - (phase - 64) * 4;
     }
+
     for (j = 0; j < 2; j++) {
         for (i = 0; i < round_wins[j]; i++) {
             p = (POLY_G4 *)vs_gfx_state.packet->cur;
             vs_gfx_state.packet->cur = (u_long *)(p + 1);
             setlen(p, 8);
             setcode(p, 58);
-            if (j == 0)
+            if (j == 0) {
                 left = i * 15 + 20;
-            else
+            } else {
                 left = 290 - i * 15;
+            }
+
             setXY4(p, left, 210, left + 10, 210, left, 220, left + 10, 220);
             setRGB0(p, top * scale / 32, 0, 0);
             setRGB1(p, top * scale / 32, 0, 0);
@@ -390,16 +401,19 @@ void hud_draw_round_wins(int phase, int scale)
  * cases for value - 1 are unused.
  */
 ADDRESS(0x8002a124, 0x23c)
-void hud_draw_clock_value(int value, int level)
-{
+void hud_draw_clock_value(int value, int level) {
     POLY_FT4 *p;
     int i;
     int digit;
 
-    if (level > 16)
+    if (level > 16) {
         level = 16;
-    if (level < 0)
+    }
+
+    if (level < 0) {
         level = 0;
+    }
+
     for (i = 0; i < 2; i++) {
         p = (POLY_FT4 *)vs_gfx_state.packet->cur;
         vs_gfx_state.packet->cur = (u_long *)(p + 1);
@@ -420,12 +434,14 @@ void hud_draw_clock_value(int value, int level)
             digit = (value - 1) % 10;
             break;
         }
+
         if (digit < 5) {
             setUV4(p, digit * 32, 0, digit * 32 + 32, 0, digit * 32, 32, digit * 32 + 32, 32);
         } else {
             digit -= 5;
             setUV4(p, digit * 32, 32, digit * 32 + 32, 32, digit * 32, 64, digit * 32 + 32, 64);
         }
+
         p->clut = 32290;
         p->tpage = 61;
         setRGB0(p, level * 8, level * 8, level * 8);
@@ -440,14 +456,17 @@ void hud_draw_clock_value(int value, int level)
  * and 18, else red).
  */
 ADDRESS(0x8002a360, 0x660)
-void hud_draw_banner(int kind, int level)
-{
+void hud_draw_banner(int kind, int level) {
     POLY_FT4 *p;
 
-    if (level > 15)
+    if (level > 15) {
         level = 15;
-    if (level < 0)
+    }
+
+    if (level < 0) {
         level = 0;
+    }
+
     p = (POLY_FT4 *)vs_gfx_state.packet->cur;
     vs_gfx_state.packet->cur = (u_long *)(p + 1);
     setlen(p, 9);
@@ -526,6 +545,7 @@ void hud_draw_banner(int kind, int level)
         setUV4(p, 3, 1, 111, 1, 3, 15, 111, 15);
         break;
     }
+
     if (kind < 9) {
         p->clut = 32162;
         p->tpage = 62;
@@ -533,10 +553,13 @@ void hud_draw_banner(int kind, int level)
         p->clut = 32226;
         p->tpage = 63;
     }
-    if (kind == 17 || kind == 18)
+
+    if (kind == 17 || kind == 18) {
         setRGB0(p, level * 8, level * 8, level * 8);
-    else
+    } else {
         setRGB0(p, level * 16, 0, 0);
+    }
+
     addPrim(&vs_gfx_state.ot_cur[5], p);
 }
 
@@ -545,14 +568,17 @@ void hud_draw_banner(int kind, int level)
  * `level` (0..15); `kind` 16, 17 or 18 picks its texture row.
  */
 ADDRESS(0x8002a9c0, 0x198)
-void hud_draw_round_banner(int kind, int level, int size)
-{
+void hud_draw_round_banner(int kind, int level, int size) {
     POLY_FT4 *p;
 
-    if (level > 15)
+    if (level > 15) {
         level = 15;
-    if (level < 0)
+    }
+
+    if (level < 0) {
         level = 0;
+    }
+
     p = (POLY_FT4 *)vs_gfx_state.packet->cur;
     vs_gfx_state.packet->cur = (u_long *)(p + 1);
     setlen(p, 9);
@@ -568,8 +594,9 @@ void hud_draw_round_banner(int kind, int level, int size)
         setUV4(p, 0, 148, 209, 148, 0, 197, 209, 197);
         break;
     }
+
     setXY4(p, 160 - size * 4, 107 - size, 160 + size * 4, 107 - size, 160 - size * 4, 107 + size,
-           160 + size * 4, 107 + size);
+            160 + size * 4, 107 + size);
     p->clut = 32226;
     p->tpage = 63;
     setRGB0(p, level * 16, 0, 0);
@@ -581,23 +608,28 @@ void hud_draw_round_banner(int kind, int level, int size)
  * empty textured triangle that sets the draw mode for it.
  */
 ADDRESS(0x8002ab58, 0x1e8)
-void hud_draw_dialog_box(int level, int wide)
-{
+void hud_draw_dialog_box(int level, int wide) {
     POLY_F4 *p;
     POLY_FT3 *t;
 
-    if (level > 15)
+    if (level > 15) {
         level = 15;
-    if (level < 0)
+    }
+
+    if (level < 0) {
         level = 0;
+    }
+
     p = (POLY_F4 *)vs_gfx_state.packet->cur;
     vs_gfx_state.packet->cur = (u_long *)(p + 1);
     setlen(p, 5);
     setcode(p, 42);
-    if (wide)
+    if (wide) {
         setXY4(p, 10, 80, 309, 80, 10, 185, 309, 185);
-    else
+    } else {
         setXY4(p, 80, 80, 239, 80, 80, 185, 239, 185);
+    }
+
     setRGB0(p, 0, 0, level * 4);
     addPrim(&vs_gfx_state.ot_cur[5], p);
     t = (POLY_FT3 *)vs_gfx_state.packet->cur;
@@ -626,8 +658,7 @@ void hud_draw_dialog_box(int level, int wide)
  * sums into stepped registers, initialises them after the constants it
  * hoists and sets them again next to the `col = 0`. */
 ADDRESS(0x8002ad40, 0x338)
-void hud_draw_fighter_names(int bright)
-{
+void hud_draw_fighter_names(int bright) {
     u16 *s;
     int line = 0;
     int n;
@@ -637,8 +668,9 @@ void hud_draw_fighter_names(int bright)
     for (n = 0; n < 2;) {
         s = VS_ITEM_NAME(lineups[n].slot[round_index]);
         glyph = *s;
-        if (glyph == 0xffff || glyph == 0)
+        if (glyph == 0xffff || glyph == 0) {
             goto next;
+        }
 
         col = 0;
         do {
@@ -646,13 +678,16 @@ void hud_draw_fighter_names(int bright)
             int c;
             int x0, x1, x2, x3;
 
-            if (glyph == 1)
+            if (glyph == 1) {
                 break;
+            }
+
             c = *s - 2;
             if (c == 47) {
                 line = 1;
                 col = 0;
             }
+
             x0 = 20 + col * 11;
             x1 = 31 + col * 11;
             x2 = 201 + col * 11;
@@ -661,8 +696,8 @@ void hud_draw_fighter_names(int bright)
             vs_gfx_state.packet->cur = (u_long *)(p + 1);
             setPolyFT4(p);
             setSemiTrans(p, 1);
-            setUV4(p, c % 18 * 12, c / 18 * 10, c % 18 * 12 + 11, c / 18 * 10,
-                   c % 18 * 12, c / 18 * 10 + 10, c % 18 * 12 + 11, c / 18 * 10 + 10);
+            setUV4(p, c % 18 * 12, c / 18 * 10, c % 18 * 12 + 11, c / 18 * 10, c % 18 * 12,
+                    c / 18 * 10 + 10, c % 18 * 12 + 11, c / 18 * 10 + 10);
             if (n == 0) {
                 if (line) {
                     int y = 40;
@@ -684,6 +719,7 @@ void hud_draw_fighter_names(int bright)
                     setXY4(p, x2, y, x3, y, x2, y + 10, x3, y + 10);
                 }
             }
+
             p->tpage = GetTPage(0, 1, 640, 0);
             p->clut = GetClut(640, 480);
             setRGB0(p, bright * 3, bright * 3 + 16, bright * 3);
@@ -692,7 +728,8 @@ void hud_draw_fighter_names(int bright)
             col++;
             glyph = *s;
         } while (glyph != 0xffff && glyph != 0);
-    next:
+
+next:
         n++;
         line = 0;
     }
@@ -706,51 +743,51 @@ void hud_draw_fighter_names(int bright)
 #define FLOOR0(x) ((x) < 0 ? 0 : (x))
 
 /* A ring radius by the fighter's hit radius. */
-#define RADIUS(size, a, b, c, d)                                               \
-    if ((size) < 400)                                                          \
-        r = a;                                                                 \
-    else if ((size) < 900)                                                     \
-        r = b;                                                                 \
-    else if ((size) < 1400)                                                    \
-        r = c;                                                                 \
-    else                                                                       \
+#define RADIUS(size, a, b, c, d) \
+    if ((size) < 400)            \
+        r = a;                   \
+    else if ((size) < 900)       \
+        r = b;                   \
+    else if ((size) < 1400)      \
+        r = c;                   \
+    else                         \
         r = d
 
 /* The fighter's place seen from the camera, unrotated. */
-#define PLACE(m, f)                                                            \
-    (m).t[0] = (f).position.vx - vs_gfx_state.camera_pos.vx;                    \
-    (m).t[1] = -vs_gfx_state.camera_pos.vy;                                      \
-    (m).t[2] = (f).position.vz - vs_gfx_state.camera_pos.vz;                    \
-    (m).m[0][0] = 4096;                                                        \
-    (m).m[0][1] = 0;                                                           \
-    (m).m[0][2] = 0;                                                           \
-    (m).m[1][0] = 0;                                                           \
-    (m).m[1][1] = 4096;                                                        \
-    (m).m[1][2] = 0;                                                           \
-    (m).m[2][0] = 0;                                                           \
-    (m).m[2][1] = 0;                                                           \
-    (m).m[2][2] = 4096;                                                        \
-    CompMatrix(&vs_gfx_state.view_matrix, &(m), &(m));                            \
-    gte_SetRotMatrix(&(m));                                                    \
+#define PLACE(m, f)                                          \
+    (m).t[0] = (f).position.vx - vs_gfx_state.camera_pos.vx; \
+    (m).t[1] = -vs_gfx_state.camera_pos.vy;                  \
+    (m).t[2] = (f).position.vz - vs_gfx_state.camera_pos.vz; \
+    (m).m[0][0] = 4096;                                      \
+    (m).m[0][1] = 0;                                         \
+    (m).m[0][2] = 0;                                         \
+    (m).m[1][0] = 0;                                         \
+    (m).m[1][1] = 4096;                                      \
+    (m).m[1][2] = 0;                                         \
+    (m).m[2][0] = 0;                                         \
+    (m).m[2][1] = 0;                                         \
+    (m).m[2][2] = 4096;                                      \
+    CompMatrix(&vs_gfx_state.view_matrix, &(m), &(m));       \
+    gte_SetRotMatrix(&(m));                                  \
     gte_SetTransMatrix(&(m))
 
 /* An empty textured triangle at OT depth z that sets the semi-transparency
  * mode (tpage 56) for the ring quad before it. */
-#define RING_MODE(z)                                                           \
-    {                                                                          \
-        t3 = (POLY_FT3 *)vs_gfx_state.packet->cur;                             \
-        vs_gfx_state.packet->cur = (u_long *)(t3 + 1);                         \
-        SetPolyFT3(t3);                                                        \
-        if (i != 15)                                                           \
+#define RING_MODE(z)                                                                \
+    {                                                                               \
+        t3 = (POLY_FT3 *)vs_gfx_state.packet->cur;                                  \
+        vs_gfx_state.packet->cur = (u_long *)(t3 + 1);                              \
+        SetPolyFT3(t3);                                                             \
+        if (i != 15)                                                                \
             z = (u_long)(v[i + 16].vz + v[i + 17].vz + v[i].vz + v[i + 1].vz) >> 7; \
-        else                                                                   \
-            z = (u_long)(v[31].vz + v[16].vz + v[15].vz + v[0].vz) >> 7;       \
-        setXY3(t3, 0, 0, 0, 0, 0, 0);                                          \
-        setUV3(t3, 0, 0, 0, 0, 0, 0);                                          \
-        t3->clut = 32641;                                                      \
-        t3->tpage = 56;                                                        \
-        setRGB0(t3, 0, 0, 0);                                                  \
-        addPrim(vs_gfx_state.ot_cur + z, t3);                                  \
+        else                                                                        \
+            z = (u_long)(v[31].vz + v[16].vz + v[15].vz + v[0].vz) >> 7;            \
+        setXY3(t3, 0, 0, 0, 0, 0, 0);                                               \
+        setUV3(t3, 0, 0, 0, 0, 0, 0);                                               \
+        t3->clut = 32641;                                                           \
+        t3->tpage = 56;                                                             \
+        setRGB0(t3, 0, 0, 0);                                                       \
+        addPrim(vs_gfx_state.ot_cur + z, t3);                                       \
     }
 
 /*
@@ -760,17 +797,16 @@ void hud_draw_fighter_names(int bright)
  * fighters themselves. Returns 1 once the sequence is over.
  */
 ADDRESS(0x8002b078, 0xf70)
-int round_draw_opening(int frame)
-{
+int round_draw_opening(int frame) {
     SVECTOR v[32];
     u8 fade[16] = { 100, 50, 20, 10, 0, 10, 20, 50, 100, 50, 20, 10, 0, 10, 20, 50 };
     CVECTOR col[4];
     MATRIX m;
     CVECTOR ring[2];
-    int sins[16] = { 0, 1567, 2896, 3784, 4096, 3784, 2896, 1567,
-                     0, -1567, -2896, -3784, -4096, -3784, -2896, -1567 };
-    int coss[16] = { 4096, 3784, 2896, 1567, 0, -1567, -2896, -3784,
-                     -4096, -3784, -2896, -1567, 0, 1567, 2896, 3784 };
+    int sins[16] = { 0, 1567, 2896, 3784, 4096, 3784, 2896, 1567, 0, -1567, -2896, -3784, -4096,
+        -3784, -2896, -1567 };
+    int coss[16] = { 4096, 3784, 2896, 1567, 0, -1567, -2896, -3784, -4096, -3784, -2896, -1567, 0,
+        1567, 2896, 3784 };
     long sz;
     int n;
     int i;
@@ -782,8 +818,10 @@ int round_draw_opening(int frame)
     POLY_FT3 *t3;
     POLY_FT4 *q;
 
-    if (frame > 120)
+    if (frame > 120) {
         return 1;
+    }
+
     if (frame > 90) {
         hud_draw_banner(7, (106 - frame) * 2);
         hud_draw_banner(3, (frame - 100) * 2);
@@ -802,6 +840,7 @@ int round_draw_opening(int frame)
     } else {
         hud_draw_round_banner(round_index + 16, (frame - 10) * 2, 50 - frame);
     }
+
     if (frame >= 20 && frame <= 76) {
         if (frame < 45) {
             open = (frame - 20) * 6;
@@ -816,6 +855,7 @@ int round_draw_opening(int frame)
             ring[0].r = ring[0].g = ring[0].b = 0;
             ring[1].r = ring[1].g = ring[1].b = FLOOR0(255 - (frame - 61) * 16);
         }
+
         for (n = 0; n < ARRAY_COUNT(shared_buffer.fighter); n++) {
             RADIUS(shared_buffer.fighter[n].data.radius, 500, 1000, 1500, 2000);
             for (i = 0; i < ARRAY_COUNT(coss); i++) {
@@ -826,6 +866,7 @@ int round_draw_opening(int frame)
                 v[i + 16].vy = vs_gfx_state.camera_pos.vy;
                 v[i + 16].vz = r * sins[i] * open / 409600;
             }
+
             PLACE(m, shared_buffer.fighter[n]);
             for (i = 0; i < 30; i += 3) {
                 gte_ldv3c(&v[i]);
@@ -833,6 +874,7 @@ int round_draw_opening(int frame)
                 gte_stsxy3(&v[i], &v[i + 1], &v[i + 2]);
                 gte_stsz3(&v[i].vz, &v[i + 1].vz, &v[i + 2].vz);
             }
+
             gte_ldv01c(&v[30]);
             gte_rtpt();
             gte_stsxy01(&v[30], &v[31]);
@@ -841,8 +883,10 @@ int round_draw_opening(int frame)
                 p = (POLY_G4 *)vs_gfx_state.packet->cur;
                 vs_gfx_state.packet->cur = (u_long *)(p + 1);
                 SetPolyG4(p);
-                if (frame > 45)
+                if (frame > 45) {
                     setSemiTrans(p, 1);
+                }
+
                 if (i < 15) {
                     p->x0 = v[i + 16].vx;
                     p->y0 = v[i + 16].vy;
@@ -872,6 +916,7 @@ int round_draw_opening(int frame)
                     col[2].b = FLOOR0(ring[1].b - fade[i]);
                     col[3].b = FLOOR0(ring[1].b - fade[0]);
                 }
+
                 setRGB0(p, ring[1].r, ring[1].g, col[2].b);
                 setRGB1(p, ring[1].r, ring[1].g, col[3].b);
                 setRGB2(p, ring[0].r, ring[0].g, col[0].b);
@@ -881,6 +926,7 @@ int round_draw_opening(int frame)
             }
         }
     }
+
     if (frame < 100) {
         for (i = 0; i < 2; i++) {
             RADIUS(shared_buffer.fighter[i].data.radius, 625, 1250, 1875, 2500);
@@ -907,8 +953,8 @@ int round_draw_opening(int frame)
             vs_gfx_state.packet->cur = (u_long *)(q + 1);
             setPolyFT4(q);
             setSemiTrans(q, 1);
-            setXY4(q, v[i].vx, v[i].vy, v[i + 1].vx, v[i + 1].vy,
-                   v[i + 2].vx, v[i + 2].vy, v[i + 3].vx, v[i + 3].vy);
+            setXY4(q, v[i].vx, v[i].vy, v[i + 1].vx, v[i + 1].vy, v[i + 2].vx, v[i + 2].vy,
+                    v[i + 3].vx, v[i + 3].vy);
             setUV4(q, 4, 128, 127, 128, 4, 253, 127, 253);
             q->clut = 30752;
             q->tpage = 61;
@@ -923,9 +969,11 @@ int round_draw_opening(int frame)
                 c = frame * 4;
                 setRGB0(q, c, c, c);
             }
+
             addPrim(vs_gfx_state.ot_cur + 4091, q);
         }
     }
+
     if (frame > 45) {
         for (i = 0; i < ARRAY_COUNT(shared_buffer.fighter); i++) {
             current_fighter = &shared_buffer.fighter[i];
@@ -938,10 +986,13 @@ int round_draw_opening(int frame)
                 fighter_draw_vertex_anim();
                 break;
             }
+
             current_fighter->anim_frame =
-                (current_fighter->anim_frame + current_fighter->anim_step * frames_per_draw) & 0xfff;
+                    (current_fighter->anim_frame + current_fighter->anim_step * frames_per_draw) &
+                    0xfff;
             fighter_draw_shadow(i, 4096);
         }
     }
+
     return 0;
 }

@@ -24,8 +24,7 @@
 
 /* The camera position and angles. */
 ADDRESS(0x8003e734, 0x60)
-void player_get_camera(VECTOR *pos, SVECTOR *rot)
-{
+void player_get_camera(VECTOR *pos, SVECTOR *rot) {
     pos->vx = viewer.position.vx;
     pos->vz = viewer.position.vz;
     pos->vy = viewer.position.vy + viewer.bob_offset + viewer.eye_height_adjust - 1600;
@@ -36,17 +35,41 @@ void player_get_camera(VECTOR *pos, SVECTOR *rot)
 
 /* Clears the status timers and restores the hit and magic points. */
 ADDRESS(0x8003e794, 0xac)
-void player_recover_all(void)
-{
-    viewer.timers.halves[0][0] = viewer.timers.halves[0][1] = viewer.timers.halves[1][0] = viewer.timers.halves[1][1] =
-        viewer.timers.halves[2][0] = viewer.timers.halves[2][1] = viewer.timers.halves[3][0] = viewer.timers.halves[3][1] =
-            viewer.timers.halves[4][0] = viewer.timers.halves[4][1] = viewer.timers.halves[5][0] =
-                viewer.timers.halves[5][1] = viewer.timers.halves[6][0] = viewer.timers.halves[6][1] =
-                    viewer.timers.halves[7][0] = viewer.timers.halves[7][1] = viewer.timers.halves[8][0] =
-                        viewer.timers.halves[8][1] = viewer.timers.halves[9][0] = viewer.timers.halves[9][1] =
-                            viewer.timers.halves[10][0] = viewer.timers.halves[10][1] =
-                                viewer.timers.halves[11][0] = viewer.timers.halves[11][1] =
-                                    viewer.timers.halves[12][0] = viewer.timers.halves[12][1] = 0;
+void player_recover_all(void) {
+    viewer.timers.halves[0][0] = viewer.timers.halves[0][1] = viewer.timers.halves[1][0] =
+            viewer.timers.halves[1][1] = viewer.timers.halves[2][0] = viewer.timers.halves[2][1] =
+                    viewer.timers.halves[3][0] = viewer.timers
+                                                         .halves[3][1] = viewer.timers
+                                                                                 .halves[4][0] =
+                            viewer.timers.halves[4][1] = viewer.timers.halves[5][0] =
+                                    viewer.timers.halves[5][1] = viewer.timers.halves[6][0] =
+                                            viewer.timers.halves[6][1] = viewer.timers.halves
+                                                                                 [7]
+                                                                                 [0] =
+                                                    viewer.timers.halves
+                                                            [7]
+                                                            [1] = viewer.timers.halves
+                                                                          [8]
+                                                                          [0] = viewer.timers
+                                                                                        .halves[8][1] =
+                                                            viewer.timers.halves
+                                                                    [9]
+                                                                    [0] = viewer.timers.halves
+                                                                                  [9]
+                                                                                  [1] = viewer.timers
+                                                                                                .halves[10][0] =
+                                                                    viewer.timers.halves
+                                                                            [10]
+                                                                            [1] = viewer.timers.halves
+                                                                                          [11][0] =
+                                                                            viewer.timers.halves
+                                                                                    [11]
+                                                                                    [1] = viewer.timers
+                                                                                                  .halves[12]
+                                                                                                         [0] =
+                                                                                    viewer.timers.halves
+                                                                                            [12]
+                                                                                            [1] = 0;
     viewer.fall_death = 0;
     viewer.hp = viewer.hud_hp = viewer.max_hp;
     viewer.mp = viewer.hud_mp = viewer.max_mp;
@@ -55,8 +78,7 @@ void player_recover_all(void)
 }
 
 ADDRESS(0x8003e840, 0x34)
-void hud_clear_damage_numbers(void)
-{
+void hud_clear_damage_numbers(void) {
     int i;
 
     for (i = 0; i < ARRAY_COUNT(viewer.damage_numbers); i++) {
@@ -67,8 +89,7 @@ void hud_clear_damage_numbers(void)
 
 /* Resets the player for a new game. */
 ADDRESS(0x8003e874, 0x1ac)
-void player_reset_new_game(void)
-{
+void player_reset_new_game(void) {
     player_reset_stats();
     viewer.footstep_timer = 2048;
     viewer.play_seconds = 0;
@@ -81,7 +102,8 @@ void player_reset_new_game(void)
     viewer.magic_defs[0] = viewer.magic_defs[1] = 0;
     player_load_magic(0xffff, 0);
     player_load_magic(0xffff, 1);
-    viewer.slot_model_info[0] = viewer.slot_model_info[1] = viewer.slot_model_info[2] = viewer.slot_model_info[3] = 0;
+    viewer.slot_model_info[0] = viewer.slot_model_info[1] = viewer.slot_model_info[2] =
+            viewer.slot_model_info[3] = 0;
     player_load_equipment_model(0xffff, 0, 0);
     player_load_equipment_model(0xffff, 1, 0);
     player_load_equipment_model(0xffff, 2, 0);
@@ -119,8 +141,7 @@ void player_reset_new_game(void)
 }
 
 ADDRESS(0x8003ea20, 0xb0)
-void player_init(void)
-{
+void player_init(void) {
     viewer.magic_buffers[0] = magic_model_buffers[0];
     viewer.magic_buffers[1] = magic_model_buffers[1];
     viewer.slot_model_files[0] = (StAnimFile *)equipment_model_buffers[0];
@@ -141,8 +162,7 @@ void player_init(void)
 }
 
 ADDRESS(0x8003ead0, 0x28)
-void player_stop_motion(void)
-{
+void player_stop_motion(void) {
     viewer.walk_speed_max = 0;
     viewer.yaw_speed_max = 0;
     viewer.yaw_speed = 0;
@@ -152,8 +172,7 @@ void player_stop_motion(void)
 }
 
 ADDRESS(0x8003eaf8, 0x3c)
-void player_reset_motion(void)
-{
+void player_reset_motion(void) {
     viewer.frame_count = 0;
     viewer.update_all_spawns = 1;
     viewer.unk239 = 0;
@@ -165,33 +184,33 @@ void player_reset_motion(void)
 /* player_distance_within's distance to `pos` (height ignored) when the viewer is
  * within `limit` of facing `angle`, else -1. */
 ADDRESS(0x8003eb34, 0xc8)
-int player_distance_in_arc(VECTOR *pos, int angle, int range, int limit)
-{
+int player_distance_in_arc(VECTOR *pos, int angle, int range, int limit) {
     int d;
     short a;
 
     d = player_distance_within(pos->vx, 0xffff, pos->vz, range, 0);
     if (d != -1) {
-        a = (angle_from_xz(viewer.position.vx - pos->vx, viewer.position.vz - pos->vz) - angle) & 0xfff;
+        a = (angle_from_xz(viewer.position.vx - pos->vx, viewer.position.vz - pos->vz) - angle) &
+            0xfff;
         if (a > 2048) {
             a = 4096 - a;
         }
+
         if (a > limit) {
             d = -1;
         }
     }
+
     return d;
 }
 
 ADDRESS(0x8003ebfc, 0x50)
-int player_distance_within(int x, int y, int z, int range, int kind)
-{
+int player_distance_within(int x, int y, int z, int range, int kind) {
     return vector_distance_xz_within_rev((VECTOR *)&viewer.position.vx, x, y, z, range, 1000, kind);
 }
 
 ADDRESS(0x8003ec4c, 0x10)
-void func_8003ec4c(volatile u8 *p)
-{
+void func_8003ec4c(volatile u8 *p) {
     p[16] = 1;
 }
 
@@ -222,8 +241,7 @@ KF_RETAIL_LAYOUT(HeaderUnionSize, sizeof(TimBlockView) == 12);
  * TIM's own position unless `absolute`.
  */
 ADDRESS(0x8003ec5c, 0x1dc)
-void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
-{
+void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute) {
     TimBlockView block;
     RECT rect;
     DVECTOR zero_clut;
@@ -242,10 +260,12 @@ void tim_load_images_at(u_long *data, DVECTOR *pix, DVECTOR *clut, int absolute)
     if (clut) {
         cp = clut;
     }
+
     p = data;
     if (pix) {
         pp = pix;
     }
+
 next:
     if (*p++ == 16) {
         if (*p++ & 8) {
@@ -263,11 +283,13 @@ next:
                 rect.x = cp->vx;
                 rect.y = cp->vy;
             }
+
             rect.w = block.header.w;
             rect.h = block.header.h;
             LoadImage(&rect, p);
             p = (u_long *)((u8 *)p + (block.header.bnum - 12));
         }
+
         position_word = p[1];
         length_word = p[0];
         block.words.position = position_word;
@@ -282,6 +304,7 @@ next:
             rect.x = pp->vx;
             rect.y = pp->vy;
         }
+
         rect.w = block.header.w;
         rect.h = block.header.h;
         LoadImage(&rect, p);

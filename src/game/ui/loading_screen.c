@@ -16,8 +16,7 @@
 #include <game/ui/loading_screen.h>
 
 ADDRESS(0x800210f4, 0x64)
-void loading_screen_find_file(void)
-{
+void loading_screen_find_file(void) {
     char name[64];
 
     strcpy(name, "\\LOAD02.TIM;1");
@@ -31,8 +30,7 @@ void loading_screen_find_file(void)
  * tim_load_images and copies the lower half of VRAM to the upper.
  */
 ADDRESS(0x80021158, 0x34c)
-void loading_screen_show(void)
-{
+void loading_screen_show(void) {
     u_char result[8];
     POLY_F4 poly;
     DR_MODE mode;
@@ -49,7 +47,7 @@ void loading_screen_show(void)
     /* A block: retail forms the display flags' address before it copies the
      * rectangle, so the rectangle is declared after the flag stores. */
     {
-        RECT clear = {0, 0, 320, 480};
+        RECT clear = { 0, 0, 320, 480 };
         u_long ot[1];
 
         PutDrawEnv(&world_state.draw[world_state.frame]);
@@ -72,20 +70,24 @@ void loading_screen_show(void)
         addPrim(ot, &mode);
         for (i = 0; i < 50; i++) {
             CdControl(CdlSetloc, (u_char *)&cd_state.loading_file.pos, NULL);
-            CdRead((cd_state.loading_file.size + 2047) >> 11, world_state.packet_base, CdlModeSpeed);
+            CdRead((cd_state.loading_file.size + 2047) >> 11, world_state.packet_base,
+                    CdlModeSpeed);
             while ((status = CdReadSync(1, result)) > 0) {
                 VSync(0);
                 DrawOTag(ot);
             }
-            if (status == 0)
+
+            if (status == 0) {
                 break;
+            }
         }
+
         ClearImage(&clear, 0, 0, 0);
         DrawSync(0);
         gfx_setup_320x240();
         tim_load_images(world_state.packet_base, cd_state.loading_file.size);
         {
-            RECT lower = {0, 240, 320, 240};
+            RECT lower = { 0, 240, 320, 240 };
 
             VSync(0);
             MoveImage(&lower, 0, 0);
@@ -96,16 +98,14 @@ void loading_screen_show(void)
 }
 
 ADDRESS(0x800214a4, 0x28)
-void loading_screen_end(void)
-{
+void loading_screen_end(void) {
     world_state.draw[0].isbg = 1;
     world_state.draw[1].isbg = 1;
     world_state.loading_screen_active = 0;
 }
 
 ADDRESS(0x800214cc, 0x4c)
-void loading_screen_step(void)
-{
+void loading_screen_step(void) {
     if (world_state.loading_screen_active) {
         gfx_begin_frame();
         gfx_end_frame();

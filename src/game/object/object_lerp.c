@@ -14,30 +14,21 @@
 #include <game/object/object.h>
 
 ADDRESS(0x80053d38, 0x8)
-void object_noop_0(void)
-{
-}
+void object_noop_0(void) {}
 
 ADDRESS(0x80053d40, 0x8)
-void object_noop_1(void)
-{
-}
+void object_noop_1(void) {}
 
 ADDRESS(0x80053d48, 0x8)
-void object_noop_2(void)
-{
-}
+void object_noop_2(void) {}
 
 ADDRESS(0x80053d50, 0x8)
-void object_noop_3(void)
-{
-}
+void object_noop_3(void) {}
 
 /* World position of the point (x, y + dy, z + dz) turned by (-pitch, yaw, 0),
  * relative to the viewer (1600 units below its eye height). */
 ADDRESS(0x80053d58, 0xb4)
-void player_point_to_world(int x, int y, int z, int pitch, int yaw, int dy, int dz, VECTOR *out)
-{
+void player_point_to_world(int x, int y, int z, int pitch, int yaw, int dy, int dz, VECTOR *out) {
     SVECTOR v;
     SVECTOR rot;
 
@@ -56,13 +47,14 @@ void player_point_to_world(int x, int y, int z, int pitch, int yaw, int dy, int 
 /* Moves the entry's position and rotation a fraction t / 4096 of the way
  * from one pose to another; a null pose keeps that part. */
 ADDRESS(0x80053e0c, 0xe4)
-void object_lerp_pose(AreaObject *e, VECTOR *from, VECTOR *to, SVECTOR *rfrom, SVECTOR *rto, int t)
-{
+void object_lerp_pose(
+        AreaObject *e, VECTOR *from, VECTOR *to, SVECTOR *rfrom, SVECTOR *rto, int t) {
     if (from) {
         e->position.vx = math_lerp(from->vx, to->vx, t);
         e->position.vy = math_lerp(from->vy, to->vy, t);
         e->position.vz = math_lerp(from->vz, to->vz, t);
     }
+
     if (rfrom) {
         e->rotation.vx = angle_lerp(rfrom->vx, rto->vx, t);
         e->rotation.vz = angle_lerp(rfrom->vz, rto->vz, t);
@@ -71,8 +63,7 @@ void object_lerp_pose(AreaObject *e, VECTOR *from, VECTOR *to, SVECTOR *rfrom, S
 }
 
 ADDRESS(0x80053ef0, 0x88)
-void object_lerp_position(AreaObject *e, VECTOR *from, VECTOR *to, int t)
-{
+void object_lerp_position(AreaObject *e, VECTOR *from, VECTOR *to, int t) {
     if (from) {
         e->position.vx = math_lerp(from->vx, to->vx, t);
         e->position.vy = math_lerp(from->vy, to->vy, t);
@@ -81,8 +72,7 @@ void object_lerp_position(AreaObject *e, VECTOR *from, VECTOR *to, int t)
 }
 
 ADDRESS(0x80053f78, 0x88)
-void object_lerp_rotation(AreaObject *e, SVECTOR *rfrom, SVECTOR *rto, int t)
-{
+void object_lerp_rotation(AreaObject *e, SVECTOR *rfrom, SVECTOR *rto, int t) {
     if (rfrom) {
         e->rotation.vx = angle_lerp(rfrom->vx, rto->vx, t);
         e->rotation.vz = angle_lerp(rfrom->vz, rto->vz, t);

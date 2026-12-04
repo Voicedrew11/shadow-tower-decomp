@@ -15,8 +15,7 @@
 /* Finds a free slot, or NULL (ST.EXE's anim_set_alloc frees the state-1
  * slots and searches again; VS gives up). */
 ADDRESS(0x800241b4, 0x58)
-void anim_set_alloc(StAnimSet **out)
-{
+void anim_set_alloc(StAnimSet **out) {
     u16 i;
 
     *out = vs_gfx_state.anim_sets;
@@ -24,17 +23,19 @@ void anim_set_alloc(StAnimSet **out)
     do {
         if (!(*out)->state) {
             (*out)->clip = 255;
+
             return;
         }
+
         (*out)++;
     } while (--i);
+
     *out = NULL;
 }
 
 /* Debug print of a matrix (unused). */
 ADDRESS(0x8002420c, 0x90)
-void debug_print_matrix(MATRIX *m)
-{
+void debug_print_matrix(MATRIX *m) {
     FntPrint("==== Matrixprint ====\n");
     FntPrint("%5d %5d %5d\n", m->m[0][0], m->m[0][1], m->m[0][2]);
     FntPrint("%5d %5d %5d\n", m->m[1][0], m->m[1][1], m->m[1][2]);

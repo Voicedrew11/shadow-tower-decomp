@@ -11,8 +11,7 @@
 
 /* Resets the map scene: the viewer's slots, pitch and the scene state. */
 ADDRESS(0x801ed420, 0x34)
-void map_enter_shop(void)
-{
+void map_enter_shop(void) {
     game_progress.warp_back_request = 0;
     viewer.state = VIEWER_STATE_SHOP;
     viewer.view_rot.vx = 0;

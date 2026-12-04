@@ -14,8 +14,7 @@
 /* Empty in VS (no effect plays a sound; nothing calls it): ST.EXE's
  * effect_play_sound slot, as effect_emit is ST's effect_emit slot. */
 ADDRESS(0x80032108, 0x8)
-void effect_play_sound(StEffect *e, int id)
-{
+void effect_play_sound(StEffect *e, int id) {
     (void)e;
     (void)id;
 }
@@ -27,19 +26,20 @@ void effect_play_sound(StEffect *e, int id)
  * requests the hit instead.
  */
 ADDRESS(0x80032110, 0xf0)
-int effect_reaches_opponent(int reach, u_long height)
-{
+int effect_reaches_opponent(int reach, u_long height) {
     StEffect *e = vs_effects.cur;
     VsFighter *f = &shared_buffer.fighter[1 - e->owner.vs.fighter];
     SVECTOR d;
     int r;
 
     (void)height;
-
-    if ((u16)(f->state - 3) < 2)
+    if ((u16)(f->state - 3) < 2) {
         return 0;
+    }
+
     d.vx = f->position.vx - e->position.vx;
     d.vz = f->position.vz - e->position.vz;
     r = reach + f->data.radius;
+
     return d.vx * d.vx + d.vz * d.vz <= r * r;
 }

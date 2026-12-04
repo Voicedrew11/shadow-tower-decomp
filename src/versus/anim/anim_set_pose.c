@@ -26,8 +26,7 @@
  * slot, or 0 when none is free.
  */
 ADDRESS(0x800246d8, 0x484)
-int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
-{
+int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame) {
     StAnimFile *file = vs_gfx_state.model_files[id];
     StAnimSet *set = *setp;
     VsScratchPad *sp = VS_SCRATCHPAD;
@@ -37,33 +36,40 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
     u8 *model;
 
     if (file->animated == 0) {
-        if (set != NULL)
+        if (set != NULL) {
             anim_set_free(set);
+        }
+
         still = vs_gfx_state.model_files[id];
         model = ANIM_MODEL(still);
         sp->model = model;
         sp->header = MODEL_PARTS(model);
         sp->local_vertices = model + (MODEL_PARTS(model)->vertices + MODEL_HEADER_SIZE);
+
         return 1;
     }
+
     if (set == NULL) {
         anim_set_alloc(&set);
-        if (set == NULL)
+        if (set == NULL) {
             return 0;
-    claim:
+        }
+
+claim:
         set->model_id = id;
         set->owner = setp;
-    retry:
+retry:
         set->nodes = (StAnimNode *)mem_alloc_main_ram(file->node_count * sizeof(StAnimNode));
         set->records = (StAnimRecord *)mem_alloc_main_ram(file->node_count * sizeof(StAnimRecord));
         set->sub_records =
-            (StAnimSubRecord *)mem_alloc_main_ram(file->node_count * sizeof(StAnimSubRecord));
+                (StAnimSubRecord *)mem_alloc_main_ram(file->node_count * sizeof(StAnimSubRecord));
         set->list = (StAnimList *)mem_alloc_main_ram(file->node_count * sizeof(StAnimList));
         if (set->nodes == NULL || set->records == NULL || set->sub_records == NULL ||
-            set->list == NULL) {
+                set->list == NULL) {
             anim_sets_free_all();
             goto retry;
         }
+
         *setp = set;
         anim_list_init(set, file->node_count);
         set->node_ids = (u_long *)((u8 *)file + file->frames);
@@ -73,6 +79,7 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
         set->clip = 255;
         goto claim;
     }
+
     if (set->clip != clip) {
         data = (u_long *)((u8 *)file + ((u_long *)((u8 *)file + file->skeletal_clips))[clip]);
         set->first_block = (StAnimBlock *)(data + 1);
@@ -80,33 +87,40 @@ int anim_set_pose(StAnimSet **setp, int id, int clip, u_long frame)
         set->first_block = (StAnimBlock *)(data + 2);
         set->next_block = set->first_block;
         set->blocks_run = set->block_count - 1;
-        while (set->blocks_run--)
+        while (set->blocks_run--) {
             set->next_block = (StAnimBlock *)((u_long *)set->next_block + set->next_block->length);
+        }
+
         set->length = set->next_block->frame;
         set->next_block = set->first_block;
         set->blocks_run = 0;
         set->posed_frame = -1;
     }
+
     t = (set->length * frame) >> 12;
     set->clip = clip;
     if (t < set->posed_frame && set->posed_frame != (u_long)-1) {
         while (set->blocks_run++ < set->block_count) {
-            set->next_block = anim_block_run(set->next_block->frame, set->next_block, set->list, set->node_ids,
-                                        set->node_table, (u_long *)(ANIM_MODEL(file) + 4));
+            set->next_block = anim_block_run(set->next_block->frame, set->next_block, set->list,
+                    set->node_ids, set->node_table, (u_long *)(ANIM_MODEL(file) + 4));
         }
+
         set->blocks_run = 0;
         set->next_block = set->first_block;
     }
+
     sp->anims = set->list;
     if (set->posed_frame != t) {
         while (t >= set->next_block->frame) {
-            set->next_block = anim_block_run(t, set->next_block, set->list, set->node_ids, set->node_table,
-                                        (u_long *)(ANIM_MODEL(file) + 4));
+            set->next_block = anim_block_run(t, set->next_block, set->list, set->node_ids,
+                    set->node_table, (u_long *)(ANIM_MODEL(file) + 4));
             anim_list_compose();
             set->blocks_run++;
         }
     }
+
     set->posed_frame = t;
     set->state = 2;
+
     return (int)set;
 }

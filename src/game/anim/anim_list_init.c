@@ -10,8 +10,7 @@
  * 0x28-byte ones) and starts the set's list empty. */
 ADDRESS_AT("ST", 0x800346dc, 0x84)
 ADDRESS_AT("VS", 0x800239d0, 0x84)
-void anim_list_init(StAnimSet *set, int count)
-{
+void anim_list_init(StAnimSet *set, int count) {
     StAnimNode *node = set->nodes;
     StAnimRecord *rec = set->records;
     StAnimSubRecord *sub = set->sub_records;

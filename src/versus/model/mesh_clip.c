@@ -12,15 +12,13 @@
 /* The scratchpad vertex buffer at byte offset `offset` (a face's i0..i3);
  * nothing in VS.EXE calls it (ST.EXE's copy is uncalled too). */
 ADDRESS(0x80025878, 0x14)
-u_char *mesh_vertex_at(u16 offset)
-{
+u_char *mesh_vertex_at(u16 offset) {
     return VS_SCRATCHPAD->vertices + offset;
 }
 
 /* Loads three screen points from the scratchpad buffer and stores NCLIP. */
 ADDRESS(0x8002588c, 0x64)
-void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2)
-{
+void mesh_nclip_triangle(u16 i0, u16 i1, u16 i2) {
     VsScratchPad *sp = VS_SCRATCHPAD;
     u_char *base = sp->vertices;
 

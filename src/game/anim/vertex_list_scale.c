@@ -10,8 +10,7 @@
 
 /* dst += the list's vertices scaled by p / 4096 (LIBGTE gteMIMefunc). */
 ADDRESS(0x80033cd4, 0x28)
-void vertex_list_scale_add(SVECTOR *dst, short *src, long p)
-{
+void vertex_list_scale_add(SVECTOR *dst, short *src, long p) {
     long count = *src;
 
     src += 2;

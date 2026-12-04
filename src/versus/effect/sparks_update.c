@@ -16,8 +16,7 @@
  * single pixels.
  */
 ADDRESS(0x8002d998, 0x340)
-void sparks_update(void)
-{
+void sparks_update(void) {
     VsSpark *rec = sparks;
     int count = 0;
     int i = 2000;
@@ -38,14 +37,19 @@ void sparks_update(void)
                 rec->velocity.vy = 0;
                 rec->velocity.vz = 0;
             }
+
             count++;
             rec->position.vz += rec->velocity.vz;
             rec->velocity.vy += 20;
         }
+
         rec++;
     }
-    if (count == 0)
+
+    if (count == 0) {
         return;
+    }
+
     m.m[0][0] = 4096;
     m.m[0][1] = 0;
     m.m[0][2] = 0;
@@ -76,10 +80,12 @@ void sparks_update(void)
                 tile->h = 2;
                 gte_stsxy(&tile->x0);
                 gte_stsz(&z);
-                if (rec->life < 32)
+                if (rec->life < 32) {
                     tile->r0 = rec->life * 100 / 32;
-                else
+                } else {
                     tile->r0 = 100;
+                }
+
                 tile->g0 = 0;
                 tile->b0 = 0;
                 addPrim(&vs_gfx_state.ot_cur[4091], tile);
@@ -96,6 +102,7 @@ void sparks_update(void)
                 addPrim(&vs_gfx_state.ot_cur[1], dot);
             }
         }
+
         rec++;
     }
 }

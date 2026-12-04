@@ -19,8 +19,7 @@
 /* Starts libsnd: the SEQ attribute table, 60 Hz ticks, studio reverb at
  * depth 40, CD audio mixed in, full master volume. */
 ADDRESS(0x80013aec, 0x88)
-void sound_init(void)
-{
+void sound_init(void) {
     SsInit();
     SsSetMVol(0, 0);
     SsSetTableSize(seq_attr_table, 2, 1);
@@ -37,19 +36,22 @@ void sound_init(void)
  * voice is free; returns the voice SsUtKeyOn picked, or -1. The scan reads
  * the states one entry low (status[22] down to status[-1]), as retail does. */
 ADDRESS(0x80013b74, 0xe8)
-short sound_play_tone(u_char tone, int note, int bank)
-{
+short sound_play_tone(u_char tone, int note, int bank) {
     int i;
 
-    if (note < 0)
+    if (note < 0) {
         note = 0;
-    else if (note >= 128)
+    } else if (note >= 128) {
         note = 127;
+    }
+
     SpuGetAllKeysStatus(voice_status);
     for (i = 23; i != -1; i--) {
-        if (voice_status[i - 1] == SPU_OFF)
+        if (voice_status[i - 1] == SPU_OFF) {
             return SsUtKeyOn(sound_banks[bank].vab, 0, tone, note, 0, 32, 32);
+        }
     }
+
     return -1;
 }
 
@@ -66,8 +68,7 @@ short sound_play_tone(u_char tone, int note, int bank)
  * keyed on at a random note from 58 to 62.
  */
 ADDRESS(0x80013c5c, 0x414)
-void fighters_play_anim_sounds(void)
-{
+void fighters_play_anim_sounds(void) {
     int i;
     int entry;
     VsFighter *f;
@@ -89,20 +90,24 @@ void fighters_play_anim_sounds(void)
             entry = FIGHTER_ANIM_WALK;
             break;
         case FIGHTER_STATE_COMBO:
-            if (f->anim == d->anims[FIGHTER_ANIM_COMBO].anim)
+            if (f->anim == d->anims[FIGHTER_ANIM_COMBO].anim) {
                 entry = FIGHTER_ANIM_COMBO;
-            else if (f->anim == d->anims[FIGHTER_ANIM_COMBO_CIRCLE].anim)
+            } else if (f->anim == d->anims[FIGHTER_ANIM_COMBO_CIRCLE].anim) {
                 entry = FIGHTER_ANIM_COMBO_CIRCLE;
-            else if (f->anim == d->anims[FIGHTER_ANIM_COMBO_CROSS].anim)
+            } else if (f->anim == d->anims[FIGHTER_ANIM_COMBO_CROSS].anim) {
                 entry = FIGHTER_ANIM_COMBO_CROSS;
+            }
+
             break;
         case FIGHTER_STATE_GAUGE_ATTACK:
-            if (f->anim == d->anims[FIGHTER_ANIM_GAUGE_ATTACK].anim)
+            if (f->anim == d->anims[FIGHTER_ANIM_GAUGE_ATTACK].anim) {
                 entry = FIGHTER_ANIM_GAUGE_ATTACK;
-            else if (f->anim == d->anims[FIGHTER_ANIM_GAUGE_CIRCLE].anim)
+            } else if (f->anim == d->anims[FIGHTER_ANIM_GAUGE_CIRCLE].anim) {
                 entry = FIGHTER_ANIM_GAUGE_CIRCLE;
-            else if (f->anim == d->anims[FIGHTER_ANIM_GAUGE_CROSS].anim)
+            } else if (f->anim == d->anims[FIGHTER_ANIM_GAUGE_CROSS].anim) {
                 entry = FIGHTER_ANIM_GAUGE_CROSS;
+            }
+
             break;
         case FIGHTER_STATE_HURT:
             entry = FIGHTER_ANIM_HURT;
@@ -111,6 +116,7 @@ void fighters_play_anim_sounds(void)
             entry = FIGHTER_ANIM_DOWN;
             break;
         }
+
         trigger = d->sounds[entry].trigger;
         tone = d->sounds[entry].tone;
         kind = trigger & 0xf000;
@@ -121,51 +127,64 @@ void fighters_play_anim_sounds(void)
                 int frame = f->anim_frame;
                 u16 at = operand;
 
-                if (at >= frame - f->anim_step * frames_per_draw && at < frame)
+                if (at >= frame - f->anim_step * frames_per_draw && at < frame) {
                     KEY_ON_TONE();
+                }
             } else {
                 int frame = f->anim_frame;
                 u16 at = operand;
 
-                if (frame - f->anim_step * frames_per_draw >= at && frame < at)
+                if (frame - f->anim_step * frames_per_draw >= at && frame < at) {
                     KEY_ON_TONE();
+                }
             }
+
             break;
         case 0x2000:
             if (f->anim_step > 0) {
                 int at = trigger & 0x7ff;
                 int frame = f->anim_frame & 0x7ff;
 
-                if (at >= frame - f->anim_step * frames_per_draw && at < frame)
+                if (at >= frame - f->anim_step * frames_per_draw && at < frame) {
                     KEY_ON_TONE();
+                }
             } else {
                 int at = trigger & 0x7ff;
                 int frame = f->anim_frame & 0x7ff;
 
-                if (frame - f->anim_step * frames_per_draw >= at && frame < at)
+                if (frame - f->anim_step * frames_per_draw >= at && frame < at) {
                     KEY_ON_TONE();
+                }
             }
+
             break;
         case 0x8000:
             if (f->anim_step > 0) {
                 int frame = f->anim_frame;
                 u16 at = operand;
 
-                if (at >= frame - f->anim_step * frames_per_draw && at < frame && (rand() >> 3) < at)
+                if (at >= frame - f->anim_step * frames_per_draw && at < frame &&
+                        (rand() >> 3) < at) {
                     KEY_ON_TONE();
+                }
             } else {
                 int frame = f->anim_frame;
                 u16 at = operand;
 
-                if (frame - f->anim_step * frames_per_draw >= at && frame < at && (rand() >> 3) < at)
+                if (frame - f->anim_step * frames_per_draw >= at && frame < at &&
+                        (rand() >> 3) < at) {
                     KEY_ON_TONE();
+                }
             }
+
             break;
         case 0x4000: {
             u16 at = operand;
 
-            if (at != 0 && vs_pad_state.rate_vsync / 20 % at == 0)
+            if (at != 0 && vs_pad_state.rate_vsync / 20 % at == 0) {
                 KEY_ON_TONE();
+            }
+
             break;
         }
         }

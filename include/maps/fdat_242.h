@@ -6,10 +6,8 @@
 #ifndef ST_FDAT_242_H
 #define ST_FDAT_242_H
 
-
 /* src/maps/242_molten_cavern/map.c */
 void map_use_item_advance_scene(short id);
-
 /* src/maps/242_molten_cavern/step_creature.c */
 void map_wind_down_texanims(void);
 void map_move_texture_pages(void);
@@ -18,5 +16,4 @@ void map_move_texture_pages(void);
 extern int fdat_801ee0b4; /* src/maps/242_molten_cavern/map.c */
 extern int fdat_801ee0b8; /* src/maps/242_molten_cavern/map.c */
 extern int fdat_801ee0bc; /* src/maps/242_molten_cavern/map.c */
-
 #endif

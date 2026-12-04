@@ -14,5 +14,4 @@ void map_restart_script_on_block(Creature *e);
 
 /* Overlay words one unit defines and a later unit reads. */
 extern int fdat_801ed938; /* src/maps/122_quaking_cavern/map.c */
-
 #endif
