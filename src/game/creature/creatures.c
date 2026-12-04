@@ -295,7 +295,7 @@ void creature_types_link_scripts(void)
             return;
         p = t->scripts;
         for (j = 0; j < 24; j++, p++) {
-            if ((s32)*p == -1)
+            if (*p == (CreatureScript *)-1)
                 *p = NULL;
             else
                 *p = (CreatureScript *)(vis_table_a.script_data + (s32)*p);
