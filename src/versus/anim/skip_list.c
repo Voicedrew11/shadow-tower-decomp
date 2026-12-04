@@ -13,7 +13,6 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
 
 /*
  * The entry `index` of a count-prefixed list of three-halfword entries,

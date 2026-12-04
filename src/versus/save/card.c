@@ -16,15 +16,16 @@
 #include <versus/save/card.h>
 #include <versus/core/pad.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
 #include <MALLOC.H>
 #include <LIBAPI.H>
 #include <psyq/kernel.h>
 #include <psyq/libc.h>
 #include <versus/core/buffer.h>
-
-/* src/versus/cd/cd_read.c, as retail's calls pass the numbers (unmasked ints). */
-int cd_read_member(int archive, int member, u_long *buf);
+#include <game/gfx/tim.h>
+#include <game/sound/sound.h>
+#include <versus/cd/cd.h>
+#include <versus/anim/anim.h>
+#include <versus/gfx/gfx.h>
 
 /* Clears the four software card events. */
 ADDRESS(0x8001a124, 0x54)
@@ -777,8 +778,6 @@ void card_format(int port)
             ;                                                   \
         (pad).pressed = 0;                                         \
     } while (0)
-
-int card_overwrite_player_save(StSaveData *save);
 
 /*
  * The card screen of player `port`: loads its pictures, then steps

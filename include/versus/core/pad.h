@@ -48,4 +48,8 @@ typedef struct {
 
 extern VsPadBuffer pad_buffers[2];
 
+/* src/versus/core/system.c */
+void pad_clear_input(void);
+void pad_update_buttons(void);
+
 #endif

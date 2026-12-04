@@ -9,7 +9,6 @@
 #include <LIBSND.H>
 #include <versus/core/buffer.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
 
 /* Sets the CD (serial A) mixing volume, both channels. */
 ADDRESS(0x800129bc, 0x2c)

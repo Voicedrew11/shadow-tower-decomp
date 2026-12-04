@@ -12,6 +12,7 @@
 #include <INLINE_C.H>
 #include <versus/core/data.h>
 #include <LIBSN.H>
+#include <versus/gfx/gfx.h>
 
 /* The graphics reset's RECT initializer: 8 bytes, so .sdata under -G8. */
 SDATA(0x80063234, 0x8)

@@ -13,8 +13,8 @@
 #include <LIBGPU.H>
 #include <LIBCD.H>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
 #include <versus/core/buffer.h>
+#include <versus/gfx/gfx.h>
 
 ADDRESS(0x8001ca10, 0x8)
 void func_8001ca10(void)
@@ -51,8 +51,10 @@ void tim_load_member_done(void)
 /* Queues the read of archive member `member` into the read buffer, to be
  * uploaded at (x, y) when it completes. */
 ADDRESS(0x8001cac0, 0x74)
-void tim_load_member_async(u16 archive, u16 member, s32 x, s32 y)
+void tim_load_member_async(int archive_arg, int member_arg, s32 x, s32 y)
 {
+    u16 archive = archive_arg;
+    u16 member = member_arg;
     CdlLOC loc;
     int size;
 

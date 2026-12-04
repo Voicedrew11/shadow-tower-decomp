@@ -21,6 +21,9 @@
 #include <versus/core/buffer.h>
 #include <versus/menu/menu.h>
 #include <versus/core/pad.h>
+#include <versus/fighter/fighter.h>
+#include <versus/ui/ui.h>
+#include <versus/model/mesh.h>
 
 /* The module's constants, then its switch tables. */
 RODATA(0x8001142c, 0x148)
@@ -30,10 +33,6 @@ SDATA(0x800632dc, 0x4)
 /*
  * A full-screen semi-transparent overlay.
  */
-/* src/versus/model/mesh.c's part renderer (defined with a u_short part), as
- * retail calls it here: the int part number unconverted. */
-void mesh_draw_part_nccs(int part);
-
 u_long model_part_rgb = 0x808080;
 
 /* The overlay's texture quarter, stepped 0..5 by each frame that asks. */
@@ -701,16 +700,6 @@ void hud_draw_fighter_names(int bright)
 /*
  * The round's opening sequence.
  */
-
-void hud_draw_banner(int kind, int level);                 /* below */
-void hud_draw_clock_value(int value, int level);
-void hud_draw_round_banner(int kind, int level, int size);
-void hud_draw_gauges(int level);                           /* below */
-void hud_draw_round_wins(int phase, int scale);
-void hud_draw_fighter_names(int level);                           /* below */
-void fighter_draw_skeletal(void);                                /* src/versus/anim/anim_set.c */
-void fighter_draw_vertex_anim(void);                                /* src/versus/fighter/fighter_vertex_anim.c */
-void fighter_draw_shadow(int n, int scale);                    /* src/versus/fighter/fighter_shadow.c */
 
 /* x, or 0 when it is negative. */
 #define FLOOR0(x) ((x) < 0 ? 0 : (x))

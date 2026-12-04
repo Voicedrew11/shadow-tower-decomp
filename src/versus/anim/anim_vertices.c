@@ -14,7 +14,6 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
 
 /* dst = to - from, per vertex. */
 ADDRESS(0x80027c64, 0x7c)

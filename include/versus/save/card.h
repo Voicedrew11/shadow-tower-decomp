@@ -54,12 +54,17 @@ extern u16 save_source_rows[2];
 /* The card file headers of the two players' saves (0x8015ffc0, bss). */
 extern CardHeader save_headers[2];
 
-/* LIBC's itoa (Psy-Q's headers do not declare it): the decimal text of
- * value in a static buffer. */
-extern char *itoa(int value);
-
 /* src/versus/save/card.c */
 void card_check_player_save(int port);
-int card_write_blocks(int fd, int offset, u8 *buf, int size);
+int card_screen_run(int mode, int port);
+int card_check_saves_changed(void);
+int match_award_requested_item(int won, int again);
+s16 card_ask_yes_no(int first);
+int card_choose_port(int first);
+int card_choose_file(int first);
+int card_load_game(StSaveData *save);
+int card_save_game(StSaveData *save);
+void card_format(int port);
+int card_overwrite_player_save(StSaveData *save);
 
 #endif

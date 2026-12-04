@@ -13,7 +13,7 @@
 #include <psyq/libc.h>
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
+#include <versus/effect/effect.h>
 
 /* cd_archive_open's path parts. */
 SDATA(0x800632e8, 0xb)

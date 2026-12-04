@@ -107,38 +107,47 @@ extern VsMessages vs_menu_messages[2];
 #define VS_MESSAGE(i) ((u16 *)(vs_menu_messages[0].text + vs_menu_messages[0].offsets[i]))
 #define VS_ITEM_NAME(i) ((u16 *)(vs_menu_messages[1].text + vs_menu_messages[1].offsets[i]))
 
-/* VS's copies of ST.EXE's text and primitive helpers (src/game/ui/text.c,
- * src/game/ui/ui_draw.c, src/game/save/card_screen_draw.c and the menu draw
- * files in src/game/menu/), not reconstructed yet. */
-void ui_draw_text(u16 *s, u16 x, u16 y, CVECTOR *color); /* ST ui_draw_text */
-void card_screen_draw(void);                                /* the menu screens' frame: draws and flips */
-void ui_fill_rect(RECT *r, CVECTOR *color, u16 semi);   /* ST ui_fill_rect */
-void ui_draw_image(RECT *r, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int mode); /* ST ui_draw_image */
-void ui_add_draw_mode(int abr, int x, int y);               /* ST ui_add_draw_mode */
-void ui_draw_panel(int x, int y, int w, int h);          /* ST ui_draw_panel */
-void ui_draw_rect_outline(RECT *r, CVECTOR *color, u16 border, u16 semi); /* ST ui_draw_rect_outline */
-void ui_draw_arrow(RECT *r, CVECTOR *color, u16 dir);    /* ST ui_draw_arrow */
-void ui_draw_glyph(u16 c, u16 x, u16 y, CVECTOR *color);  /* ST ui_draw_glyph */
-void ui_draw_number(u32 num, u16 x, u16 y, CVECTOR *color); /* ST ui_draw_number */
-void ui_draw_window(short x, short y, short w, short h); /* ST ui_draw_window */
-void menu_draw_background(void);                                /* ST menu_draw_background */
-void menu_draw_background_lowres(void);
-void card_draw_checking(void);                                /* ST card_draw_checking */
-void card_draw_port_choice(void);
-void card_draw_format_prompt(void);                                /* ST card_draw_format_prompt */
-void card_draw_file_list(void);
-void card_draw_transfer(void);                                /* ST card_draw_transfer */
-void card_draw_finished(void);                                /* ST card_draw_finished */
-void card_draw_message(void);                                /* ST card_draw_message */
-void menu_creature_select_draw_grid(int page);
+/* src/versus/menu/creature_book_entry.c */
 void menu_creature_book_draw_entry(int page);                            /* ST menu_creature_book_draw_entry */
+
+/* src/versus/menu/creature_select_draw.c */
+void menu_creature_select_draw(int page);
+
+/* src/versus/menu/creature_select_grid.c */
+void menu_creature_select_draw_grid(int page);
+
+/* src/versus/menu/item_request.c */
+int item_request_any_available(int player);
+void menu_item_request_run(int player);
+
+/* src/versus/menu/item_request_draw.c */
+void menu_item_request_draw(int page);
+
+/* src/versus/menu/item_request_list.c */
 void menu_item_request_draw_list(void);
-void menu_arrange_icons_draw_caption(void);
 void menu_item_request_draw_details(int page);
-void menu_draw_button_prompt(void);                                /* ST menu_draw_button_prompt */
-void menu_vs_setup_draw_options(void);
+
+/* src/versus/menu/lineup_draw.c */
+void lineup_screen_draw(void);
+
+/* src/versus/menu/setup.c */
+int menu_vs_setup_run(void);
+void lineup_screen_show(void);
+void menu_creature_select_clear_parked(void);
+void menu_creature_select_pick_up_slot(VsMenuScratch *sp, int player, VsLineupEdit *edit);
+void menu_creature_select_swap_slots(VsMenuScratch *sp, int player, VsLineupEdit *edit);
+void menu_creature_select_remove_slot(VsMenuScratch *sp, int player, VsLineupEdit *edit);
+void tim_load_image_at(u_long *tim, DVECTOR *pos, DVECTOR *clut_pos);
+void menu_creature_select_loop(VsMenuScratch *sp, int player);
+void menu_creature_select_run(int player);
+
+/* src/versus/menu/setup_draw.c */
 void menu_vs_setup_draw_choice(int page);
 void menu_vs_setup_draw_notice(int page);
 void menu_vs_setup_draw_no_item_notice(void);
+void menu_vs_setup_draw(int page);
+
+/* src/versus/menu/setup_options.c */
+void menu_vs_setup_draw_options(void);
 
 #endif

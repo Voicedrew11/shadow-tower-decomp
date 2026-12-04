@@ -11,7 +11,6 @@
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
 #include <versus/core/main.h>
-#include <versus/core/funcs.h>
 
 /* menu_vs_setup_draw_options's bar and shade initializers. */
 RODATA(0x80011260, 0x30)
@@ -19,8 +18,6 @@ RODATA(0x80011260, 0x30)
 SDATA(0x800632c4, 0x4)
 
 CVECTOR DAT_800632c4 = {48, 48, 48, 73};
-
-void ui_draw_gouraud_quad(DVECTOR *xy, CVECTOR *rgb, int semi);
 
 /* Whether each player has a fighter for the options (bss, unowned). */
 

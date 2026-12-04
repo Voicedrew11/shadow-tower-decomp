@@ -7,7 +7,8 @@
 #include <LIBGTE.H>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
-#include <versus/core/funcs.h>
+#include <versus/fighter/fighter.h>
+#include <versus/effect/effect.h>
 
 /*
  * Fighter n's hit test against the opponent: within reach plus the
@@ -16,8 +17,10 @@
  * returns 0); otherwise the opponent's sparks start and it returns 1.
  */
 ADDRESS(0x8002dec4, 0x250)
-int fighter_hit_test(int n, s16 reach, s16 arc)
+int fighter_hit_test(int n, int reach_arg, int arc_arg)
 {
+    s16 reach = reach_arg;
+    s16 arc = arc_arg;
     VsFighter *f = &shared_buffer.fighter[n];
     VsFighter *o = &shared_buffer.fighter[1 - n];
     SVECTOR d;

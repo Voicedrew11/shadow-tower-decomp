@@ -16,11 +16,11 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <versus/core/scratch.h>
 #include <GTEMAC.H>
 #include <versus/core/buffer.h>
+#include <versus/anim/anim.h>
 
 /* Finds a free slot, or NULL (ST.EXE's anim_set_alloc frees the state-1
  * slots and searches again; VS gives up). */

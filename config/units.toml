@@ -953,12 +953,15 @@ source = "src/versus/menu/creature_select_grid.c"
 profile = "probe-gcc272cdk-o2-g8"
 defines = ["VS_EXE"]
 
+# VS_UI_DRAW_CELL_GRID_OLD_STYLE: retail compiled this object without the
+# cell grid's prototype in scope; versus/ui/ui.h gives it the int view its call
+# sees.
 [[unit]]
 unit = "vs.menu_creature_book_entry"
 image = "VS.EXE"
 source = "src/versus/menu/creature_book_entry.c"
 profile = "probe-gcc272cdk-o2-g8"
-defines = ["VS_EXE"]
+defines = ["VS_EXE", "VS_UI_DRAW_CELL_GRID_OLD_STYLE"]
 
 [[unit]]
 unit = "vs.lineup_screen_draw"
@@ -1197,8 +1200,7 @@ defines = ["VS_EXE"]
 # effect_spawn_attack's (0x80011588, 0x31c bytes), as cc1 aligns each table
 # within one object's read-only data, while the next object's constants
 # (0x800118c4) need no such alignment. -G8: the walking moves' pad words are
-# $gp-relative statics. VS_APPLY_ATTACK_HIT_PROMOTED: effect_attack.c
-# declares fighter_apply_attack_hit as retail calls it here.
+# $gp-relative statics.
 [[unit]]
 unit = "vs.fighter_control"
 image = "VS.EXE"
@@ -1207,7 +1209,7 @@ sources = [
     "src/versus/fighter/fighter_control.c",
 ]
 profile = "probe-gcc272cdk-o2-g8"
-defines = ["VS_EXE", "VS_APPLY_ATTACK_HIT_PROMOTED"]
+defines = ["VS_EXE"]
 
 [[unit]]
 unit = "vs.effect_hit"

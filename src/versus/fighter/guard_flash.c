@@ -11,6 +11,7 @@
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/core/scratch.h>
+#include <versus/fighter/fighter.h>
 
 /* fighter_draw_guard_flash's switch table. */
 RODATA(0x80011574, 0x14)

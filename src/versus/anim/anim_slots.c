@@ -16,7 +16,6 @@
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
 #include <versus/core/scratch.h>
-#include <versus/core/funcs.h>
 #include <MALLOC.H>
 
 /* The file's mesh model and part headers. */

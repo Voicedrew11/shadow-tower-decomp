@@ -10,6 +10,7 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <versus/core/data.h>
+#include <versus/ui/ui.h>
 
 /*
  * Draws 25 x 5 tiles of 10 x 10 texels from `tex` at `pos`, 11 pixels

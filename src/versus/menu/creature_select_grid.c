@@ -12,7 +12,6 @@
 #include <LIBGPU.H>
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
-#include <versus/core/funcs.h>
 
 /* The scroll arrows' initializers: 8 bytes each, so .sdata under -G8. */
 SDATA(0x80063270, 0x10)

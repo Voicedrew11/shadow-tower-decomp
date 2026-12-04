@@ -9,6 +9,7 @@
 #include <INLINE_C.H>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
+#include <versus/fighter/fighter.h>
 
 /*
  * Draws fighter n's shadow: a semi-transparent textured square of its hit

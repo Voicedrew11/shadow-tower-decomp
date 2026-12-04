@@ -14,11 +14,13 @@
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
 #include <game/model/mesh.h>
 #include <versus/core/scratch.h>
+#include <versus/anim/anim.h>
+#include <versus/fighter/fighter.h>
+#include <versus/model/mesh.h>
 #include <game/effect/effect_local.h>
 
 /* Fades the effect in over its last 32 frames. */

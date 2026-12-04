@@ -13,7 +13,7 @@
 #include <versus/core/buffer.h>
 #include <versus/core/pad.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
+#include <game/sound/sound.h>
 
 /* Starts libsnd: the SEQ attribute table, 60 Hz ticks, studio reverb at
  * depth 40, CD audio mixed in, full master volume. */

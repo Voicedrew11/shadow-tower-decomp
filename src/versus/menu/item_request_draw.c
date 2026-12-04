@@ -8,7 +8,7 @@
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <versus/menu/menu.h>
-#include <versus/core/funcs.h>
+#include <game/gfx/gfx.h>
 
 /* The two unused initializers: 8 and 4 bytes, so .sdata under -G8. */
 SDATA(0x800632b8, 0xc)

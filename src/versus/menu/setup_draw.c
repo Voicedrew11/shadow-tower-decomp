@@ -9,7 +9,6 @@
 #include <LIBGTE.H>
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
-#include <versus/core/funcs.h>
 
 /* menu_vs_setup_draw_notice's box widths. */
 RODATA(0x80011290, 0x18)

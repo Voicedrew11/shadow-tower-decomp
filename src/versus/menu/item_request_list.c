@@ -12,7 +12,7 @@
 #include <versus/core/data.h>
 #include <versus/save/card.h>
 #include <versus/menu/menu.h>
-#include <versus/core/funcs.h>
+#include <versus/gfx/gfx.h>
 
 /* The module's initializers (the light grey shared by menu_item_request_draw_list and
  * menu_draw_button_prompt): at most 8 bytes, so .sdata under -G8. */

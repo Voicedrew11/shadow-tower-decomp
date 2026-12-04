@@ -63,4 +63,26 @@ typedef struct {
     u_long code : 8;
 } VsFaceTag;
 
+/* src/versus/model/mesh.c */
+void mesh_draw_ft3_nccs(int count, MeshFaceFT3 *face, u_long *ot);
+void mesh_draw_ft4_nccs(int count, MeshFaceFT4 *face, u_long *ot);
+void mesh_draw_gt3_nccs(int count, MeshFaceGT3 *face, u_long *ot);
+void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot);
+void mesh_draw_f3(int count, VsFaceF3 *face, u_long *ot);
+void mesh_draw_f4(int count, VsFaceF4 *face, u_long *ot);
+void mesh_draw_g3(int count, VsFaceG3 *face, u_long *ot);
+void mesh_draw_g4(int count, VsFaceG4 *face, u_long *ot);
+void mesh_draw_ft3(int count, MeshFaceFT3 *face, u_long *ot);
+void mesh_draw_ft4(int count, MeshFaceFT4 *face, u_long *ot);
+void mesh_draw_gt3(int count, MeshFaceGT3 *face, u_long *ot);
+void mesh_draw_gt4(int count, MeshFaceGT4 *face, u_long *ot);
+void mesh_draw_f3_nccs(int count, VsFaceF3 *face, u_long *ot);
+void mesh_draw_f4_nccs(int count, VsFaceF4 *face, u_long *ot);
+void mesh_draw_g3_nccs(int count, VsFaceG3 *face, u_long *ot);
+void mesh_draw_g4_nccs(int count, VsFaceG4 *face, u_long *ot);
+void mesh_draw_part_nccs(int part_arg);
+
+/* src/versus/model/model_mirror.c */
+void model_draw_mirrored(void);
+
 #endif

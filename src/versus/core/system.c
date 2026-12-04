@@ -11,7 +11,7 @@
 #include <LIBSN.H>
 #include <versus/core/data.h>
 #include <versus/core/pad.h>
-#include <versus/core/funcs.h>
+#include <versus/core/system.h>
 
 /* Decodes both pad buffers: held buttons, newly pressed ones, and a
  * repeat after 30 frames, then every 5. */

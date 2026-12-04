@@ -30,7 +30,6 @@ s32 round_wins[1];
 #include <versus/core/pad.h>
 #include <versus/core/scratch.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <versus/menu/menu.h>
 #include <versus/core/main.h>
@@ -92,8 +91,3 @@ s16 menu_sound_vab_id;
 s32 mesh_mirror;
 u32 round_timer;
 s32 choice_slider;
-
-/* Loads archive member `member` into `buf`, nonzero on success
- * (src/versus/cd/cd_read.c). The definition takes u16 numbers, but retail's
- * callers pass them as unmasked ints: this is the callers' declaration. */
-int cd_read_member(int archive, int member, u_long *buf);

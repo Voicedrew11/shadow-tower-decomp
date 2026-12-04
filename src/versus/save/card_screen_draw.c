@@ -7,7 +7,8 @@
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
 #include <versus/menu/menu.h>
-#include <versus/core/funcs.h>
+#include <game/gfx/gfx.h>
+#include <versus/ui/ui.h>
 
 ADDRESS(0x80020384, 0x9c)
 void card_draw_transfer(void)

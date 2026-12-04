@@ -7,6 +7,7 @@
 #include <LIBGTE.H>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
+#include <versus/fighter/fighter.h>
 
 /* Moves the two fighters apart along the line between them until their hit
  * radii no longer overlap; returns 1 when they did. */

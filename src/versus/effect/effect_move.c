@@ -8,7 +8,6 @@
 #include <sys/types.h>
 #include <game/effect/effect.h>
 #include <versus/effect/effect.h>
-#include <versus/core/funcs.h>
 
 /* The effect attack, then moves the current effect and turns its roll by
  * `spin`; returns the attack's result. */

@@ -8,6 +8,7 @@
 #include <LIBGPU.H>
 #include <INLINE_C.H>
 #include <versus/core/data.h>
+#include <versus/effect/effect.h>
 
 /*
  * Moves every live particle (gravity 20 per frame; one reaching the

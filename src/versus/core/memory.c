@@ -13,7 +13,7 @@
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
+#include <game/ui/loading_screen.h>
 
 ADDRESS(0x8002e5e4, 0x4c)
 void loading_screen_step(void)

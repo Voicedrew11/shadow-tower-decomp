@@ -21,13 +21,18 @@
 #include <versus/core/buffer.h>
 #include <versus/core/pad.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <versus/menu/menu.h>
 #include <versus/core/main.h>
 #include <psyq/kernel.h>
 #include <LIBMCRD.H>
 #include <game/core/data.h>
+#include <game/effect/effect.h>
+#include <versus/cd/cd.h>
+#include <versus/effect/effect.h>
+#include <versus/fighter/fighter.h>
+#include <versus/ui/ui.h>
+#include <versus/anim/anim.h>
 #include <versus/core/main_local.h>
 
 /* Opens the five archives versus mode reads. */
@@ -312,28 +317,6 @@ void camera_update(void)
     vs_gfx_state.view_matrix.t[2] = 0;
 }
 
-/* Callees in src/versus/ui/round_hud.c. */
-void hud_draw_banner(int kind, int level);
-void hud_draw_dialog_box(int level, int wide);
-void hud_draw_clock(int time);
-void hud_draw_gauges(int level);
-void hud_draw_round_wins(int phase, int scale);
-void round_draw_backdrop(int hold);
-void fighter_draw_shadow(int n, int scale);
-void sparks_update(void);
-void anim_sets_retire(void);
-void anim_sets_free_idle(void);
-void anim_slots_free_idle(void);
-void anim_slots_retire(void);
-void cd_audio_set_volume(short volume);
-int round_draw_opening(int frame);
-void hud_draw_fighter_names(int level);
-void fighter_draw_skeletal(void);
-void fighter_draw_vertex_anim(void);
-void fighter_draw_guard_flash(int n);
-void effects_draw(void);
-void model_draw_part_at(u_long *model, int flags, SVECTOR *a, SVECTOR *b, SVECTOR *c);
-
 /* The callback's frame clock and the current screen's starting frame. */
 #define FRAME_CLOCK() (vs_pad_state.vsync_count)
 #define SCREEN_START() (screen_start_frame)
@@ -608,9 +591,9 @@ void round_draw_frame(void)
     effects_draw();
     sparks_update();
     mesh_fixed_depth = 2;
-    model_draw_part_at(arena_model_0, 0, &rot, &rot, &scale);
+    model_draw_part_at((u8 *)arena_model_0, 0, &rot, &rot, &scale);
     mesh_fixed_depth = 4;
-    model_draw_part_at((u_long *)arena_model_1, 0, &rot, &rot, &scale);
+    model_draw_part_at(arena_model_1, 0, &rot, &rot, &scale);
     mesh_fixed_depth = 3;
     mask = 0;
     if (vs_gfx_state.camera_pos.vz > ARENA_EDGE)
@@ -623,7 +606,7 @@ void round_draw_frame(void)
         mask |= 0xe0;
     for (i = 0; i < 8; i++) {
         mesh_semi_trans = mask & (1 << i);
-        model_draw_part_at((u_long *)arena_model_2, 0, &rot, &pos, &scale);
+        model_draw_part_at(arena_model_2, 0, &rot, &pos, &scale);
         pos.vy += 512;
     }
     mesh_fixed_depth = 0;

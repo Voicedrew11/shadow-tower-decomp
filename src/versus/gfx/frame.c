@@ -13,7 +13,7 @@
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
+#include <game/gfx/tim.h>
 
 /* The VRAM clear's RECT initializer: an 8-byte constant, so .sdata under -G8. */
 SDATA(0x80063258, 0x8)

@@ -16,7 +16,6 @@
 #include <versus/core/data.h>
 #include <versus/model/mesh.h>
 #include <versus/core/scratch.h>
-#include <versus/core/funcs.h>
 
 ADDRESS(0x800258f0, 0x1f0)
 void mesh_draw_f3(int count, VsFaceF3 *face, u_long *ot)
@@ -821,8 +820,9 @@ void mesh_draw_gt4_nccs(int count, MeshFaceGT4 *face, u_long *ot)
 /* Draws part `part` of the scratchpad model with the four renderers above
  * (ST.EXE's mesh_draw_part_nccs without its tint and far-colour setup). */
 ADDRESS(0x80027ba4, 0xc0)
-void mesh_draw_part_nccs(u_short part)
+void mesh_draw_part_nccs(int part_arg)
 {
+    u_short part = part_arg;
     VsScratchPad *sp = VS_SCRATCHPAD;
 
     sp->header = (MeshHeader *)(sp->model + 12) + part;

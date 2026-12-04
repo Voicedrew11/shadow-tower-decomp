@@ -1,5 +1,6 @@
 /*
- * VS.EXE (versus mode) globals that no reconstructed source owns yet. VS
+ * VS.EXE (versus mode) globals that no module source owns (the data placement
+ * units in src/units/vs/ define them). VS
  * links its own copies of many ST.EXE functions; their record types are
  * ST's (game/cd/cd.h, game/gfx/gfx.h, ...), but the blocks holding them have VS sizes
  * and addresses, so each is declared here with a VS type and its
@@ -295,13 +296,15 @@ extern s32 mesh_mirror;
  * triggers scale a fighter's frame step by. */
 
 
-/* VS's copy of ST.EXE's vis_table_c (bss, 0x80191d00): the 44-byte item
- * records from +0x118; only those are used so far. */
-extern ItemTable vis_table_c;
-
-/* A switch menu_item_request_draw_details sets around its count list and ui_draw_number
- * reads (bss). */
-extern u16 ui_number_narrow;
+/*
+ * VS's own copies of ST.EXE globals, declared once with ST's: vis_table_c
+ * (bss, 0x80191d00: the 44-byte item records from +0x118; game/world/vis.h),
+ * ui_number_narrow (menu_item_request_draw_details sets it around its count
+ * list, ui_draw_number reads it) and text_scroll_mode (game/ui/text.h),
+ * packet_buffers (band 6: the two 0x20000-byte GPU packet buffers gfx_init
+ * hands the graphics state; game/gfx/gfx.h) and file_row_clipped (band 6:
+ * seven words card_draw_port_choice clears; game/menu/menu.h).
+ */
 
 /* A light matrix, a light colour matrix, a back colour and the depth-cue
  * near and far depths, as the model renderers load them (fighter_draw_skeletal,
@@ -342,19 +345,13 @@ extern u8 guard_flash_model[5000];
  * the first is $gp-relative); hud_draw_round_wins still walks both from it. */
 extern s32 round_wins[1];
 
-/* VS band 6: the text scroll switch and the two scroll offsets
- * ui_draw_glyph picks between (ST.EXE's text_scroll_mode/a0/a2; bss, unowned). */
-extern u16 text_scroll_mode;
+/* VS band 6: the two scroll offsets ui_draw_glyph picks between by
+ * text_scroll_mode (as ST.EXE's at 0x800881a0/a2; bss, unowned). */
 extern u16 DAT_8006333e;
 extern u16 text_scroll;
 
-/* VS band 6: the two 0x20000-byte GPU packet buffers gfx_init hands
- * the graphics state (bss; ST.EXE's packet_buffers). */
-extern u_long packet_buffers[];
-
-/* VS band 6: seven words and seven halfwords card_draw_port_choice clears, and the
- * two players' requested item ids, -1 for none (bss, unowned). */
-extern s32 file_row_clipped[7];
+/* VS band 6: seven halfwords card_draw_port_choice clears after
+ * file_row_clipped (bss, unowned). */
 extern u16 DAT_80117598[7];
 /* The two players' requested item ids (0..265), -1 for none. Retail's translation units
  * see two sizes: the team, pick and setup screens read both words
@@ -366,18 +363,6 @@ extern s32 requested_items[2];
 #else
 extern s32 requested_items[1];
 #endif
-
-/* Read-only words the first-pass round sequence and effect code read
- * directly (WIP; 0x80011934 is the start of vs.effect_spawn_run's
- * JUMPTABLES claim, 0x8001150c of vs.round_hud's). */
-extern s32 DAT_80011934;
-extern s32 DAT_8001147c;
-extern s32 DAT_80011480;
-extern s32 DAT_80011484;
-extern s32 DAT_80011488;
-extern s32 DAT_8001148c;
-extern s32 DAT_800114cc;
-extern s32 DAT_8001150c;
 
 /* A halfword the team screen and the setup page read (bss, unowned). */
 extern u16 menu_second_page_shown;

@@ -11,7 +11,7 @@
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/core/pad.h>
-#include <versus/core/funcs.h>
+#include <versus/fighter/fighter.h>
 
 /* The buttons the moves test (0x10 forward, 0x40 back). */
 DATA(0x800633a8, 0x4, ".sbss")
@@ -21,12 +21,6 @@ static s32 fighter_pad_held;
  * start attacks, 0x2000 and 0x4000 chain them). */
 DATA(0x800633ac, 0x4, ".sbss")
 static s32 fighter_pad_pressed;
-
-/* src/versus/fighter/fighter_hit_test.c's reach test (defined with s16 reach
- * and arc) and src/versus/fighter/fighter_damage.c's hit, as retail calls them:
- * with int arguments, unconverted. */
-int fighter_hit_test(int n, int reach, int arc);
-void fighter_apply_hit(int id, VsHit *hit);
 
 /* Moves the fighter a step along its facing, forward or back. */
 #define VS_WALK_ANGLE(f, d, op, angle)                                         \

@@ -14,8 +14,8 @@
 #include <game/anim/anim.h>
 #include <versus/core/buffer.h>
 #include <versus/core/scratch.h>
-#include <versus/core/funcs.h>
 #include <game/core/data.h>
+#include <versus/gfx/gfx.h>
 #include <versus/core/main_local.h>
 
 /* Uploads a run of TIM images, shifting each image `page` texture pages

@@ -33,10 +33,16 @@ extern VsSoundBank sound_banks[2];
 extern char seq_attr_table[];
 extern char voice_status[24];
 
-/* src/versus/sound/menu_sound.c: the menu sound effects (SsUtKeyOn tones 11-14). */
-void play_cursor_sound(void);
-void play_cancel_sound(void);
-void play_refuse_sound(void);
-void play_confirm_sound(void);
+/* src/versus/sound/menu_sound.c */
+void load_menu_sound_bank(void);
+
+/* src/versus/sound/sound.c */
+void fighters_play_anim_sounds(void);
+short sound_play_tone(u_char tone, int note, int bank);
+
+/* src/versus/sound/xa.c */
+void cd_audio_set_volume(short volume);
+void xa_cue_bgm(int channel);
+void sound_bank_open(int bank);
 
 #endif

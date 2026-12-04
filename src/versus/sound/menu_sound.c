@@ -6,6 +6,7 @@
 #include <sys/types.h>
 #include <LIBSND.H>
 #include <versus/sound/sound.h>
+#include <game/sound/sound.h>
 
 ADDRESS(0x8001c8b8, 0x40)
 void play_cursor_sound(void)

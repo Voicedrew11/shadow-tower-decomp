@@ -20,13 +20,17 @@
 #include <versus/save/card.h>
 #include <versus/core/pad.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
 #include <MALLOC.H>
 #include <MEMORY.H>
 #include <LIBAPI.H>
 #include <psyq/kernel.h>
 #include <psyq/libc.h>
 #include <versus/core/buffer.h>
+#include <game/gfx/tim.h>
+#include <game/sound/sound.h>
+#include <versus/cd/cd.h>
+#include <versus/anim/anim.h>
+#include <versus/gfx/gfx.h>
 #include <versus/menu/menu_local.h>
 
 /* Whether each player's memory card holds a usable save, read and set
@@ -44,20 +48,6 @@ SDATA(0x8006323c, 0x8)
 /* The card path pieces ("bu", "0:", "0:*", "*") and a two-byte SJIS digit:
  * short literals, so .sdata under -G8. */
 SDATA(0x80063244, 0x13)
-
-int cd_read_member(int archive, int member, u_long *buf);
-void *copy_words(void *dst, void *src, int count);
-void clear_vram(void);
-void gfx_setup_640x240(void);
-void gfx_setup_320x240(void);
-void lineup_screen_show(void);
-void menu_creature_select_run(int player);
-void menu_item_request_run(int player);
-int card_screen_run(int mode, int port);
-int card_check_saves_changed(void);
-int item_request_any_available(int player);
-void pad_clear_input(void);
-void menu_vs_setup_draw(int page);
 
 /* The CD state's reusable menu-file buffer. */
 #define LOAD_BUFFER (vs_cd_state.load_buffer)
@@ -325,9 +315,6 @@ int menu_vs_setup_run(void)
  * each team slot's picture and both players' fighter pictures go to VRAM
  * through the CD state's load buffer.
  */
-
-int cd_read_member(int archive, int member, u_long *buf);
-void lineup_screen_draw(void);
 
 ADDRESS(0x8001789c, 0x328)
 void lineup_screen_show(void)
@@ -641,13 +628,6 @@ void tim_load_image_at(u_long *tim, DVECTOR *pos, DVECTOR *clut_pos)
  * slots, scrolls the grid (reloading the pictures that scroll in) and
  * opens the detail page, until the cancel button leaves.
  */
-int cd_read_member(int archive, int member, u_long *buf);
-void menu_creature_select_clear_parked(void);
-void menu_creature_select_pick_up_slot(VsMenuScratch *sp, int player, VsLineupEdit *edit);
-void menu_creature_select_swap_slots(VsMenuScratch *sp, int player, VsLineupEdit *edit);
-void menu_creature_select_remove_slot(VsMenuScratch *sp, int player, VsLineupEdit *edit);
-void tim_load_image_at(u_long *tim, DVECTOR *pos, DVECTOR *clut_pos);
-void menu_creature_select_draw(int page);
 
 /* The detail page toggle: the attribute figures when nonzero (bss, unowned). */
 
@@ -920,11 +900,6 @@ void menu_creature_select_loop(VsMenuScratch *sp, int player)
  * pictures, runs the screen (menu_creature_select_loop) and then reloads the menu
  * tables and both players' fighter pictures.
  */
-
-int cd_read_member(int archive, int member, u_long *buf);
-void *copy_words(void *dst, void *src, int count);
-void clear_vram(void);
-void menu_creature_select_loop(VsMenuScratch *sp, int player);
 
 ADDRESS(0x80018c84, 0x764)
 void menu_creature_select_run(int player)

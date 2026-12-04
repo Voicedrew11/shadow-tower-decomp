@@ -5,7 +5,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <versus/menu/menu.h>
-#include <versus/core/funcs.h>
+#include <game/gfx/gfx.h>
 
 ADDRESS(0x80021c14, 0xe8)
 void menu_creature_select_draw(int page)

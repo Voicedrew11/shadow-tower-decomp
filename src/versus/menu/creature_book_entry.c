@@ -13,21 +13,12 @@
 #include <versus/core/data.h>
 #include <versus/menu/menu.h>
 #include <versus/core/pad.h>
-#include <versus/core/funcs.h>
+#include <versus/ui/ui.h>
 
 /* The kind names' widths. */
 RODATA(0x8001123c, 0x22)
 /* The page arrows' initializers: 8 bytes each, so .sdata under -G8. */
 SDATA(0x80063280, 0x10)
-
-/*
- * The cell grid (src/versus/ui/cell_grid.c) has no prototype in a header, and
- * retail's page saw it as returning int (an implicit declaration; written
- * out here as a prototype returning int): reload keeps the inches quotient's high word out of $v0
- * (`mfhi v1`), which it only does when some call in the function has a
- * value. The result is not used.
- */
-int ui_draw_cell_grid(DVECTOR *pos, DVECTOR *tex, DVECTOR *clut, CVECTOR *color, int arg4);
 
 /* The detail page toggle: the attribute figures when nonzero (bss, unowned). */
 

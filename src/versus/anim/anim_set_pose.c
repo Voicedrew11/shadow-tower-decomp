@@ -17,7 +17,6 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <versus/core/scratch.h>
 #include <GTEMAC.H>

@@ -6,6 +6,7 @@
 #include <kf/lib/types.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
+#include <versus/fighter/fighter.h>
 
 /*
  * Damages the opponent of fighter `id` by `hit`: its three base amounts
@@ -51,8 +52,10 @@ void fighter_apply_hit(int id, VsHit *hit)
 /* Damages the opponent of fighter `id` with that fighter's attack
  * `attack`, as fighter_apply_hit. */
 ADDRESS(0x8002e314, 0x1fc)
-void fighter_apply_attack_hit(u8 id, u8 attack)
+void fighter_apply_attack_hit(int id_arg, int attack_arg)
 {
+    u8 id = id_arg;
+    u8 attack = attack_arg;
     VsFighter *self = &shared_buffer.fighter[id];
     u16 *damage = self->data.attacks[attack].damage;
     VsFighter *f = &shared_buffer.fighter[1 - id];

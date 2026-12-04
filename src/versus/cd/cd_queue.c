@@ -15,7 +15,7 @@
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
+#include <versus/cd/cd.h>
 #include <versus/cd/cd_local.h>
 
 /* The frame wait (ST.EXE's cd_wait_frame also steps sound, images and the

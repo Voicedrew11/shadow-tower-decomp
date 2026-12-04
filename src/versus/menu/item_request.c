@@ -16,10 +16,14 @@
 #include <versus/save/card.h>
 #include <versus/core/pad.h>
 #include <versus/sound/sound.h>
-#include <versus/core/funcs.h>
 #include <MALLOC.H>
 #include <MEMORY.H>
 #include <psyq/libc.h>
+#include <game/gfx/tim.h>
+#include <game/sound/sound.h>
+#include <versus/gfx/gfx.h>
+#include <versus/cd/cd.h>
+#include <versus/anim/anim.h>
 #include <versus/menu/menu_local.h>
 
 /*
@@ -75,12 +79,6 @@ int item_request_any_available(int player)
  * icon of the item under the cursor) and stores the requested item in
  * requested_items[player].
  */
-
-int cd_read_member(int archive, int member, u_long *buf);
-void clear_vram(void);
-void tim_load_member_async(int archive, int member, int x, int y);
-void menu_item_request_draw(int page);
-void exit(int code);
 
 #define TOP (sp->state.menu.half[0])
 #define COUNT (sp->state.menu.half[1])

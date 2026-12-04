@@ -16,7 +16,6 @@
 #include <versus/core/buffer.h>
 #include <versus/effect/effect.h>
 #include <LIBGPU.H>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <GTEMAC.H>
 #include <game/model/mesh.h>

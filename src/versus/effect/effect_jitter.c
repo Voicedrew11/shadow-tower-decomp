@@ -7,6 +7,7 @@
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
+#include <game/creature/creature.h>
 
 /* Jitters off and places out at base plus it. */
 ADDRESS(0x8002f264, 0xd0)

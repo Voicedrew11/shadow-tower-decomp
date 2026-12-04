@@ -18,11 +18,11 @@
 #include <game/core/scratch.h>
 #include <game/anim/anim.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
 #include <INLINE_C.H>
 #include <versus/core/scratch.h>
 #include <GTEMAC.H>
 #include <versus/core/buffer.h>
+#include <versus/fighter/fighter.h>
 
 /* The renderers' default NCCS colour (128, 128, 128). */
 u_long fighter_skeletal_rgb = 0x808080;

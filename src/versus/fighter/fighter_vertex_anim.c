@@ -12,7 +12,8 @@
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
 #include <versus/core/scratch.h>
-#include <versus/core/funcs.h>
+#include <versus/fighter/fighter.h>
+#include <versus/model/mesh.h>
 
 RODATA(0x800113dc, 0x50)
 SDATA(0x800632d8, 0x4)

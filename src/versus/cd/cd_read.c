@@ -14,7 +14,8 @@
 #include <LIBCD.H>
 #include <game/cd/cd.h>
 #include <versus/core/data.h>
-#include <versus/core/funcs.h>
+#include <game/ui/loading_screen.h>
+#include <versus/cd/cd.h>
 #include <versus/cd/cd_local.h>
 
 /*
@@ -254,8 +255,10 @@ void cd_read_file_extent(u_long *buf, StFileExtent *file, u32 size)
 /* Reads an archive member whole, rereading until its checksum holds;
  * returns its sector count (0 for an empty member, which VS skips). */
 ADDRESS(0x8002ee90, 0xac)
-int cd_read_member(u16 archive, u16 member, u_long *buf)
+int cd_read_member(int archive_arg, int member_arg, u_long *buf)
 {
+    u16 archive = archive_arg;
+    u16 member = member_arg;
     VsArchive *a = &vs_cd_state.archives[archive];
     u16 start = a->sectors[member];
     CdlLOC loc;

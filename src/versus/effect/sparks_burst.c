@@ -8,6 +8,7 @@
 #include <psyq/libc.h>
 #include <versus/core/data.h>
 #include <versus/core/buffer.h>
+#include <versus/effect/effect.h>
 
 /*
  * Starts up to 200 free particles at fighter n's hit radius on the side

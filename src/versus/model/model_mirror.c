@@ -9,7 +9,7 @@
 #include <game/model/mesh.h>
 #include <versus/core/data.h>
 #include <versus/core/scratch.h>
-#include <versus/core/funcs.h>
+#include <versus/model/mesh.h>
 
 /* Projects the current part's vertices into the scratchpad's vertex buffer
  * (RTPT in threes, then RTPS), negating each one's y first when `flip`.
