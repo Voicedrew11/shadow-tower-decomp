@@ -37,13 +37,6 @@ static int fdat_801edfd4;
 DATA(0x801edfd8, 0x4, ".bss")
 static int fdat_801edfd8;
 
-void map_restore_progress();
-void map_update_events();
-void map_pick_creature_move();
-void map_step_creature();
-void map_use_item_on_object(short id);
-void map_talk_on_player_death();
-
 const FdatHeader fdat_header = {
     0x16,
     {

@@ -13,9 +13,11 @@
 #include <game/menu/menu.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
-
-void map_talk_then_open_door(int id);
-void map_open_door_then_play_script(void);
+#include <game/creature/creature.h>
+#include <game/item/item.h>
+#include <game/object/object.h>
+#include <game/world/world.h>
+#include <maps/fdat_282.h>
 
 /*
  * Steps table A entries 19 and 48..50: 48 and 49 open their doors when the

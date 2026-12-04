@@ -14,10 +14,7 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
-
-void map_start_creature_fall(Creature *e);
-void map_step_falling_creature(Creature *e);
-void map_trigger_on_approach(Creature *e);
+#include <maps/fdat_012.h>
 
 /*
  * The current entry's handler: kind 4 drops once record's stream counter

@@ -21,11 +21,8 @@
 #include <game/effect/effect.h>
 #include <game/input/pad.h>
 #include <game/model/model_load.h>
-
-void map_shift_player_and_creatures(int which);
-void map_warp_player(void);
-void map_set_block_zones(u8 zone);
-void map_transform_creature(void);
+#include <game/object/object.h>
+#include <maps/fdat_302.h>
 
 /* Sets up the area: table B entries 1..6 closed unless their flags are
  * set (entry 9 off when all are open), entries 4 and 5 placed, the scene

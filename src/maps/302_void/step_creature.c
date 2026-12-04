@@ -21,6 +21,10 @@
 #include <game/effect/effect.h>
 #include <game/input/pad.h>
 #include <game/model/model_load.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/player/player.h>
+#include <game/world/world.h>
 
 /* The current entry's handler: the animation steps as creature_step_script does;
  * kind 0 at the end of entry 0's dying stage turns to its scripts 7 and 9
@@ -81,10 +85,6 @@ void map_shift_player_and_creatures(int up)
         fx++;
     }
 }
-
-void fade_run_frames(int arg0, int arg1, int arg2, int arg3);
-void creatures_update(void);
-void player_enter_normal_state(void);
 
 /* The hall scene: fades out, puts the viewer at the hall's start, fades
  * in with table A entry 0 awake (loading its model if needed); unless

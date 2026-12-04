@@ -16,12 +16,11 @@
 #include <game/sound/xa.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
+#include <LIBSND.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void SsSetSerialVol(short s_num, short voll, short volr);
-void player_enter_frozen_state(void);
-void shop_run(void);
+#include <game/player/player.h>
+#include <game/ui/talk.h>
 
 /*
  * Once: picks the shopkeeper's line. Every item the viewer holds outside its slots

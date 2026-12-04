@@ -15,6 +15,9 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <game/creature/creature.h>
+#include <game/world/world.h>
+#include <maps/fdat_332.h>
 
 /* The unused `rot` (the sibling scenes' SVECTOR for player_glide_to_pose)
  * is retail's never-accessed sp+16..23: a 40-byte frame with the four

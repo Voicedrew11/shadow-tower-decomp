@@ -14,28 +14,6 @@
 #include <game/world/vis.h>
 #include <maps/fdat_header.h>
 
-/* ST.EXE, no source yet. */
-void effect_spawn_attack(Creature *e, int arg, VECTOR *pos);
-
-/* ST.EXE functions declared in game/core/funcs.h, which the overlay units do not
- * include (see below). */
-void ground_items_update(void);
-void player_update_hand_action(u8 hand);
-void player_load_equipment_model(u16 id, u8 slot, u8 reload);
-void player_compute_derived_stats(int arg);
-void player_update_durability_warning(void);
-KfBool player_in_centred_rect(int x, int z, int w, int d, int y);
-
-/*
- * ST.EXE's positional sound starters and player_hit (src/game/sound/sound.c,
- * src/game/player/player_damage.c). The overlays keep the voice the starters return
- * (Creature.voice, stored from $v0 after the call), which ST.EXE's own
- * game/core/funcs.h declares void; the overlay units therefore declare these here
- * and do not include game/core/funcs.h.
- */
-int sound_play_at_range(int id, VECTOR *pos, short volume, int range, int fade, int note);
-int sound_play_at(int id, VECTOR *pos, short volume, int note);
-void player_hit(u16 *damage, u16 scale, u16 effect, long *from);
 
 /* src/maps/common/creature_commands.c */
 void creature_clear_contact_hit(Creature *e);
@@ -66,19 +44,24 @@ void creature_pick_move(void);
 void creature_step_script(void);
 
 /*
- * Overlay words one map unit defines and a later unit of the same overlay
- * reads (each name exists in its own overlay only). A name that is a
- * static in another overlay goes in that overlay's own maps/fdat_nnn.h.
+ * The handlers several overlays define, each its own with this type
+ * (src/maps/NNN_name/; each overlay's header.c puts them in its handler
+ * table). An overlay's other functions are in its maps/fdat_NNN.h.
  */
-extern int fdat_801edfac; /* FDAT_012.BIN: src/maps/012_cursed_region/map.c */
-extern int fdat_801edb3c; /* FDAT_332.BIN: src/maps/332_hostile_rock_cavern/map.c */
-extern int fdat_801ed96c; /* FDAT_042.BIN: src/maps/042_solitary_region/map.c */
-extern int fdat_801ed970; /* FDAT_042.BIN: src/maps/042_solitary_region/rising_creature.c */
-extern int fdat_801ed938; /* FDAT_122.BIN: src/maps/122_quaking_cavern/map.c */
-extern int fdat_801edc50; /* FDAT_182.BIN: src/maps/182_ashen_cavern/map.c */
-extern int fdat_801edc54; /* FDAT_182.BIN: src/maps/182_ashen_cavern/warp_player.c */
-extern int fdat_801ee0b4; /* FDAT_242.BIN: src/maps/242_molten_cavern/map.c */
-extern int fdat_801ee0b8; /* FDAT_242.BIN: src/maps/242_molten_cavern/map.c */
-extern int fdat_801ee0bc; /* FDAT_242.BIN: src/maps/242_molten_cavern/map.c */
+void map_restore_progress(void);
+void map_update_events(void);
+void map_step_creature(void);
+void map_pick_creature_move(void);
+void map_talk_on_player_death(void);
+void map_hand_over_item(void);
+void map_object_hook_none(void);
+void map_use_item_on_object(short id);
+void map_use_item_on_creature(short id);
+/* The four shops' (src/maps/442_shop_buy/ to 472_shop_repair/). */
+void map_pick_shopkeeper_line(void);
+void map_run_shop_visit(void);
+
+/* src/maps/common/map_enter_shop.c */
+void map_enter_shop(void);
 
 #endif

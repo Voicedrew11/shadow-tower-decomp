@@ -23,13 +23,9 @@
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
+#include <maps/fdat_182.h>
 
 RODATA(0x801eb560, 0x24c)
-
-void map_reset_scene_state();
-void map_update_events();
-void map_use_item_request_warp(short id);
-void map_talk_on_player_death();
 
 const FdatHeader fdat_header = {
     0x17,

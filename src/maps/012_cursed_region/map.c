@@ -15,6 +15,8 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <game/creature/creature.h>
+#include <maps/fdat_012.h>
 
 /* The scene state: 0 idle, 1 armed, 2 played, 3 done (flag 0 set). */
 DATA(0x801edfac, 0x4, ".bss")

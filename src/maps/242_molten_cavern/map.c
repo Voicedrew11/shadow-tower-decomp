@@ -19,9 +19,8 @@
 #include <LIBGPU.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void map_wind_down_texanims(void);
-void map_move_texture_pages(void);
+#include <game/creature/creature.h>
+#include <maps/fdat_242.h>
 
 /* Sets up the area by flag 17 and the stream counters of records 12 and
  * 13: entries 48..50, the gate scene stage fdat_801ee0b8 and table B

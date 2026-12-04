@@ -14,6 +14,9 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <game/creature/creature.h>
+#include <game/ui/talk.h>
+#include <game/world/world.h>
 
 /*
  * Picks one of the current record's scripts allowed in the entry's state

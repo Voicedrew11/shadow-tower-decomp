@@ -6,6 +6,7 @@
 #include <game/world/vis.h>
 #include <game/menu/menu.h>
 #include <maps/fdat.h>
+#include <maps/fdat_012.h>
 
 /* Arms the scene when the entry comes within 0xc00, then plays script 8
  * once it is defeated or beyond 0x1000. */

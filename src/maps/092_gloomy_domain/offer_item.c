@@ -19,6 +19,9 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
+#include <game/item/item.h>
+#include <game/world/world.h>
+#include <maps/fdat_092.h>
 
 /* Plays script 1 of table A entry 48 to its end. */
 ADDRESS(0x801ede14, 0x90)

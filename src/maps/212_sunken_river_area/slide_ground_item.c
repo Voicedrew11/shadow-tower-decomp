@@ -20,6 +20,8 @@
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 #include <game/model/model_load.h>
+#include <game/world/world.h>
+#include <maps/fdat_212.h>
 
 /* Slides table C item 28 (`which` 0) or 29 0x200 along z (horizontal),
  * 24 a frame while its model is loaded. */

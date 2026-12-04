@@ -26,12 +26,9 @@
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 #include <game/model/model_load.h>
+#include <maps/fdat_212.h>
 
 RODATA(0x801eb560, 0x24c)
-
-void map_restore_progress();
-void map_update_events();
-void map_use_key_on_object();
 
 const FdatHeader fdat_header = {
     0x1a,
@@ -39,7 +36,7 @@ const FdatHeader fdat_header = {
         map_hook_none, map_update_events, map_hook_none, map_hook_none,
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_use_key_on_object, map_hook_none, map_hook_none, map_hook_none,
+        (AreaHook)map_use_key_on_object, map_hook_none, map_hook_none, map_hook_none,
         creature_pick_move, creature_step_script,
         {
             map_hook_none, map_hook_none, map_hook_none, map_hook_none,

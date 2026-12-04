@@ -18,10 +18,11 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void map_hand_over_item(void);
-void map_slide_ground_item(int which);
-void map_redrop_ground_item(int which);
+#include <game/creature/creature.h>
+#include <game/item/item.h>
+#include <game/object/object.h>
+#include <game/world/world.h>
+#include <maps/fdat_262.h>
 
 /* Sets up the area by flags 14, 29, 30 and the second word's bits 10/11:
  * entry 48 (asleep, awake or gone), entries 50, 33 and 49, table B entry
@@ -295,8 +296,6 @@ void map_pick_creature_move(void)
         e->unk5A = ratan2(dz, dx);
     }
 }
-
-void map_pick_creature_move(void);
 
 /* The current entry's handler: the animation steps as creature_step_script does,
  * kind 1 replaying animation 10 while entry 48 sleeps. */

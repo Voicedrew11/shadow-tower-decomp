@@ -21,8 +21,6 @@
 DATA(0x801edad0, 0x4, ".bss")
 int fdat_801edad0;
 
-void map_hand_over_item(void);
-
 /* Sets up the area: done when flag 25 is set, ready once record 6's stream
  * counter reached 2, else table A entries 48 and 49 set up for the scene. */
 ADDRESS(0x801ed4a0, 0x74)

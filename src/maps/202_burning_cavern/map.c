@@ -16,6 +16,7 @@
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
+#include <maps/fdat_202.h>
 
 /* Sets up the area by door 33: once it is open, retires every table B entry
  * of records 0x29, 0x2b and 0x94; the lighting of area 20 unless flag 18 is

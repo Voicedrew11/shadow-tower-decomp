@@ -15,12 +15,11 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <maps/fdat_042.h>
 
 /* The scene state: -1 armed, 0 idle. */
 DATA(0x801ed96c, 0x4, ".bss")
 int fdat_801ed96c;
-
-void map_spawn_rising_creature(void);
 
 /* Plays the scene once door 19 of table B is raised past 0xa00, unless
  * flag 1 is set. */

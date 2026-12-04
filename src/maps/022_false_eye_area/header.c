@@ -25,9 +25,6 @@
 
 RODATA(0x801eb560, 0x24c)
 
-void map_restore_progress();
-void map_update_events();
-
 const FdatHeader fdat_header = {
     0x7,
     {

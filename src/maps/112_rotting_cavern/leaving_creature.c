@@ -15,6 +15,8 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <game/creature/creature.h>
+#include <maps/fdat_112.h>
 
 /* The leaving entry: animation 7 (turning to 0x800 at half its speed),
  * then 1 walking along z until 0x4f000. */

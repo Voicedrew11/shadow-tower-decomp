@@ -24,6 +24,7 @@
 #include <LIBGPU.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
+#include <maps/fdat_242.h>
 
 RODATA(0x801eb560, 0x28c)
 
@@ -42,12 +43,6 @@ int fdat_801ee0b8;
 /* The texture animation: 1 to start, 2 to move the finished pages, 0 done. */
 DATA(0x801ee0bc, 0x4, ".bss")
 int fdat_801ee0bc;
-
-void map_restore_progress();
-void map_update_events();
-void map_use_item_advance_scene(short id);
-void map_step_creature();
-void map_talk_on_player_death();
 
 const FdatHeader fdat_header = {
     0x1d,

@@ -14,6 +14,7 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <maps/fdat_012.h>
 
 /* Not exact (size-exact; the first block's registers and, from them, its
  * order): retail keeps the 1 of the two bytes[] stores and then the record

@@ -15,6 +15,8 @@
 #include <game/ui/hud.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <game/player/player.h>
+#include <game/effect/effect.h>
 
 /* Clears the entry's contact_hit. */
 ADDRESS(0x801eb7ac, 0x8)

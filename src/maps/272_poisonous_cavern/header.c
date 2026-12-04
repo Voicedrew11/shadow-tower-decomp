@@ -24,6 +24,7 @@
 #include <LIBGPU.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
+#include <maps/fdat_272.h>
 
 RODATA(0x801eb560, 0x27c)
 
@@ -70,13 +71,6 @@ static int fdat_801ef938;
 
 DATA(0x801ef93c, 0x4, ".bss")
 static int fdat_801ef93c;
-
-void map_update_events();
-void map_restore_progress();
-void map_pick_creature_move();
-void map_step_creature();
-void map_object_take_equipment();
-void map_use_item_on_creature(short id);
 
 const FdatHeader fdat_header = {
     0x20,

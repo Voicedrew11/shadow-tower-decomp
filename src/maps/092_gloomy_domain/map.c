@@ -18,9 +18,7 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void map_play_creature_script(void);
-void map_offer_item_at_player(void);
+#include <maps/fdat_092.h>
 
 /* Sets up the area by the second flag word's bits 12..17: the gate scene,
  * table B entry pairs 5/6 and 7/8, and table A entries 38 and 39 (raised

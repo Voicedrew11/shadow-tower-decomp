@@ -15,6 +15,7 @@
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
 #include <LIBGPU.H>
+#include <maps/fdat_032.h>
 
 /* Starts the area's texture animation on the 64x64 page at (768, 0). */
 ADDRESS(0x801ed4a8, 0x64)

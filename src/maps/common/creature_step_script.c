@@ -24,7 +24,6 @@
 #ifndef FDAT_PICK_MOVE
 #define FDAT_PICK_MOVE creature_pick_move
 #endif
-void FDAT_PICK_MOVE(void);
 
 /*
  * Steps the entry's script frame; when the step leaves the frame range

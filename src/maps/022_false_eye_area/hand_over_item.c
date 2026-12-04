@@ -17,6 +17,8 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <game/item/item.h>
+#include <game/world/world.h>
 
 /*
  * Entry 48 plays animation 6 and turns its arm up a frame at a time; table

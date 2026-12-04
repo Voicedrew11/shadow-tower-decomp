@@ -17,12 +17,12 @@
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
+#include <game/object/object.h>
+#include <maps/fdat_152.h>
 
 /* The scene state: 0 pending, 1 armed, 2 done (flag 15). */
 DATA(0x801edb84, 0x4, ".bss")
 int fdat_801edb84;
-
-void map_slide_ground_item(void);
 
 /* Sets up the area by flag 15: table B entries 5..9 shown and item 11 in
  * place, or all hidden and item 11 already moved. */

@@ -15,6 +15,7 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <game/creature/creature.h>
 
 /* The scene state: 0 pending, 0xff done. */
 DATA(0x801ed87c, 0x4, ".bss")

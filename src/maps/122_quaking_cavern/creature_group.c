@@ -11,6 +11,7 @@
 #include <game/ui/hud.h>
 #include <game/menu/menu.h>
 #include <maps/fdat.h>
+#include <maps/fdat_122.h>
 
 /* Arms table A entries 32..34 and resets those that are not active. */
 ADDRESS(0x801ed880, 0x78)

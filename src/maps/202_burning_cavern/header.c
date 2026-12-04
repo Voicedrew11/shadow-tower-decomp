@@ -22,6 +22,7 @@
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
+#include <maps/fdat_202.h>
 
 RODATA(0x801eb560, 0x24c)
 
@@ -32,9 +33,6 @@ static int fdat_801eda04 __attribute__((unused));
 /* 0xff once door 33 of table B is open. */
 DATA(0x801eda08, 0x4, ".bss")
 static int fdat_801eda08;
-
-void map_restore_progress();
-void map_update_switch_objects();
 
 const FdatHeader fdat_header = {
     0x19,

@@ -14,11 +14,10 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <maps/fdat_042.h>
 
 DATA(0x801ed970, 0x4, ".bss")
 int fdat_801ed970;
-
-void map_pick_creature_move(void);
 
 /*
  * The current entry's handler: while the scene runs (fdat_801ed970 is 1),

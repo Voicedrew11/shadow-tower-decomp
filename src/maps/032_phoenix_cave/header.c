@@ -21,10 +21,9 @@
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
 #include <LIBGPU.H>
+#include <maps/fdat_032.h>
 
 RODATA(0x801eb560, 0x254)
-
-void map_start_texanim();
 
 const FdatHeader fdat_header = {
     0x8,

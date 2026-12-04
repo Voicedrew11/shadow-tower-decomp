@@ -17,6 +17,8 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
+#include <game/creature/creature.h>
+#include <maps/fdat_332.h>
 
 /* Once table A entry 33 dies (scene word 0): the lighting of six areas
  * changes, the entry comes back (flag 16) and entries 4 and 5, if active,

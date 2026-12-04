@@ -59,9 +59,6 @@ static int fdat_801edf6c;
 DATA(0x801edf70, 0x4, ".bss")
 static int fdat_801edf70;
 
-void map_restore_progress();
-void map_update_events();
-
 const FdatHeader fdat_header = {
     0xe,
     {

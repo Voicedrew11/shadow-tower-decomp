@@ -18,9 +18,9 @@
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void map_slide_ground_item(void);
-void creatures_restart_fade_in(void);
+#include <game/object/object.h>
+#include <game/world/world.h>
+#include <maps/fdat_172.h>
 
 /* Sets up the area by flags 14, 26, 27, 29 and 30: table C item 28,
  * entry 48 (asleep, awake or gone), table B entry 6 and record 14. */
@@ -201,8 +201,6 @@ void map_pick_creature_move(void)
         e->unk5A = ratan2(dz, dx);
     }
 }
-
-void map_pick_creature_move(void);
 
 /* The current entry's handler: entries below 56 other than kind 1 are kept
  * in range (visibility 3) until the item scene ran; then the animation steps as

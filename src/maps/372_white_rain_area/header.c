@@ -28,11 +28,6 @@
 
 RODATA(0x801eb560, 0x24c)
 
-void map_restore_progress();
-void map_update_events();
-void map_pick_creature_move();
-void map_talk_on_player_death();
-
 const FdatHeader fdat_header = {
     0x2a,
     {

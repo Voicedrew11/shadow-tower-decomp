@@ -80,7 +80,7 @@ static int play_end_movie(void);
 static void draw_fade(int level);
 static int play_staff_roll(void);
 static void strSetDefDecEnv(DECENV *env, int x0, int y0, int x1, int y1);
-static void strInit(CdlLOC *loc, void (*callback)());
+static void strInit(CdlLOC *loc, void (*callback)(void));
 static void strCallback(void);
 static void strNextVlc(DECENV *env, u_long end_frame);
 static u_long *strNext(DECENV *env, u_long end_frame);
@@ -437,7 +437,7 @@ static void strSetDefDecEnv(DECENV *env, int x0, int y0, int x1, int y1)
 }
 
 ADDRESS(0x80012a1c, 0x8c)
-static void strInit(CdlLOC *loc, void (*callback)())
+static void strInit(CdlLOC *loc, void (*callback)(void))
 {
     DecDCTReset(0);
     DecDCToutCallback(callback);

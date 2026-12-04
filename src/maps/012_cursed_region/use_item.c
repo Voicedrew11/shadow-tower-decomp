@@ -7,6 +7,8 @@
 #include <sys/types.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
+#include <game/creature/creature.h>
+#include <maps/fdat_012.h>
 
 /* When item 0x10e is used, removes table A entry 48 (creature_despawn)
  * unless it is in state 3. */

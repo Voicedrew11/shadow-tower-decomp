@@ -14,8 +14,7 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
-
-void map_restart_script_on_block(Creature *e);
+#include <maps/fdat_122.h>
 
 /* The current entry's handler: kind 0 dying sets fdat_801ed938 and the
  * second flag word's bit 15; then the animation steps as creature_step_script

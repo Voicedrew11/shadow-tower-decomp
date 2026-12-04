@@ -19,6 +19,7 @@
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
 #include <game/model/model_load.h>
+#include <maps/fdat_212.h>
 
 /* Set once key item 0x114 unlocks table B entry 46 (0x2e), which carries
  * table C item 28. */
@@ -37,8 +38,6 @@ static int fdat_801edcdc;
 /* Frames the bridge has risen. */
 DATA(0x801edce0, 0x4, ".bss")
 static int fdat_801edce0;
-
-void map_slide_ground_item(int which);
 
 /* Sets up the area by the second flag word's bits 8 and 9: table C items
  * 28/29, the scene words and the bridge pieces (table B kind 0x97). */

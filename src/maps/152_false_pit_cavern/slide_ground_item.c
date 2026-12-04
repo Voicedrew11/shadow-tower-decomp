@@ -12,6 +12,8 @@
 #include <game/world/vis.h>
 #include <game/ui/hud.h>
 #include <maps/fdat.h>
+#include <game/world/world.h>
+#include <maps/fdat_152.h>
 
 /* Slides table C item 11 by 0x1e0 along x, 24 a frame while its model is
  * loaded. */

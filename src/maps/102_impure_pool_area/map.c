@@ -16,6 +16,7 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <game/creature/creature.h>
 
 /* Sets up the area: table A entry 48's range bits unless it is dying, the
  * scene words, and table B entries 39..42 unlinked until flag 19 is set. */

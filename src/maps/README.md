@@ -26,6 +26,12 @@ extra objects (`fdat_012.map_step_creature` ...). Their code lives here:
 - `NNN_<area>/<what>.c`: an extra object of that overlay, named from its unit
   (`fdat_012.map_step_creature` -> `012_cursed_region/step_creature.c`).
 
+The declarations are in `include/maps/`: `fdat.h` declares the common code and the handlers several
+overlays define with one type (`map_restore_progress`, `map_update_events`, ...), each overlay's own;
+`fdat_nnn.h` declares overlay nnn's other functions and the words one of its units defines and a
+later one reads. The overlay's files include its `fdat_nnn.h`; `header.c` takes the handler table's
+entries from these headers.
+
 ## Which overlay is which area
 
 `area_load_update` (`game/area/area_load.c`) loads FDAT.T member `request_area * 10 + 2` as the

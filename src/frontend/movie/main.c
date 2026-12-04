@@ -116,7 +116,7 @@ static void cd_read_sectors(CdlLOC *loc, u_long *buf, int sectors);
 static int load_st_file(u_long *buf, char *name, int size);
 static int play_movie(void);
 static void strSetDefDecEnv(DECENV *env, int x0, int y0, int x1, int y1);
-static void strInit(CdlLOC *loc, void (*callback)());
+static void strInit(CdlLOC *loc, void (*callback)(void));
 static void strCallback(void);
 static void strNextVlc(DECENV *env);
 static u_long *strNext(DECENV *env);
@@ -444,7 +444,7 @@ static void strSetDefDecEnv(DECENV *env, int x0, int y0, int x1, int y1)
 }
 
 ADDRESS(0x80012b80, 0x70)
-static void strInit(CdlLOC *loc, void (*callback)())
+static void strInit(CdlLOC *loc, void (*callback)(void))
 {
     DecDCTReset(0);
     DecDCToutCallback(callback);

@@ -37,10 +37,6 @@ static int fdat_801ed8c4;
 DATA(0x801ed8c8, 0x4, ".bss")
 static int fdat_801ed8c8;
 
-void map_enter_shop();
-void map_pick_shopkeeper_line();
-void map_run_shop_visit();
-
 const FdatHeader fdat_header = {
     0x31,
     {

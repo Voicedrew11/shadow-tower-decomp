@@ -17,12 +17,12 @@
 #include <maps/fdat.h>
 #include <game/world/lighting.h>
 #include <game/menu/menu.h>
+#include <game/player/player.h>
+#include <maps/fdat_182.h>
 
 /* 1 or 2: the gate the event 0x131 opened (map_use_item_request_warp); 0 none. */
 DATA(0x801edc50, 0x4, ".bss")
 int fdat_801edc50;
-
-void map_warp_player(int gate);
 
 /* Clears the scene statics. */
 ADDRESS(0x801ed4a0, 0x14)

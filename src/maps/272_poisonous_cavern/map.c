@@ -19,8 +19,14 @@
 #include <LIBGPU.H>
 #include <game/menu/menu.h>
 #include <game/world/lighting.h>
-
-void map_fade_palette_row(void);
+#include <game/creature/creature.h>
+#include <game/ui/talk.h>
+#include <game/item/item.h>
+#include <game/object/object.h>
+#include <game/player/stats.h>
+#include <game/player/player.h>
+#include <game/world/world.h>
+#include <maps/fdat_272.h>
 
 /*
  * Runs the gate stages (story flag bits 10-12) by table B entry 5's state;
@@ -245,14 +251,6 @@ void map_pick_creature_move(void)
     }
 }
 
-void map_pick_creature_move(void);
-void map_slide_ground_item(void);
-void map_open_object(void);
-void map_turn_view_during_script(void);
-void map_hand_over_item(void);
-void map_start_creature_pair_scene(void);
-void map_walk_creature_off(void);
-
 /*
  * The current entry's handler: kind 4 runs the item 0x12f scene once,
  * kind 0 steps the gate stages (story flag bits 10-12), kind 10 the scene
@@ -443,10 +441,6 @@ repeat_current_script:
         e->script_state = 0xf0;
     }
 }
-
-void map_take_equipment_raise_object(void);
-void map_play_two_creature_scripts(void);
-void map_talk_then_remove_creatures(void);
 
 /* Standing at table B entry 16 with item slot 3 below 50 and the scene not
  * yet run: walks up to it and plays the scene (scene stage 2). */

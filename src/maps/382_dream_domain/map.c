@@ -155,8 +155,6 @@ void map_pick_creature_move(void)
     }
 }
 
-void map_pick_creature_move(void);
-
 /* The current entry's handler: the animation steps as creature_step_script does;
  * the next move is picked only once the scene ran. */
 ADDRESS(0x801ed9b4, 0xc0)

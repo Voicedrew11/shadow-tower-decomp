@@ -16,12 +16,11 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <maps/fdat_122.h>
 
 /* The scene state: 1 armed by flag 47, 2 played. */
 DATA(0x801ed938, 0x4, ".bss")
 int fdat_801ed938;
-
-void map_spawn_creature_group(void);
 
 /* Sets up the area: clears table A entries 32..34 and arms the scene. */
 ADDRESS(0x801ed4a0, 0x44)

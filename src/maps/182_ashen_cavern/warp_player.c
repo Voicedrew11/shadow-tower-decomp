@@ -21,16 +21,16 @@
 #include <game/input/pad.h>
 #include <game/model/model_load.h>
 #include <game/cd/cd.h>
+#include <game/creature/creature.h>
+#include <game/object/object.h>
+#include <game/player/player.h>
+#include <maps/fdat_182.h>
 
 /* 1 while the area 3 exit scene is armed, 0xff once played; defined here
  * only because each map unit places one COMMON word (src/maps/182_ashen_cavern/
  * map.c uses it). */
 DATA(0x801edc54, 0x4, ".bss")
 int fdat_801edc54;
-
-void fade_run_frames(int arg0, int arg1, int arg2, int arg3);
-void creatures_update(void);
-void player_enter_normal_state(void);
 
 /*
  * The gate scene of map_use_item_request_warp's event: fades out, puts the viewer at

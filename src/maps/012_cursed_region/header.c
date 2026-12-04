@@ -20,13 +20,9 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
+#include <maps/fdat_012.h>
 
 RODATA(0x801eb560, 0x24c)
-
-void map_remove_fallen_creature();
-void map_restore_progress();
-void map_step_creature();
-void map_use_item_remove_fallen();
 
 const FdatHeader fdat_header = {
     0x6,
@@ -34,7 +30,7 @@ const FdatHeader fdat_header = {
         map_hook_none, map_remove_fallen_creature, map_hook_none, map_hook_none,
         map_hook_none, map_restore_progress, map_hook_none, map_hook_none,
         map_hook_none, map_hook_none, map_hook_none, map_hook_none,
-        map_use_item_remove_fallen, map_hook_none, map_hook_none, map_hook_none,
+        (AreaHook)map_use_item_remove_fallen, map_hook_none, map_hook_none, map_hook_none,
         creature_pick_move, map_step_creature,
         {
             map_hook_none, map_hook_none, map_hook_none, map_hook_none,

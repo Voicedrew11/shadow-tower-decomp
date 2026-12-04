@@ -15,6 +15,8 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
+#include <game/creature/creature.h>
+#include <maps/fdat_012.h>
 
 /*
  * The falling entry's stages (Creature.status byte 0): 1 falls and pushes the

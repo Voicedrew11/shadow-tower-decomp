@@ -15,8 +15,7 @@
 #include <game/world/vis.h>
 #include <maps/fdat.h>
 #include <game/menu/menu.h>
-
-void map_open_object_drop_item(void);
+#include <maps/fdat_282.h>
 
 /* Opens door 26 of table B unless it is already open. */
 ADDRESS(0x801ed4a0, 0x48)

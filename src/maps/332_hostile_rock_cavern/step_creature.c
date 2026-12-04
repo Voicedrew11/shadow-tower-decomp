@@ -9,8 +9,7 @@
 #include <psyq/libc.h>
 #include <game/world/vis.h>
 #include <maps/fdat.h>
-
-void map_kill_creature_open_warp(void);
+#include <maps/fdat_332.h>
 
 /*
  * The step of the overlay's entries, like creature_step_script: an entry of record

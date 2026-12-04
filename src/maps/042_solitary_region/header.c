@@ -22,11 +22,6 @@
 
 RODATA(0x801eb560, 0x24c)
 
-void map_update_events();
-void map_restore_progress();
-void map_pick_creature_move();
-void map_step_creature();
-
 const FdatHeader fdat_header = {
     0x9,
     {

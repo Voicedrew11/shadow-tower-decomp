@@ -16,8 +16,9 @@
 #include <game/world/lighting.h>
 #include <game/sound/xa.h>
 #include <maps/fdat.h>
-
-void map_step_leaving_creature(Creature *e);
+#include <game/creature/creature.h>
+#include <game/item/item.h>
+#include <maps/fdat_112.h>
 
 /*
  * The current entry's handler: kind 10 wakes once its record's stream
