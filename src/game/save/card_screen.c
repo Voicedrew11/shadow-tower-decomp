@@ -4,6 +4,7 @@
  * card_screen_draw (st.render).
  * Part of ST.EXE object st.menu (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
@@ -168,8 +169,9 @@ done:
     card_screen_draw();
     card_screen_draw();
     if (sp->mode & 0x80) {
-        while (PRESSED_NOW == 0)
-            ;
+        while (PRESSED_NOW == 0) {
+            KF_BUSY_WAIT();
+        }
 
         play_cancel_sound();
         pad_state.pressed = 0;
@@ -178,8 +180,9 @@ done:
     }
 
     if (sp->mode & 0x8000) {
-        while (PRESSED_NOW == 0)
-            ;
+        while (PRESSED_NOW == 0) {
+            KF_BUSY_WAIT();
+        }
 
         play_cancel_sound();
         pad_state.pressed = 0;
@@ -188,8 +191,9 @@ done:
     }
 
     if (sp->mode & 0xff00) {
-        while (PRESSED_NOW == 0)
-            ;
+        while (PRESSED_NOW == 0) {
+            KF_BUSY_WAIT();
+        }
 
         play_cancel_sound();
         pad_state.pressed = 0;

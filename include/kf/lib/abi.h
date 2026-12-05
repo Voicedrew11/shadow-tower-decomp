@@ -40,4 +40,20 @@
  */
 #define KF_RETURN_LEFT_IN_V0(call) (call)
 
+/*
+ * A pointer retail reads through even when a caller passes NULL, for a value
+ * nothing then uses: on the PS1 address 0 is kernel RAM and the read is
+ * harmless (ui_draw_image's CLUT, which a 16-bit image does not use;
+ * menu_use_item_draw passes none).
+ */
+#define KF_NULL_READ(p) (p)
+
+/*
+ * The body of a loop that spins until the controller interrupt changes what
+ * it polls (the card screens' "press a button" waits): on the PS1 the
+ * interrupt runs meanwhile, so the loop's body is empty. A port that runs
+ * the vertical blank on the game's own thread lets one pass here.
+ */
+#define KF_BUSY_WAIT()
+
 #endif

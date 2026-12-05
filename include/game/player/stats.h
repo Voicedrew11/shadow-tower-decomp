@@ -9,12 +9,23 @@
 
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
+#include <kf/lib/offsetof.h>
+#include <game/menu/menu.h>
 
+/* The two rows player_total_attributes leaves in MenuAttrScratch (its attributes and
+ * attribute_bonuses), read back by player_store_attributes: placed by MenuAttrScratch's
+ * own offsets, so a layout where its pointer member is wider still finds them. */
 typedef struct {
-    u8 unk0[0x1ec];
+    u8 unk0[offsetof(MenuAttrScratch, attributes)];
     u16 attributes[14]; /* 0x1ec: copied to viewer.attributes */
     u16 attribute_bonuses[14]; /* 0x208: copied to viewer.attribute_bonuses */
 } StatsScratch;
+
+KF_RETAIL_LAYOUT(StatsScratchAttributesAt0x1EC, offsetof(StatsScratch, attributes) == 0x1ec);
+KF_LAYOUT(StatsScratchAttributesAreMenuAttrRow,
+        offsetof(StatsScratch, attributes) == offsetof(MenuAttrScratch, attributes));
+KF_LAYOUT(StatsScratchBonusesAreMenuAttrRow,
+        offsetof(StatsScratch, attribute_bonuses) == offsetof(MenuAttrScratch, attribute_bonuses));
 
 #define STATS_SCRATCH ((StatsScratch *)KF_SCRATCHPAD_ADDR)
 
