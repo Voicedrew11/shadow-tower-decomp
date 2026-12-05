@@ -148,14 +148,14 @@ POLY_FT4 staff_poly_right = {
 
 /* Frames after which each staff roll page fades in and out. */
 DATA(0x8001d2dc, 0x38, ".data")
-int staff_page_frames[7][2] = {
+int staff_page_frames[][2] = {
     { 40, 163 },
     { 198, 321 },
     { 356, 479 },
     { 523, 646 },
     { 681, 804 },
     { 830, 927 },
-    { 958, 1050 },
+    { 958, 1050 } KF_PAST_END_ROW(0x1f801800, 0x1f801801),
 };
 
 DATA(0x8002fd04, 0x4, ".sdata")

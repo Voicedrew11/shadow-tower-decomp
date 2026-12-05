@@ -64,4 +64,13 @@
  */
 #define KF_FIXED_ADDRESS(type, address, name) ((type *)(address))
 
+/*
+ * A row a table's code reads past its end (END.EXE's play_staff_roll reads
+ * staff_page_frames[7] after the last page: on the PS1 the next 8 bytes of
+ * .data, LIBCD's CD register pointers). The PS1 build leaves it out, so the
+ * table keeps its retail size; a port, whose data lies elsewhere, defines it.
+ * It follows the table's last row, before that row's comma.
+ */
+#define KF_PAST_END_ROW(a, b)
+
 #endif
