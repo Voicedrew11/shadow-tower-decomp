@@ -5,6 +5,7 @@
  * the handler table in the overlay's read-only run. The claims are
  * FDAT_002.BIN's addresses; the other overlays bind by name.
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <LIBGTE.H>
@@ -170,7 +171,10 @@ void creature_choose_action(void) {
 
     creature_clear_contact_hit(e);
     if (e->action == CREATURE_ACTION_DORMANT) {
-        u32 reach = e->script->wake_range * e->script->wake_range;
+        /* A creature spawned dormant has no script on its first pass (creature_reset_for_spawn
+         * clears it; creature_pick_weighted_script picks one after this): retail reads the wake
+         * range through NULL, from kernel RAM (0 under OpenBIOS). */
+        u32 reach = KF_NULL_READ(e->script)->wake_range * KF_NULL_READ(e->script)->wake_range;
 
         e->status.bytes[3] = 2;
         if (e->player_dist_sq < reach << 16 || e->hit != 0) {
