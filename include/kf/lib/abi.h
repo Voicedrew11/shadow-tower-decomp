@@ -73,4 +73,14 @@
  */
 #define KF_PAST_END_ROW(a, b)
 
+/*
+ * One of the two display buffers (world_state.draw), by an index retail lets
+ * leave 0..1: loading_screen_show runs before the first gfx_flip, while
+ * world_state.frame is still gfx_init's 255, so it reads draw[255] and
+ * draw[-254], bytes past and before the table that only feed the GPU the
+ * loading overlay's drawing area. A port, whose memory there holds something
+ * else, keeps the index in range.
+ */
+#define KF_DRAW_INDEX(i) (i)
+
 #endif

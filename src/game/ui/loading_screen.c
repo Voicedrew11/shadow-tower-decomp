@@ -3,6 +3,7 @@
  * quad, ends it and steps it once a frame.
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <sys/types.h>
 #include <LIBGPU.H>
@@ -50,21 +51,21 @@ void loading_screen_show(void) {
         RECT clear = { 0, 0, 320, 480 };
         u_long ot[1];
 
-        PutDrawEnv(&world_state.draw[world_state.frame]);
-        PutDrawEnv(&world_state.draw[1 - world_state.frame]);
+        PutDrawEnv(&world_state.draw[KF_DRAW_INDEX(world_state.frame)]);
+        PutDrawEnv(&world_state.draw[KF_DRAW_INDEX(1 - world_state.frame)]);
         ClearOTagR(ot, 1);
         setcode(&poly, 0x28);
         setSemiTrans(&poly, 1);
         poly.tag = (ot[0] & 0xffffff) | (5 << 24);
         poly.x0 = 0;
         poly.y0 = 0;
-        poly.x1 = world_state.draw[1 - world_state.frame].clip.w;
+        poly.x1 = world_state.draw[KF_DRAW_INDEX(1 - world_state.frame)].clip.w;
         poly.y1 = 0;
         poly.x2 = 0;
-        poly.y2 = world_state.draw[1 - world_state.frame].clip.h;
-        poly.x3 = world_state.draw[1 - world_state.frame].clip.w;
+        poly.y2 = world_state.draw[KF_DRAW_INDEX(1 - world_state.frame)].clip.h;
+        poly.x3 = world_state.draw[KF_DRAW_INDEX(1 - world_state.frame)].clip.w;
         mesh_set_ot(ot, &poly);
-        poly.y3 = world_state.draw[1 - world_state.frame].clip.h;
+        poly.y3 = world_state.draw[KF_DRAW_INDEX(1 - world_state.frame)].clip.h;
         poly.r0 = poly.g0 = poly.b0 = 8;
         SetDrawMode(&mode, 0, 0, GetTPage(0, 2, 640, 0), NULL);
         addPrim(ot, &mode);
