@@ -391,19 +391,7 @@ typedef struct {
 
 extern PadState pad_state;
 
-/*
- * One sound bank slot: the loaded bank's data (its state halfword at +4)
- * and the VAB id SsVabClose takes. creature_model_load uses slots 8..23 as four
- * rows of four; creature_models_sync addresses slots 8.. and object_models_sync slots
- * 24.. (src/game/model/model_load.c). WIP extent.
- */
-typedef struct {
-    s16 *block;
-    s16 vab;
-    s16 unk6;
-} StVabSlot;
-
-/* One 0x1000-byte sound bank buffer: its data and load state (3: loaded). */
+/* One 0x1000-byte sound bank buffer: its data and load state (ST_SOUND_BUF_*). */
 typedef struct StSoundBuf {
     u8 *data;
     s16 state;
@@ -414,6 +402,30 @@ KF_RETAIL_LAYOUT(StSoundBufSize, sizeof(StSoundBuf) == 8);
 KF_LAYOUT(StSoundBufDataAt0, offsetof(StSoundBuf, data) == 0);
 KF_RETAIL_LAYOUT(StSoundBufStateAt4, offsetof(StSoundBuf, state) == 4);
 KF_RETAIL_LAYOUT(StSoundBufUnk6At6, offsetof(StSoundBuf, unk6) == 6);
+
+/* StSoundBuf.state. */
+enum {
+    ST_SOUND_BUF_FREE = 0, /* sound_init; taken first by sound_bank_find_buffer */
+    ST_SOUND_BUF_USED = 1, /* the bank's body was transferred (sound_bank_transfer_body) */
+    ST_SOUND_BUF_RELEASABLE = 2, /* its model is not needed; sound_bank_find_buffer may close it */
+    ST_SOUND_BUF_LOADING = 3 /* sound_bank_load until the body is transferred */
+};
+
+/*
+ * One sound bank slot: the buffer its bank was loaded into (sound_bank_load)
+ * and the VAB id SsVabClose takes. creature_model_load uses slots 8..23 as four
+ * rows of four; creature_models_sync addresses slots 8.. and object_models_sync slots
+ * 24.. (src/game/model/model_load.c). WIP extent.
+ */
+typedef struct {
+    StSoundBuf *buf;
+    s16 vab;
+    s16 unk6;
+} StVabSlot;
+
+KF_RETAIL_LAYOUT(StVabSlotSize, sizeof(StVabSlot) == 8);
+KF_LAYOUT(StVabSlotBufAt0, offsetof(StVabSlot, buf) == 0);
+KF_RETAIL_LAYOUT(StVabSlotVabAt4, offsetof(StVabSlot, vab) == 4);
 
 /* One 10-byte sound table entry: the bank slot, program, tone and a note
  * offset. */
