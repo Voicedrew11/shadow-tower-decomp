@@ -86,7 +86,9 @@ KF_RETAIL_LAYOUT(StEffectSize, sizeof(StEffect) == 88);
 #define ST_EFFECT_SLOTS 128
 
 /* The definitions, the effects and the current ones (WIP
- * extent; 0x8003e... reads a word past it). */
+ * extent; 0x8003e... reads a word past it). game_load_common_data fills
+ * defs[0..169] (FDAT member 480's fourth block, 4080 bytes); the effect
+ * kinds from 176 up have none (effects_run). */
 typedef struct {
     StEffectDef defs[176];
     StEffect slots[ST_EFFECT_SLOTS]; /* 0x1080 */
