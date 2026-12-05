@@ -5,6 +5,7 @@
  * Uses NEW_PRIM from <game/ui/prim_local.h>.
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
@@ -107,11 +108,12 @@ void menu_equip_info_draw_slots(void) {
     for (i = 0; i < EQUIP_SLOTS; equip++, i++) {
         if (i == 2) {
             mode = 48;
-        } else if ((i == 3 && vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_HAND]].category ==
-                                      9) ||
-                   (i == 4 &&
-                           vis_table_c.types[viewer.equipment[EQUIP_SLOT_LEFT_RESERVE]].category ==
-                                   9)) {
+        } else if ((i == 3 && KF_PAST_END_RECORD(vis_table_c.types,
+                                      viewer.equipment[EQUIP_SLOT_LEFT_HAND], 314)
+                                              .category == 9) ||
+                   (i == 4 && KF_PAST_END_RECORD(vis_table_c.types,
+                                      viewer.equipment[EQUIP_SLOT_LEFT_RESERVE], 314)
+                                              .category == 9)) {
             mode = 48;
         } else {
             mode = 16;

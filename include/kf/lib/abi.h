@@ -73,4 +73,14 @@
  */
 #define KF_PAST_END_ROW(a, b)
 
+/*
+ * A record retail indexes past its table's end, for a field it only compares
+ * (menu_equip_info_draw_slots tests the category of the left hand's and its
+ * reserve's item types, also when the slot is empty, 0xffff: on the PS1 the
+ * address wraps in RAM's mirror into ST.EXE's library .data, a zero byte in
+ * the image). A port, whose memory there is not the PS1's, reads a record of
+ * zeros. n is the table's length.
+ */
+#define KF_PAST_END_RECORD(table, i, n) ((table)[i])
+
 #endif
