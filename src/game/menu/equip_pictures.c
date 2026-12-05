@@ -18,6 +18,7 @@
 #include <game/menu/menu_main.h>
 #include <game/player/stats.h>
 #include <kf/lib/countof.h>
+#include <game/menu/menu_local.h>
 
 RODATA(0x800128d0, 0xfb0)
 SDATA(0x800880ac, 0x37)
@@ -60,7 +61,7 @@ void equip_load_slot_picture(int slot) {
     u_long *image;
     u_long *data;
 
-    cd_state.load_cursor = (u_long *)(&cd_state + 1);
+    cd_state.load_cursor = CD_BUFFER;
     switch (slot) {
     case 0:
     case 13:
@@ -191,11 +192,11 @@ void equip_load_item_slot_pictures(void) {
     ids[2] = viewer.equipment[EQUIP_SLOT_QUICK_3];
     ids[3] = viewer.equipment[EQUIP_SLOT_QUICK_4];
     ids[4] = viewer.equipment[EQUIP_SLOT_QUICK_5];
-    cd_state.load_cursor = (u_long *)(&cd_state + 1);
+    cd_state.load_cursor = CD_BUFFER;
     for (i = 0; i < ARRAY_COUNT(ids); i++) {
         if (used + 2048 > 73728) {
             DrawSync(0);
-            cd_state.load_cursor = (u_long *)(&cd_state + 1);
+            cd_state.load_cursor = CD_BUFFER;
             used = 0;
         }
 

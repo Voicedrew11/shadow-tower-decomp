@@ -87,6 +87,15 @@ typedef struct {
     DVECTOR image; /* 0x50: menu_creature_book_draw_entry's image */
 } CreatureBook;
 
+/* The pause menu list page's state (MenuState.page_list, menu_use_item_draw). */
+typedef struct {
+    MenuMessages *messages; /* 0x00: the list's message table */
+    DVECTOR icons[5]; /* 0x04: the rows' icon texture positions */
+    s16 count; /* 0x18: entries in the list */
+    u8 unk1A[2];
+    s16 *entries; /* 0x1c: entry ids */
+} MenuPageList;
+
 /* The screen state at the start of the scratchpad, per screen. */
 typedef union {
     s32 word;
@@ -96,15 +105,11 @@ typedef union {
     ItemList list;
     DVECTOR vram[2]; /* ui_draw_cell_grid's texture and CLUT positions */
     CreatureBook book;
+    MenuPageList page_list; /* the pause menu list page (menu_use_item_draw) */
     struct {
-        MenuMessages *messages; /* 0x00: the list's message table */
-        DVECTOR icons[5]; /* 0x04: the rows' icon texture positions */
-        s16 count; /* 0x18: entries in the list */
-        u8 unk1A[2];
-        s16 *entries; /* 0x1c: entry ids */
-    } page_list; /* the pause menu list page (menu_use_item_draw) */
-    struct {
-        u8 unk00[0x20];
+        /* the list page's state, which stays live under this screen
+         * (item_use runs menu_attribute_points_run from the list page) */
+        u8 unk00[sizeof(MenuPageList)];
         s16 value; /* 0x20 */
         s16 selected; /* 0x22 */
         s16 base[2][7]; /* 0x24: left and right column base values */
@@ -169,9 +174,58 @@ typedef struct {
     u16 ids[21];
 } EquipmentSlots;
 
+/* The equip info page's lists in MenuScratch (category_lists, category_counts, choices),
+ * as one block for MenuAttrScratch to leave room for. */
+typedef struct {
+    s16 *category_lists[10];
+    s16 category_counts[10];
+    s16 *choices;
+} MenuEquipInfoLists;
+
+/* One 32-byte record player_total_attributes writes from scratch +0x8 per shown
+ * equipment slot (MenuAttrScratch.recs). */
+typedef struct {
+    u8 weight;
+    u8 element; /* 0x1: kind - 9, indexes accessory_elements/armour_elements */
+    u16 element_amount; /* 0x2 */
+    s16 attributes[14]; /* 0x4 */
+} EquipSlotRecord;
+
+/*
+ * The status screens' phase of the same block: seven attribute rows of 14
+ * from +0x1b4 (MenuScratch's attributes_clamped and bonus_changes are the
+ * first and last), over the list fields the other screens keep there
+ * (player_total_attributes).
+ */
+typedef struct {
+    u8 unk0[8];
+    EquipSlotRecord recs[11]; /* 0x008: one per shown equipment slot */
+    EquipSlotRecord *next_rec; /* 0x168: next record player_total_attributes fills */
+    u16 right_magic_attr; /* 0x16c: viewer.equipment[6] / 3, 0xffff: none */
+    u16 right_magic_bonus; /* 0x16e */
+    u16 left_magic_attr; /* 0x170: viewer.equipment[12] / 3, 0xffff: none */
+    u16 left_magic_bonus; /* 0x172 */
+    /* 0x174: the equip info page's lists (MenuScratch.category_lists to choices), live
+     * while this is filled: sized by their pointers, so the rows below stay clear of them */
+    u8 unk174[sizeof(MenuEquipInfoLists)];
+    s16 attributes_clamped[14]; /* 0x1b4: shown values, clamped at 0 */
+    s16 attribute_bonuses_clamped[14]; /* 0x1d0: equipment sums, clamped at 0 */
+    s16 attributes[14]; /* 0x1ec: totals, at most 999 */
+    s16 attribute_bonuses[14]; /* 0x208: equipment sums */
+    s16 prev_attribute_bonuses[14]; /* 0x224: viewer.attribute_bonuses */
+    s16 base_attributes[14]; /* 0x240: viewer.base_attributes */
+    s16 bonus_changes[14]; /* 0x25c: attribute_bonuses - prev_attribute_bonuses */
+    u8 unk278[2];
+    u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' element_amount */
+    u16 armour_elements[6]; /* 0x286 */
+    EquipmentSlots saved_equipment; /* 0x292: MenuScratch.saved_equipment */
+    s16 equip_weight; /* 0x2bc: sum of the shown records' weight */
+} MenuAttrScratch;
+
 typedef struct {
     MenuState state; /* 0x000 */
-    u8 unk5C[0x174 - 0x5c]; /* 0x05c */
+    /* 0x05c: up to where MenuAttrScratch's records and magic figures end */
+    u8 unk5C[offsetof(MenuAttrScratch, unk174) - sizeof(MenuState)];
     s16 *category_lists
             [10]; /* 0x174: the equip info page's id lists, by kind (menu_equip_info_run) */
     s16 category_counts[10]; /* 0x19c: and their lengths */
@@ -188,7 +242,9 @@ typedef struct {
     s16 free_file_number; /* 0x204: lowest unused save file number (card_read_directory) */
     s16 show_backdrop; /* 0x206 */
     s32 save_fresh; /* 0x208: card_screen_run hands it to save_pack_data */
-    u8 unk20C[0x50]; /* 0x20c */
+    /* 0x20c: ends where MenuAttrScratch's bonus_changes row starts, so it is
+     * shorter by what `card` takes beyond 4 bytes */
+    u8 unk20C[0x50 + 4 - sizeof(CardDirectory *)];
     s16 bonus_changes[14]; /* 0x25c: attribute changes */
     u8 unk278[0x292 - 0x278]; /* 0x278 */
     EquipmentSlots
@@ -232,43 +288,29 @@ typedef struct {
     u16 blink_level; /* 0x360: blink offset */
 } MenuScratch;
 
-/* One 32-byte record player_total_attributes writes from scratch +0x8 per shown
- * equipment slot (MenuAttrScratch.recs). */
-typedef struct {
-    u8 weight;
-    u8 element; /* 0x1: kind - 9, indexes accessory_elements/armour_elements */
-    u16 element_amount; /* 0x2 */
-    s16 attributes[14]; /* 0x4 */
-} EquipSlotRecord;
-
-/*
- * The status screens' phase of the same block: seven attribute rows of 14
- * from +0x1b4 (MenuScratch's attributes_clamped and bonus_changes are the
- * first and last), over the list fields the other screens keep there
- * (player_total_attributes).
- */
-typedef struct {
-    u8 unk0[8];
-    EquipSlotRecord recs[11]; /* 0x008: one per shown equipment slot */
-    EquipSlotRecord *next_rec; /* 0x168: next record player_total_attributes fills */
-    u16 right_magic_attr; /* 0x16c: viewer.equipment[6] / 3, 0xffff: none */
-    u16 right_magic_bonus; /* 0x16e */
-    u16 left_magic_attr; /* 0x170: viewer.equipment[12] / 3, 0xffff: none */
-    u16 left_magic_bonus; /* 0x172 */
-    u8 unk174[0x1b4 - 0x174];
-    s16 attributes_clamped[14]; /* 0x1b4: shown values, clamped at 0 */
-    s16 attribute_bonuses_clamped[14]; /* 0x1d0: equipment sums, clamped at 0 */
-    s16 attributes[14]; /* 0x1ec: totals, at most 999 */
-    s16 attribute_bonuses[14]; /* 0x208: equipment sums */
-    s16 prev_attribute_bonuses[14]; /* 0x224: viewer.attribute_bonuses */
-    s16 base_attributes[14]; /* 0x240: viewer.base_attributes */
-    s16 bonus_changes[14]; /* 0x25c: attribute_bonuses - prev_attribute_bonuses */
-    u8 unk278[2];
-    u16 accessory_elements[6]; /* 0x27a: per kind sums of the records' element_amount */
-    u16 armour_elements[6]; /* 0x286 */
-    EquipmentSlots saved_equipment; /* 0x292: MenuScratch.saved_equipment */
-    s16 equip_weight; /* 0x2bc: sum of the shown records' weight */
-} MenuAttrScratch;
+/* The rows MenuScratch reads back where this view wrote them, and the equip info
+ * page's lists clear of the records and the magic figures (retail: 0x174). */
+KF_LAYOUT(MenuAttrListsGap,
+        offsetof(MenuAttrScratch, unk174) == offsetof(MenuScratch, category_lists));
+KF_LAYOUT(MenuEquipInfoListsSpan,
+        sizeof(MenuEquipInfoLists) ==
+                offsetof(MenuScratch, attributes_clamped) - offsetof(MenuScratch, category_lists));
+KF_LAYOUT(MenuAttrAttributesClamped,
+        offsetof(MenuAttrScratch, attributes_clamped) == offsetof(MenuScratch, attributes_clamped));
+KF_LAYOUT(MenuAttrBonusChanges,
+        offsetof(MenuAttrScratch, bonus_changes) == offsetof(MenuScratch, bonus_changes));
+KF_LAYOUT(MenuAttrSavedEquipment,
+        offsetof(MenuAttrScratch, saved_equipment) == offsetof(MenuScratch, saved_equipment));
+KF_LAYOUT(MenuAttrEquipWeight,
+        offsetof(MenuAttrScratch, equip_weight) == offsetof(MenuScratch, unk2BC));
+/* The card screens' block ends where MenuScratch's card fields start (retail: 0x1f4). */
+KF_LAYOUT(MenuCardScratchBeforeCard, sizeof(MenuCardScratch) <= offsetof(MenuScratch, card));
+KF_RETAIL_LAYOUT(MenuScratchListsAt0x174, offsetof(MenuScratch, category_lists) == 0x174);
+KF_RETAIL_LAYOUT(MenuScratchCardAt0x1F4, offsetof(MenuScratch, card) == 0x1f4);
+KF_RETAIL_LAYOUT(MenuScratchBonusChangesAt0x25C, offsetof(MenuScratch, bonus_changes) == 0x25c);
+KF_RETAIL_LAYOUT(
+        MenuAttrAttributesClampedAt0x1B4, offsetof(MenuAttrScratch, attributes_clamped) == 0x1b4);
+KF_RETAIL_LAYOUT(MenuStateStatsBaseAt0x24, offsetof(MenuState, stats.base) == 0x24);
 
 #define MENU_ATTR ((MenuAttrScratch *)KF_SCRATCHPAD_ADDR)
 

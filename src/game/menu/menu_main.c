@@ -105,7 +105,7 @@ void card_screen_open(int arg0, int arg1) {
     tim_load_images_at(image + 1, &sp->image_vram[0], &sp->image_vram[1], 1);
     menu_store_screen();
     sp->font_mode = MENU_FONT_LOW_RES;
-    SCRATCHPAD->pitch_sin = 0;
+    sp->save_fresh = 0;
     if (arg0) {
         sp->mode = 256;
     } else {
