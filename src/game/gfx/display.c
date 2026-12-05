@@ -7,6 +7,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/port_hook.h>
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <game/gfx/gfx.h>
@@ -149,6 +150,7 @@ void gfx_begin_frame(void) {
     world_state.unk8338[2] = 0;
     world_state.unk8338[3] = 0;
     world_state.unk8338[4] = 0;
+    KF_PORT_HOOK(frame_begin);
 }
 
 ADDRESS(0x800175a4, 0x90)
@@ -162,6 +164,7 @@ void gfx_flip(void) {
 ADDRESS(0x80017634, 0x4c)
 void gfx_draw_ot(void) {
     AddPrims(world_state.ot_cur, &world_state.ot2_cur[OT2_LENGTH - 1], world_state.ot2_cur);
+    KF_PORT_HOOK(frame_draw);
     DrawOTag(&world_state.ot_cur[OT_LENGTH - 1]);
 }
 
