@@ -182,7 +182,8 @@ void menu_use_item_draw(void) {
         ui_draw_text(
                 MESSAGE_IN(sp->state.page_list.messages, entry), 54, i * 26 + 76, &sp->style[0]);
         ui_draw_number(inventory.counts[entry].count | DIGITS(2), 274, i * 26 + 76, &sp->style[4]);
-        ui_draw_image(&sp->image_rect, &sp->state.icons[(sp->scroll + i) % 5 + 1], NULL, NULL, 16);
+        ui_draw_image(
+                &sp->image_rect, &sp->state.page_list.icons[(sp->scroll + i) % 5], NULL, NULL, 16);
         sp->image_rect.y += 26;
     }
 
