@@ -1,7 +1,7 @@
 /*
  * ST.EXE's pause menu macro, private to object st.menu:
- * src/game/menu/equip_info.c, creature_book.c, arrange_icons.c and
- * use_item.c.
+ * src/game/menu/equip_info.c, equip_pictures.c, creature_book.c,
+ * arrange_icons.c and use_item.c.
  */
 #ifndef ST_MENU_LOCAL_H
 #define ST_MENU_LOCAL_H
