@@ -7,6 +7,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <LIBSPU.H>
@@ -267,12 +268,12 @@ s16 sound_play_positional(int id, VECTOR *pos, int volume, int range, int fade, 
  */
 ADDRESS(0x80058220, 0x34)
 int sound_play_at(int id, VECTOR *pos, short volume, int note) {
-    sound_play_positional(id, pos, volume, 20480, 18432, note);
+    KF_RETURN_LEFT_IN_V0(sound_play_positional(id, pos, volume, 20480, 18432, note));
 }
 
 ADDRESS(0x80058254, 0x34)
 int sound_play_at_range(int id, VECTOR *pos, short volume, int range, int fade, int note) {
-    sound_play_positional(id, pos, volume, range, fade, note);
+    KF_RETURN_LEFT_IN_V0(sound_play_positional(id, pos, volume, range, fade, note));
 }
 
 /* Moves the listener; either argument may be NULL. */

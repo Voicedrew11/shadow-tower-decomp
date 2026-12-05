@@ -8,6 +8,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <psyq/libc.h>
@@ -38,7 +39,7 @@ RODATA(0x800114cc, 0x3d8)
  */
 ADDRESS(0x80036484, 0x198c)
 StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ...) {
-    int *args = (int *)&dir;
+    KF_VARARGS(args, dir);
     u8 second = (flags & 0x20) >> 5;
     StEffect *e;
     Creature *entry;
@@ -46,7 +47,6 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
     VECTOR a;
     VECTOR b;
     u8 frame;
-
     e = effect_alloc();
     if (e != NULL) {
         e->flags = flags;
@@ -85,32 +85,33 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->draw_mode = 0;
             e->reach = 64;
             e->attack_height = 0x80000040;
-            effect_spawn(10, e->flags, 0xab, &e->position, &e->velocity, args[1], e);
-            effect_spawn(10, e->flags, 0xaa, &e->position, &e->velocity, args[1], e);
+            effect_spawn(10, e->flags, 0xab, &e->position, &e->velocity, KF_VARARG(args, 1), e);
+            effect_spawn(10, e->flags, 0xaa, &e->position, &e->velocity, KF_VARARG(args, 1), e);
             break;
         case 0xab:
-            effect_preset_5(e, (second << 3) | 4, args[1], 13);
+            effect_preset_5(e, (second << 3) | 4, KF_VARARG(args, 1), 13);
             e->life = 50;
-            e->parent = (StEffect *)args[2];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             break;
         case 0xaa:
-            effect_preset_5(e, (second << 3) | 3, args[1], 15);
+            effect_preset_5(e, (second << 3) | 3, KF_VARARG(args, 1), 15);
             e->life = 50;
             e->state.ub[0] = 0;
-            e->parent = (StEffect *)args[2];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             break;
         case 0xac:
         case 0xad:
         case 0xae:
-            effect_preset_1(e, args[4] + (second << 3), args[1], args[6]);
-            e->state.h = args[2];
-            e->life = args[3];
-            e->state2.h = args[5];
-            e->rotation = *(SVECTOR *)args[7];
+            effect_preset_1(
+                    e, KF_VARARG(args, 4) + (second << 3), KF_VARARG(args, 1), KF_VARARG(args, 6));
+            e->state.h = KF_VARARG(args, 2);
+            e->life = KF_VARARG(args, 3);
+            e->state2.h = KF_VARARG(args, 5);
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 7);
             break;
         case EFFECT_KIND_DUAL_POISON:
             EFFECT_SOUND(e);
-            e->rotation = *(SVECTOR *)args[2];
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->life = 50;
             e->state.ub[0] = 0;
             e->state.ub[1] = 0;
@@ -118,37 +119,40 @@ StEffect *effect_spawn(u8 type, u8 flags, u8 kind, VECTOR *pos, SVECTOR *dir, ..
             e->reach = 64;
             e->attack_height = 0x80000040;
             e->rotation.vy += 2048;
-            effect_spawn(10, e->flags, 0xaf, &e->position, &e->velocity, args[1], e);
-            effect_spawn(10, e->flags, 0xb0, &e->position, &e->velocity, args[1], e);
+            effect_spawn(10, e->flags, 0xaf, &e->position, &e->velocity, KF_VARARG(args, 1), e);
+            effect_spawn(10, e->flags, 0xb0, &e->position, &e->velocity, KF_VARARG(args, 1), e);
             break;
         case 0xaf:
-            effect_preset_1(e, second << 3, args[1], 15);
+            effect_preset_1(e, second << 3, KF_VARARG(args, 1), 15);
             e->life = 50;
             e->state.ub[0] = 0;
-            e->parent = (StEffect *)args[2];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             e->rotation = e->parent->rotation;
             break;
         case 0xb0:
-            effect_preset_5(e, (second << 3) | 1, args[1], 15);
+            effect_preset_5(e, (second << 3) | 1, KF_VARARG(args, 1), 15);
             e->life = 50;
             e->state.ub[0] = 0;
             e->state.ub[1] = 0;
-            e->parent = (StEffect *)args[2];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             break;
         case 0xb1:
-            effect_preset_5(e, args[4] + (second << 3), args[1], args[5]);
-            e->state.h = args[2];
-            e->life = args[3];
+            effect_preset_5(
+                    e, KF_VARARG(args, 4) + (second << 3), KF_VARARG(args, 1), KF_VARARG(args, 5));
+            e->state.h = KF_VARARG(args, 2);
+            e->life = KF_VARARG(args, 3);
             break;
         case 0xb2:
-            effect_preset_5(e, args[4] + (second << 3), args[1], args[5]);
-            e->state.h = args[2];
-            e->life = args[3];
+            effect_preset_5(
+                    e, KF_VARARG(args, 4) + (second << 3), KF_VARARG(args, 1), KF_VARARG(args, 5));
+            e->state.h = KF_VARARG(args, 2);
+            e->life = KF_VARARG(args, 3);
             break;
         case 0xb3:
-            effect_preset_1(e, args[4] + (second << 3), args[1], args[5]);
-            e->state.h = args[2];
-            e->life = args[3];
+            effect_preset_1(
+                    e, KF_VARARG(args, 4) + (second << 3), KF_VARARG(args, 1), KF_VARARG(args, 5));
+            e->state.h = KF_VARARG(args, 2);
+            e->life = KF_VARARG(args, 3);
             break;
         case EFFECT_KIND_FROZEN_HORNET:
             e->state.ub[0] = 16;
@@ -192,21 +196,21 @@ bolt:
             e->draw_flags = 13;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
-            effect_spawn(10, e->flags, 0x2b, &e->position, &e->velocity, args[1], e);
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
+            effect_spawn(10, e->flags, 0x2b, &e->position, &e->velocity, KF_VARARG(args, 1), e);
             break;
         case 0x2b:
-            effect_preset_5(e, (second << 3) | 1, args[1], 15);
+            effect_preset_5(e, (second << 3) | 1, KF_VARARG(args, 1), 15);
             e->life = 50;
             e->state.ub[0] = 0;
-            e->parent = (StEffect *)args[2];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 2);
             break;
         case EFFECT_KIND_BOW_SHOT_0:
         case EFFECT_KIND_BOW_SHOT_1:
         case EFFECT_KIND_BOW_SHOT_2:
         case EFFECT_KIND_BOW_SHOT_3:
-            e->rotation = *(SVECTOR *)args[1];
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 1);
             e->life = 50;
             e->part = 128;
             e->unk9 = 51;
@@ -217,41 +221,41 @@ bolt:
             e->draw_flags = 0;
             e->state.ub[0] = 8;
             e->model = e->kind - 94;
-            e->state2.h = args[2];
+            e->state2.h = KF_VARARG(args, 2);
             break;
         case 0x30:
         case 0x38:
             e->life = 96;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 15;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx * 896 / 4096);
             break;
         case 0x66:
             e->life = 96;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx * 896 / 4096);
             break;
         case 0x7d:
         case 0xa1:
             e->life = 96;
             e->part = 132;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->unk9 = 51;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx * 896 / 4096);
             break;
         case 0x31:
@@ -328,7 +332,7 @@ bolt:
             }
 
             e->part = frame | 0x80;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             if (e->kind == 0x34 || e->kind == 0x8f || e->kind == 0x85 || e->kind == 0x4b ||
                     e->kind == 0x73 || e->kind == 0x99) {
                 e->draw_flags = 14;
@@ -337,7 +341,7 @@ bolt:
             }
 
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx / 8);
             if (e->kind == 0x56 || e->kind == 0x5f || e->kind == 0x79 || e->kind == 0x70) {
                 e->state.b[0] = (rand() >> 9) - 128;
@@ -353,13 +357,13 @@ bolt:
             e->draw_mode = 1;
             e->life = 32;
             e->part = 130;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
-            e->owner.entry = (Creature *)args[4];
+            e->owner.entry = KF_VARARG_PTR(Creature *, args, 4);
             break;
         case 0xc9:
         case 0xd4:
@@ -368,14 +372,14 @@ bolt:
             e->draw_mode = 1;
             e->life = 96;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->state.h = -896;
-            e->parent = (StEffect *)args[4];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 4);
             break;
         case 0x35:
         case 0x53:
@@ -384,14 +388,14 @@ bolt:
             e->draw_mode = 1;
             e->life = 96;
             e->part = 129;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->state.h = -896;
-            e->parent = (StEffect *)args[4];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 4);
             break;
         case 0xca:
         case 0xcd:
@@ -405,13 +409,13 @@ bolt:
             e->draw_mode = 1;
             e->life = 36;
             e->part = 130;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
-            e->owner.entry = (Creature *)args[4];
+            e->owner.entry = KF_VARARG_PTR(Creature *, args, 4);
             e->state.h = e->owner.entry->script->arg.u[6];
             e->state2.h = e->owner.entry->script->arg.u[9];
             break;
@@ -424,14 +428,14 @@ bolt:
             e->draw_mode = 5;
             e->life = 32;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->state.h = -896;
             REACH(e, e->scale.vx);
-            e->parent = (StEffect *)args[4];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 4);
             e->owner.entry = e->parent->owner.entry;
             e->position.vy = e->owner.entry->position.vy;
             e->rotation.vy = 0;
@@ -445,14 +449,14 @@ bolt:
             e->draw_mode = 5;
             e->life = 32;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->state.h = -896;
             REACH(e, e->scale.vx);
-            e->parent = (StEffect *)args[4];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 4);
             e->owner.entry = e->parent->owner.entry;
             e->position.vy = viewer.position.vy + 1600;
             e->rotation.vy = 0;
@@ -472,14 +476,14 @@ bolt:
             e->draw_mode = 1;
             e->life = 32;
             e->part = 129;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             e->state.h = -896;
-            e->parent = (StEffect *)args[4];
+            e->parent = KF_VARARG_PTR(StEffect *, args, 4);
             e->owner.entry = e->parent->owner.entry;
             break;
         case 0xcc:
@@ -491,20 +495,20 @@ bolt:
         case 0xe3:
         case 0xe8:
         case 0xed:
-            effect_preset_5(e, args[4] + 16, args[1], args[5] | 4);
+            effect_preset_5(e, KF_VARARG(args, 4) + 16, KF_VARARG(args, 1), KF_VARARG(args, 5) | 4);
             e->part = 131;
-            e->state.h = args[2];
-            e->life = args[3];
+            e->state.h = KF_VARARG(args, 2);
+            e->life = KF_VARARG(args, 3);
             break;
         case 0x3a:
             e->draw_mode = 1;
             e->life = 32;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 0;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             break;
         case 0x3e:
@@ -524,11 +528,11 @@ bolt:
                 e->part = 133;
             }
 
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 2);
             break;
         case 0x9a:
@@ -537,7 +541,7 @@ bolt:
         case 0xf2:
             e->life = 16;
             e->draw_mode = 0;
-            owner = (Creature *)args[1];
+            owner = KF_VARARG_PTR(Creature *, args, 1);
             entry = owner;
 mark_owner:
             e->owner.entry = owner;
@@ -556,7 +560,7 @@ mark_owner:
              */
             e->life = 16;
             e->draw_mode = 0;
-            owner = (Creature *)args[1];
+            owner = KF_VARARG_PTR(Creature *, args, 1);
             entry = owner;
             goto mark_owner;
         case 0xd5:
@@ -564,10 +568,10 @@ mark_owner:
             e->life = 16;
             RANDOM_FRAME(frame);
             e->part = (frame + 3) | 0x80;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             e->state.b[0] = (rand() >> 11) + 16;
             break;
         case 0x57:
@@ -586,10 +590,10 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 131;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             effect_spawn(
                     10, e->flags, 0xd6, &e->position, &e->velocity, e->scale.vx, e->model - 16, e);
@@ -598,51 +602,51 @@ mark_owner:
             e->draw_mode = 5;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->parent = (StEffect *)args[3];
+            SCALE(e, KF_VARARG(args, 1));
+            e->parent = KF_VARARG_PTR(StEffect *, args, 3);
             break;
         case 0xd7:
             e->draw_mode = 5;
             e->life = 16;
             RANDOM_FRAME(frame);
             e->part = frame | 0x80;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             e->state.b[0] = (rand() >> 11) + 16;
             break;
         case 0x55:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 134;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             break;
         case 0x59:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 131;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             break;
         case 0x97:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 132;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 15;
             e->light = 4096;
-            SCALE(e, args[1]);
+            SCALE(e, KF_VARARG(args, 1));
             REACH(e, e->scale.vx * 1536 / 4096);
             break;
         case 0x65:
@@ -653,11 +657,11 @@ mark_owner:
             e->draw_mode = 5;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->rotation.vx = 0;
             e->rotation.vy = 0;
             e->rotation.vz = 0;
@@ -667,33 +671,33 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 132;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 128;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             break;
         case 0x69:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 132;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 2);
             break;
         case 0x76:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 129;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->reach = e->scale.vx / 2;
             e->attack_height = e->scale.vy / 2;
             break;
@@ -713,7 +717,7 @@ mark_owner:
                 e->part = 132;
             }
 
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             if (e->kind == 0x40) {
                 e->draw_flags = 14;
             } else {
@@ -721,8 +725,8 @@ mark_owner:
             }
 
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             e->reach = e->scale.vx / 2;
             e->attack_height = e->scale.vy / 2;
             break;
@@ -731,11 +735,11 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 0;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx / 8);
             break;
         case 0x7c:
@@ -750,11 +754,11 @@ mark_owner:
             e->draw_mode = 1;
             e->life = 64;
             e->part = 128;
-            e->model = (u8)args[3] + 16;
+            e->model = (u8)KF_VARARG(args, 3) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->rotation = *(SVECTOR *)args[2];
+            SCALE(e, KF_VARARG(args, 1));
+            e->rotation = *KF_VARARG_PTR(SVECTOR *, args, 2);
             REACH(e, e->scale.vx);
             a.vx = e->position.vx + e->scale.vx * rcos(e->rotation.vz) / 4096;
             a.vy = e->position.vy + e->scale.vx * rsin(e->rotation.vz) / 4096;
@@ -768,11 +772,11 @@ mark_owner:
             e->draw_mode = 5;
             e->life = 64;
             e->part = 131;
-            e->model = (u8)args[2] + 16;
+            e->model = (u8)KF_VARARG(args, 2) + 16;
             e->draw_flags = 13;
             e->light = 4096;
-            SCALE(e, args[1]);
-            e->parent = (StEffect *)args[3];
+            SCALE(e, KF_VARARG(args, 1));
+            e->parent = KF_VARARG_PTR(StEffect *, args, 3);
             break;
         default:
             e->flags = ST_EFFECT_FREE;
