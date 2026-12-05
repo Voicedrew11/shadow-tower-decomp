@@ -9,6 +9,7 @@
  * strSync, strKickCD) with Shadow Tower's changes: a 24-bit/16-bit switch,
  * an end-frame argument and no timeout message.
  */
+#include <kf/lib/abi.h>
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
 #include <kf/lib/memory_layout.h>
@@ -31,8 +32,9 @@ SDATA(0x8002fd18, 0x14)
  * data would get. 0x8002fd7c is this unit's own .sbss static staff_roll_word,
  * which nothing names; OPTXT.EXE writes 0x8001f7ec, the word after its own
  * small data, the same way. How the original spelled the address is unknown.
+ * KF_FIXED_ADDRESS (kf/lib/abi.h) lets a port name the variable instead.
  */
-#define STAFF_ROLL_WORD ((int *)0x8002fd7c)
+#define STAFF_ROLL_WORD KF_FIXED_ADDRESS(int, 0x8002fd7c, staff_roll_word)
 /* PSX.EXE's program table index of TITLE.EXE. */
 #define PROGRAM_TITLE 1
 
@@ -146,14 +148,14 @@ POLY_FT4 staff_poly_right = {
 
 /* Frames after which each staff roll page fades in and out. */
 DATA(0x8001d2dc, 0x38, ".data")
-int staff_page_frames[7][2] = {
+int staff_page_frames[][2] = {
     { 40, 163 },
     { 198, 321 },
     { 356, 479 },
     { 523, 646 },
     { 681, 804 },
     { 830, 927 },
-    { 958, 1050 },
+    { 958, 1050 } KF_PAST_END_ROW(0x1f801800, 0x1f801801),
 };
 
 DATA(0x8002fd04, 0x4, ".sdata")
