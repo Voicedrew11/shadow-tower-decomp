@@ -56,4 +56,12 @@
  */
 #define KF_BUSY_WAIT()
 
+/*
+ * A variable retail reaches by its fixed address rather than by its name
+ * (END.EXE's play_staff_roll clears its own .sbss word staff_roll_word as
+ * 0x8002fd7c, with an absolute lui pair a name of the unit's small data would
+ * not get). A port with its own memory layout names the variable instead.
+ */
+#define KF_FIXED_ADDRESS(type, address, name) ((type *)(address))
+
 #endif
