@@ -40,4 +40,12 @@
  */
 #define KF_RETURN_LEFT_IN_V0(call) (call)
 
+/*
+ * A pointer retail reads through even when a caller passes NULL, for a value
+ * nothing then uses: on the PS1 address 0 is kernel RAM and the read is
+ * harmless (ui_draw_image's CLUT, which a 16-bit image does not use;
+ * menu_use_item_draw passes none).
+ */
+#define KF_NULL_READ(p) (p)
+
 #endif
