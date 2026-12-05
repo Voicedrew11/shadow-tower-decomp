@@ -96,10 +96,9 @@ typedef union {
     ItemList list;
     DVECTOR vram[2]; /* ui_draw_cell_grid's texture and CLUT positions */
     CreatureBook book;
-    DVECTOR icons[6]; /* the pause list page's icon texture positions, used from [1] */
     struct {
         MenuMessages *messages; /* 0x00: the list's message table */
-        DVECTOR icons[5]; /* 0x04: the rows' icon texture positions (MenuState.icons[1..5]) */
+        DVECTOR icons[5]; /* 0x04: the rows' icon texture positions */
         s16 count; /* 0x18: entries in the list */
         u8 unk1A[2];
         s16 *entries; /* 0x1c: entry ids */
