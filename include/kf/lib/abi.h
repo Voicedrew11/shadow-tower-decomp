@@ -48,4 +48,12 @@
  */
 #define KF_NULL_READ(p) (p)
 
+/*
+ * The body of a loop that spins until the controller interrupt changes what
+ * it polls (the card screens' "press a button" waits): on the PS1 the
+ * interrupt runs meanwhile, so the loop's body is empty. A port that runs
+ * the vertical blank on the game's own thread lets one pass here.
+ */
+#define KF_BUSY_WAIT()
+
 #endif
