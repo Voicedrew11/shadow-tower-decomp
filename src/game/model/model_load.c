@@ -208,23 +208,23 @@ void creature_model_load(int archive, int index, int slot, int tag)
             continue;
         }
 
-        if (p->block != NULL) {
-            while (p->block[2] == ST_BLOCK_LOADING) {
+        if (p->buf != NULL) {
+            while (p->buf->state == ST_SOUND_BUF_LOADING) {
                 cd_wait_frame();
             }
 
             SsVabClose(p->vab);
             p->vab = -1;
-            p->block = NULL;
+            p->buf = NULL;
         }
 
         p += 4;
     }
 
-    if (self->block == NULL) {
+    if (self->buf == NULL) {
         sound_bank_load(archive, index + 2, bank + 8);
-    } else if (self->block[2] == 1) {
-        self->block[2] = 2;
+    } else if (self->buf->state == ST_SOUND_BUF_USED) {
+        self->buf->state = ST_SOUND_BUF_RELEASABLE;
     }
 }
 
@@ -327,7 +327,7 @@ void creature_models_sync(int archive, int first, int slot, int count) {
     void *a;
     void *b;
     StVabSlot *vslot;
-    s16 *vab;
+    StSoundBuf *buf;
 
     for (i = first; i < end; i++, slot++) {
         id = slot;
@@ -366,9 +366,9 @@ void creature_models_sync(int archive, int first, int slot, int count) {
             }
 
             vslot = &sound_state.slots[i + 8];
-            vab = vslot->block;
-            if (vab != NULL && vab[2] == 1) {
-                vab[2] = 2;
+            buf = vslot->buf;
+            if (buf != NULL && buf->state == ST_SOUND_BUF_USED) {
+                buf->state = ST_SOUND_BUF_RELEASABLE;
             }
         }
     }
@@ -402,7 +402,7 @@ void object_models_sync(int archive, int first, int slot, int count) {
     int i;
     void *p;
     StVabSlot *vslot;
-    s16 *vab;
+    StSoundBuf *buf;
 
     for (i = first; i < end; i++, slot++) {
         p = world_state.model_files[slot];
@@ -415,12 +415,12 @@ void object_models_sync(int archive, int first, int slot, int count) {
 
             if (cd_archive_member_size(archive, i * 3 + 1)) {
                 vslot = &sound_state.slots[i + 24];
-                if (vslot->block == NULL) {
+                if (vslot->buf == NULL) {
                     sound_bank_load(archive, i * 3 + 1, i + 24);
                 } else {
-                    vab = vslot->block;
-                    if (vab[2] == 2) {
-                        vab[2] = 1;
+                    buf = vslot->buf;
+                    if (buf->state == ST_SOUND_BUF_RELEASABLE) {
+                        buf->state = ST_SOUND_BUF_USED;
                     }
                 }
             }
@@ -430,10 +430,10 @@ void object_models_sync(int archive, int first, int slot, int count) {
             }
 
             vslot = &sound_state.slots[i + 24];
-            if (vslot->block != NULL) {
-                vab = vslot->block;
-                if (vab[2] == 1) {
-                    vab[2] = 2;
+            if (vslot->buf != NULL) {
+                buf = vslot->buf;
+                if (buf->state == ST_SOUND_BUF_USED) {
+                    buf->state = ST_SOUND_BUF_RELEASABLE;
                 }
             }
         }

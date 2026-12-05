@@ -132,7 +132,7 @@ void sound_init(void) {
     i = 322;
     while (i--) {
         slot->vab = -1;
-        slot->block = NULL;
+        slot->buf = NULL;
         slot++;
     }
 
@@ -324,7 +324,7 @@ s16 sound_key_on(int id, int left, int right, int note) {
         return -1;
     }
 
-    if (slot->block[2] == 3) {
+    if (slot->buf->state == ST_SOUND_BUF_LOADING) {
         return -1;
     }
 

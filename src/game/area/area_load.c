@@ -704,14 +704,14 @@ phase3:
             vis_table_a.zone_history[0] = 0xff;
             slot = &sound_state.slots[8];
             for (j = 15; j != -1; j--) {
-                if (slot->block) {
-                    while (slot->block[2] == 3) {
+                if (slot->buf) {
+                    while (slot->buf->state == ST_SOUND_BUF_LOADING) {
                         cd_wait_frame();
                     }
 
                     SsVabClose(slot->vab);
                     slot->vab = -1;
-                    slot->block = NULL;
+                    slot->buf = NULL;
                 }
 
                 slot++;
@@ -758,7 +758,7 @@ phase5:
         if (bgm->vab != -1) {
             SsVabClose(bgm->vab);
             bgm->vab = -1;
-            bgm->block = NULL;
+            bgm->buf = NULL;
         }
     }
         if (area_state.request_sound_bank != AREA_KEEP) {

@@ -147,10 +147,10 @@ StSoundBuf *sound_bank_find_buffer(int first, int count, int buf, int bufs, int 
         if (b->state == 2) {
             slot = &sound_state.slots[first];
             while (count--) {
-                if (slot->vab != -1 && slot->block == (s16 *)b) {
+                if (slot->vab != -1 && slot->buf == b) {
                     SsVabClose(slot->vab);
                     slot->vab = -1;
-                    slot->block = NULL;
+                    slot->buf = NULL;
                     break;
                 }
 
@@ -285,7 +285,7 @@ void sound_bank_load(int archive, int index, int slot) {
         break;
     }
 
-    s->block = (s16 *)buf;
+    s->buf = buf;
     buf->state = 3;
     request = cd_state.next_free;
     cd_request_wait_free(request);
