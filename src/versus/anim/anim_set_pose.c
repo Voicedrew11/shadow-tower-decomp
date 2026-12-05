@@ -5,6 +5,7 @@
  */
 #include <kf/lib/address.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <game/model/mesh.h>
 #include <kf/lib/null.h>
@@ -122,5 +123,5 @@ retry:
     set->posed_frame = t;
     set->state = 2;
 
-    return (int)set;
+    return KF_PTR_RESULT(set);
 }

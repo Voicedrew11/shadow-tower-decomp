@@ -6,6 +6,7 @@
 #include <kf/lib/address.h>
 #include <kf/lib/null.h>
 #include <kf/lib/types.h>
+#include <kf/lib/abi.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
 #include <game/core/memory.h>
@@ -188,5 +189,5 @@ retry:
     sp->local_vertices = (u8 *)vs_gfx_state.posed_vertices;
     slot->state = 2;
 
-    return (int)slot;
+    return KF_PTR_RESULT(slot);
 }
