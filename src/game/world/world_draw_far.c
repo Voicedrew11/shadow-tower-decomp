@@ -6,6 +6,7 @@
  * Part of ST.EXE object st.render (config/units.toml lists its sources).
  */
 #include <kf/lib/address.h>
+#include <kf/lib/port_hook.h>
 #include <kf/lib/types.h>
 #include <sys/types.h>
 #include <LIBGTE.H>
@@ -489,6 +490,7 @@ void world_draw(void) {
     }
 
     vis_build_visible((u8 *)&viewer.position.vx);
+    KF_PORT_HOOK(world_draw_pvs);
     vis_build_planes();
     vis_cull_by_range();
     gte_SetRotMatrix(&world_state.view_matrix);
@@ -518,6 +520,7 @@ void world_draw(void) {
     sp->vertex_out = (u_long *)world_state.world_vertices;
     world_draw_gt4_near(trans);
     sp->vertex_out = (u_long *)world_state.world_vertices;
+    KF_PORT_HOOK(world_draw, trans);
     world_state.vertex_face_counts[0] = sp->part_vertex_count;
     world_state.vertex_face_counts[1] = sp->part_faces;
     world_state.prim_alloc_count = sp->part_prims;
